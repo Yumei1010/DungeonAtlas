@@ -22,6 +22,7 @@ internal sealed class HomeView(Atlas app) : AtlasView(app)
         search.AddThemeStyleboxOverride("normal", Shape(new Color("#181d30"), Edge, 5, 13, 7));
         search.AddThemeColorOverride("font_color", Muted);
 
+        App.Field.HeroStrip();
         Heading($"物品分类   ·   {Items.Count} 项");
         var tiles = Grid(Body, 4);
         var shelves = Shelves;
@@ -46,6 +47,7 @@ internal sealed class HomeView(Atlas app) : AtlasView(app)
             tool.AddThemeConstantOverride("h_separation", 14);
         }
 
+        App.Field.Directories(Body);
         Recent();
         Btn(Body, "资料来源与开源许可", () => Go("about"));
     }

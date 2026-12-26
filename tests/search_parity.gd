@@ -10,7 +10,9 @@ func _initialize():
 
 func compare(section, params):
 	app.page = params
-	var ids = app.find_results()
+	# Compare the original 442 records in their full original order. New
+	# records can interleave; their exact search hits are checked below.
+	var ids = app.find_results().filter(func(id): return not app.extras.has(id))
 	if not snapshots.has(section):
 		snapshots[section] = HashingContext.new()
 		snapshots[section].start(HashingContext.HASH_SHA256)
@@ -22,7 +24,15 @@ func exercise():
 	app = load("res://main.tscn").instantiate()
 	root.add_child(app)
 	await process_frame
+	for id in app.extras:
+		for term in [app.extras[id].name, id.get_slice("/", 1)]:
+			app.page = {"id":"search", "query":term}
+			if not app.find_results().has(id):
+				push_error("Missing global search hit " + id + " for " + term)
+				quit(1)
+				return
 	for id in app.entries:
+		if app.extras.has(id): continue
 		compare("names", {"id":"search","query":app.entries[id].name})
 		compare("keys", {"id":"search","query":id.get_slice("/", 1)})
 	for key in app.aliases:

@@ -1,5 +1,5 @@
 extends SceneTree
-# Exercise all 442 cards and recipe links against the bundled reference data.
+# Exercise all 892 cards and recipe links against the bundled reference data.
 var app
 var failures = 0
 var count = 0
@@ -48,6 +48,10 @@ func run():
 	var c = app.read_json("categories")
 	for id in app.entries:
 		var e = app.entries[id]
+		if app.extras.has(id):
+			var record = app.extras[id]
+			expect(e.name == record.name and e.sub == record.sub and e.art == record.art, id)
+			continue
 		var key = id.get_slice("/",1)
 		if id.begins_with("i/"):
 			var it = app.items[key]

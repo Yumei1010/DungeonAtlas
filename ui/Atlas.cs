@@ -13,6 +13,7 @@ public partial class Atlas : Control
     internal AtlasArt Art { get; private set; } = null!;
     internal EntryCards Cards { get; private set; } = null!;
     internal CombatView Combat { get; private set; } = null!;
+    internal FieldGuide Field { get; private set; } = null!;
     internal BrowseView Browse { get; private set; } = null!;
     internal DetailView Details { get; private set; } = null!;
     internal Font UiFont { get; private set; } = null!;
@@ -48,6 +49,7 @@ public partial class Atlas : Control
         Cards = new EntryCards(this);
         Combat = new CombatView(this);
         Browse = new BrowseView(this);
+        Field = new FieldGuide(this);
         Details = new DetailView(this);
         _guide = new GuideView(this);
         _reader = new ReaderView(this);
@@ -161,7 +163,8 @@ public partial class Atlas : Control
         switch (mode)
         {
             case "home": _home.Render(); break;
-            case "items" or "mobs" or "recipes" or "search": Browse.Listing(mode); break;
+            case "heroes": Field.Heroes(); break;
+            case "index" or "items" or "mobs" or "recipes" or "search": Browse.Listing(mode); break;
             case "i": Details.ItemPage(Data.Items.Obj(arg)); break;
             case "m": Details.MobPage(Data.Mobs.Obj(arg)); break;
             case "t": _guide.TopicPage(Data.Topics.Obj(arg)); break;
@@ -173,8 +176,15 @@ public partial class Atlas : Control
             case "floors": Browse.FloorsPage(); break;
             case "about": _guide.AboutPage(); break;
             case "license": _guide.LicensePage(arg); break;
+            default:
+                if (Data.Extra.ContainsKey(id)) Field.Detail(mode, Data.Extra.Obj(id));
+                break;
         }
-        if (Data.Entries.ContainsKey(id)) _reader.NotesPage(id);
+        if (Data.Entries.ContainsKey(id))
+        {
+            if (mode is "i" or "m" or "t") Field.References(id);
+            _reader.NotesPage(id);
+        }
         Lab(Body, "", 6);
         RestorePosition(rev, mode);
     }

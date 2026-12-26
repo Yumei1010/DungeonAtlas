@@ -7,9 +7,9 @@ namespace DungeonAtlas.Search;
 // means "all". Positive regions include the five matching boss articles.
 internal sealed record SearchEntry(
     string Id, string Name, string Key, string Quick, string Full,
-    int Shelf, int Tier, int Region, string Title, string Subtitle, string Art);
+    int Shelf, int Tier, int Region, string Title, string Subtitle, string Art, string Group = "");
 
-internal readonly record struct SearchQuery(string Mode, string Text, int Shelf, int Tier, int Region);
+internal readonly record struct SearchQuery(string Mode, string Text, int Shelf, int Tier, int Region, string Group = "");
 
 internal sealed class AtlasSearch(SearchEntry[] entries)
 {
@@ -41,6 +41,10 @@ internal sealed class AtlasSearch(SearchEntry[] entries)
             && (query.Shelf == 0 || entry.Shelf == query.Shelf)
             && (query.Tier == 0 || entry.Tier == query.Tier),
         "mobs" => entry.Region > 0 && (query.Region == 0 || entry.Region == query.Region),
-        _ => true
+        "search" => true,
+        _ => entry.Id.StartsWith(query.Mode + "/", StringComparison.Ordinal)
+            && (query.Group.Length == 0 || query.Group == entry.Group
+                || (query.Mode is "talent" or "ability" && entry.Group == "通用"))
+            && (query.Tier == 0 || query.Tier == entry.Tier)
     };
 }

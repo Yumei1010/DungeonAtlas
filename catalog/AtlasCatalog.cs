@@ -20,7 +20,7 @@ internal sealed class AtlasCatalog
     internal static string Normalize(string value) => value.ToLowerInvariant().Replace(" ", "")
         .Replace(".", "").Replace("-", "").Replace("·", "").Replace("_", "").Replace("　", "");
 
-    public AtlasCatalog(string items, string numbers, string guide, string tips, string aliases, string groups)
+    public AtlasCatalog(string items, string numbers, string guide, string tips, string aliases, string groups, params string[] supplements)
     {
         using var itemFile = JsonDocument.Parse(items);
         using var numberFile = JsonDocument.Parse(numbers);
@@ -90,6 +90,24 @@ internal sealed class AtlasCatalog
                 && boss > 0 && boss <= bosses.GetArrayLength()) region = boss;
             Add("t/", key, Text(topic, "name"), sub, Text(topic, "plain"),
                 region == 0 ? "" : bosses[region-1].GetString()!, region: region);
+        }
+        foreach (string json in supplements)
+        {
+            using var file = JsonDocument.Parse(json);
+            foreach (var item in file.RootElement.EnumerateArray())
+            {
+                string id = Text(item, "id"), title = Text(item, "name"), sub = Text(item, "sub");
+                string key = id[(id.IndexOf('/') + 1)..];
+                string tags = item.TryGetProperty("tags", out var keywords) ? keywords.GetString() ?? "" : "";
+                string group = Text(item, "group");
+                int tier = item.TryGetProperty("tier", out var t) ? t.GetInt32() : 0;
+                var body = new StringBuilder(sub).Append(group).Append(Text(item, "desc"));
+                if (item.TryGetProperty("sections", out var sections))
+                    foreach (var section in sections.EnumerateArray())
+                        body.Append(section[0].GetString()).Append(section[1].GetString());
+                rows.Add(new SearchEntry(id, Normalize(title), Normalize(key), Normalize(title + key + tags),
+                    Normalize(body.ToString()), 0, tier, 0, title, sub, Text(item, "art"), group));
+            }
         }
         Entries = rows.ToArray();
 

@@ -12,7 +12,13 @@ internal sealed class EntryCards(Atlas app) : AtlasView(app)
         var button = Btn(parent, "", () => Go(id));
         var row = Inset(button, 10, 7);
         var key = Art.EntryKey(id);
-        var tint = id[0] switch { 'm' => Rose, 't' => Lilac, _ => Gold };
+        var tint = id.Split('/', 2)[0] switch
+        {
+            "m" or "encounter" or "trap" => Rose,
+            "t" or "talent" or "ability" => Lilac,
+            "formula" or "terrain" => Mint,
+            _ => Gold
+        };
         Art.Portrait(row, key, 32, tint);
         var lines = Flex(Col(row, 1));
         lines.Alignment = BoxContainer.AlignmentMode.Center;
@@ -29,7 +35,7 @@ internal sealed class EntryCards(Atlas app) : AtlasView(app)
             star.AddThemeColorOverride("font_color", Gold);
             row.AddChild(star);
         }
-        button.CustomMinimumSize = new Vector2(0, id.StartsWith("t/", StringComparison.Ordinal) && title.Length > 14 ? 94 : 68);
+        button.CustomMinimumSize = new Vector2(0, title.Length > 13 ? 94 : 68);
         Passive(row);
     }
 }

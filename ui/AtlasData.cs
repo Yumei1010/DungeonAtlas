@@ -16,6 +16,8 @@ internal sealed class AtlasData
     public Map Tips { get; }
     public Map Icons { get; }
     public Map Aliases { get; }
+    public Map Extra { get; } = new();
+    public System.Collections.Generic.Dictionary<string, System.Collections.Generic.List<string>> Backlinks { get; } = new();
     public Map Art { get; } = new();
     public Map Textures { get; } = new();
     public GArray Shelves { get; }
@@ -28,7 +30,10 @@ internal sealed class AtlasData
     {
         string items = Source("items"), numbers = Source("numbers"), guide = Source("guide"),
             tips = Source("wiki-mobs"), aliases = Source("aliases"), groups = Source("categories");
-        Entries = bridge.OpenCatalog(items, numbers, guide, tips, aliases, groups);
+        string[] supplements = [Source("heroes"), Source("challenges"), Source("encounters"), Source("world"), Source("alchemy")];
+        Entries = bridge.OpenCatalog(items, numbers, guide, tips, aliases, groups, supplements);
+        foreach (string source in supplements)
+            Index(Json.ParseString(source).AsGodotArray(), Extra, "id");
         var categories = Json.ParseString(groups).AsGodotDictionary();
         Shelves = categories.Arr("SHELVES");
         Regions = categories.Arr("REGIONS");
@@ -43,6 +48,24 @@ internal sealed class AtlasData
         AddRegions(Dictionary("items-art"), "items/items.png");
         AddRegions(Icons, "items/icons.png");
         AddRegions(Dictionary("monsters-art"), null);
+        AddRegions(Dictionary("encounter-art"), null);
+        foreach (var pair in Extra)
+        {
+            string id = pair.Key.AsString();
+            var row = pair.Value.AsGodotDictionary();
+            if (!row.ContainsKey("links")) continue;
+            foreach (var value in row.Arr("links"))
+            {
+                string target = value.AsString();
+                if (!Backlinks.TryGetValue(target, out var list)) Backlinks[target] = list = [];
+                if (!list.Contains(id)) list.Add(id);
+            }
+        }
+        foreach (var pair in Dictionary("field-art"))
+        {
+            var p = pair.Value.AsGodotArray();
+            Art[pair.Key] = new GArray { p[0], new Rect2(p[1].AsSingle(), p[2].AsSingle(), p[3].AsSingle(), p[4].AsSingle()) };
+        }
     }
 
     private static void Index(GArray rows, Map index, string key)

@@ -15,10 +15,10 @@ public partial class AtlasBridge : Node
     private CombatCatalog Combat => Host.Resolve<CombatCatalog>();
     private ReaderStore Reader => Host.Resolve<ReaderStore>();
 
-    public Row OpenCatalog(string items, string numbers, string guide, string tips, string aliases, string groups)
+    public Row OpenCatalog(string items, string numbers, string guide, string tips, string aliases, string groups, string[] supplements)
     {
         if (_host is not null) throw new InvalidOperationException("Atlas is already initialized.");
-        var catalog = new AtlasCatalog(items, numbers, guide, tips, aliases, groups);
+        var catalog = new AtlasCatalog(items, numbers, guide, tips, aliases, groups, supplements);
         _host = new AtlasArchitecture(catalog, new CombatCatalog(numbers),
             ProjectSettings.GlobalizePath("user://reader.json"));
         _host.Initialize();
@@ -30,6 +30,9 @@ public partial class AtlasBridge : Node
 
     public string[] Find(string mode, string text, int shelf, int tier, int region) =>
         Host.Resolve<AtlasSearch>().Find(new SearchQuery(mode, AtlasCatalog.Normalize(text), shelf, tier, region));
+
+    public string[] FindSection(string kind, string text, string group, int tier) =>
+        Host.Resolve<AtlasSearch>().Find(new SearchQuery(kind, AtlasCatalog.Normalize(text), 0, tier, 0, group));
 
     public int[] FindRecipes(string text) => Host.Resolve<AtlasCatalog>().FindRecipes(text);
     public int[] RelatedRecipes(string itemKey) => Host.Resolve<AtlasCatalog>().RelatedRecipes(itemKey);

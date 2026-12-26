@@ -6,18 +6,24 @@ namespace DungeonAtlas.UI;
 
 internal sealed class DetailView(Atlas app) : AtlasView(app)
 {
-    public VBoxContainer Identity(string id)
+    public VBoxContainer Identity(string id, string? artKey = null, string? name = null)
     {
         var entry = Entries.Obj(id);
         var panel = Box(Body);
         var header = Row(panel, 15);
-        var accent = id[0] switch { 'm' => Rose, 't' => Lilac, _ => Gold };
-        Art.Portrait(header, Art.EntryKey(id), 52, accent);
+        var accent = id.Split('/', 2)[0] switch
+        {
+            "m" or "encounter" or "trap" => Rose,
+            "t" or "talent" or "ability" => Lilac,
+            "formula" or "terrain" => Mint,
+            _ => Gold
+        };
+        Art.Portrait(header, artKey ?? Art.EntryKey(id), 52, accent);
         var right = Flex(Col(header, 2));
         Lab(right, entry.Str("sub"), 13, Mint);
-        Lab(right, entry.Str("name"), 21, accent);
+        Lab(right, name ?? entry.Str("name"), 21, accent);
         if (!id.StartsWith("t/", StringComparison.Ordinal))
-            Lab(right, id[2..], 13, Muted);
+            Lab(right, id[(id.IndexOf('/') + 1)..], 13, Muted);
         return panel;
     }
 

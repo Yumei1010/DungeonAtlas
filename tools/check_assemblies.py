@@ -18,7 +18,7 @@ with ZipFile(Path(sys.argv[1])) as archive:
     image = archive.read(BASE + "DungeonAtlas.dll")
     for name in [b"AtlasBridge", b"AtlasCatalog", b"AtlasSearch", b"CombatCatalog", b"ReaderStore",
                  b"AtlasFrame", b"NavigationBar", b"EntryCards", b"HomeView", b"BrowseView",
-                 b"DetailView", b"GuideView", b"ReaderView", b"CombatView", b"CombatWidgets"]:
+                 b"FieldGuide", b"DetailView", b"GuideView", b"ReaderView", b"CombatView", b"CombatWidgets"]:
         if name not in image:
             sys.exit("Missing module " + name.decode())
     if b"get_tc_enemy" in image or b"res://ui/Atlas.cs" not in image:

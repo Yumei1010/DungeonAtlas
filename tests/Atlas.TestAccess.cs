@@ -17,6 +17,7 @@ public partial class Atlas
     public Map nums => Data.Nums;
     public Map art => Data.Art;
     public Map textures => Data.Textures;
+    public Map extras => Data.Extra;
     public Map entries => Data.Entries;
     public GArray SHELVES => Data.Shelves;
     public GArray REGIONS => Data.Regions;

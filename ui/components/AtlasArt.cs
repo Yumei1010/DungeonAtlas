@@ -32,6 +32,7 @@ internal sealed class AtlasArt(AtlasData data)
     public string EntryKey(string id)
     {
         if (id.StartsWith("t/", StringComparison.Ordinal)) return _topics.Str(id[2..], "GuidePage");
+        if (data.Art.ContainsKey(id)) return id;
         var key = data.Entries.Obj(id).Str("art");
         if (data.Art.ContainsKey(key)) return key;
         // Shared emblems for effects and abstract classes without a sprite.

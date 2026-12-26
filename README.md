@@ -1,16 +1,16 @@
 # DungeonAtlas · 地牢图鉴
 
-**Android ARM64** · **1.1.0 预览 3** · **资料基准 v4.0.4** · **Godot 4.8 .NET**
+**Android ARM64** · **1.1.0 预览 4** · **资料基准 v4.0.4** · **Godot 4.8 .NET**
 
 [**正式版下载**](https://github.com/Yumei1010/DungeonAtlas/releases/latest/download/DungeonAtlas-arm64.apk) · [历史测试版](https://github.com/Yumei1010/DungeonAtlas/releases) · [自动构建](https://github.com/Yumei1010/DungeonAtlas/actions/workflows/android.yml)
 
 [预览版构建](https://github.com/Yumei1010/DungeonAtlas/actions/workflows/preview.yml) · 打开最新的成功记录，在 Artifacts 中下载 DungeonAtlas-Preview-arm64，解压后安装 APK。
 
-「地牢图鉴·像素版」使用独立包名 `io.github.yumei1010.dungeon.atlas.pixel`。它可与正式版及前两批预览版并存，各自的收藏与笔记分别保存。每次预览构建采用临时签名，同一包名的不同批次需要先另存重要笔记，再卸载旧批次。正式版的签名流程保持独立。
+「地牢图鉴·英雄篇」使用独立包名 `io.github.yumei1010.dungeon.atlas.heroes`。它可与正式版及前三批预览版并存，各自的收藏与笔记分别保存。每次预览构建采用临时签名，同一包名的不同批次需要先另存重要笔记，再卸载旧批次。正式版的签名流程保持独立。
 
 ![地牢图鉴](images/library.webp)
 
-这是一份《破碎的像素地牢》v4.0.4 的非官方中文资料库。核心查询和存储使用 C#、.NET 10 和 GFramework.Core 3.8.0。运行时界面使用 C# 组合 Godot 原生控件。GDScript 仅用于独立回归测试。运行时只读取随包内容和本机笔记，点击源码链接时交给外部浏览器。包名为 io.github.yumei1010.dungeon.atlas，独立于游戏工程和游戏存档。
+这是一份《破碎的像素地牢》v4.0.4 的非官方中文资料库。核心查询和存储使用 C#、.NET 10 和 GFramework.Core 3.8.0。运行时界面使用 C# 组合 Godot 原生控件。GDScript 仅用于独立回归测试。运行时只读取随包内容和本机笔记，点击源码链接时交给外部浏览器。正式版包名为 io.github.yumei1010.dungeon.atlas，独立于游戏工程和游戏存档。
 
 字体文件按原字节顺序存为 `fonts/noto.1.bin` 和 `fonts/noto.2.bin`。Godot 在本地将两段直接读入 FontFile，保留原字体全部字形。首次使用无需下载或手动合并。可用下列命令验证合并结果的 SHA-256。
 
@@ -23,6 +23,8 @@ cat fonts/noto.1.bin fonts/noto.2.bin | sha256sum
 
 - 正式版用户可直接点顶部的正式版链接，打开 APK 安装。后续可用同一个链接覆盖更新。最低 API 24，目标 API 36，使用 OpenGL ES 兼容渲染。
 - 首页可查物品、怪物、机制章节和四个工具。全局搜索支持中文、常用别名、英文类名及正文。物品页额外提供分类和阶级筛选。
+- 首页点「英雄职业」看六位英雄的立绘，点头像可以直达该职业。开局页把携带装备与已鉴定物品分开列出。点「专精」「天赋」「护甲技」可切换分支。试试「战士 → 天赋 → 丰盛一餐」，对照 +1、+2 的回复值。返回后可接着看同一分支。
+- 天赋索引可以同时筛选职业与阶层。职业筛选含通用分支。「阴勇能量」和「英勇能量」共用笔记与收藏。打开机制页可以查挑战、特殊生物、陷阱、地形与动态炼金。点击物品页的「相关专题」可以反查对应条目。
 - 打开长剑，调到 +3 后点「与其他武器对比」。长剑与符文之刃的上限在 +5 时均为 50，+6 时分别为 55 和 56。用同一等级检查两个成长曲线的交点。
 - 怪物页可进入伤害试算。默认骷髅对 +3 链甲，普通物理攻击命中后，平均扣血 0.3087，完全抵消概率 85.3021%。骨片爆炸另算。试算仅列 +0、+1、+3、+6、+10、+15 档位。
 - 收藏、最近记录和笔记写入 user://reader.json。安卓已关闭数据备份。卸载应用会删除本机数据。升级安装需使用相同包名和相同签名，后续自行构建请使用自己长期保管的签名。当前测试签名的私钥未随源码分发。
@@ -40,9 +42,15 @@ cat fonts/noto.1.bin fonts/noto.2.bin | sha256sum
 | data/wiki-mobs.json | 常规怪物机制与实战建议，5 位首领的战斗攻略在第 13 章 |
 | data/items-art.json 与 icons.json | 234 项常态图与 60 项识别符号，矩形按 x、y、宽、高排列 |
 | data/monsters-art.json | 24 种怪物和 5 位首领，分别记录原图文件名与首帧矩形 |
+| data/heroes.json | 6 位英雄、12 个专精、19 项护甲技能（含通用鼠化术）、160 项天赋与 484 条逐级效果 |
+| data/challenges.json | 9 项挑战，附生效条件、应对建议与源码位置 |
+| data/encounters.json、encounter-art.json | 87 项特殊生物，含稀有变体、任务角色、召唤物及首领随从等。85 项采用精灵切片，两种镜像采用卷轴图标 |
+| data/world.json | 33 种陷阱、40 个地形编号。含部分内部状态和静态示意图 |
+| data/alchemy.json | 14 条动态规则和 70 组具体转化。连同 25 条固定配方，对应原版注册的 39 条规则 |
+| data/field-art.json | 头像、职业标识、天赋图标、挑战标识、地形与陷阱在原图中的区域 |
 | data/aliases.json | 别名补充，查找时会忽略空格、点、下划线和连字符 |
 
-范围说明见机制手册第一章。48 项附魔、刻印和诅咒及 2 个特殊条目使用共用的分类图标。药瓶、卷轴与戒指的彩色外观只用于首页分类，具体条目仍使用原版识别符号。物品名、牌组和配方规则以相应版本为准。区间中点适合先比较装备面板，试算关注已命中的普通物理攻击。特殊敌人、稀有变体和动态配方的覆盖范围以手册各节为准。
+范围说明见机制手册第一章。48 项附魔、刻印和诅咒及 2 个特殊条目使用共用的分类图标。药瓶、卷轴与戒指的彩色外观只用于首页分类，具体条目仍使用原版识别符号。物品名、牌组和配方规则以相应版本为准。区间中点适合先比较装备面板，试算关注已命中的普通物理攻击。全局索引收录 892 个条目。特殊生物以收录清单为准，部分变体在游戏中通过着色区分，这里使用共用的静态原图。
 
 ## 架构与复测
 
@@ -66,7 +74,7 @@ cat fonts/noto.1.bin fonts/noto.2.bin | sha256sum
 
 新增页面时，在 `ui/pages` 创建一个继承 `AtlasView` 的组件，使用 `Body` 放置控件，通过 `Go` 和 `Change` 更新导航状态。随后在 `NavigationBar` 登记标题，在 `Atlas.Repaint` 增加路由。通用布局、按钮及下拉框在 `Widgets` 中复用，列表卡片由 `EntryCards` 负责。
 
-像素主题复用已有物品和怪物图集。`data/topic-icons.json` 将 74 节手册分别映射至对应的原版图块。`AtlasArt` 管理首页分类插图、章节徽记、原版图块与九宫格边框。页面装饰与资料索引分开，`AtlasData.Art` 仍只包含 323 个有据可查的静态图块映射。
+像素主题复用已有物品和怪物图集。`data/topic-icons.json` 将 74 节手册分别映射至对应的原版图块。`AtlasArt` 管理首页分类插图、章节徽记、原版图块与九宫格边框。页面装饰与资料索引分开，`AtlasData.Art` 在 323 个原有映射基础上载入新增图集。`FieldGuide` 负责专题目录与联查，`FieldGuide.Heroes.cs` 负责立绘、职业分支和天赋网格。
 
 页面切换会销毁旧控件。输入回调按当前控件实例判断有效性，滚动和焦点恢复检查页面版本。笔记编辑器按原始条目 ID 记录草稿，切页、暂停或关闭时立即读取文本，避免遗漏尚未触发变更信号的输入。
 
@@ -80,9 +88,18 @@ bash tools/check.sh
 godot --path .
 ~~~
 
-自动化测试使用独立临时目录。数据检查后执行 1,413 组搜索排序、893 项卡片与配方检查、1,185 档装备成长、1,050 组武器对比、690 组试算、原有布局与交互检查，以及跨进程存档读写和 23 项异常恢复检查。搜索快照中 1,088 组来自旧版，325 组来自仅增加空阶级判断的参考版本。战斗快照从原版 1.0.0 的实际控件采集。
+自动化测试使用独立临时目录。数据检查后执行 1,413 组搜索排序、1,343 项卡片与配方检查、1,185 档装备成长、1,050 组武器对比、690 组试算、原有布局与交互检查，以及跨进程存档读写和 23 项异常恢复检查。扩展条目另行检查 450 组名称与键名的全局检索结果。搜索快照中 1,088 组来自旧版，325 组来自仅增加空阶级判断的参考版本。战斗快照从原版 1.0.0 的实际控件采集。
 
-界面测试另核对 505 个页面状态的阅读顺序、控件内容、可见性、可用性、按钮归属、数值与选择项，执行 201 项交互检查和 9 项笔记、焦点及延迟回调检查。界面内容基准取自 `50d6c86`，与装饰图块和容器层级分开验证。测试目录与应用分离。APK 验证会检查主场景入口与各页面类型，发现 GDScript 或调试专用接口时中止导出。
+界面测试另核对 982 个页面状态的阅读顺序、控件内容、可见性、可用性、按钮归属、数值与选择项，执行 201 项通用交互、346 项专题交互和 9 项笔记、焦点及延迟回调检查。界面内容基准覆盖原有 505 个状态、新增 450 个条目和 27 个专题目录与分支状态。测试目录与应用分离。APK 验证会检查主场景入口与各页面类型，发现 GDScript 或调试专用接口时中止导出。
+
+复核 v4.0.4 时，将 SPD 指向上游固定提交的本地仓库根目录。可运行以下命令检查英雄数据、源码路径与行号。
+
+~~~sh
+python3 tools/build_heroes.py "$SPD" --check
+python3 tools/check_field.py "$SPD/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon"
+~~~
+
+重新生成资料时，先运行 `python3 tools/build_heroes.py "$SPD"` 和 `python3 tools/build_world.py "$SPD/core/src/main"`，再执行 `python3 tools/build_field_art.py` 并审阅差异。特殊生物、挑战和部分备注需随上游修改手工核对。
 
 本机导出 Android 需安装 4.8 配套的 .NET 模板、JDK 17、Android SDK Platform 36 和 Build Tools 36.1.0。在编辑器配置 SDK 和 JDK 路径。将 keytool、aapt、apksigner、zipalign、openssl、sha256sum 和 unzip 加入 PATH。
 
@@ -94,7 +111,7 @@ bash tools/export_android.sh preview
 
 ## GitHub Actions
 
-运行检查后可用 `bash tools/gallery.sh --layout-only` 验证窄屏布局。安装 Xvfb、xauth、Mesa 后执行 `bash tools/gallery.sh`，由 Godot 渲染 390×844 和 360×800 各 11 张页面截图，保存在 `build/gallery`。书架使用隔离的示例记录。预览构建会另附 `DungeonAtlas-Gallery` 截图集。
+运行检查后可用 `bash tools/gallery.sh --layout-only` 验证窄屏布局。安装 Xvfb、xauth、Mesa 后执行 `bash tools/gallery.sh`，由 Godot 渲染 390×844 和 360×800 各 24 张页面截图，保存在 `build/gallery`。书架使用隔离的示例记录。预览构建会另附 `DungeonAtlas-Gallery` 截图集。
 
 推送到 `codex/atlas-dotnet` 会触发预览构建。任务只读仓库、使用临时签名，保留 14 天构建产物。正式签名和 Releases 发布仍由主分支单独执行。
 
@@ -114,7 +131,7 @@ bash tools/export_android.sh preview
 ## 来源与许可
 
 - 本资料库和应用代码按 GPL-3.0-or-later 发布，许可证原文见 LICENSE.txt。图鉴配套的书本启动图标和封面沿用本项目网页版本的自制素材。
-- 原作 Shattered Pixel Dungeon © 2014–2026 Evan Debenham 与贡献者，基于 Pixel Dungeon © 2012–2015 Oleg Dolya（Watabou）。图集中使用原版静态图块。详细映射、文件路径与版权记录见 licenses/items.txt 和 licenses/monsters.txt。图鉴和上游为独立项目。
+- 原作 Shattered Pixel Dungeon © 2014–2026 Evan Debenham 与贡献者，基于 Pixel Dungeon © 2012–2015 Oleg Dolya（Watabou）。图集中使用原版静态图块。详细映射、文件路径与版权记录见 licenses/items.txt、licenses/monsters.txt 和 licenses/field.txt。图鉴和上游为独立项目。
 - Noto Sans CJK SC Regular © 2014–2021 Adobe，取自 Noto CJK 的 SC 字体面，按 SIL OFL 1.1 发布。数学符号补充字体 DejaVu Sans 的授权见 licenses/dejavu.txt。
 - Godot Engine 按 MIT 许可发布。应用内「关于」中可查阅授权。引擎源码与 .NET 模板可在 [Godot 4.8 源码](https://github.com/godotengine/godot/tree/4.8-stable) 与 [导出模板](https://github.com/godotengine/godot-builds/releases/tag/4.8-stable) 获取。
 

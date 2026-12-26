@@ -1,0 +1,2401 @@
+[
+  {
+    "id": "formula/SeedToPotion",
+    "name": "种子酿制药剂",
+    "group": "种子制药",
+    "sub": "12 种 · 0 能量",
+    "art": "Sungrass.Seed",
+    "desc": "每个材料格投入 1 粒可制药的种子，共 3 粒，得到 1 瓶药剂。无味果之种不在制药表内。",
+    "src": "items/potions/Potion.java#L471",
+    "sections": [
+      [
+        "同种与混合",
+        "三粒相同，初选对应药剂并鉴定。两种混合时有 25% 概率从默认药剂池抽取，三种混合时为 50%。其余情况随机选一个材料格，重复投入的种子占更多格。"
+      ],
+      [
+        "治疗药剂的额外判定",
+        "设此前用种子制出的治疗药剂数为 n。每次选中治疗药剂后，若 0～9 的随机整数小于 n，就从默认药剂池重抽并继续判定。最终得到治疗药剂才增加计数。三粒同种的鉴定步骤在此之前。"
+      ],
+      [
+        "转化对照",
+        "致盲草之种 → 隐形药剂\n魔皇草之种 → 净化药剂\n地缚根之种 → 麻痹药剂\n消逝草之种 → 灵视药剂\n烈焰花之种 → 液火药剂\n冰冠花之种 → 冰霜药剂\n腐莓之种 → 力量药剂\n断肠苔之种 → 毒气药剂\n星陨花之种 → 经验药剂\n风暴藤之种 → 浮空药剂\n阳春草之种 → 治疗药剂\n速行蓟之种 → 极速药剂"
+      ]
+    ],
+    "tags": "炼金 SeedToPotion 种子制药",
+    "links": [
+      "i/Sungrass.Seed",
+      "t/topic6-2",
+      "formula/SeedToPotion-Blindweed",
+      "formula/SeedToPotion-Mageroyal",
+      "formula/SeedToPotion-Earthroot",
+      "formula/SeedToPotion-Fadeleaf",
+      "formula/SeedToPotion-Firebloom",
+      "formula/SeedToPotion-Icecap",
+      "formula/SeedToPotion-Rotberry",
+      "formula/SeedToPotion-Sorrowmoss",
+      "formula/SeedToPotion-Starflower",
+      "formula/SeedToPotion-Stormvine",
+      "formula/SeedToPotion-Sungrass",
+      "formula/SeedToPotion-Swiftthistle"
+    ]
+  },
+  {
+    "id": "formula/SeedToPotion-Blindweed",
+    "name": "致盲草之种 → 隐形药剂",
+    "group": "种子制药",
+    "sub": "种子制药 · 0 能量",
+    "art": "PotionOfInvisibility",
+    "desc": "致盲草之种 ×3 → 隐形药剂 ×1。消耗 0 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "绕过视野与敌群"
+      ],
+      [
+        "制药判定",
+        "三粒同种会先选中对应药剂并鉴定。混用其他种子时可能抽到随机药剂。"
+      ]
+    ],
+    "tags": "SeedToPotion Blindweed.Seed PotionOfInvisibility 种子制药 隐形药剂",
+    "src": "items/potions/Potion.java#L475",
+    "links": [
+      "i/Blindweed.Seed",
+      "i/PotionOfInvisibility",
+      "formula/SeedToPotion",
+      "formula/PotionToExotic-PotionOfInvisibility",
+      "formula/CookFruit-Blindweed",
+      "t/topic6-2"
+    ]
+  },
+  {
+    "id": "formula/SeedToPotion-Mageroyal",
+    "name": "魔皇草之种 → 净化药剂",
+    "group": "种子制药",
+    "sub": "种子制药 · 0 能量",
+    "art": "PotionOfPurity",
+    "desc": "魔皇草之种 ×3 → 净化药剂 ×1。消耗 0 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "投掷清除附近气体，饮用暂时抵御有害气体"
+      ],
+      [
+        "制药判定",
+        "三粒同种会先选中对应药剂并鉴定。混用其他种子时可能抽到随机药剂。"
+      ]
+    ],
+    "tags": "SeedToPotion Mageroyal.Seed PotionOfPurity 种子制药 净化药剂",
+    "src": "items/potions/Potion.java#L476",
+    "links": [
+      "i/Mageroyal.Seed",
+      "i/PotionOfPurity",
+      "formula/SeedToPotion",
+      "formula/PotionToExotic-PotionOfPurity",
+      "formula/CookFruit-Mageroyal",
+      "t/topic6-2"
+    ]
+  },
+  {
+    "id": "formula/SeedToPotion-Earthroot",
+    "name": "地缚根之种 → 麻痹药剂",
+    "group": "种子制药",
+    "sub": "种子制药 · 0 能量",
+    "art": "PotionOfParalyticGas",
+    "desc": "地缚根之种 ×3 → 麻痹药剂 ×1。消耗 0 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "范围麻痹"
+      ],
+      [
+        "制药判定",
+        "三粒同种会先选中对应药剂并鉴定。混用其他种子时可能抽到随机药剂。"
+      ]
+    ],
+    "tags": "SeedToPotion Earthroot.Seed PotionOfParalyticGas 种子制药 麻痹药剂",
+    "src": "items/potions/Potion.java#L477",
+    "links": [
+      "i/Earthroot.Seed",
+      "i/PotionOfParalyticGas",
+      "formula/SeedToPotion",
+      "formula/PotionToExotic-PotionOfParalyticGas",
+      "formula/CookFruit-Earthroot",
+      "t/topic6-2"
+    ]
+  },
+  {
+    "id": "formula/SeedToPotion-Fadeleaf",
+    "name": "消逝草之种 → 灵视药剂",
+    "group": "种子制药",
+    "sub": "种子制药 · 0 能量",
+    "art": "PotionOfMindVision",
+    "desc": "消逝草之种 ×3 → 灵视药剂 ×1。消耗 0 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "感知敌人位置"
+      ],
+      [
+        "制药判定",
+        "三粒同种会先选中对应药剂并鉴定。混用其他种子时可能抽到随机药剂。"
+      ]
+    ],
+    "tags": "SeedToPotion Fadeleaf.Seed PotionOfMindVision 种子制药 灵视药剂",
+    "src": "items/potions/Potion.java#L478",
+    "links": [
+      "i/Fadeleaf.Seed",
+      "i/PotionOfMindVision",
+      "formula/SeedToPotion",
+      "formula/PotionToExotic-PotionOfMindVision",
+      "formula/CookFruit-Fadeleaf",
+      "t/topic6-2"
+    ]
+  },
+  {
+    "id": "formula/SeedToPotion-Firebloom",
+    "name": "烈焰花之种 → 液火药剂",
+    "group": "种子制药",
+    "sub": "种子制药 · 0 能量",
+    "art": "PotionOfLiquidFlame",
+    "desc": "烈焰花之种 ×3 → 液火药剂 ×1。消耗 0 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "制造火场"
+      ],
+      [
+        "制药判定",
+        "三粒同种会先选中对应药剂并鉴定。混用其他种子时可能抽到随机药剂。"
+      ]
+    ],
+    "tags": "SeedToPotion Firebloom.Seed PotionOfLiquidFlame 种子制药 液火药剂",
+    "src": "items/potions/Potion.java#L479",
+    "links": [
+      "i/Firebloom.Seed",
+      "i/PotionOfLiquidFlame",
+      "formula/SeedToPotion",
+      "formula/PotionToExotic-PotionOfLiquidFlame",
+      "formula/CookFruit-Firebloom",
+      "t/topic6-2"
+    ]
+  },
+  {
+    "id": "formula/SeedToPotion-Icecap",
+    "name": "冰冠花之种 → 冰霜药剂",
+    "group": "种子制药",
+    "sub": "种子制药 · 0 能量",
+    "art": "PotionOfFrost",
+    "desc": "冰冠花之种 ×3 → 冰霜药剂 ×1。消耗 0 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "扑火或制造寒冷"
+      ],
+      [
+        "制药判定",
+        "三粒同种会先选中对应药剂并鉴定。混用其他种子时可能抽到随机药剂。"
+      ]
+    ],
+    "tags": "SeedToPotion Icecap.Seed PotionOfFrost 种子制药 冰霜药剂",
+    "src": "items/potions/Potion.java#L480",
+    "links": [
+      "i/Icecap.Seed",
+      "i/PotionOfFrost",
+      "formula/SeedToPotion",
+      "formula/PotionToExotic-PotionOfFrost",
+      "formula/CookFruit-Icecap",
+      "t/topic6-2"
+    ]
+  },
+  {
+    "id": "formula/SeedToPotion-Rotberry",
+    "name": "腐莓之种 → 力量药剂",
+    "group": "种子制药",
+    "sub": "种子制药 · 0 能量",
+    "art": "PotionOfStrength",
+    "desc": "腐莓之种 ×3 → 力量药剂 ×1。消耗 0 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "永久提高力量"
+      ],
+      [
+        "制药判定",
+        "三粒同种会先选中对应药剂并鉴定。混用其他种子时可能抽到随机药剂。"
+      ]
+    ],
+    "tags": "SeedToPotion Rotberry.Seed PotionOfStrength 种子制药 力量药剂",
+    "src": "items/potions/Potion.java#L481",
+    "links": [
+      "i/Rotberry.Seed",
+      "i/PotionOfStrength",
+      "formula/SeedToPotion",
+      "formula/PotionToExotic-PotionOfStrength",
+      "formula/CookFruit-Rotberry",
+      "t/topic6-2"
+    ]
+  },
+  {
+    "id": "formula/SeedToPotion-Sorrowmoss",
+    "name": "断肠苔之种 → 毒气药剂",
+    "group": "种子制药",
+    "sub": "种子制药 · 0 能量",
+    "art": "PotionOfToxicGas",
+    "desc": "断肠苔之种 ×3 → 毒气药剂 ×1。消耗 0 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "生成毒气"
+      ],
+      [
+        "制药判定",
+        "三粒同种会先选中对应药剂并鉴定。混用其他种子时可能抽到随机药剂。"
+      ]
+    ],
+    "tags": "SeedToPotion Sorrowmoss.Seed PotionOfToxicGas 种子制药 毒气药剂",
+    "src": "items/potions/Potion.java#L482",
+    "links": [
+      "i/Sorrowmoss.Seed",
+      "i/PotionOfToxicGas",
+      "formula/SeedToPotion",
+      "formula/PotionToExotic-PotionOfToxicGas",
+      "formula/CookFruit-Sorrowmoss",
+      "t/topic6-2"
+    ]
+  },
+  {
+    "id": "formula/SeedToPotion-Starflower",
+    "name": "星陨花之种 → 经验药剂",
+    "group": "种子制药",
+    "sub": "种子制药 · 0 能量",
+    "art": "PotionOfExperience",
+    "desc": "星陨花之种 ×3 → 经验药剂 ×1。消耗 0 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "获得当前升级所需的整级经验量"
+      ],
+      [
+        "制药判定",
+        "三粒同种会先选中对应药剂并鉴定。混用其他种子时可能抽到随机药剂。"
+      ]
+    ],
+    "tags": "SeedToPotion Starflower.Seed PotionOfExperience 种子制药 经验药剂",
+    "src": "items/potions/Potion.java#L483",
+    "links": [
+      "i/Starflower.Seed",
+      "i/PotionOfExperience",
+      "formula/SeedToPotion",
+      "formula/PotionToExotic-PotionOfExperience",
+      "formula/CookFruit-Starflower",
+      "t/topic6-2"
+    ]
+  },
+  {
+    "id": "formula/SeedToPotion-Stormvine",
+    "name": "风暴藤之种 → 浮空药剂",
+    "group": "种子制药",
+    "sub": "种子制药 · 0 能量",
+    "art": "PotionOfLevitation",
+    "desc": "风暴藤之种 ×3 → 浮空药剂 ×1。消耗 0 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "临时跨越危险地面"
+      ],
+      [
+        "制药判定",
+        "三粒同种会先选中对应药剂并鉴定。混用其他种子时可能抽到随机药剂。"
+      ]
+    ],
+    "tags": "SeedToPotion Stormvine.Seed PotionOfLevitation 种子制药 浮空药剂",
+    "src": "items/potions/Potion.java#L484",
+    "links": [
+      "i/Stormvine.Seed",
+      "i/PotionOfLevitation",
+      "formula/SeedToPotion",
+      "formula/PotionToExotic-PotionOfLevitation",
+      "formula/CookFruit-Stormvine",
+      "t/topic6-2"
+    ]
+  },
+  {
+    "id": "formula/SeedToPotion-Sungrass",
+    "name": "阳春草之种 → 治疗药剂",
+    "group": "种子制药",
+    "sub": "种子制药 · 0 能量",
+    "art": "PotionOfHealing",
+    "desc": "阳春草之种 ×3 → 治疗药剂 ×1（初选，治疗药剂还需单独判定）。消耗 0 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "治疗并清理部分异常"
+      ],
+      [
+        "制药判定",
+        "三粒同种会先选中对应药剂并鉴定。混用其他种子时可能抽到随机药剂。"
+      ],
+      [
+        "治疗药剂的额外判定",
+        "设此前用种子制出的治疗药剂数为 n。每次选中治疗药剂后，若 0～9 的随机整数小于 n，就从默认药剂池重抽并继续判定。最终得到治疗药剂才增加计数。三粒同种的鉴定步骤在此之前。"
+      ],
+      [
+        "恐药异症",
+        "该挑战下，英雄食用阳光果或饮用治疗药剂会中毒。"
+      ]
+    ],
+    "tags": "SeedToPotion Sungrass.Seed PotionOfHealing 种子制药 治疗药剂",
+    "src": "items/potions/Potion.java#L485",
+    "links": [
+      "i/Sungrass.Seed",
+      "i/PotionOfHealing",
+      "formula/SeedToPotion",
+      "formula/PotionToExotic-PotionOfHealing",
+      "formula/CookFruit-Sungrass",
+      "challenge/NO_HEALING",
+      "t/topic6-2"
+    ]
+  },
+  {
+    "id": "formula/SeedToPotion-Swiftthistle",
+    "name": "速行蓟之种 → 极速药剂",
+    "group": "种子制药",
+    "sub": "种子制药 · 0 能量",
+    "art": "PotionOfHaste",
+    "desc": "速行蓟之种 ×3 → 极速药剂 ×1。消耗 0 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "短时移动速度 ×3，其他行动耗时照常"
+      ],
+      [
+        "制药判定",
+        "三粒同种会先选中对应药剂并鉴定。混用其他种子时可能抽到随机药剂。"
+      ]
+    ],
+    "tags": "SeedToPotion Swiftthistle.Seed PotionOfHaste 种子制药 极速药剂",
+    "src": "items/potions/Potion.java#L486",
+    "links": [
+      "i/Swiftthistle.Seed",
+      "i/PotionOfHaste",
+      "formula/SeedToPotion",
+      "formula/PotionToExotic-PotionOfHaste",
+      "formula/CookFruit-Swiftthistle",
+      "t/topic6-2"
+    ]
+  },
+  {
+    "id": "formula/PotionToExotic",
+    "name": "药剂炼成合剂",
+    "group": "合剂转化",
+    "sub": "12 种 · 4 能量",
+    "art": "PotionOfStrength",
+    "desc": "投入 1 瓶基础药剂，取出 1 瓶对应合剂。每种基础药剂都只有一个对应结果。",
+    "src": "items/potions/exotic/ExoticPotion.java#L125",
+    "sections": [
+      [
+        "识别",
+        "合剂沿用基础药剂的颜色和鉴定记录。转化本身不会替你鉴定未知的药剂。"
+      ],
+      [
+        "转化对照",
+        "力量药剂 → 肌肉记忆合剂\n治疗药剂 → 奥术护盾合剂\n灵视药剂 → 魔能透视合剂\n冰霜药剂 → 极速冰冻合剂\n液火药剂 → 火龙吐息合剂\n毒气药剂 → 腐蚀酸雾合剂\n极速药剂 → 精力回复合剂\n隐形药剂 → 暗夜迷雾合剂\n浮空药剂 → 暴风骤雨合剂\n麻痹药剂 → 大地护甲合剂\n净化药剂 → 全面净化合剂\n经验药剂 → 神意启发合剂"
+      ]
+    ],
+    "tags": "炼金 PotionToExotic 合剂转化",
+    "links": [
+      "i/PotionOfStrength",
+      "t/topic6-2",
+      "formula/PotionToExotic-PotionOfStrength",
+      "formula/PotionToExotic-PotionOfHealing",
+      "formula/PotionToExotic-PotionOfMindVision",
+      "formula/PotionToExotic-PotionOfFrost",
+      "formula/PotionToExotic-PotionOfLiquidFlame",
+      "formula/PotionToExotic-PotionOfToxicGas",
+      "formula/PotionToExotic-PotionOfHaste",
+      "formula/PotionToExotic-PotionOfInvisibility",
+      "formula/PotionToExotic-PotionOfLevitation",
+      "formula/PotionToExotic-PotionOfParalyticGas",
+      "formula/PotionToExotic-PotionOfPurity",
+      "formula/PotionToExotic-PotionOfExperience"
+    ]
+  },
+  {
+    "id": "formula/PotionToExotic-PotionOfStrength",
+    "name": "力量药剂 → 肌肉记忆合剂",
+    "group": "合剂转化",
+    "sub": "合剂转化 · 4 能量",
+    "art": "PotionOfMastery",
+    "desc": "力量药剂 ×1 → 肌肉记忆合剂 ×1。消耗 4 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "指定武器或护甲力量需求降低 2 点，每件限一次"
+      ],
+      [
+        "识别",
+        "合剂沿用基础药剂的颜色和鉴定记录。转化本身不会替你鉴定未知的药剂。"
+      ]
+    ],
+    "tags": "PotionToExotic PotionOfStrength PotionOfMastery 合剂转化 肌肉记忆合剂",
+    "src": "items/potions/exotic/ExoticPotion.java#L53",
+    "links": [
+      "i/PotionOfStrength",
+      "i/PotionOfMastery",
+      "formula/PotionToExotic",
+      "t/topic6-2"
+    ]
+  },
+  {
+    "id": "formula/PotionToExotic-PotionOfHealing",
+    "name": "治疗药剂 → 奥术护盾合剂",
+    "group": "合剂转化",
+    "sub": "合剂转化 · 4 能量",
+    "art": "PotionOfShielding",
+    "desc": "治疗药剂 ×1 → 奥术护盾合剂 ×1。消耗 4 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "获得临时护盾"
+      ],
+      [
+        "识别",
+        "合剂沿用基础药剂的颜色和鉴定记录。转化本身不会替你鉴定未知的药剂。"
+      ]
+    ],
+    "tags": "PotionToExotic PotionOfHealing PotionOfShielding 合剂转化 奥术护盾合剂",
+    "src": "items/potions/exotic/ExoticPotion.java#L56",
+    "links": [
+      "i/PotionOfHealing",
+      "i/PotionOfShielding",
+      "formula/PotionToExotic",
+      "t/topic6-2"
+    ]
+  },
+  {
+    "id": "formula/PotionToExotic-PotionOfMindVision",
+    "name": "灵视药剂 → 魔能透视合剂",
+    "group": "合剂转化",
+    "sub": "合剂转化 · 4 能量",
+    "art": "PotionOfMagicalSight",
+    "desc": "灵视药剂 ×1 → 魔能透视合剂 ×1。消耗 4 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "穿墙感知地形"
+      ],
+      [
+        "识别",
+        "合剂沿用基础药剂的颜色和鉴定记录。转化本身不会替你鉴定未知的药剂。"
+      ]
+    ],
+    "tags": "PotionToExotic PotionOfMindVision PotionOfMagicalSight 合剂转化 魔能透视合剂",
+    "src": "items/potions/exotic/ExoticPotion.java#L59",
+    "links": [
+      "i/PotionOfMindVision",
+      "i/PotionOfMagicalSight",
+      "formula/PotionToExotic",
+      "t/topic6-2"
+    ]
+  },
+  {
+    "id": "formula/PotionToExotic-PotionOfFrost",
+    "name": "冰霜药剂 → 极速冰冻合剂",
+    "group": "合剂转化",
+    "sub": "合剂转化 · 4 能量",
+    "art": "PotionOfSnapFreeze",
+    "desc": "冰霜药剂 ×1 → 极速冰冻合剂 ×1。消耗 4 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "冻结并束缚"
+      ],
+      [
+        "识别",
+        "合剂沿用基础药剂的颜色和鉴定记录。转化本身不会替你鉴定未知的药剂。"
+      ]
+    ],
+    "tags": "PotionToExotic PotionOfFrost PotionOfSnapFreeze 合剂转化 极速冰冻合剂",
+    "src": "items/potions/exotic/ExoticPotion.java#L62",
+    "links": [
+      "i/PotionOfFrost",
+      "i/PotionOfSnapFreeze",
+      "formula/PotionToExotic",
+      "t/topic6-2"
+    ]
+  },
+  {
+    "id": "formula/PotionToExotic-PotionOfLiquidFlame",
+    "name": "液火药剂 → 火龙吐息合剂",
+    "group": "合剂转化",
+    "sub": "合剂转化 · 4 能量",
+    "art": "PotionOfDragonsBreath",
+    "desc": "液火药剂 ×1 → 火龙吐息合剂 ×1。消耗 4 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "定向喷火"
+      ],
+      [
+        "识别",
+        "合剂沿用基础药剂的颜色和鉴定记录。转化本身不会替你鉴定未知的药剂。"
+      ]
+    ],
+    "tags": "PotionToExotic PotionOfLiquidFlame PotionOfDragonsBreath 合剂转化 火龙吐息合剂",
+    "src": "items/potions/exotic/ExoticPotion.java#L65",
+    "links": [
+      "i/PotionOfLiquidFlame",
+      "i/PotionOfDragonsBreath",
+      "formula/PotionToExotic",
+      "t/topic6-2"
+    ]
+  },
+  {
+    "id": "formula/PotionToExotic-PotionOfToxicGas",
+    "name": "毒气药剂 → 腐蚀酸雾合剂",
+    "group": "合剂转化",
+    "sub": "合剂转化 · 4 能量",
+    "art": "PotionOfCorrosiveGas",
+    "desc": "毒气药剂 ×1 → 腐蚀酸雾合剂 ×1。消耗 4 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "制造酸雾"
+      ],
+      [
+        "识别",
+        "合剂沿用基础药剂的颜色和鉴定记录。转化本身不会替你鉴定未知的药剂。"
+      ]
+    ],
+    "tags": "PotionToExotic PotionOfToxicGas PotionOfCorrosiveGas 合剂转化 腐蚀酸雾合剂",
+    "src": "items/potions/exotic/ExoticPotion.java#L68",
+    "links": [
+      "i/PotionOfToxicGas",
+      "i/PotionOfCorrosiveGas",
+      "formula/PotionToExotic",
+      "t/topic6-2"
+    ]
+  },
+  {
+    "id": "formula/PotionToExotic-PotionOfHaste",
+    "name": "极速药剂 → 精力回复合剂",
+    "group": "合剂转化",
+    "sub": "合剂转化 · 4 能量",
+    "art": "PotionOfStamina",
+    "desc": "极速药剂 ×1 → 精力回复合剂 ×1。消耗 4 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "较长时间内移动速度 ×1.5，其他行动耗时照常"
+      ],
+      [
+        "识别",
+        "合剂沿用基础药剂的颜色和鉴定记录。转化本身不会替你鉴定未知的药剂。"
+      ]
+    ],
+    "tags": "PotionToExotic PotionOfHaste PotionOfStamina 合剂转化 精力回复合剂",
+    "src": "items/potions/exotic/ExoticPotion.java#L71",
+    "links": [
+      "i/PotionOfHaste",
+      "i/PotionOfStamina",
+      "formula/PotionToExotic",
+      "t/topic6-2"
+    ]
+  },
+  {
+    "id": "formula/PotionToExotic-PotionOfInvisibility",
+    "name": "隐形药剂 → 暗夜迷雾合剂",
+    "group": "合剂转化",
+    "sub": "合剂转化 · 4 能量",
+    "art": "PotionOfShroudingFog",
+    "desc": "隐形药剂 ×1 → 暗夜迷雾合剂 ×1。消耗 4 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "烟雾阻断视野"
+      ],
+      [
+        "识别",
+        "合剂沿用基础药剂的颜色和鉴定记录。转化本身不会替你鉴定未知的药剂。"
+      ]
+    ],
+    "tags": "PotionToExotic PotionOfInvisibility PotionOfShroudingFog 合剂转化 暗夜迷雾合剂",
+    "src": "items/potions/exotic/ExoticPotion.java#L74",
+    "links": [
+      "i/PotionOfInvisibility",
+      "i/PotionOfShroudingFog",
+      "formula/PotionToExotic",
+      "t/topic6-2"
+    ]
+  },
+  {
+    "id": "formula/PotionToExotic-PotionOfLevitation",
+    "name": "浮空药剂 → 暴风骤雨合剂",
+    "group": "合剂转化",
+    "sub": "合剂转化 · 4 能量",
+    "art": "PotionOfStormClouds",
+    "desc": "浮空药剂 ×1 → 暴风骤雨合剂 ×1。消耗 4 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "降雨造水、灭火并淹毁陷阱"
+      ],
+      [
+        "识别",
+        "合剂沿用基础药剂的颜色和鉴定记录。转化本身不会替你鉴定未知的药剂。"
+      ]
+    ],
+    "tags": "PotionToExotic PotionOfLevitation PotionOfStormClouds 合剂转化 暴风骤雨合剂",
+    "src": "items/potions/exotic/ExoticPotion.java#L77",
+    "links": [
+      "i/PotionOfLevitation",
+      "i/PotionOfStormClouds",
+      "formula/PotionToExotic",
+      "t/topic6-2"
+    ]
+  },
+  {
+    "id": "formula/PotionToExotic-PotionOfParalyticGas",
+    "name": "麻痹药剂 → 大地护甲合剂",
+    "group": "合剂转化",
+    "sub": "合剂转化 · 4 能量",
+    "art": "PotionOfEarthenArmor",
+    "desc": "麻痹药剂 ×1 → 大地护甲合剂 ×1。消耗 4 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "临时增加护甲"
+      ],
+      [
+        "识别",
+        "合剂沿用基础药剂的颜色和鉴定记录。转化本身不会替你鉴定未知的药剂。"
+      ]
+    ],
+    "tags": "PotionToExotic PotionOfParalyticGas PotionOfEarthenArmor 合剂转化 大地护甲合剂",
+    "src": "items/potions/exotic/ExoticPotion.java#L80",
+    "links": [
+      "i/PotionOfParalyticGas",
+      "i/PotionOfEarthenArmor",
+      "formula/PotionToExotic",
+      "t/topic6-2"
+    ]
+  },
+  {
+    "id": "formula/PotionToExotic-PotionOfPurity",
+    "name": "净化药剂 → 全面净化合剂",
+    "group": "合剂转化",
+    "sub": "合剂转化 · 4 能量",
+    "art": "PotionOfCleansing",
+    "desc": "净化药剂 ×1 → 全面净化合剂 ×1。消耗 4 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "清除异常或暂时免疫"
+      ],
+      [
+        "识别",
+        "合剂沿用基础药剂的颜色和鉴定记录。转化本身不会替你鉴定未知的药剂。"
+      ]
+    ],
+    "tags": "PotionToExotic PotionOfPurity PotionOfCleansing 合剂转化 全面净化合剂",
+    "src": "items/potions/exotic/ExoticPotion.java#L83",
+    "links": [
+      "i/PotionOfPurity",
+      "i/PotionOfCleansing",
+      "formula/PotionToExotic",
+      "t/topic6-2"
+    ]
+  },
+  {
+    "id": "formula/PotionToExotic-PotionOfExperience",
+    "name": "经验药剂 → 神意启发合剂",
+    "group": "合剂转化",
+    "sub": "合剂转化 · 4 能量",
+    "art": "PotionOfDivineInspiration",
+    "desc": "经验药剂 ×1 → 神意启发合剂 ×1。消耗 4 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "为选定天赋层增加 2 点，每层限一次"
+      ],
+      [
+        "识别",
+        "合剂沿用基础药剂的颜色和鉴定记录。转化本身不会替你鉴定未知的药剂。"
+      ]
+    ],
+    "tags": "PotionToExotic PotionOfExperience PotionOfDivineInspiration 合剂转化 神意启发合剂",
+    "src": "items/potions/exotic/ExoticPotion.java#L86",
+    "links": [
+      "i/PotionOfExperience",
+      "i/PotionOfDivineInspiration",
+      "formula/PotionToExotic",
+      "t/topic6-2"
+    ]
+  },
+  {
+    "id": "formula/ScrollToExotic",
+    "name": "卷轴炼成秘卷",
+    "group": "秘卷转化",
+    "sub": "12 种 · 6 能量",
+    "art": "ScrollOfUpgrade",
+    "desc": "投入 1 张基础卷轴，取出 1 张对应秘卷。同一张卷轴也可以选择分解为两颗符石。",
+    "src": "items/scrolls/exotic/ExoticScroll.java#L121",
+    "sections": [
+      [
+        "识别",
+        "秘卷沿用基础卷轴的符号和鉴定记录。转化本身不会替你鉴定未知的卷轴。"
+      ],
+      [
+        "转化对照",
+        "升级卷轴 → 注魔秘卷\n鉴定卷轴 → 预知秘卷\n祛邪卷轴 → 驱魔秘卷\n镜像卷轴 → 虹卫秘卷\n充能卷轴 → 魔能秘卷\n传送卷轴 → 归返秘卷\n催眠卷轴 → 魅音秘卷\n探地卷轴 → 先见秘卷\n盛怒卷轴 → 决斗秘卷\n复仇卷轴 → 灵爆秘卷\n恐惧卷轴 → 梦魇秘卷\n嬗变卷轴 → 蜕变秘卷"
+      ]
+    ],
+    "tags": "炼金 ScrollToExotic 秘卷转化",
+    "links": [
+      "i/ScrollOfUpgrade",
+      "t/topic6-3",
+      "formula/ScrollToExotic-ScrollOfUpgrade",
+      "formula/ScrollToExotic-ScrollOfIdentify",
+      "formula/ScrollToExotic-ScrollOfRemoveCurse",
+      "formula/ScrollToExotic-ScrollOfMirrorImage",
+      "formula/ScrollToExotic-ScrollOfRecharging",
+      "formula/ScrollToExotic-ScrollOfTeleportation",
+      "formula/ScrollToExotic-ScrollOfLullaby",
+      "formula/ScrollToExotic-ScrollOfMagicMapping",
+      "formula/ScrollToExotic-ScrollOfRage",
+      "formula/ScrollToExotic-ScrollOfRetribution",
+      "formula/ScrollToExotic-ScrollOfTerror",
+      "formula/ScrollToExotic-ScrollOfTransmutation"
+    ]
+  },
+  {
+    "id": "formula/ScrollToExotic-ScrollOfUpgrade",
+    "name": "升级卷轴 → 注魔秘卷",
+    "group": "秘卷转化",
+    "sub": "秘卷转化 · 6 能量",
+    "art": "ScrollOfEnchantment",
+    "desc": "升级卷轴 ×1 → 注魔秘卷 ×1。消耗 6 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "选择武器附魔或护甲刻印"
+      ],
+      [
+        "识别",
+        "秘卷沿用基础卷轴的符号和鉴定记录。转化本身不会替你鉴定未知的卷轴。"
+      ]
+    ],
+    "tags": "ScrollToExotic ScrollOfUpgrade ScrollOfEnchantment 秘卷转化 注魔秘卷",
+    "src": "items/scrolls/exotic/ExoticScroll.java#L50",
+    "links": [
+      "i/ScrollOfUpgrade",
+      "i/ScrollOfEnchantment",
+      "formula/ScrollToExotic",
+      "formula/ScrollToStone-ScrollOfUpgrade",
+      "t/topic6-3"
+    ]
+  },
+  {
+    "id": "formula/ScrollToExotic-ScrollOfIdentify",
+    "name": "鉴定卷轴 → 预知秘卷",
+    "group": "秘卷转化",
+    "sub": "秘卷转化 · 6 能量",
+    "art": "ScrollOfDivination",
+    "desc": "鉴定卷轴 ×1 → 预知秘卷 ×1。消耗 6 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "随机揭示至多四种未知药剂、卷轴或戒指的身份"
+      ],
+      [
+        "识别",
+        "秘卷沿用基础卷轴的符号和鉴定记录。转化本身不会替你鉴定未知的卷轴。"
+      ]
+    ],
+    "tags": "ScrollToExotic ScrollOfIdentify ScrollOfDivination 秘卷转化 预知秘卷",
+    "src": "items/scrolls/exotic/ExoticScroll.java#L53",
+    "links": [
+      "i/ScrollOfIdentify",
+      "i/ScrollOfDivination",
+      "formula/ScrollToExotic",
+      "formula/ScrollToStone-ScrollOfIdentify",
+      "t/topic6-3"
+    ]
+  },
+  {
+    "id": "formula/ScrollToExotic-ScrollOfRemoveCurse",
+    "name": "祛邪卷轴 → 驱魔秘卷",
+    "group": "秘卷转化",
+    "sub": "秘卷转化 · 6 能量",
+    "art": "ScrollOfAntiMagic",
+    "desc": "祛邪卷轴 ×1 → 驱魔秘卷 ×1。消耗 6 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "临时隔绝多种魔法影响"
+      ],
+      [
+        "识别",
+        "秘卷沿用基础卷轴的符号和鉴定记录。转化本身不会替你鉴定未知的卷轴。"
+      ]
+    ],
+    "tags": "ScrollToExotic ScrollOfRemoveCurse ScrollOfAntiMagic 秘卷转化 驱魔秘卷",
+    "src": "items/scrolls/exotic/ExoticScroll.java#L56",
+    "links": [
+      "i/ScrollOfRemoveCurse",
+      "i/ScrollOfAntiMagic",
+      "formula/ScrollToExotic",
+      "formula/ScrollToStone-ScrollOfRemoveCurse",
+      "t/topic6-3"
+    ]
+  },
+  {
+    "id": "formula/ScrollToExotic-ScrollOfMirrorImage",
+    "name": "镜像卷轴 → 虹卫秘卷",
+    "group": "秘卷转化",
+    "sub": "秘卷转化 · 6 能量",
+    "art": "ScrollOfPrismaticImage",
+    "desc": "镜像卷轴 ×1 → 虹卫秘卷 ×1。消耗 6 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "生成虹光守卫"
+      ],
+      [
+        "识别",
+        "秘卷沿用基础卷轴的符号和鉴定记录。转化本身不会替你鉴定未知的卷轴。"
+      ]
+    ],
+    "tags": "ScrollToExotic ScrollOfMirrorImage ScrollOfPrismaticImage 秘卷转化 虹卫秘卷",
+    "src": "items/scrolls/exotic/ExoticScroll.java#L59",
+    "links": [
+      "i/ScrollOfMirrorImage",
+      "i/ScrollOfPrismaticImage",
+      "formula/ScrollToExotic",
+      "formula/ScrollToStone-ScrollOfMirrorImage",
+      "t/topic6-3"
+    ]
+  },
+  {
+    "id": "formula/ScrollToExotic-ScrollOfRecharging",
+    "name": "充能卷轴 → 魔能秘卷",
+    "group": "秘卷转化",
+    "sub": "秘卷转化 · 6 能量",
+    "art": "ScrollOfMysticalEnergy",
+    "desc": "充能卷轴 ×1 → 魔能秘卷 ×1。消耗 6 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "恢复神器充能"
+      ],
+      [
+        "识别",
+        "秘卷沿用基础卷轴的符号和鉴定记录。转化本身不会替你鉴定未知的卷轴。"
+      ]
+    ],
+    "tags": "ScrollToExotic ScrollOfRecharging ScrollOfMysticalEnergy 秘卷转化 魔能秘卷",
+    "src": "items/scrolls/exotic/ExoticScroll.java#L62",
+    "links": [
+      "i/ScrollOfRecharging",
+      "i/ScrollOfMysticalEnergy",
+      "formula/ScrollToExotic",
+      "formula/ScrollToStone-ScrollOfRecharging",
+      "t/topic6-3"
+    ]
+  },
+  {
+    "id": "formula/ScrollToExotic-ScrollOfTeleportation",
+    "name": "传送卷轴 → 归返秘卷",
+    "group": "秘卷转化",
+    "sub": "秘卷转化 · 6 能量",
+    "art": "ScrollOfPassage",
+    "desc": "传送卷轴 ×1 → 归返秘卷 ×1。消耗 6 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "回到上方区域入口"
+      ],
+      [
+        "识别",
+        "秘卷沿用基础卷轴的符号和鉴定记录。转化本身不会替你鉴定未知的卷轴。"
+      ]
+    ],
+    "tags": "ScrollToExotic ScrollOfTeleportation ScrollOfPassage 秘卷转化 归返秘卷",
+    "src": "items/scrolls/exotic/ExoticScroll.java#L65",
+    "links": [
+      "i/ScrollOfTeleportation",
+      "i/ScrollOfPassage",
+      "formula/ScrollToExotic",
+      "formula/ScrollToStone-ScrollOfTeleportation",
+      "t/topic6-3"
+    ]
+  },
+  {
+    "id": "formula/ScrollToExotic-ScrollOfLullaby",
+    "name": "催眠卷轴 → 魅音秘卷",
+    "group": "秘卷转化",
+    "sub": "秘卷转化 · 6 能量",
+    "art": "ScrollOfSirensSong",
+    "desc": "催眠卷轴 ×1 → 魅音秘卷 ×1。消耗 6 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "令主要目标永久归顺，抵抗者与视野内其余敌人改受魅惑"
+      ],
+      [
+        "识别",
+        "秘卷沿用基础卷轴的符号和鉴定记录。转化本身不会替你鉴定未知的卷轴。"
+      ]
+    ],
+    "tags": "ScrollToExotic ScrollOfLullaby ScrollOfSirensSong 秘卷转化 魅音秘卷",
+    "src": "items/scrolls/exotic/ExoticScroll.java#L68",
+    "links": [
+      "i/ScrollOfLullaby",
+      "i/ScrollOfSirensSong",
+      "formula/ScrollToExotic",
+      "formula/ScrollToStone-ScrollOfLullaby",
+      "t/topic6-3"
+    ]
+  },
+  {
+    "id": "formula/ScrollToExotic-ScrollOfMagicMapping",
+    "name": "探地卷轴 → 先见秘卷",
+    "group": "秘卷转化",
+    "sub": "秘卷转化 · 6 能量",
+    "art": "ScrollOfForesight",
+    "desc": "探地卷轴 ×1 → 先见秘卷 ×1。消耗 6 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "持续揭示附近地形"
+      ],
+      [
+        "识别",
+        "秘卷沿用基础卷轴的符号和鉴定记录。转化本身不会替你鉴定未知的卷轴。"
+      ]
+    ],
+    "tags": "ScrollToExotic ScrollOfMagicMapping ScrollOfForesight 秘卷转化 先见秘卷",
+    "src": "items/scrolls/exotic/ExoticScroll.java#L71",
+    "links": [
+      "i/ScrollOfMagicMapping",
+      "i/ScrollOfForesight",
+      "formula/ScrollToExotic",
+      "formula/ScrollToStone-ScrollOfMagicMapping",
+      "t/topic6-3"
+    ]
+  },
+  {
+    "id": "formula/ScrollToExotic-ScrollOfRage",
+    "name": "盛怒卷轴 → 决斗秘卷",
+    "group": "秘卷转化",
+    "sub": "秘卷转化 · 6 能量",
+    "art": "ScrollOfChallenge",
+    "desc": "盛怒卷轴 ×1 → 决斗秘卷 ×1。消耗 6 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "引来敌人并开辟竞技场，场内减伤并暂停饥饿"
+      ],
+      [
+        "识别",
+        "秘卷沿用基础卷轴的符号和鉴定记录。转化本身不会替你鉴定未知的卷轴。"
+      ]
+    ],
+    "tags": "ScrollToExotic ScrollOfRage ScrollOfChallenge 秘卷转化 决斗秘卷",
+    "src": "items/scrolls/exotic/ExoticScroll.java#L74",
+    "links": [
+      "i/ScrollOfRage",
+      "i/ScrollOfChallenge",
+      "formula/ScrollToExotic",
+      "formula/ScrollToStone-ScrollOfRage",
+      "t/topic6-3"
+    ]
+  },
+  {
+    "id": "formula/ScrollToExotic-ScrollOfRetribution",
+    "name": "复仇卷轴 → 灵爆秘卷",
+    "group": "秘卷转化",
+    "sub": "秘卷转化 · 6 能量",
+    "art": "ScrollOfPsionicBlast",
+    "desc": "复仇卷轴 ×1 → 灵爆秘卷 ×1。消耗 6 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "重创视野内生物，友军也会受伤，目标越多自身反噬伤害越低"
+      ],
+      [
+        "识别",
+        "秘卷沿用基础卷轴的符号和鉴定记录。转化本身不会替你鉴定未知的卷轴。"
+      ]
+    ],
+    "tags": "ScrollToExotic ScrollOfRetribution ScrollOfPsionicBlast 秘卷转化 灵爆秘卷",
+    "src": "items/scrolls/exotic/ExoticScroll.java#L77",
+    "links": [
+      "i/ScrollOfRetribution",
+      "i/ScrollOfPsionicBlast",
+      "formula/ScrollToExotic",
+      "formula/ScrollToStone-ScrollOfRetribution",
+      "t/topic6-3"
+    ]
+  },
+  {
+    "id": "formula/ScrollToExotic-ScrollOfTerror",
+    "name": "恐惧卷轴 → 梦魇秘卷",
+    "group": "秘卷转化",
+    "sub": "秘卷转化 · 6 能量",
+    "art": "ScrollOfDread",
+    "desc": "恐惧卷轴 ×1 → 梦魇秘卷 ×1。消耗 6 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "强化恐惧与驱离"
+      ],
+      [
+        "识别",
+        "秘卷沿用基础卷轴的符号和鉴定记录。转化本身不会替你鉴定未知的卷轴。"
+      ]
+    ],
+    "tags": "ScrollToExotic ScrollOfTerror ScrollOfDread 秘卷转化 梦魇秘卷",
+    "src": "items/scrolls/exotic/ExoticScroll.java#L80",
+    "links": [
+      "i/ScrollOfTerror",
+      "i/ScrollOfDread",
+      "formula/ScrollToExotic",
+      "formula/ScrollToStone-ScrollOfTerror",
+      "t/topic6-3"
+    ]
+  },
+  {
+    "id": "formula/ScrollToExotic-ScrollOfTransmutation",
+    "name": "嬗变卷轴 → 蜕变秘卷",
+    "group": "秘卷转化",
+    "sub": "秘卷转化 · 6 能量",
+    "art": "ScrollOfMetamorphosis",
+    "desc": "嬗变卷轴 ×1 → 蜕变秘卷 ×1。消耗 6 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "替换天赋"
+      ],
+      [
+        "识别",
+        "秘卷沿用基础卷轴的符号和鉴定记录。转化本身不会替你鉴定未知的卷轴。"
+      ]
+    ],
+    "tags": "ScrollToExotic ScrollOfTransmutation ScrollOfMetamorphosis 秘卷转化 蜕变秘卷",
+    "src": "items/scrolls/exotic/ExoticScroll.java#L83",
+    "links": [
+      "i/ScrollOfTransmutation",
+      "i/ScrollOfMetamorphosis",
+      "formula/ScrollToExotic",
+      "formula/ScrollToStone-ScrollOfTransmutation",
+      "t/topic6-3"
+    ]
+  },
+  {
+    "id": "formula/ScrollToStone",
+    "name": "卷轴分解成符石",
+    "group": "符石分解",
+    "sub": "12 种 · 0 能量",
+    "art": "ScrollOfIdentify",
+    "desc": "分解 1 张基础卷轴，得到 2 颗同种符石。产物种类由卷轴决定。",
+    "src": "items/scrolls/Scroll.java#L310",
+    "sections": [
+      [
+        "识别",
+        "未知卷轴的预览只显示通用符石图标。确认分解会消耗并鉴定卷轴，随后得到对应符石。"
+      ],
+      [
+        "转化对照",
+        "鉴定卷轴 → 感知符石\n催眠卷轴 → 沉睡符石\n探地卷轴 → 明示符石\n镜像卷轴 → 羊群符石\n复仇卷轴 → 震爆符石\n盛怒卷轴 → 敌意符石\n充能卷轴 → 电击符石\n祛邪卷轴 → 探魔符石\n传送卷轴 → 闪现符石\n恐惧卷轴 → 恐惧符石\n嬗变卷轴 → 强化符石\n升级卷轴 → 附魔符石"
+      ]
+    ],
+    "tags": "炼金 ScrollToStone 符石分解",
+    "links": [
+      "i/ScrollOfIdentify",
+      "t/topic6-3",
+      "formula/ScrollToStone-ScrollOfIdentify",
+      "formula/ScrollToStone-ScrollOfLullaby",
+      "formula/ScrollToStone-ScrollOfMagicMapping",
+      "formula/ScrollToStone-ScrollOfMirrorImage",
+      "formula/ScrollToStone-ScrollOfRetribution",
+      "formula/ScrollToStone-ScrollOfRage",
+      "formula/ScrollToStone-ScrollOfRecharging",
+      "formula/ScrollToStone-ScrollOfRemoveCurse",
+      "formula/ScrollToStone-ScrollOfTeleportation",
+      "formula/ScrollToStone-ScrollOfTerror",
+      "formula/ScrollToStone-ScrollOfTransmutation",
+      "formula/ScrollToStone-ScrollOfUpgrade"
+    ]
+  },
+  {
+    "id": "formula/ScrollToStone-ScrollOfIdentify",
+    "name": "鉴定卷轴 → 感知符石",
+    "group": "符石分解",
+    "sub": "符石分解 · 0 能量",
+    "art": "StoneOfIntuition",
+    "desc": "鉴定卷轴 ×1 → 感知符石 ×2。消耗 0 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "猜测未知药剂、卷轴或戒指的种类"
+      ],
+      [
+        "识别",
+        "未知卷轴的预览只显示通用符石图标。确认分解会消耗并鉴定卷轴，随后得到对应符石。"
+      ]
+    ],
+    "tags": "ScrollToStone ScrollOfIdentify StoneOfIntuition 符石分解 感知符石",
+    "src": "items/scrolls/Scroll.java#L314",
+    "links": [
+      "i/ScrollOfIdentify",
+      "i/StoneOfIntuition",
+      "formula/ScrollToStone",
+      "formula/ScrollToExotic-ScrollOfIdentify",
+      "t/topic6-3"
+    ]
+  },
+  {
+    "id": "formula/ScrollToStone-ScrollOfLullaby",
+    "name": "催眠卷轴 → 沉睡符石",
+    "group": "符石分解",
+    "sub": "符石分解 · 0 能量",
+    "art": "StoneOfDeepSleep",
+    "desc": "催眠卷轴 ×1 → 沉睡符石 ×2。消耗 0 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "令目标沉睡"
+      ],
+      [
+        "识别",
+        "未知卷轴的预览只显示通用符石图标。确认分解会消耗并鉴定卷轴，随后得到对应符石。"
+      ]
+    ],
+    "tags": "ScrollToStone ScrollOfLullaby StoneOfDeepSleep 符石分解 沉睡符石",
+    "src": "items/scrolls/Scroll.java#L315",
+    "links": [
+      "i/ScrollOfLullaby",
+      "i/StoneOfDeepSleep",
+      "formula/ScrollToStone",
+      "formula/ScrollToExotic-ScrollOfLullaby",
+      "t/topic6-3"
+    ]
+  },
+  {
+    "id": "formula/ScrollToStone-ScrollOfMagicMapping",
+    "name": "探地卷轴 → 明示符石",
+    "group": "符石分解",
+    "sub": "符石分解 · 0 能量",
+    "art": "StoneOfClairvoyance",
+    "desc": "探地卷轴 ×1 → 明示符石 ×2。消耗 0 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "揭示指定区域"
+      ],
+      [
+        "识别",
+        "未知卷轴的预览只显示通用符石图标。确认分解会消耗并鉴定卷轴，随后得到对应符石。"
+      ]
+    ],
+    "tags": "ScrollToStone ScrollOfMagicMapping StoneOfClairvoyance 符石分解 明示符石",
+    "src": "items/scrolls/Scroll.java#L316",
+    "links": [
+      "i/ScrollOfMagicMapping",
+      "i/StoneOfClairvoyance",
+      "formula/ScrollToStone",
+      "formula/ScrollToExotic-ScrollOfMagicMapping",
+      "t/topic6-3"
+    ]
+  },
+  {
+    "id": "formula/ScrollToStone-ScrollOfMirrorImage",
+    "name": "镜像卷轴 → 羊群符石",
+    "group": "符石分解",
+    "sub": "符石分解 · 0 能量",
+    "art": "StoneOfFlock",
+    "desc": "镜像卷轴 ×1 → 羊群符石 ×2。消耗 0 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "创建羊群阻挡通道"
+      ],
+      [
+        "识别",
+        "未知卷轴的预览只显示通用符石图标。确认分解会消耗并鉴定卷轴，随后得到对应符石。"
+      ]
+    ],
+    "tags": "ScrollToStone ScrollOfMirrorImage StoneOfFlock 符石分解 羊群符石",
+    "src": "items/scrolls/Scroll.java#L317",
+    "links": [
+      "i/ScrollOfMirrorImage",
+      "i/StoneOfFlock",
+      "formula/ScrollToStone",
+      "formula/ScrollToExotic-ScrollOfMirrorImage",
+      "t/topic6-3"
+    ]
+  },
+  {
+    "id": "formula/ScrollToStone-ScrollOfRetribution",
+    "name": "复仇卷轴 → 震爆符石",
+    "group": "符石分解",
+    "sub": "符石分解 · 0 能量",
+    "art": "StoneOfBlast",
+    "desc": "复仇卷轴 ×1 → 震爆符石 ×2。消耗 0 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "爆炸伤害"
+      ],
+      [
+        "识别",
+        "未知卷轴的预览只显示通用符石图标。确认分解会消耗并鉴定卷轴，随后得到对应符石。"
+      ]
+    ],
+    "tags": "ScrollToStone ScrollOfRetribution StoneOfBlast 符石分解 震爆符石",
+    "src": "items/scrolls/Scroll.java#L318",
+    "links": [
+      "i/ScrollOfRetribution",
+      "i/StoneOfBlast",
+      "formula/ScrollToStone",
+      "formula/ScrollToExotic-ScrollOfRetribution",
+      "t/topic6-3"
+    ]
+  },
+  {
+    "id": "formula/ScrollToStone-ScrollOfRage",
+    "name": "盛怒卷轴 → 敌意符石",
+    "group": "符石分解",
+    "sub": "符石分解 · 0 能量",
+    "art": "StoneOfAggression",
+    "desc": "盛怒卷轴 ×1 → 敌意符石 ×2。消耗 0 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "令周围敌人短时集火指定单位，首领随从也可选中"
+      ],
+      [
+        "识别",
+        "未知卷轴的预览只显示通用符石图标。确认分解会消耗并鉴定卷轴，随后得到对应符石。"
+      ]
+    ],
+    "tags": "ScrollToStone ScrollOfRage StoneOfAggression 符石分解 敌意符石",
+    "src": "items/scrolls/Scroll.java#L319",
+    "links": [
+      "i/ScrollOfRage",
+      "i/StoneOfAggression",
+      "formula/ScrollToStone",
+      "formula/ScrollToExotic-ScrollOfRage",
+      "t/topic6-3"
+    ]
+  },
+  {
+    "id": "formula/ScrollToStone-ScrollOfRecharging",
+    "name": "充能卷轴 → 电击符石",
+    "group": "符石分解",
+    "sub": "符石分解 · 0 能量",
+    "art": "StoneOfShock",
+    "desc": "充能卷轴 ×1 → 电击符石 ×2。消耗 0 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "范围电击麻痹，按命中单位数量为法杖充能"
+      ],
+      [
+        "识别",
+        "未知卷轴的预览只显示通用符石图标。确认分解会消耗并鉴定卷轴，随后得到对应符石。"
+      ]
+    ],
+    "tags": "ScrollToStone ScrollOfRecharging StoneOfShock 符石分解 电击符石",
+    "src": "items/scrolls/Scroll.java#L320",
+    "links": [
+      "i/ScrollOfRecharging",
+      "i/StoneOfShock",
+      "formula/ScrollToStone",
+      "formula/ScrollToExotic-ScrollOfRecharging",
+      "t/topic6-3"
+    ]
+  },
+  {
+    "id": "formula/ScrollToStone-ScrollOfRemoveCurse",
+    "name": "祛邪卷轴 → 探魔符石",
+    "group": "符石分解",
+    "sub": "符石分解 · 0 能量",
+    "art": "StoneOfDetectMagic",
+    "desc": "祛邪卷轴 ×1 → 探魔符石 ×2。消耗 0 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "检查装备的升级、附魔与诅咒迹象"
+      ],
+      [
+        "识别",
+        "未知卷轴的预览只显示通用符石图标。确认分解会消耗并鉴定卷轴，随后得到对应符石。"
+      ]
+    ],
+    "tags": "ScrollToStone ScrollOfRemoveCurse StoneOfDetectMagic 符石分解 探魔符石",
+    "src": "items/scrolls/Scroll.java#L321",
+    "links": [
+      "i/ScrollOfRemoveCurse",
+      "i/StoneOfDetectMagic",
+      "formula/ScrollToStone",
+      "formula/ScrollToExotic-ScrollOfRemoveCurse",
+      "t/topic6-3"
+    ]
+  },
+  {
+    "id": "formula/ScrollToStone-ScrollOfTeleportation",
+    "name": "传送卷轴 → 闪现符石",
+    "group": "符石分解",
+    "sub": "符石分解 · 0 能量",
+    "art": "StoneOfBlink",
+    "desc": "传送卷轴 ×1 → 闪现符石 ×2。消耗 0 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "短距移位"
+      ],
+      [
+        "识别",
+        "未知卷轴的预览只显示通用符石图标。确认分解会消耗并鉴定卷轴，随后得到对应符石。"
+      ]
+    ],
+    "tags": "ScrollToStone ScrollOfTeleportation StoneOfBlink 符石分解 闪现符石",
+    "src": "items/scrolls/Scroll.java#L322",
+    "links": [
+      "i/ScrollOfTeleportation",
+      "i/StoneOfBlink",
+      "formula/ScrollToStone",
+      "formula/ScrollToExotic-ScrollOfTeleportation",
+      "t/topic6-3"
+    ]
+  },
+  {
+    "id": "formula/ScrollToStone-ScrollOfTerror",
+    "name": "恐惧卷轴 → 恐惧符石",
+    "group": "符石分解",
+    "sub": "符石分解 · 0 能量",
+    "art": "StoneOfFear",
+    "desc": "恐惧卷轴 ×1 → 恐惧符石 ×2。消耗 0 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "让目标逃跑"
+      ],
+      [
+        "识别",
+        "未知卷轴的预览只显示通用符石图标。确认分解会消耗并鉴定卷轴，随后得到对应符石。"
+      ]
+    ],
+    "tags": "ScrollToStone ScrollOfTerror StoneOfFear 符石分解 恐惧符石",
+    "src": "items/scrolls/Scroll.java#L323",
+    "links": [
+      "i/ScrollOfTerror",
+      "i/StoneOfFear",
+      "formula/ScrollToStone",
+      "formula/ScrollToExotic-ScrollOfTerror",
+      "t/topic6-3"
+    ]
+  },
+  {
+    "id": "formula/ScrollToStone-ScrollOfTransmutation",
+    "name": "嬗变卷轴 → 强化符石",
+    "group": "符石分解",
+    "sub": "符石分解 · 0 能量",
+    "art": "StoneOfAugmentation",
+    "desc": "嬗变卷轴 ×1 → 强化符石 ×2。消耗 0 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "调整武器或护甲倾向"
+      ],
+      [
+        "识别",
+        "未知卷轴的预览只显示通用符石图标。确认分解会消耗并鉴定卷轴，随后得到对应符石。"
+      ]
+    ],
+    "tags": "ScrollToStone ScrollOfTransmutation StoneOfAugmentation 符石分解 强化符石",
+    "src": "items/scrolls/Scroll.java#L324",
+    "links": [
+      "i/ScrollOfTransmutation",
+      "i/StoneOfAugmentation",
+      "formula/ScrollToStone",
+      "formula/ScrollToExotic-ScrollOfTransmutation",
+      "t/topic6-3"
+    ]
+  },
+  {
+    "id": "formula/ScrollToStone-ScrollOfUpgrade",
+    "name": "升级卷轴 → 附魔符石",
+    "group": "符石分解",
+    "sub": "符石分解 · 0 能量",
+    "art": "StoneOfEnchantment",
+    "desc": "升级卷轴 ×1 → 附魔符石 ×2。消耗 0 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "随机附魔或刻印"
+      ],
+      [
+        "识别",
+        "未知卷轴的预览只显示通用符石图标。确认分解会消耗并鉴定卷轴，随后得到对应符石。"
+      ]
+    ],
+    "tags": "ScrollToStone ScrollOfUpgrade StoneOfEnchantment 符石分解 附魔符石",
+    "src": "items/scrolls/Scroll.java#L325",
+    "links": [
+      "i/ScrollOfUpgrade",
+      "i/StoneOfEnchantment",
+      "formula/ScrollToStone",
+      "formula/ScrollToExotic-ScrollOfUpgrade",
+      "t/topic6-3"
+    ]
+  },
+  {
+    "id": "formula/CookFruit",
+    "name": "用种子烹饪无味果",
+    "group": "无味果烹饪",
+    "sub": "12 种 · 2 能量",
+    "art": "Blandfruit",
+    "desc": "生无味果 1 个和种子 1 粒，放入顺序不限，煮出 1 个带药效的果实。下表列出能匹配药效的 12 种种子。",
+    "src": "items/food/Blandfruit.java#L239",
+    "sections": [
+      [
+        "进食",
+        "熟果提供基础饱食值 450，并对食用者施加对应药效。火焰、冰霜、毒气和麻痹类果实适合投掷。"
+      ],
+      [
+        "投掷",
+        "除深坑和井格外，上述四种以及浮空、净化类果实会碎裂，释放药效并留下可食用的果块。其余熟果按普通食物落地。"
+      ],
+      [
+        "转化对照",
+        "致盲草之种 → 目盲果\n魔皇草之种 → 法皇果\n地缚根之种 → 地缚果\n消逝草之种 → 渐隐果\n烈焰花之种 → 火焰果\n冰冠花之种 → 冰霜果\n腐莓之种 → 腐朽果\n断肠苔之种 → 忧伤果\n星陨花之种 → 星陨果\n风暴藤之种 → 暴风果\n阳春草之种 → 阳光果\n速行蓟之种 → 速行果"
+      ]
+    ],
+    "tags": "炼金 CookFruit 无味果烹饪",
+    "links": [
+      "i/Blandfruit",
+      "t/topic6-4",
+      "formula/CookFruit-Blindweed",
+      "formula/CookFruit-Mageroyal",
+      "formula/CookFruit-Earthroot",
+      "formula/CookFruit-Fadeleaf",
+      "formula/CookFruit-Firebloom",
+      "formula/CookFruit-Icecap",
+      "formula/CookFruit-Rotberry",
+      "formula/CookFruit-Sorrowmoss",
+      "formula/CookFruit-Starflower",
+      "formula/CookFruit-Stormvine",
+      "formula/CookFruit-Sungrass",
+      "formula/CookFruit-Swiftthistle"
+    ]
+  },
+  {
+    "id": "formula/CookFruit-Blindweed",
+    "name": "致盲草之种 → 目盲果",
+    "group": "无味果烹饪",
+    "sub": "无味果烹饪 · 2 能量",
+    "art": "Blindweed.Seed",
+    "desc": "生无味果 ×1 ＋ 致盲草之种 ×1 → 目盲果 ×1。消耗 2 点炼金能量。",
+    "sections": [
+      [
+        "对应药效",
+        "隐形药剂 · 绕过视野与敌群"
+      ],
+      [
+        "食用与投掷",
+        "吃下后获得 450 基础饱食值和对应药效，投出时按普通食物落地。"
+      ]
+    ],
+    "tags": "CookFruit Blindweed.Seed PotionOfInvisibility 无味果烹饪 隐形药剂",
+    "src": "items/food/Blandfruit.java#L127",
+    "links": [
+      "i/Blandfruit",
+      "i/Blindweed.Seed",
+      "i/PotionOfInvisibility",
+      "formula/CookFruit",
+      "formula/SeedToPotion-Blindweed",
+      "t/topic6-4"
+    ]
+  },
+  {
+    "id": "formula/CookFruit-Mageroyal",
+    "name": "魔皇草之种 → 法皇果",
+    "group": "无味果烹饪",
+    "sub": "无味果烹饪 · 2 能量",
+    "art": "Mageroyal.Seed",
+    "desc": "生无味果 ×1 ＋ 魔皇草之种 ×1 → 法皇果 ×1。消耗 2 点炼金能量。",
+    "sections": [
+      [
+        "对应药效",
+        "净化药剂 · 投掷清除附近气体，饮用暂时抵御有害气体"
+      ],
+      [
+        "食用与投掷",
+        "可食用获得药效，也可投掷。投到井和深坑以外的格子会释放药效，并留下可食用的果块。"
+      ]
+    ],
+    "tags": "CookFruit Mageroyal.Seed PotionOfPurity 无味果烹饪 净化药剂",
+    "src": "items/food/Blandfruit.java#L133",
+    "links": [
+      "i/Blandfruit",
+      "i/Mageroyal.Seed",
+      "i/PotionOfPurity",
+      "formula/CookFruit",
+      "formula/SeedToPotion-Mageroyal",
+      "t/topic6-4"
+    ]
+  },
+  {
+    "id": "formula/CookFruit-Earthroot",
+    "name": "地缚根之种 → 地缚果",
+    "group": "无味果烹饪",
+    "sub": "无味果烹饪 · 2 能量",
+    "art": "Earthroot.Seed",
+    "desc": "生无味果 ×1 ＋ 地缚根之种 ×1 → 地缚果 ×1。消耗 2 点炼金能量。",
+    "sections": [
+      [
+        "对应药效",
+        "麻痹药剂 · 范围麻痹"
+      ],
+      [
+        "食用与投掷",
+        "建议远投。直接进食会让自己承受药效。投到井和深坑以外的格子会释放药效，并留下可食用的果块。"
+      ]
+    ],
+    "tags": "CookFruit Earthroot.Seed PotionOfParalyticGas 无味果烹饪 麻痹药剂",
+    "src": "items/food/Blandfruit.java#L126",
+    "links": [
+      "i/Blandfruit",
+      "i/Earthroot.Seed",
+      "i/PotionOfParalyticGas",
+      "formula/CookFruit",
+      "formula/SeedToPotion-Earthroot",
+      "t/topic6-4"
+    ]
+  },
+  {
+    "id": "formula/CookFruit-Fadeleaf",
+    "name": "消逝草之种 → 渐隐果",
+    "group": "无味果烹饪",
+    "sub": "无味果烹饪 · 2 能量",
+    "art": "Fadeleaf.Seed",
+    "desc": "生无味果 ×1 ＋ 消逝草之种 ×1 → 渐隐果 ×1。消耗 2 点炼金能量。",
+    "sections": [
+      [
+        "对应药效",
+        "灵视药剂 · 感知敌人位置"
+      ],
+      [
+        "食用与投掷",
+        "吃下后获得 450 基础饱食值和对应药效，投出时按普通食物落地。"
+      ]
+    ],
+    "tags": "CookFruit Fadeleaf.Seed PotionOfMindVision 无味果烹饪 灵视药剂",
+    "src": "items/food/Blandfruit.java#L130",
+    "links": [
+      "i/Blandfruit",
+      "i/Fadeleaf.Seed",
+      "i/PotionOfMindVision",
+      "formula/CookFruit",
+      "formula/SeedToPotion-Fadeleaf",
+      "t/topic6-4"
+    ]
+  },
+  {
+    "id": "formula/CookFruit-Firebloom",
+    "name": "烈焰花之种 → 火焰果",
+    "group": "无味果烹饪",
+    "sub": "无味果烹饪 · 2 能量",
+    "art": "Firebloom.Seed",
+    "desc": "生无味果 ×1 ＋ 烈焰花之种 ×1 → 火焰果 ×1。消耗 2 点炼金能量。",
+    "sections": [
+      [
+        "对应药效",
+        "液火药剂 · 制造火场"
+      ],
+      [
+        "食用与投掷",
+        "建议远投。直接进食会让自己承受药效。投到井和深坑以外的格子会释放药效，并留下可食用的果块。"
+      ]
+    ],
+    "tags": "CookFruit Firebloom.Seed PotionOfLiquidFlame 无味果烹饪 液火药剂",
+    "src": "items/food/Blandfruit.java#L128",
+    "links": [
+      "i/Blandfruit",
+      "i/Firebloom.Seed",
+      "i/PotionOfLiquidFlame",
+      "formula/CookFruit",
+      "formula/SeedToPotion-Firebloom",
+      "t/topic6-4"
+    ]
+  },
+  {
+    "id": "formula/CookFruit-Icecap",
+    "name": "冰冠花之种 → 冰霜果",
+    "group": "无味果烹饪",
+    "sub": "无味果烹饪 · 2 能量",
+    "art": "Icecap.Seed",
+    "desc": "生无味果 ×1 ＋ 冰冠花之种 ×1 → 冰霜果 ×1。消耗 2 点炼金能量。",
+    "sections": [
+      [
+        "对应药效",
+        "冰霜药剂 · 扑火或制造寒冷"
+      ],
+      [
+        "食用与投掷",
+        "建议远投。直接进食会让自己承受药效。投到井和深坑以外的格子会释放药效，并留下可食用的果块。"
+      ]
+    ],
+    "tags": "CookFruit Icecap.Seed PotionOfFrost 无味果烹饪 冰霜药剂",
+    "src": "items/food/Blandfruit.java#L129",
+    "links": [
+      "i/Blandfruit",
+      "i/Icecap.Seed",
+      "i/PotionOfFrost",
+      "formula/CookFruit",
+      "formula/SeedToPotion-Icecap",
+      "t/topic6-4"
+    ]
+  },
+  {
+    "id": "formula/CookFruit-Rotberry",
+    "name": "腐莓之种 → 腐朽果",
+    "group": "无味果烹饪",
+    "sub": "无味果烹饪 · 2 能量",
+    "art": "Rotberry.Seed",
+    "desc": "生无味果 ×1 ＋ 腐莓之种 ×1 → 腐朽果 ×1。消耗 2 点炼金能量。",
+    "sections": [
+      [
+        "对应药效",
+        "力量药剂 · 永久提高力量"
+      ],
+      [
+        "食用与投掷",
+        "吃下后获得 450 基础饱食值和对应药效，投出时按普通食物落地。"
+      ]
+    ],
+    "tags": "CookFruit Rotberry.Seed PotionOfStrength 无味果烹饪 力量药剂",
+    "src": "items/food/Blandfruit.java#L125",
+    "links": [
+      "i/Blandfruit",
+      "i/Rotberry.Seed",
+      "i/PotionOfStrength",
+      "formula/CookFruit",
+      "formula/SeedToPotion-Rotberry",
+      "t/topic6-4"
+    ]
+  },
+  {
+    "id": "formula/CookFruit-Sorrowmoss",
+    "name": "断肠苔之种 → 忧伤果",
+    "group": "无味果烹饪",
+    "sub": "无味果烹饪 · 2 能量",
+    "art": "Sorrowmoss.Seed",
+    "desc": "生无味果 ×1 ＋ 断肠苔之种 ×1 → 忧伤果 ×1。消耗 2 点炼金能量。",
+    "sections": [
+      [
+        "对应药效",
+        "毒气药剂 · 生成毒气"
+      ],
+      [
+        "食用与投掷",
+        "建议远投。直接进食会让自己承受药效。投到井和深坑以外的格子会释放药效，并留下可食用的果块。"
+      ]
+    ],
+    "tags": "CookFruit Sorrowmoss.Seed PotionOfToxicGas 无味果烹饪 毒气药剂",
+    "src": "items/food/Blandfruit.java#L131",
+    "links": [
+      "i/Blandfruit",
+      "i/Sorrowmoss.Seed",
+      "i/PotionOfToxicGas",
+      "formula/CookFruit",
+      "formula/SeedToPotion-Sorrowmoss",
+      "t/topic6-4"
+    ]
+  },
+  {
+    "id": "formula/CookFruit-Starflower",
+    "name": "星陨花之种 → 星陨果",
+    "group": "无味果烹饪",
+    "sub": "无味果烹饪 · 2 能量",
+    "art": "Starflower.Seed",
+    "desc": "生无味果 ×1 ＋ 星陨花之种 ×1 → 星陨果 ×1。消耗 2 点炼金能量。",
+    "sections": [
+      [
+        "对应药效",
+        "经验药剂 · 获得当前升级所需的整级经验量"
+      ],
+      [
+        "食用与投掷",
+        "吃下后获得 450 基础饱食值和对应药效，投出时按普通食物落地。"
+      ]
+    ],
+    "tags": "CookFruit Starflower.Seed PotionOfExperience 无味果烹饪 经验药剂",
+    "src": "items/food/Blandfruit.java#L134",
+    "links": [
+      "i/Blandfruit",
+      "i/Starflower.Seed",
+      "i/PotionOfExperience",
+      "formula/CookFruit",
+      "formula/SeedToPotion-Starflower",
+      "t/topic6-4"
+    ]
+  },
+  {
+    "id": "formula/CookFruit-Stormvine",
+    "name": "风暴藤之种 → 暴风果",
+    "group": "无味果烹饪",
+    "sub": "无味果烹饪 · 2 能量",
+    "art": "Stormvine.Seed",
+    "desc": "生无味果 ×1 ＋ 风暴藤之种 ×1 → 暴风果 ×1。消耗 2 点炼金能量。",
+    "sections": [
+      [
+        "对应药效",
+        "浮空药剂 · 临时跨越危险地面"
+      ],
+      [
+        "食用与投掷",
+        "可食用获得药效，也可投掷。投到井和深坑以外的格子会释放药效，并留下可食用的果块。"
+      ]
+    ],
+    "tags": "CookFruit Stormvine.Seed PotionOfLevitation 无味果烹饪 浮空药剂",
+    "src": "items/food/Blandfruit.java#L132",
+    "links": [
+      "i/Blandfruit",
+      "i/Stormvine.Seed",
+      "i/PotionOfLevitation",
+      "formula/CookFruit",
+      "formula/SeedToPotion-Stormvine",
+      "t/topic6-4"
+    ]
+  },
+  {
+    "id": "formula/CookFruit-Sungrass",
+    "name": "阳春草之种 → 阳光果",
+    "group": "无味果烹饪",
+    "sub": "无味果烹饪 · 2 能量",
+    "art": "Sungrass.Seed",
+    "desc": "生无味果 ×1 ＋ 阳春草之种 ×1 → 阳光果 ×1。消耗 2 点炼金能量。",
+    "sections": [
+      [
+        "对应药效",
+        "治疗药剂 · 治疗并清理部分异常"
+      ],
+      [
+        "食用与投掷",
+        "吃下后获得 450 基础饱食值和对应药效，投出时按普通食物落地。"
+      ],
+      [
+        "恐药异症",
+        "该挑战下，英雄食用阳光果或饮用治疗药剂会中毒。"
+      ]
+    ],
+    "tags": "CookFruit Sungrass.Seed PotionOfHealing 无味果烹饪 治疗药剂",
+    "src": "items/food/Blandfruit.java#L124",
+    "links": [
+      "i/Blandfruit",
+      "i/Sungrass.Seed",
+      "i/PotionOfHealing",
+      "formula/CookFruit",
+      "formula/SeedToPotion-Sungrass",
+      "challenge/NO_HEALING",
+      "t/topic6-4"
+    ]
+  },
+  {
+    "id": "formula/CookFruit-Swiftthistle",
+    "name": "速行蓟之种 → 速行果",
+    "group": "无味果烹饪",
+    "sub": "无味果烹饪 · 2 能量",
+    "art": "Swiftthistle.Seed",
+    "desc": "生无味果 ×1 ＋ 速行蓟之种 ×1 → 速行果 ×1。消耗 2 点炼金能量。",
+    "sections": [
+      [
+        "对应药效",
+        "极速药剂 · 短时移动速度 ×3，其他行动耗时照常"
+      ],
+      [
+        "食用与投掷",
+        "吃下后获得 450 基础饱食值和对应药效，投出时按普通食物落地。"
+      ]
+    ],
+    "tags": "CookFruit Swiftthistle.Seed PotionOfHaste 无味果烹饪 极速药剂",
+    "src": "items/food/Blandfruit.java#L135",
+    "links": [
+      "i/Blandfruit",
+      "i/Swiftthistle.Seed",
+      "i/PotionOfHaste",
+      "formula/CookFruit",
+      "formula/SeedToPotion-Swiftthistle",
+      "t/topic6-4"
+    ]
+  },
+  {
+    "id": "formula/EnhanceBomb",
+    "name": "炸弹改造与能耗",
+    "group": "炸弹改造",
+    "sub": "10 种 · 0～6 能量",
+    "art": "Bomb",
+    "desc": "普通炸弹 1 枚配对应材料 1 份，得到 1 枚改造炸弹。两件材料都要完成鉴定。",
+    "src": "items/bombs/Bomb.java#L354",
+    "sections": [
+      [
+        "材料选择",
+        "每种产物的能耗独立设定。用粘咕球或邪能碎片改造的两种炸弹各需 6 点能量。"
+      ],
+      [
+        "转化对照",
+        "冰霜药剂 → 冰霜炸弹 · 0 能量\n镜像卷轴 → 绵绵炸弹 · 0 能量\n液火药剂 → 燃烧弹 · 1 能量\n盛怒卷轴 → 噪音地雷 · 1 能量\n隐形药剂 → 烟雾弹 · 2 能量\n充能卷轴 → 闪光弹 · 2 能量\n治疗药剂 → 再生炸弹 · 3 能量\n祛邪卷轴 → 神圣炸弹 · 3 能量\n粘咕球 → 奥术炸弹 · 6 能量\n邪能碎片 → 破片炸弹 · 6 能量"
+      ]
+    ],
+    "tags": "炼金 EnhanceBomb 炸弹改造",
+    "links": [
+      "i/Bomb",
+      "t/topic6-6",
+      "formula/EnhanceBomb-PotionOfFrost",
+      "formula/EnhanceBomb-ScrollOfMirrorImage",
+      "formula/EnhanceBomb-PotionOfLiquidFlame",
+      "formula/EnhanceBomb-ScrollOfRage",
+      "formula/EnhanceBomb-PotionOfInvisibility",
+      "formula/EnhanceBomb-ScrollOfRecharging",
+      "formula/EnhanceBomb-PotionOfHealing",
+      "formula/EnhanceBomb-ScrollOfRemoveCurse",
+      "formula/EnhanceBomb-GooBlob",
+      "formula/EnhanceBomb-MetalShard"
+    ]
+  },
+  {
+    "id": "formula/EnhanceBomb-PotionOfFrost",
+    "name": "冰霜药剂 → 冰霜炸弹",
+    "group": "炸弹改造",
+    "sub": "炸弹改造 · 0 能量",
+    "art": "FrostBomb",
+    "desc": "普通炸弹 ×1 ＋ 冰霜药剂 ×1 → 冰霜炸弹 ×1。消耗 0 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "冰冻区域"
+      ],
+      [
+        "材料限制",
+        "两件材料都需鉴定。每次消耗普通炸弹和附加材料各 1 份。"
+      ]
+    ],
+    "tags": "EnhanceBomb PotionOfFrost FrostBomb 炸弹改造 冰霜炸弹",
+    "src": "items/bombs/Bomb.java#L358",
+    "links": [
+      "i/Bomb",
+      "i/PotionOfFrost",
+      "i/FrostBomb",
+      "formula/EnhanceBomb",
+      "t/topic6-6"
+    ]
+  },
+  {
+    "id": "formula/EnhanceBomb-ScrollOfMirrorImage",
+    "name": "镜像卷轴 → 绵绵炸弹",
+    "group": "炸弹改造",
+    "sub": "炸弹改造 · 0 能量",
+    "art": "WoollyBomb",
+    "desc": "普通炸弹 ×1 ＋ 镜像卷轴 ×1 → 绵绵炸弹 ×1。消耗 0 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "生成羊群阻路"
+      ],
+      [
+        "材料限制",
+        "两件材料都需鉴定。每次消耗普通炸弹和附加材料各 1 份。"
+      ]
+    ],
+    "tags": "EnhanceBomb ScrollOfMirrorImage WoollyBomb 炸弹改造 绵绵炸弹",
+    "src": "items/bombs/Bomb.java#L359",
+    "links": [
+      "i/Bomb",
+      "i/ScrollOfMirrorImage",
+      "i/WoollyBomb",
+      "formula/EnhanceBomb",
+      "t/topic6-6"
+    ]
+  },
+  {
+    "id": "formula/EnhanceBomb-PotionOfLiquidFlame",
+    "name": "液火药剂 → 燃烧弹",
+    "group": "炸弹改造",
+    "sub": "炸弹改造 · 1 能量",
+    "art": "Firebomb",
+    "desc": "普通炸弹 ×1 ＋ 液火药剂 ×1 → 燃烧弹 ×1。消耗 1 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "引火和范围压制"
+      ],
+      [
+        "材料限制",
+        "两件材料都需鉴定。每次消耗普通炸弹和附加材料各 1 份。"
+      ]
+    ],
+    "tags": "EnhanceBomb PotionOfLiquidFlame Firebomb 炸弹改造 燃烧弹",
+    "src": "items/bombs/Bomb.java#L361",
+    "links": [
+      "i/Bomb",
+      "i/PotionOfLiquidFlame",
+      "i/Firebomb",
+      "formula/EnhanceBomb",
+      "t/topic6-6"
+    ]
+  },
+  {
+    "id": "formula/EnhanceBomb-ScrollOfRage",
+    "name": "盛怒卷轴 → 噪音地雷",
+    "group": "炸弹改造",
+    "sub": "炸弹改造 · 1 能量",
+    "art": "Noisemaker",
+    "desc": "普通炸弹 ×1 ＋ 盛怒卷轴 ×1 → 噪音地雷 ×1。消耗 1 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "反复制造噪音吸引敌人，接触时引爆"
+      ],
+      [
+        "材料限制",
+        "两件材料都需鉴定。每次消耗普通炸弹和附加材料各 1 份。"
+      ]
+    ],
+    "tags": "EnhanceBomb ScrollOfRage Noisemaker 炸弹改造 噪音地雷",
+    "src": "items/bombs/Bomb.java#L362",
+    "links": [
+      "i/Bomb",
+      "i/ScrollOfRage",
+      "i/Noisemaker",
+      "formula/EnhanceBomb",
+      "t/topic6-6"
+    ]
+  },
+  {
+    "id": "formula/EnhanceBomb-PotionOfInvisibility",
+    "name": "隐形药剂 → 烟雾弹",
+    "group": "炸弹改造",
+    "sub": "炸弹改造 · 2 能量",
+    "art": "SmokeBomb",
+    "desc": "普通炸弹 ×1 ＋ 隐形药剂 ×1 → 烟雾弹 ×1。消耗 2 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "阻隔视线"
+      ],
+      [
+        "材料限制",
+        "两件材料都需鉴定。每次消耗普通炸弹和附加材料各 1 份。"
+      ]
+    ],
+    "tags": "EnhanceBomb PotionOfInvisibility SmokeBomb 炸弹改造 烟雾弹",
+    "src": "items/bombs/Bomb.java#L364",
+    "links": [
+      "i/Bomb",
+      "i/PotionOfInvisibility",
+      "i/SmokeBomb",
+      "formula/EnhanceBomb",
+      "t/topic6-6"
+    ]
+  },
+  {
+    "id": "formula/EnhanceBomb-ScrollOfRecharging",
+    "name": "充能卷轴 → 闪光弹",
+    "group": "炸弹改造",
+    "sub": "炸弹改造 · 2 能量",
+    "art": "FlashBangBomb",
+    "desc": "普通炸弹 ×1 ＋ 充能卷轴 ×1 → 闪光弹 ×1。消耗 2 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "爆炸后追加电击伤害并麻痹幸存目标"
+      ],
+      [
+        "材料限制",
+        "两件材料都需鉴定。每次消耗普通炸弹和附加材料各 1 份。"
+      ]
+    ],
+    "tags": "EnhanceBomb ScrollOfRecharging FlashBangBomb 炸弹改造 闪光弹",
+    "src": "items/bombs/Bomb.java#L365",
+    "links": [
+      "i/Bomb",
+      "i/ScrollOfRecharging",
+      "i/FlashBangBomb",
+      "formula/EnhanceBomb",
+      "t/topic6-6"
+    ]
+  },
+  {
+    "id": "formula/EnhanceBomb-PotionOfHealing",
+    "name": "治疗药剂 → 再生炸弹",
+    "group": "炸弹改造",
+    "sub": "炸弹改造 · 3 能量",
+    "art": "RegrowthBomb",
+    "desc": "普通炸弹 ×1 ＋ 治疗药剂 ×1 → 再生炸弹 ×1。消耗 3 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "三格范围内催生植被，治疗英雄与盟友"
+      ],
+      [
+        "材料限制",
+        "两件材料都需鉴定。每次消耗普通炸弹和附加材料各 1 份。"
+      ]
+    ],
+    "tags": "EnhanceBomb PotionOfHealing RegrowthBomb 炸弹改造 再生炸弹",
+    "src": "items/bombs/Bomb.java#L367",
+    "links": [
+      "i/Bomb",
+      "i/PotionOfHealing",
+      "i/RegrowthBomb",
+      "formula/EnhanceBomb",
+      "t/topic6-6"
+    ]
+  },
+  {
+    "id": "formula/EnhanceBomb-ScrollOfRemoveCurse",
+    "name": "祛邪卷轴 → 神圣炸弹",
+    "group": "炸弹改造",
+    "sub": "炸弹改造 · 3 能量",
+    "art": "HolyBomb",
+    "desc": "普通炸弹 ×1 ＋ 祛邪卷轴 ×1 → 神圣炸弹 ×1。消耗 3 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "对不死及恶魔特攻"
+      ],
+      [
+        "材料限制",
+        "两件材料都需鉴定。每次消耗普通炸弹和附加材料各 1 份。"
+      ]
+    ],
+    "tags": "EnhanceBomb ScrollOfRemoveCurse HolyBomb 炸弹改造 神圣炸弹",
+    "src": "items/bombs/Bomb.java#L368",
+    "links": [
+      "i/Bomb",
+      "i/ScrollOfRemoveCurse",
+      "i/HolyBomb",
+      "formula/EnhanceBomb",
+      "t/topic6-6"
+    ]
+  },
+  {
+    "id": "formula/EnhanceBomb-GooBlob",
+    "name": "粘咕球 → 奥术炸弹",
+    "group": "炸弹改造",
+    "sub": "炸弹改造 · 6 能量",
+    "art": "ArcaneBomb",
+    "desc": "普通炸弹 ×1 ＋ 粘咕球 ×1 → 奥术炸弹 ×1。消耗 6 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "两格内造成魔法伤害"
+      ],
+      [
+        "材料限制",
+        "两件材料都需鉴定。每次消耗普通炸弹和附加材料各 1 份。"
+      ]
+    ],
+    "tags": "EnhanceBomb GooBlob ArcaneBomb 炸弹改造 奥术炸弹",
+    "src": "items/bombs/Bomb.java#L370",
+    "links": [
+      "i/Bomb",
+      "i/GooBlob",
+      "i/ArcaneBomb",
+      "formula/EnhanceBomb",
+      "t/topic6-6"
+    ]
+  },
+  {
+    "id": "formula/EnhanceBomb-MetalShard",
+    "name": "邪能碎片 → 破片炸弹",
+    "group": "炸弹改造",
+    "sub": "炸弹改造 · 6 能量",
+    "art": "ShrapnelBomb",
+    "desc": "普通炸弹 ×1 ＋ 邪能碎片 ×1 → 破片炸弹 ×1。消耗 6 点炼金能量。",
+    "sections": [
+      [
+        "产物用途",
+        "破片扩散伤害"
+      ],
+      [
+        "材料限制",
+        "两件材料都需鉴定。每次消耗普通炸弹和附加材料各 1 份。"
+      ]
+    ],
+    "tags": "EnhanceBomb MetalShard ShrapnelBomb 炸弹改造 破片炸弹",
+    "src": "items/bombs/Bomb.java#L371",
+    "links": [
+      "i/Bomb",
+      "i/MetalShard",
+      "i/ShrapnelBomb",
+      "formula/EnhanceBomb",
+      "t/topic6-6"
+    ]
+  },
+  {
+    "id": "formula/ArcaneResin",
+    "name": "法杖拆解为奥术树脂",
+    "group": "装备拆解",
+    "sub": "装备拆解 · 5 能量",
+    "art": "ArcaneResin",
+    "desc": "消耗 1 支确认无诅咒的法杖。基础产量为 2 ×（法杖等级 − 树脂强化等级 ＋ 1）。",
+    "sections": [
+      [
+        "算例",
+        "同为 +2 的法杖，若两级都来自普通强化，可得 6 份树脂。若其中一级由树脂提供，则得 4 份。"
+      ],
+      [
+        "额外产量",
+        "其他职业通过天赋替换获得法杖回收后，每投入 1 点天赋额外得到 1 份。法师本职不享受这项拆解加成。"
+      ],
+      [
+        "预览",
+        "等级未知时仅预览 1 份，确认拆解时按实际等级结算。"
+      ]
+    ],
+    "links": [
+      "i/ArcaneResin",
+      "i/WandOfBlastWave",
+      "i/WandOfCorrosion",
+      "i/WandOfCorruption",
+      "i/WandOfDisintegration",
+      "i/WandOfFireblast",
+      "i/WandOfFrost",
+      "i/WandOfLightning",
+      "i/WandOfLivingEarth",
+      "i/WandOfMagicMissile",
+      "i/WandOfPrismaticLight",
+      "i/WandOfRegrowth",
+      "i/WandOfTransfusion",
+      "i/WandOfWarding",
+      "talent/WAND_PRESERVATION",
+      "hero/MAGE",
+      "t/topic6-5",
+      "t/topic8-3"
+    ],
+    "src": "items/ArcaneResin.java#L150",
+    "tags": "炼金 ArcaneResin 装备拆解 冲击波法杖 酸蚀法杖 腐化法杖 解离法杖 焰浪法杖 冰霜法杖 雷霆法杖 灵壤法杖 魔弹法杖 棱光法杖 再生法杖 注魂法杖 哨卫法杖"
+  },
+  {
+    "id": "formula/LiquidMetal",
+    "name": "投掷武器拆解为液金",
+    "group": "装备拆解",
+    "sub": "装备拆解 · 3 能量",
+    "art": "LiquidMetal",
+    "desc": "投入一整组确认无诅咒且可升级的投掷武器。液金总量按单件产量乘有效件数后四舍五入。等级未知时预览只显示 1 份。",
+    "sections": [
+      [
+        "单件产量",
+        "通常以 5 ×（阶级 ＋ 1）为基数。默认成组数量若与 3 不同，则改用 3 ÷ 默认成组数量为基数。再乘以 1.35 的等级次方，指数最高取 5。"
+      ],
+      [
+        "耐久折算",
+        "有效件数 = 堆叠数量 − 1 ＋ 0.25 ＋ 0.0075 × 剩余耐久。耐久按 0～100 计，只有正在消耗的那件会折算。"
+      ],
+      [
+        "算例",
+        "3 枚 +0 一阶投石，全满耐久时可得 30 份液金。若其中一枚耐久剩 50，则有效件数为 2.625，得到 26 份。"
+      ]
+    ],
+    "links": [
+      "i/LiquidMetal",
+      "i/Bolas",
+      "i/FishingSpear",
+      "i/ForceCube",
+      "i/HeavyBoomerang",
+      "i/Javelin",
+      "i/Kunai",
+      "i/Shuriken",
+      "i/ThrowingClub",
+      "i/ThrowingHammer",
+      "i/ThrowingKnife",
+      "i/ThrowingSpear",
+      "i/ThrowingSpike",
+      "i/ThrowingStone",
+      "i/Tomahawk",
+      "i/Trident",
+      "t/topic6-5",
+      "t/topic6-6"
+    ],
+    "src": "items/LiquidMetal.java#L191",
+    "tags": "炼金 LiquidMetal 装备拆解 流星索 捕鱼矛 震爆方石 重型回旋镖 标枪 苦无 手里剑 飞槌 投掷锤 飞刀 投矛 飞刺 投石 飞斧 三叉戟"
+  },
+  {
+    "id": "formula/MeatPie",
+    "name": "全肉大饼的三类食材",
+    "group": "食物烹饪",
+    "sub": "食物烹饪 · 6 能量",
+    "art": "MeatPie",
+    "desc": "普通口粮、馅饼类食材和肉类各消耗 1 份，产出全肉大饼 1 份。三种食材的放入顺序不限。",
+    "sections": [
+      [
+        "替代食材",
+        "口粮格只接受普通口粮。馅饼格可用馅饼或幻影鱼肉。肉类格可用神秘的肉、烤肉、炖肉或冷冻生肉片。"
+      ],
+      [
+        "饱食效果",
+        "基础饱食值为 900。进食还会将饱腹效果重设为 450 回合，缩餐节食挑战下为 150 回合。"
+      ]
+    ],
+    "links": [
+      "i/MeatPie",
+      "i/Food",
+      "i/Pasty",
+      "i/PhantomMeat",
+      "i/MysteryMeat",
+      "i/ChargrilledMeat",
+      "i/StewedMeat",
+      "i/FrozenCarpaccio",
+      "challenge/NO_FOOD",
+      "t/topic6-4"
+    ],
+    "src": "items/food/MeatPie.java#L50",
+    "tags": "炼金 MeatPie 食物烹饪 口粮 馅饼 幻影鱼肉 神秘的肉 烤肉 炖肉 冷冻生肉片"
+  },
+  {
+    "id": "formula/UnstableBrew",
+    "name": "种子与药剂制成紊乱魔药",
+    "group": "随机炼成",
+    "sub": "随机炼成 · 1 能量",
+    "art": "UnstableBrew",
+    "desc": "种子 ×1 ＋ 基础药剂或合剂 ×1 → 紊乱魔药 ×1。配方接受转化表中的 12 种基础药剂及其对应合剂，允许投入未鉴定的药剂。",
+    "sections": [
+      [
+        "饮用",
+        "治疗权重 3，灵视、极速、隐形、浮空、净化各 2，经验为 1。抽到只能投掷的类型会重抽。恐药异症挑战下治疗药剂的权重变为 0。"
+      ],
+      [
+        "投掷",
+        "从冰霜、液火、毒气、麻痹、浮空中等权选取一种效果。"
+      ]
+    ],
+    "links": [
+      "i/UnstableBrew",
+      "formula/SeedToPotion",
+      "formula/PotionToExotic",
+      "challenge/NO_HEALING",
+      "t/topic6-2"
+    ],
+    "src": "items/potions/brews/UnstableBrew.java#L136",
+    "tags": "炼金 UnstableBrew 随机炼成 "
+  },
+  {
+    "id": "formula/UnstableSpell",
+    "name": "符石与卷轴制成无序结晶",
+    "group": "随机炼成",
+    "sub": "随机炼成 · 1 能量",
+    "art": "UnstableSpell",
+    "desc": "符石 ×1 ＋ 基础卷轴或秘卷 ×1 → 无序结晶 ×1。可投入未鉴定的卷轴。使用时按可见敌人的情况切换效果池。",
+    "sections": [
+      [
+        "视野内有敌人",
+        "镜像、充能、催眠、复仇、盛怒、传送、恐惧七种卷轴效果等权抽取。"
+      ],
+      [
+        "视野内无敌人",
+        "鉴定权重 3，祛邪、探地、充能、催眠、传送各 2，嬗变为 1。总权重 14。"
+      ]
+    ],
+    "links": [
+      "i/UnstableSpell",
+      "formula/ScrollToStone",
+      "formula/ScrollToExotic",
+      "t/topic6-3"
+    ],
+    "src": "items/spells/UnstableSpell.java#L131",
+    "tags": "炼金 UnstableSpell 随机炼成 "
+  },
+  {
+    "id": "formula/Alchemize",
+    "name": "种子与符石制成炼金菱晶",
+    "group": "法术结晶",
+    "sub": "法术结晶 · 2 能量",
+    "art": "Alchemize",
+    "desc": "任意种子 ×1 ＋ 任意符石 ×1 → 炼金菱晶 ×8。两种材料的顺序不限。",
+    "sections": [
+      [
+        "随身处理物品",
+        "每次使用可将可出售的物品换成金币，或将有能量价值的物品转成炼金能量。炼金菱晶自身排除在可选目标外。"
+      ]
+    ],
+    "links": [
+      "i/Alchemize",
+      "formula/ScrollToStone",
+      "t/topic6-5"
+    ],
+    "src": "items/spells/Alchemize.java#L80",
+    "tags": "炼金 Alchemize 法术结晶 "
+  },
+  {
+    "id": "formula/TrinketCatalyst",
+    "name": "魔能触媒炼制饰品",
+    "group": "饰品炼制",
+    "sub": "饰品炼制 · 6 能量",
+    "art": "TrinketCatalyst",
+    "desc": "投入魔能触媒 1 份，在 4 件随机候选饰品中选择 1 件。确认后获得已鉴定的饰品。",
+    "sections": [
+      [
+        "选择与存档",
+        "系统先保留一份带候选记录的触媒并存档。确认选择后再移除触媒。中途退出仍可接续选择。"
+      ],
+      [
+        "升级预算",
+        "初次炼制统一消耗 6 点能量。升到 +3 还需 24 或 45 点，取决于饰品种类。"
+      ]
+    ],
+    "links": [
+      "i/TrinketCatalyst",
+      "formula/UpgradeTrinket",
+      "t/topic9-1"
+    ],
+    "src": "items/trinkets/TrinketCatalyst.java#L110",
+    "tags": "炼金 TrinketCatalyst 饰品炼制 "
+  },
+  {
+    "id": "formula/UpgradeTrinket",
+    "name": "饰品逐级强化能耗",
+    "group": "饰品炼制",
+    "sub": "饰品炼制 · 按等级耗能",
+    "art": "TrinketCatalyst",
+    "desc": "投入 1 件低于 +3 的饰品，取回同种饰品 1 件，等级提高 1 级。下列三项能耗依次对应升到 +1、+2、+3。",
+    "sections": [
+      [
+        "6 → 8 → 10 能量 · 14 种",
+        "混沌香炉、幻象裂镜、位面日晷、奇异能晶、蝾螈魔眼、雪貂绒束、拟箱利齿、石化种子、巨鼠头骨、盐晶立方、遗忘碎片、十三叶草、陷阱元件、凝血试管。计入初次炼制的 6 点能量，合计 30 点。"
+      ],
+      [
+        "10 → 15 → 20 能量 · 3 种",
+        "苔藓丛簇、残魔余卷、奇迹树脂。计入初次炼制的 6 点能量，合计 51 点。"
+      ]
+    ],
+    "links": [
+      "i/TrinketCatalyst",
+      "i/ChaoticCenser",
+      "i/CrackedSpyglass",
+      "i/DimensionalSundial",
+      "i/ExoticCrystals",
+      "i/EyeOfNewt",
+      "i/FerretTuft",
+      "i/MimicTooth",
+      "i/MossyClump",
+      "i/ParchmentScrap",
+      "i/PetrifiedSeed",
+      "i/RatSkull",
+      "i/SaltCube",
+      "i/ShardOfOblivion",
+      "i/ThirteenLeafClover",
+      "i/TrapMechanism",
+      "i/VialOfBlood",
+      "i/WondrousResin",
+      "formula/TrinketCatalyst",
+      "t/topic9-1"
+    ],
+    "src": "items/trinkets/Trinket.java#L109",
+    "tags": "炼金 UpgradeTrinket 饰品炼制 混沌香炉 幻象裂镜 位面日晷 奇异能晶 蝾螈魔眼 雪貂绒束 拟箱利齿 苔藓丛簇 残魔余卷 石化种子 巨鼠头骨 盐晶立方 遗忘碎片 十三叶草 陷阱元件 凝血试管 奇迹树脂"
+  }
+]

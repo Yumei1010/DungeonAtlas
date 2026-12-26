@@ -51,13 +51,13 @@ func type_text(value):
 	check(app.page.query == value and app.page.limit == 24, "reset paging after query")
 
 func test_shelves():
-	var tiles = app.body.get_child(3)
+	var tiles = app.body.find_children("*", "GridContainer", true, false)[0]
 	check(tiles.columns == 4 and tiles.get_child_count() == 12, "home categories")
 	for tile in tiles.get_children():
 		check(tile.size.x > 0 and tile.position.x + tile.size.x <= tiles.size.x + 1, "category width")
 	for sample in [[11, 56, "i/Amulet"], [0, 62, "i/Pickaxe"]]:
 		var index = sample[0]
-		if not await tap(app.body.get_child(3).get_child(index), "items"): return
+		if not await tap(app.body.find_children("*", "GridContainer", true, false)[0].get_child(index), "items"): return
 		check(app.page.shelf == index + 1, "category callback %d" % index)
 		var ids = app.find_results()
 		check(ids.size() == sample[1] and ids[0] == sample[2], "category results %d" % index)

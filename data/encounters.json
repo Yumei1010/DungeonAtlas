@@ -1,0 +1,2240 @@
+[
+  {
+    "id": "encounter/Albino",
+    "name": "白化老鼠",
+    "sub": "稀有变体 · 下水道 · 啮齿小鼠",
+    "art": "Rat",
+    "desc": "白毛变种，生命提高到 12，攻击附带流血风险。",
+    "sections": [
+      [
+        "机制与数值",
+        "普通伤害 1～4，命中 8，闪避 2。攻击结算时伤害大于 0 才会再做 50% 判定，成功时施加初始强度 2～3 的流血。"
+      ],
+      [
+        "应对与用法",
+        "尽量隔门伏击。基础经验 2，普通掉落条件满足时可获得神秘的肉。"
+      ],
+      [
+        "出现条件",
+        "常规轮换表中的对应名额逐个尝试替换。基础概率 1/50，再乘巨鼠头骨的稀有倍率。"
+      ]
+    ],
+    "links": [
+      "m/Rat",
+      "i/RatSkull",
+      "i/MysteryMeat"
+    ],
+    "src": "actors/mobs/Albino.java#L31",
+    "tags": "Albino 白鼠 白化鼠",
+    "group": "稀有变体"
+  },
+  {
+    "id": "encounter/GnollExile",
+    "name": "豺狼流寇",
+    "sub": "稀有变体 · 下水道 · 豺狼巡查",
+    "art": "Gnoll",
+    "desc": "平时被动游荡，受到负面状态等刺激会转入敌对。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 24，伤害 1～10，命中 15，闪避 6。路径无遮挡时可打到两格外，计算延伸路径时会考虑其他角色的占位。"
+      ],
+      [
+        "应对与用法",
+        "状态差时先绕行，别用范围效果误伤。英雄等级不超过 10 时，额外生成 2 件随机物品，50% 再多 1 件。"
+      ],
+      [
+        "出现条件",
+        "常规轮换表中的对应名额逐个尝试替换。基础概率 1/50，再乘巨鼠头骨的稀有倍率。"
+      ]
+    ],
+    "links": [
+      "m/Gnoll",
+      "i/RatSkull"
+    ],
+    "src": "actors/mobs/GnollExile.java#L41",
+    "tags": "GnollExile",
+    "group": "稀有变体"
+  },
+  {
+    "id": "encounter/HermitCrab",
+    "name": "寄居蟹",
+    "sub": "稀有变体 · 下水道 · 下水道螃蟹",
+    "art": "Crab",
+    "desc": "甲壳更厚，基础移速从普通螃蟹的 2 降至 1。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 25，基础减伤 2～6，伤害 1～7。掉肉的基础概率提高至 50%。"
+      ],
+      [
+        "应对与用法",
+        "低单次伤害容易被抵消，可换重击或法杖。英雄等级不超过 11 时额外掉落一件随机护甲。"
+      ],
+      [
+        "出现条件",
+        "常规轮换表中的对应名额逐个尝试替换。基础概率 1/50，再乘巨鼠头骨的稀有倍率。"
+      ]
+    ],
+    "links": [
+      "m/Crab",
+      "i/RatSkull",
+      "i/MysteryMeat"
+    ],
+    "src": "actors/mobs/HermitCrab.java#L28",
+    "tags": "HermitCrab",
+    "group": "稀有变体"
+  },
+  {
+    "id": "encounter/CausticSlime",
+    "name": "蚀化史莱姆",
+    "sub": "稀有变体 · 下水道 · 史莱姆",
+    "art": "Slime",
+    "desc": "继承史莱姆对高额单次伤害的压缩，还会给目标涂上腐蚀淤泥。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 20，伤害 2～5。近战命中后的淤泥判定为 50%，与流血类效果不同，这里没有正伤害门槛。"
+      ],
+      [
+        "应对与用法",
+        "引到水边，沾上淤泥后尽快入水。英雄等级不超过 11 时额外掉落粘咕球。"
+      ],
+      [
+        "出现条件",
+        "常规轮换表中的对应名额逐个尝试替换。基础概率 1/50，再乘巨鼠头骨的稀有倍率。"
+      ]
+    ],
+    "links": [
+      "m/Slime",
+      "i/RatSkull",
+      "i/GooBlob"
+    ],
+    "src": "actors/mobs/CausticSlime.java#L33",
+    "tags": "CausticSlime",
+    "group": "稀有变体"
+  },
+  {
+    "id": "encounter/Bandit",
+    "name": "疯狂强盗",
+    "sub": "稀有变体 · 监狱 · 疯狂小偷",
+    "art": "Thief",
+    "desc": "偷窃成功后同时施加失明、中毒和残废，容易让追击失控。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 20，伤害 1～10，基础攻击耗时为普通值的 0.5 倍。失明与残废各取标准时长一半，毒素参数取 6 或 7。"
+      ],
+      [
+        "应对与用法",
+        "先堵退路再交战。饰物类掉落初始概率为 100%，与小偷共享限定掉落计数，每次成功后基础概率乘 1/3。"
+      ],
+      [
+        "出现条件",
+        "常规轮换表中的对应名额逐个尝试替换。基础概率 1/50，再乘巨鼠头骨的稀有倍率。"
+      ]
+    ],
+    "links": [
+      "m/Thief",
+      "i/RatSkull",
+      "t/topic12-4"
+    ],
+    "src": "actors/mobs/Bandit.java#L34",
+    "tags": "Bandit 强盗",
+    "group": "稀有变体"
+  },
+  {
+    "id": "encounter/SpectralNecromancer",
+    "name": "幽魂法师",
+    "sub": "稀有变体 · 监狱 · 死灵法师",
+    "art": "Necromancer",
+    "desc": "反复召出怨灵。法师死亡时，仍与其同阵营的在册怨灵一起消失。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 40，基础减伤 0～5。召唤固定使用普通怨灵，将其等级调到 4。召唤位被占且无法推开时，敌对阻挡者可能受到 2～10 点伤害。"
+      ],
+      [
+        "应对与用法",
+        "用法术或伏击清出路线，尽快击杀施法者。英雄等级不超过 16 时还会额外掉落祛邪卷轴。"
+      ],
+      [
+        "出现条件",
+        "常规轮换表中的对应名额逐个尝试替换。基础概率 1/50，再乘巨鼠头骨的稀有倍率。"
+      ]
+    ],
+    "links": [
+      "m/Necromancer",
+      "i/RatSkull",
+      "encounter/Wraith",
+      "i/ScrollOfRemoveCurse"
+    ],
+    "src": "actors/mobs/SpectralNecromancer.java#L40",
+    "tags": "SpectralNecromancer",
+    "group": "稀有变体"
+  },
+  {
+    "id": "encounter/ArmoredBrute",
+    "name": "装甲暴徒",
+    "sub": "稀有变体 · 矿洞 · 豺狼暴徒",
+    "art": "Brute",
+    "desc": "濒死时以衰减很慢的护盾续命，拉开两三步仍有危险。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 40，基础减伤 4～12。普通伤害 5～25，狂暴后为 15～40。狂暴护盾初值为最大生命的一半加 1，衰减结算间隔为 3 个时间单位。"
+      ],
+      [
+        "应对与用法",
+        "先留退路，利用距离消耗狂暴盾。正常护甲掉落判定成功时有 1/4 为板甲，其余为鳞甲。"
+      ],
+      [
+        "出现条件",
+        "常规轮换表中的对应名额逐个尝试替换。基础概率 1/50，再乘巨鼠头骨的稀有倍率。"
+      ]
+    ],
+    "links": [
+      "m/Brute",
+      "i/RatSkull",
+      "i/PlateArmor",
+      "i/ScaleArmor"
+    ],
+    "src": "actors/mobs/ArmoredBrute.java#L37",
+    "tags": "ArmoredBrute",
+    "group": "稀有变体"
+  },
+  {
+    "id": "encounter/DM201",
+    "name": "DM-201",
+    "sub": "稀有变体 · 矿洞 · DM-200",
+    "art": "DM200",
+    "desc": "固定在原地的重型机体，受到远程威胁后会在敌人脚下及周围喷出腐蚀酸雾。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 120，普通伤害 15～25。受威胁且在追猎中看见敌人时，往目标格投放 15 份酸雾，其余非实心邻格各 5 份，强度为 8。"
+      ],
+      [
+        "应对与用法",
+        "远程交战前先找拐角和撤离格。英雄等级不超过 19 时额外掉落邪能碎片。"
+      ],
+      [
+        "出现条件",
+        "常规轮换表中的对应名额逐个尝试替换。基础概率 1/50，再乘巨鼠头骨的稀有倍率。"
+      ]
+    ],
+    "links": [
+      "m/DM200",
+      "i/RatSkull",
+      "i/MetalShard"
+    ],
+    "src": "actors/mobs/DM201.java#L35",
+    "tags": "DM201 DM201",
+    "group": "稀有变体"
+  },
+  {
+    "id": "encounter/Senior",
+    "name": "武僧大师",
+    "sub": "稀有变体 · 矮人城 · 矮人武僧",
+    "art": "Monk",
+    "desc": "移动时更快恢复凝神，追逐中尤其容易重新招架。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 70，伤害 16～25，基础攻击耗时系数 0.5。实际移动时额外扣减 1.66 点凝神冷却。"
+      ],
+      [
+        "应对与用法",
+        "先用低成本攻击消耗凝神，再接重击。普通战利品为馅饼，基础概率 100%。"
+      ],
+      [
+        "出现条件",
+        "常规轮换表中的对应名额逐个尝试替换。基础概率 1/50，再乘巨鼠头骨的稀有倍率。"
+      ]
+    ],
+    "links": [
+      "m/Monk",
+      "i/RatSkull",
+      "i/Pasty"
+    ],
+    "src": "actors/mobs/Senior.java#L28",
+    "tags": "Senior",
+    "group": "稀有变体"
+  },
+  {
+    "id": "encounter/ChaosElemental",
+    "name": "混沌元素",
+    "sub": "稀有变体 · 矮人城 · 元素生物",
+    "art": "Elemental",
+    "desc": "近战和远程都调用诅咒法杖的随机效果。",
+    "sections": [
+      [
+        "机制与数值",
+        "近战从有效随机效果中取样。远程施法跳过命中检定，消耗 1 个时间单位，重新抽取 3～5 的冷却值。"
+      ],
+      [
+        "应对与用法",
+        "优先断开射线，远离易燃物。正常战利品为嬗变卷轴，基础概率 100%。"
+      ],
+      [
+        "出现条件",
+        "元素分型前单独判定，基础概率 1/50，再乘巨鼠头骨倍率。"
+      ]
+    ],
+    "links": [
+      "m/Elemental",
+      "i/ScrollOfTransmutation",
+      "i/RatSkull"
+    ],
+    "src": "actors/mobs/Elemental.java#L558",
+    "tags": "ChaosElemental",
+    "group": "稀有变体"
+  },
+  {
+    "id": "encounter/Acidic",
+    "name": "酸液巨蝎",
+    "sub": "稀有变体 · 恶魔大厅 · 巨蝎",
+    "art": "Scorpio",
+    "desc": "远程命中和相邻敌人攻击它时的防御回调都会施加腐蚀淤泥。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 110，伤害 30～40。继承巨蝎的远程射击与残废判定，贴身进攻仍有沾上淤泥的风险。"
+      ],
+      [
+        "应对与用法",
+        "利用门角靠近，预先规划回水里的路线。正常战利品为经验药剂，基础概率 100%。"
+      ],
+      [
+        "出现条件",
+        "常规轮换表中的对应名额逐个尝试替换。基础概率 1/50，再乘巨鼠头骨的稀有倍率。"
+      ]
+    ],
+    "links": [
+      "m/Scorpio",
+      "i/RatSkull",
+      "i/PotionOfExperience"
+    ],
+    "src": "actors/mobs/Acidic.java#L32",
+    "tags": "Acidic",
+    "group": "稀有变体"
+  },
+  {
+    "id": "encounter/TormentedSpirit",
+    "name": "咒缚灵",
+    "sub": "稀有变体 · 怨灵变体",
+    "art": "WandOfCorruption",
+    "desc": "净化它可以获得装备。直接击杀会错过净化奖励。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 1。以等级的 1.5 倍四舍五入作为成长量，命中为成长量加 10，闪避为命中的 5 倍。"
+      ],
+      [
+        "应对与用法",
+        "站在相邻八格内读祛邪卷轴。奖励各半概率为附魔武器或刻印护甲，解除诅咒，原本 +0 时再有一半机会升级。"
+      ],
+      [
+        "出现条件",
+        "生成怨灵时若未指定具体类，按 1/100 乘巨鼠头骨倍率替换。"
+      ]
+    ],
+    "links": [
+      "encounter/Wraith",
+      "i/ScrollOfRemoveCurse",
+      "i/RatSkull"
+    ],
+    "src": "actors/mobs/TormentedSpirit.java#L38",
+    "tags": "TormentedSpirit",
+    "group": "稀有变体"
+  },
+  {
+    "id": "encounter/PhantomPiranha",
+    "name": "幻影食人鱼",
+    "sub": "稀有变体 · 食人鱼变体",
+    "art": "PhantomMeat",
+    "desc": "远程打击可能把它直接引到身边。与普通食人鱼相比，离水后还会尝试传送自救。",
+    "sections": [
+      [
+        "机制与数值",
+        "伤害来源无法定位为角色或与它不相邻时，伤害减半并四舍五入。法杖和牧师法术的位置按英雄所在格计算。"
+      ],
+      [
+        "应对与用法",
+        "远攻前先看脚边的空水格。传送找不到近身水格时会尝试其他水域，优先选择视野外。掉落幻影鱼肉。"
+      ],
+      [
+        "出现条件",
+        "随机挑选食人鱼时以 1/50 乘巨鼠头骨倍率替换。"
+      ]
+    ],
+    "links": [
+      "encounter/Piranha",
+      "i/PhantomMeat",
+      "i/RatSkull"
+    ],
+    "src": "actors/mobs/PhantomPiranha.java#L41",
+    "tags": "PhantomPiranha",
+    "group": "稀有变体"
+  },
+  {
+    "id": "encounter/CrystalMimic",
+    "name": "水晶宝箱怪",
+    "sub": "稀有变体 · 宝箱怪变体",
+    "art": "CrystalKey",
+    "desc": "伪装成水晶宝箱。伏击英雄时会尝试从背包偷走未装备的物品，随后设法逃跑。",
+    "sections": [
+      [
+        "机制与数值",
+        "偷窃排除独特物品和正等级物品。交战后的攻击还可能把敌人传送到宝箱怪旁的空格。生成奖品时会解除已有物品的诅咒。"
+      ],
+      [
+        "应对与用法",
+        "先堵住退路。逃脱结算时若它已离开英雄视野，且相距至少 6 格，就会消失。"
+      ]
+    ],
+    "links": [
+      "encounter/Mimic",
+      "encounter/GoldenMimic",
+      "i/CrystalKey"
+    ],
+    "src": "actors/mobs/CrystalMimic.java#L50",
+    "tags": "CrystalMimic",
+    "group": "稀有变体"
+  },
+  {
+    "id": "encounter/ArmoredStatue",
+    "name": "装甲石像",
+    "sub": "稀有变体 · 活化石像变体",
+    "art": "PlateArmor",
+    "desc": "同时佩戴武器和有刻印的护甲，外观随甲阶变化。",
+    "sections": [
+      [
+        "机制与数值",
+        "第 D 层基础生命为 30＋10D，减伤还要额外抽取护甲减伤。护甲参与闪避和刻印结算。"
+      ],
+      [
+        "应对与用法",
+        "先查看武器和护甲再选打法。正常击杀还掉落已鉴定护甲。"
+      ],
+      [
+        "出现条件",
+        "随机生成时基础概率 10%。受巨鼠头骨加成后，超过 10% 的增量减半。"
+      ]
+    ],
+    "links": [
+      "encounter/Statue",
+      "i/RatSkull"
+    ],
+    "src": "actors/mobs/ArmoredStatue.java#L35",
+    "tags": "ArmoredStatue",
+    "group": "稀有变体"
+  },
+  {
+    "id": "encounter/RedShaman",
+    "name": "红面具豺狼萨满",
+    "sub": "区域亚种 · 矿洞 · 红面具",
+    "art": "Shaman",
+    "desc": "远程魔能射弹命中后有一半概率附加虚弱，削弱攻击力。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 35，闪避 15。近战伤害 5～10，远程基础伤害 6～15，以魔法命中判定结算。"
+      ],
+      [
+        "应对与用法",
+        "先切断视线等虚弱消退，再接耗时长的重击。"
+      ],
+      [
+        "出现条件",
+        "随机分型中占40%。"
+      ]
+    ],
+    "links": [
+      "m/Shaman",
+      "t/topic2-5"
+    ],
+    "src": "actors/mobs/Shaman.java#L151",
+    "tags": "RedShaman 红萨满 红色萨满 红面具",
+    "group": "区域亚种"
+  },
+  {
+    "id": "encounter/BlueShaman",
+    "name": "蓝面具豺狼萨满",
+    "sub": "区域亚种 · 矿洞 · 蓝面具",
+    "art": "Shaman",
+    "desc": "远程魔能射弹命中后有一半概率附加易伤，放大后续承受的伤害。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 35，闪避 15。近战伤害 5～10，远程基础伤害 6～15，以魔法命中判定结算。"
+      ],
+      [
+        "应对与用法",
+        "附近有暴徒时先拆开敌群，避免易伤期间承受狂暴重击。"
+      ],
+      [
+        "出现条件",
+        "随机分型中占40%。"
+      ]
+    ],
+    "links": [
+      "m/Shaman",
+      "t/topic2-5"
+    ],
+    "src": "actors/mobs/Shaman.java#L162",
+    "tags": "BlueShaman 蓝萨满 蓝色萨满 蓝面具",
+    "group": "区域亚种"
+  },
+  {
+    "id": "encounter/PurpleShaman",
+    "name": "紫面具豺狼萨满",
+    "sub": "区域亚种 · 矿洞 · 紫面具",
+    "art": "Shaman",
+    "desc": "远程魔能射弹命中后有一半概率附加诅咒，降低精准和闪避。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 35，闪避 15。近战伤害 5～10，远程基础伤害 6～15，以魔法命中判定结算。"
+      ],
+      [
+        "应对与用法",
+        "优先退到门后，让下一次攻击尽量走伏击判定。"
+      ],
+      [
+        "出现条件",
+        "随机分型中占20%。"
+      ]
+    ],
+    "links": [
+      "m/Shaman",
+      "t/topic2-5"
+    ],
+    "src": "actors/mobs/Shaman.java#L173",
+    "tags": "PurpleShaman 紫萨满 紫色萨满 紫面具",
+    "group": "区域亚种"
+  },
+  {
+    "id": "encounter/FireElemental",
+    "name": "火焰元素",
+    "sub": "区域亚种 · 矮人城 · 元素生物",
+    "art": "Elemental",
+    "desc": "近战命中非水面目标时有一半概率点燃。远程命中会施加 4 个时间单位的燃烧。",
+    "sections": [
+      [
+        "机制与数值",
+        "常规敌对形态生命 60，近战伤害 20～25。基础战利品为液火药剂，概率 1/8。"
+      ],
+      [
+        "应对与用法",
+        "在水上接战、远离可燃草地。低温状态会额外伤害火焰元素。"
+      ],
+      [
+        "出现条件",
+        "先判定混沌元素。其余分型中占40%。"
+      ]
+    ],
+    "links": [
+      "m/Elemental",
+      "i/PotionOfLiquidFlame"
+    ],
+    "src": "actors/mobs/Elemental.java#L227",
+    "tags": "FireElemental",
+    "group": "区域亚种"
+  },
+  {
+    "id": "encounter/FrostElemental",
+    "name": "冰霜元素",
+    "sub": "区域亚种 · 矮人城 · 元素生物",
+    "art": "Elemental",
+    "desc": "近战命中水面目标必定触发冻结格子的效果。其他地形的触发率为 1/3，远程命中也会冻结目标格。",
+    "sections": [
+      [
+        "机制与数值",
+        "常规敌对形态生命 60，近战伤害 20～25。基础战利品为冰霜药剂，概率 1/8。"
+      ],
+      [
+        "应对与用法",
+        "从水中移到干地接战。可以利用燃烧触发它的弱点。"
+      ],
+      [
+        "出现条件",
+        "先判定混沌元素。其余分型中占40%。"
+      ]
+    ],
+    "links": [
+      "m/Elemental",
+      "i/PotionOfFrost"
+    ],
+    "src": "actors/mobs/Elemental.java#L480",
+    "tags": "FrostElemental",
+    "group": "区域亚种"
+  },
+  {
+    "id": "encounter/ShockElemental",
+    "name": "电光元素",
+    "sub": "区域亚种 · 矮人城 · 元素生物",
+    "art": "Elemental",
+    "desc": "近战会形成连锁电弧。主目标站在水里时也会留在电弧受击名单中。",
+    "sections": [
+      [
+        "机制与数值",
+        "常规敌对形态生命 60，近战伤害 20～25。电弧额外伤害为本次伤害的 40%，四舍五入。远程命中会施加半时长失明。"
+      ],
+      [
+        "应对与用法",
+        "离水并与同伴拉开距离。基础战利品为充能卷轴，概率 1/4。"
+      ],
+      [
+        "出现条件",
+        "先判定混沌元素。其余分型中占20%。"
+      ]
+    ],
+    "links": [
+      "m/Elemental",
+      "i/ScrollOfRecharging"
+    ],
+    "src": "actors/mobs/Elemental.java#L508",
+    "tags": "ShockElemental",
+    "group": "区域亚种"
+  },
+  {
+    "id": "encounter/DemonSpawner",
+    "name": "恶魔血巢",
+    "sub": "区域亚种 · 恶魔大厅 · 固定巢穴",
+    "art": "DriedRose",
+    "desc": "血巢向周围空格释放恶魔撕裂者。存活血巢数还影响古神战召唤阵容。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 120，闪避 0，减伤 0～12。第 21 到 24 层每次生成后分别追加约 60、53.33、46.67、40 的冷却。单次伤害从 20 起压缩，并按处理后的伤害缩短冷却。"
+      ],
+      [
+        "应对与用法",
+        "先清出退路再集中输出，预留处理新一轮撕裂者的行动。基础战利品为治疗药剂。"
+      ]
+    ],
+    "links": [
+      "encounter/RipperDemon",
+      "t/topic13-5",
+      "i/PotionOfHealing"
+    ],
+    "src": "actors/mobs/DemonSpawner.java#L41",
+    "tags": "DemonSpawner 恶魔巢穴 刷怪笼",
+    "group": "区域亚种"
+  },
+  {
+    "id": "encounter/RipperDemon",
+    "name": "恶魔撕裂者",
+    "sub": "区域亚种 · 恶魔大厅 · 跳跃追击",
+    "art": "Succubus",
+    "desc": "在视野内相距至少 3 格、未被束缚且冷却就绪时，可根据目标前一格的位置预判跳跃。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 60，基础伤害 15～25，减伤 0～4，普攻耗时系数 0.5。扑击命中会按伤害抽样值的 75% 施加流血。"
+      ],
+      [
+        "应对与用法",
+        "注意预警落点。朝侧面转向或停下原来的直线移动，落地后及时解决，避免连续近战。"
+      ]
+    ],
+    "links": [
+      "encounter/DemonSpawner",
+      "t/topic13-5"
+    ],
+    "src": "actors/mobs/RipperDemon.java#L45",
+    "tags": "RipperDemon 跳跳恶魔",
+    "group": "区域亚种"
+  },
+  {
+    "id": "encounter/Wraith",
+    "name": "怨灵",
+    "sub": "特殊敌人 · 跨区 · 单点生命",
+    "art": "CorpseDust",
+    "desc": "基础生命只有 1，闪避却随生成等级快速提升。",
+    "sections": [
+      [
+        "机制与数值",
+        "一般生成使用地牢缩放深度 L。命中为 10＋L，闪避为命中的 5 倍，伤害为 1＋⌊L/2⌋ 至 2＋L。召唤者可以改写 L。"
+      ],
+      [
+        "应对与用法",
+        "用门后伏击或能够稳定造成伤害的法术。面对成群怨灵时先控制接敌方向。"
+      ]
+    ],
+    "links": [
+      "encounter/TormentedSpirit",
+      "encounter/SpectralNecromancer",
+      "i/CorpseDust",
+      "t/topic2-5"
+    ],
+    "src": "actors/mobs/Wraith.java#L40",
+    "tags": "Wraith",
+    "group": "特殊敌人"
+  },
+  {
+    "id": "encounter/Piranha",
+    "name": "巨型食人鱼",
+    "sub": "特殊敌人 · 跨区 · 水生",
+    "art": "MysteryMeat",
+    "desc": "基础移速 2。水域形状决定它能接近哪些目标，离水会触发死亡判定。",
+    "sections": [
+      [
+        "机制与数值",
+        "第 D 层生命 10＋5D，命中 20＋2D，闪避 10＋2D，伤害 D 至 4＋2D，减伤 0 至 D。"
+      ],
+      [
+        "应对与用法",
+        "隔着陆地远攻或把它拉离水域。击杀可获得神秘的肉。幻影变体可能传送回水中。"
+      ]
+    ],
+    "links": [
+      "encounter/PhantomPiranha",
+      "i/EtherealChains",
+      "i/MysteryMeat"
+    ],
+    "src": "actors/mobs/Piranha.java#L42",
+    "tags": "Piranha",
+    "group": "特殊敌人"
+  },
+  {
+    "id": "encounter/Mimic",
+    "name": "宝箱怪",
+    "sub": "特殊敌人 · 跨区 · 伪装",
+    "art": "MimicTooth",
+    "desc": "伪装成普通宝箱。中立状态攻击可见目标时使用无限精准，并固定取伤害上限。",
+    "sections": [
+      [
+        "机制与数值",
+        "缩放等级 L 取地牢缩放深度。生命 6×(L＋1)，常态伤害 1＋L 至 2＋2L，减伤 0 至 1＋⌊L/2⌋。"
+      ],
+      [
+        "应对与用法",
+        "先检查再互动，用安全的远程手段揭露伪装。留意宝箱怪的牙齿对伪装的强化。"
+      ]
+    ],
+    "links": [
+      "encounter/GoldenMimic",
+      "encounter/EbonyMimic",
+      "encounter/CrystalMimic",
+      "i/MimicTooth"
+    ],
+    "src": "actors/mobs/Mimic.java#L51",
+    "tags": "Mimic 拟态怪 木箱怪",
+    "group": "特殊敌人"
+  },
+  {
+    "id": "encounter/GoldenMimic",
+    "name": "黄金宝箱怪",
+    "sub": "特殊敌人 · 跨区 · 伪装",
+    "art": "GoldenKey",
+    "desc": "外观容易被当做上锁宝箱。它的战斗等级高于同层普通宝箱怪。",
+    "sections": [
+      [
+        "机制与数值",
+        "传入的缩放等级先乘 1.33 并四舍五入，再套用普通宝箱怪的生命、命中与伤害成长。"
+      ],
+      [
+        "应对与用法",
+        "远距离试探，防止吃到伏击。已有奖品会解除诅咒，符合条件的非神器 +0 装备还有一半概率升一级。"
+      ]
+    ],
+    "links": [
+      "encounter/Mimic",
+      "encounter/CrystalMimic",
+      "i/GoldenKey"
+    ],
+    "src": "actors/mobs/GoldenMimic.java#L44",
+    "tags": "GoldenMimic",
+    "group": "特殊敌人"
+  },
+  {
+    "id": "encounter/EbonyMimic",
+    "name": "黑檀宝箱怪",
+    "sub": "特殊敌人 · 跨区 · 隐蔽伏击",
+    "art": "MimicTooth",
+    "desc": "可能藏在路线上的互动目标处。伪装期的第一击比普通宝箱怪危险得多。",
+    "sections": [
+      [
+        "机制与数值",
+        "中立伏击的伤害抽样再乘 2。设缩放等级为 L，伏击基础值达到 4＋4L，现形后恢复普通宝箱怪的伤害区间。"
+      ],
+      [
+        "应对与用法",
+        "携带宝箱怪的牙齿时格外检查门口、道具附近的异常轮廓，尽量先远程揭露。"
+      ]
+    ],
+    "links": [
+      "encounter/Mimic",
+      "i/MimicTooth"
+    ],
+    "src": "actors/mobs/EbonyMimic.java#L44",
+    "tags": "EbonyMimic 黑箱怪",
+    "group": "特殊敌人"
+  },
+  {
+    "id": "encounter/Statue",
+    "name": "活化石像",
+    "sub": "特殊敌人 · 跨区 · 持械",
+    "art": "Greatsword",
+    "desc": "默认被动，遭到攻击或施加负面效果时可能激活。携带一把随机附魔近战武器。",
+    "sections": [
+      [
+        "机制与数值",
+        "第 D 层生命 15＋5D，闪避 4＋D。伤害、攻击延迟和触及距离看武器，命中基数为 9＋D，再乘武器精准系数。"
+      ],
+      [
+        "应对与用法",
+        "先读武器说明，特别留意长柄武器。判断奖励值得冒险后再开战，正常击杀可获得所持武器。"
+      ]
+    ],
+    "links": [
+      "encounter/ArmoredStatue",
+      "encounter/Guardian",
+      "t/topic4-1"
+    ],
+    "src": "actors/mobs/Statue.java#L41",
+    "tags": "Statue",
+    "group": "特殊敌人"
+  },
+  {
+    "id": "encounter/Guardian",
+    "name": "召唤守卫",
+    "sub": "特殊敌人 · 跨区 · 守卫陷阱",
+    "art": "Sword",
+    "desc": "由守卫陷阱生成，沿用活化石像的武器战斗逻辑，起始状态为游荡。",
+    "sections": [
+      [
+        "机制与数值",
+        "生成一把 +0 的随机近战武器，移除诅咒和附魔。基础经验为 0，能够响应召集并前往目标格。"
+      ],
+      [
+        "应对与用法",
+        "触发后优先离开开阔地，利用门或走廊限制同时接触的守卫数量。"
+      ]
+    ],
+    "links": [
+      "encounter/Statue",
+      "t/topic11-4"
+    ],
+    "src": "levels/traps/GuardianTrap.java#L72",
+    "tags": "Guardian",
+    "group": "特殊敌人"
+  },
+  {
+    "id": "encounter/Sentry",
+    "name": "血色哨卫",
+    "sub": "特殊敌人 · 跨区 · 哨卫房",
+    "art": "Eye",
+    "desc": "在哨卫房内监视特定地面。英雄进入视野并踏上房间内的特殊地板时开始蓄力。",
+    "sections": [
+      [
+        "机制与数值",
+        "按英雄的实际行动冷却扣减蓄力时间。第 D 层射击命中基数为 20＋2D，命中造成 2＋⌊D/2⌋ 至 4＋D 点伤害。"
+      ],
+      [
+        "应对与用法",
+        "提前规划往返路线，利用加速或位移缩短在受监控地面上的停留时间。离开触发条件时蓄力重置。"
+      ]
+    ],
+    "links": [
+      "i/PotionOfHaste",
+      "t/topic11-4"
+    ],
+    "src": "levels/rooms/special/SentryRoom.java#L224",
+    "tags": "Sentry 红色哨卫 激光房",
+    "group": "特殊敌人"
+  },
+  {
+    "id": "encounter/FetidRat",
+    "name": "腐臭老鼠",
+    "sub": "任务敌人 · 悲伤幽灵 · 下水道",
+    "art": "Rat",
+    "desc": "攻击有机会施加腐蚀淤泥，受击时还会释放恶臭气体。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 20，命中 12，闪避 5，命中后有 1/3 概率施加淤泥。防御回调在自身位置生成 20 份恶臭气体。"
+      ],
+      [
+        "应对与用法",
+        "靠近水面周旋，避免停在恶臭气团中连续近战。"
+      ]
+    ],
+    "links": [
+      "encounter/Ghost",
+      "m/Rat",
+      "t/topic10-3"
+    ],
+    "src": "actors/mobs/FetidRat.java#L37",
+    "tags": "FetidRat",
+    "group": "任务敌人"
+  },
+  {
+    "id": "encounter/GnollTrickster",
+    "name": "豺狼诡术师",
+    "sub": "任务敌人 · 悲伤幽灵 · 下水道",
+    "art": "Gnoll",
+    "desc": "用远程连击施毒或点燃，面对相邻目标会设法后撤。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 20，闪避 5，命中 16。命中后连击数加 1，再加随机整数 0～3。总值大于 2 才触发状态，达到 6 且目标未燃烧时优先点燃。"
+      ],
+      [
+        "应对与用法",
+        "绕门断线，使它改换位置，打断连击积累。先挤压退路，避免在直廊跟着跑。"
+      ]
+    ],
+    "links": [
+      "encounter/Ghost",
+      "m/Gnoll",
+      "t/topic10-3"
+    ],
+    "src": "actors/mobs/GnollTrickster.java#L43",
+    "tags": "GnollTrickster",
+    "group": "任务敌人"
+  },
+  {
+    "id": "encounter/GreatCrab",
+    "name": "巨钳螃蟹",
+    "sub": "任务敌人 · 悲伤幽灵 · 下水道",
+    "art": "Crab",
+    "desc": "能看清当前目标、处于清醒且未麻痹时，可格挡该目标的正面攻击。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 25，基础闪避 0。满足格挡条件时对当前目标返回无限闪避，还会挡下英雄法杖与牧师法术的直接伤害。"
+      ],
+      [
+        "应对与用法",
+        "绕门伏击、麻痹或利用环境效果。攻击触发的附加状态与直接伤害分开判断。"
+      ]
+    ],
+    "links": [
+      "encounter/Ghost",
+      "m/Crab",
+      "t/topic2-5"
+    ],
+    "src": "actors/mobs/GreatCrab.java#L40",
+    "tags": "GreatCrab",
+    "group": "任务敌人"
+  },
+  {
+    "id": "encounter/NewbornFireElemental",
+    "name": "新生火焰元素",
+    "sub": "任务敌人 · 老杖匠 · 仪式",
+    "art": "Embers",
+    "desc": "仪式召出的任务敌人会预告火焰轰击区域，瞄准点可能落在目标周围。",
+    "sections": [
+      [
+        "机制与数值",
+        "敌对形态命中 15，闪避 12，近战伤害 10～12。近战没有常规火焰元素的点燃特效。远攻蓄力后向目标格及八邻格倾泻火焰。"
+      ],
+      [
+        "应对与用法",
+        "看完整预警范围再走，避开易燃物。击杀敌对个体获得元素余烬。"
+      ]
+    ],
+    "links": [
+      "encounter/Wandmaker",
+      "encounter/FireElemental",
+      "i/CeremonialCandle",
+      "i/Embers"
+    ],
+    "src": "actors/mobs/Elemental.java#L260",
+    "tags": "NewbornFireElemental",
+    "group": "任务敌人"
+  },
+  {
+    "id": "encounter/RotHeart",
+    "name": "腐莓核心",
+    "sub": "任务敌人 · 老杖匠 · 腐莓丛",
+    "art": "Rotberry.Seed",
+    "desc": "固定植物。正常死亡时掉落腐莓种子，销毁核心还会清除本层腐莓触手。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 80，减伤 0～5。防御回调释放 5＋3×周围非实心格数的毒气。燃烧伤害会直接走销毁流程。"
+      ],
+      [
+        "应对与用法",
+        "避免用火烧毁任务物品。预先选择防毒或可撤回通风位置的路线，再集中处理核心。"
+      ]
+    ],
+    "links": [
+      "encounter/RotLasher",
+      "encounter/Wandmaker",
+      "i/Rotberry.Seed"
+    ],
+    "src": "actors/mobs/RotHeart.java#L37",
+    "tags": "RotHeart",
+    "group": "任务敌人"
+  },
+  {
+    "id": "encounter/RotLasher",
+    "name": "腐莓触手",
+    "sub": "任务敌人 · 老杖匠 · 腐莓丛",
+    "art": "Rotberry.Seed",
+    "desc": "固定在原地守护核心，攻击会施加 2 个时间单位的残废。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 80，伤害 10～20，命中 25，减伤 0～8。敌人不在相邻格或失去目标时，每次行动可恢复 5 点生命。"
+      ],
+      [
+        "应对与用法",
+        "反复撤离会给它回复机会。可绕开触手直取核心，或先从单一方向清出进出路线。"
+      ]
+    ],
+    "links": [
+      "encounter/RotHeart",
+      "encounter/Wandmaker",
+      "i/Rotberry.Seed"
+    ],
+    "src": "actors/mobs/RotLasher.java#L37",
+    "tags": "RotLasher",
+    "group": "任务敌人"
+  },
+  {
+    "id": "encounter/CrystalWisp",
+    "name": "水晶灵簇",
+    "sub": "任务敌人 · 铁匠 · 水晶矿洞",
+    "art": "EnergyCrystal",
+    "desc": "水晶矿洞的远程敌人，可以沿着无遮挡的路径发射光束。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 30，闪避 16，命中 18，减伤 0～5。近战与远程的基础伤害区间均为 5～10，光束独立进行魔法命中判定。"
+      ],
+      [
+        "应对与用法",
+        "借墙角截断射线，避免为了追击它而惊动更多水晶守卫。"
+      ]
+    ],
+    "links": [
+      "encounter/CrystalGuardian",
+      "encounter/CrystalSpire",
+      "encounter/Blacksmith"
+    ],
+    "src": "actors/mobs/CrystalWisp.java#L37",
+    "tags": "CrystalWisp",
+    "group": "任务敌人"
+  },
+  {
+    "id": "encounter/CrystalGuardian",
+    "name": "水晶守卫",
+    "sub": "任务敌人 · 铁匠 · 水晶矿洞",
+    "art": "EnergyCrystal",
+    "desc": "生命耗尽时进入崩解恢复，重新积满生命就会再次出动。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 100，伤害 10～16，命中 20，减伤 0～10。崩解时保留 1 点生命，每次恢复行动回复 5 点。"
+      ],
+      [
+        "应对与用法",
+        "把击倒当成争取挖矿或撤离时间的手段，优先处理尖塔，预留通往出口的退路。"
+      ]
+    ],
+    "links": [
+      "encounter/CrystalWisp",
+      "encounter/CrystalSpire",
+      "encounter/Blacksmith"
+    ],
+    "src": "actors/mobs/CrystalGuardian.java#L46",
+    "tags": "CrystalGuardian",
+    "group": "任务敌人"
+  },
+  {
+    "id": "encounter/CrystalSpire",
+    "name": "水晶尖塔",
+    "sub": "任务敌人 · 铁匠 · 水晶矿洞",
+    "art": "EnergyCrystal",
+    "desc": "矿洞内的固定目标，需要十字镐才能有效破坏，战斗会牵动附近的水晶守卫。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 300。使用专门的十字镐伤害结算，镐的等级与强化倾向参与计算，英雄力量等其他装备加成不计入。"
+      ],
+      [
+        "应对与用法",
+        "先挖好两条路线。被唤醒且距离较远的守卫可能获得加速，别提前惊动整片守卫。"
+      ]
+    ],
+    "links": [
+      "encounter/Blacksmith",
+      "encounter/CrystalGuardian",
+      "i/Pickaxe"
+    ],
+    "src": "actors/mobs/CrystalSpire.java#L60",
+    "tags": "CrystalSpire",
+    "group": "任务敌人"
+  },
+  {
+    "id": "encounter/GnollGuard",
+    "name": "豺狼守卫",
+    "sub": "任务敌人 · 铁匠 · 豺狼矿洞",
+    "art": "Spear",
+    "desc": "使用长矛，关联的豺狼工兵存活时会把传入伤害整除 4。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 35，闪避 15，命中 20。相邻伤害 6～12，隔一格升至 16～22。远刺要求距离至多 2 格，双方射线均畅通。"
+      ],
+      [
+        "应对与用法",
+        "绕开矛尖先处理工兵。必须正面对抗时，可直接贴近，或站在掩体后破坏双向射线。"
+      ]
+    ],
+    "links": [
+      "encounter/GnollSapper",
+      "encounter/GnollGeomancer",
+      "i/Spear"
+    ],
+    "src": "actors/mobs/GnollGuard.java#L35",
+    "tags": "GnollGuard",
+    "group": "任务敌人"
+  },
+  {
+    "id": "encounter/GnollSapper",
+    "name": "豺狼工兵",
+    "sub": "任务敌人 · 铁匠 · 豺狼矿洞",
+    "art": "Pickaxe",
+    "desc": "为关联的敌人提供保护，用投石和落石逼迫英雄走位。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 45，命中 18，基础伤害 1～6，减伤 0～6。技能冷却抽取 4～6；周围有可用投掷路线时，目标靠近障碍物会提高投石优先级。"
+      ],
+      [
+        "应对与用法",
+        "先脱离守卫的长矛射程，再利用工兵比守卫晚行动的顺序，把守卫引到危险格。"
+      ]
+    ],
+    "links": [
+      "encounter/GnollGuard",
+      "encounter/GnollGeomancer",
+      "encounter/Blacksmith"
+    ],
+    "src": "actors/mobs/GnollSapper.java#L37",
+    "tags": "GnollSapper",
+    "group": "任务敌人"
+  },
+  {
+    "id": "encounter/GnollGeomancer",
+    "name": "豺狼地卜师",
+    "sub": "任务敌人 · 铁匠 · 豺狼矿洞",
+    "art": "Pickaxe",
+    "desc": "护卫和岩石护甲分开结算。关联工兵仍存活时先清工兵，岩甲仍在时改用十字镐。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 150。岩甲存在时会免疫十字镐以外的伤害来源。视野允许穿透高草和烟雾，实体墙才是有效掩体。"
+      ],
+      [
+        "应对与用法",
+        "沿墙留出移动空间，离开落石预警后再攻击。每次换区域先确认是否又有工兵保护。"
+      ]
+    ],
+    "links": [
+      "encounter/GnollSapper",
+      "encounter/GnollGuard",
+      "encounter/Blacksmith",
+      "i/Pickaxe"
+    ],
+    "src": "actors/mobs/GnollGeomancer.java#L66",
+    "tags": "GnollGeomancer",
+    "group": "任务敌人"
+  },
+  {
+    "id": "encounter/VaultSkeleton",
+    "name": "矮人骷髅",
+    "sub": "任务敌人 · 小恶魔 · 宝库",
+    "art": "Skeleton",
+    "desc": "矮人宝库中的骷髅，启用潜行警戒行为。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 25，命中 24，闪避 20。继承骷髅的 2～10 点伤害，并在原减伤抽样上加 4。基础经验 0。"
+      ],
+      [
+        "应对与用法",
+        "快击杀时拉开距离防止骨片波及，正常掉落矮人凭证。"
+      ]
+    ],
+    "links": [
+      "m/Skeleton",
+      "i/DwarfToken",
+      "encounter/Imp"
+    ],
+    "src": "actors/mobs/quest/vault/VaultSkeleton.java#L30",
+    "tags": "VaultSkeleton",
+    "group": "任务敌人"
+  },
+  {
+    "id": "encounter/VaultDM100",
+    "name": "DM-100改",
+    "sub": "任务敌人 · 小恶魔 · 宝库",
+    "art": "DM100",
+    "desc": "宝库警戒机，沿用 DM-100 的远程放电，近身时改用物理攻击。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 20，命中 25，闪避 18。近战伤害 2～8，减伤在原抽样上加 4。基础经验 0。"
+      ],
+      [
+        "应对与用法",
+        "先观察巡逻路径，利用门角接近。尽量避免承受放电的同时被其他守卫发现。"
+      ]
+    ],
+    "links": [
+      "m/DM100",
+      "i/DwarfToken",
+      "encounter/Imp"
+    ],
+    "src": "actors/mobs/quest/vault/VaultDM100.java#L29",
+    "tags": "VaultDM100 DM100改",
+    "group": "任务敌人"
+  },
+  {
+    "id": "encounter/VaultShaman",
+    "name": "受俘萨满",
+    "sub": "任务敌人 · 小恶魔 · 宝库",
+    "art": "Shaman",
+    "desc": "宝库萨满的面具统一，具体负面效果按个体抽取。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 35，命中 25，闪避 18。弱化、易伤、诅咒三种类型的比例为 2∶2∶1。近战伤害提高至 5～25，额外减伤 5。"
+      ],
+      [
+        "应对与用法",
+        "先隔墙切断射线，再找机会伏击。近战上限也很高，别沿用普通萨满的换血估算。"
+      ]
+    ],
+    "links": [
+      "m/Shaman",
+      "i/DwarfToken",
+      "encounter/Imp"
+    ],
+    "src": "actors/mobs/quest/vault/VaultShaman.java#L36",
+    "tags": "VaultShaman",
+    "group": "任务敌人"
+  },
+  {
+    "id": "encounter/VaultDM200",
+    "name": "DM-200改",
+    "sub": "任务敌人 · 小恶魔 · 宝库",
+    "art": "DM200",
+    "desc": "宝库中的大型机械守卫，继承 DM-200 的近战与排气逻辑。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 80，命中 28，闪避 15。基础伤害 10～25，基础经验 0，战利品改成矮人凭证。"
+      ],
+      [
+        "应对与用法",
+        "利用狭窄通路阻隔大型机体，离开排气方向后再还击。"
+      ]
+    ],
+    "links": [
+      "m/DM200",
+      "i/DwarfToken",
+      "encounter/Imp"
+    ],
+    "src": "actors/mobs/quest/vault/VaultDM200.java#L30",
+    "tags": "VaultDM200 DM200改",
+    "group": "任务敌人"
+  },
+  {
+    "id": "encounter/VaultGhoul",
+    "name": "宝库矮人尸群",
+    "sub": "任务敌人 · 小恶魔 · 宝库",
+    "art": "Ghoul",
+    "desc": "采用宝库警戒逻辑，生成时不额外配对，仍会与附近尸群互相支援。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 45，伤害 16～22。游荡或休眠时，会响应距离小于 4 格、正在调查或追猎的其他宝库尸群。"
+      ],
+      [
+        "应对与用法",
+        "将尸群引离同伴，再完成击杀，避免引发连锁警戒。"
+      ]
+    ],
+    "links": [
+      "m/Ghoul",
+      "i/DwarfToken",
+      "encounter/Imp"
+    ],
+    "src": "actors/mobs/quest/vault/VaultGhoul.java#L31",
+    "tags": "VaultGhoul",
+    "group": "任务敌人"
+  },
+  {
+    "id": "encounter/VaultGolem",
+    "name": "宝库魔像",
+    "sub": "任务敌人 · 小恶魔 · 宝库",
+    "art": "Golem",
+    "desc": "宝库巡逻版魔像，保留传送敌人的能力。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 120，伤害 25～30，命中 28。覆盖了原版的游荡状态，巡逻时省去自我传送。"
+      ],
+      [
+        "应对与用法",
+        "避免在能被传送到危险区域的位置长时间暴露，优先利用墙和狭道隔离。"
+      ]
+    ],
+    "links": [
+      "m/Golem",
+      "i/DwarfToken",
+      "encounter/Imp"
+    ],
+    "src": "actors/mobs/quest/vault/VaultGolem.java#L29",
+    "tags": "VaultGolem",
+    "group": "任务敌人"
+  },
+  {
+    "id": "encounter/VaultElemental",
+    "name": "宝库元素生物",
+    "sub": "任务敌人 · 小恶魔 · 宝库",
+    "art": "Elemental",
+    "desc": "宝库单独分型，火焰、冰霜、电光三型按 40%、40%、20% 分配。",
+    "sections": [
+      [
+        "机制与数值",
+        "沿用对应元素的战斗能力并启用宝库潜行警戒行为。基础经验为 0，战利品改成矮人凭证。"
+      ],
+      [
+        "应对与用法",
+        "先看属性再挑地形，躲火可以找水，遇到冰霜或电光时尽量站上干地。"
+      ]
+    ],
+    "links": [
+      "encounter/FireElemental",
+      "encounter/FrostElemental",
+      "encounter/ShockElemental",
+      "i/DwarfToken",
+      "encounter/Imp"
+    ],
+    "src": "actors/mobs/quest/vault/VaultElemental.java#L28",
+    "tags": "VaultElemental",
+    "group": "任务敌人"
+  },
+  {
+    "id": "encounter/VaultSentry",
+    "name": "扫描哨卫",
+    "sub": "任务敌人 · 小恶魔 · 宝库",
+    "art": "Eye",
+    "desc": "按预设区域轮换扫描，在视野内对可见的英雄阵营单位放电。",
+    "sections": [
+      [
+        "机制与数值",
+        "常规电击为 6～12 点，近期电击名单中的同一目标只会承受 3～6 点。隐形和遮挡都会影响目标判定。"
+      ],
+      [
+        "应对与用法",
+        "先观察扫描节奏，走到警戒区外再使用耗时较长的物品。"
+      ]
+    ],
+    "links": [
+      "encounter/VaultLaser",
+      "encounter/Imp"
+    ],
+    "src": "actors/mobs/npcs/VaultSentry.java#L48",
+    "tags": "VaultSentry",
+    "group": "任务敌人"
+  },
+  {
+    "id": "encounter/VaultLaser",
+    "name": "解离哨卫",
+    "sub": "任务敌人 · 小恶魔 · 宝库",
+    "art": "Eye",
+    "desc": "按既定序列依次发射射线，遇到实心地形终止。",
+    "sections": [
+      [
+        "机制与数值",
+        "命中造成 10～20 点伤害。方向序列播放完后回到第一项，部分规律明显的布局会省略预警。"
+      ],
+      [
+        "应对与用法",
+        "先观察一完整轮再移动，用实体墙切断光束。不要把扫描哨卫的隐形判定套在射线上。"
+      ]
+    ],
+    "links": [
+      "encounter/VaultSentry",
+      "encounter/Imp"
+    ],
+    "src": "actors/mobs/npcs/VaultLaser.java#L46",
+    "tags": "VaultLaser",
+    "group": "任务敌人"
+  },
+  {
+    "id": "encounter/VaultBossElemental",
+    "name": "巨型元素",
+    "sub": "任务敌人 · 小恶魔 · 宝库",
+    "art": "Elemental",
+    "desc": "在火焰、冰霜与电光形态之间转换的宝库强敌，每种形态都需要换一种输出手段。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 600，每 120 点生命划分一档，跨档时会切换到不同形态。命中 28，减伤 0～10。冰霜形态近战 15～20，其余形态 20～25。"
+      ],
+      [
+        "应对与用法",
+        "火焰形态优先用投掷武器，冰霜形态靠近用近战，电光形态切换魔法。受伤也会缩短它的技能冷却，爆发前先留走位空间。"
+      ]
+    ],
+    "links": [
+      "encounter/VaultElemental",
+      "i/VaultBeacon",
+      "encounter/Imp"
+    ],
+    "src": "actors/mobs/quest/vault/VaultBossElemental.java#L81",
+    "tags": "VaultBossElemental",
+    "group": "任务敌人"
+  },
+  {
+    "id": "encounter/Pylon",
+    "name": "能量塔",
+    "sub": "首领随从 · DM-300 · 矿洞",
+    "art": "MetalShard",
+    "desc": "未激活时处于中立且无敌，激活后会轮流电击周围指定位置。",
+    "sections": [
+      [
+        "机制与数值",
+        "基础生命 50，强化首领挑战下为 80。常规每轮电击一对相对邻格，挑战下改为三格，每轮方向推进一格。受击伤害 10～20。"
+      ],
+      [
+        "应对与用法",
+        "观察放电方向，按轮换节奏选站位。优先击破激活的塔，再回来输出 DM-300。"
+      ]
+    ],
+    "links": [
+      "t/topic13-3",
+      "i/MetalShard"
+    ],
+    "src": "actors/mobs/Pylon.java#L49",
+    "tags": "Pylon",
+    "group": "首领随从"
+  },
+  {
+    "id": "encounter/DKGhoul",
+    "name": "王庭尸群",
+    "sub": "首领随从 · 矮人国王 · 召唤物",
+    "art": "Ghoul",
+    "desc": "国王召来的尸群，生成时直接进入追猎。名字前的“王庭”用于区分普通楼层个体。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 45，伤害 16～22。该变体生成时没有绑定的初始同伴。"
+      ],
+      [
+        "应对与用法",
+        "留意相邻尸群，避免倒下的单位借同类复起。"
+      ]
+    ],
+    "links": [
+      "t/topic13-4",
+      "m/Ghoul"
+    ],
+    "src": "actors/mobs/DwarfKing.java#L631",
+    "tags": "DKGhoul 矮人国王 随从",
+    "group": "首领随从"
+  },
+  {
+    "id": "encounter/DKMonk",
+    "name": "王庭武僧",
+    "sub": "首领随从 · 矮人国王 · 召唤物",
+    "art": "Monk",
+    "desc": "国王召来的武僧，生成时直接进入追猎。名字前的“王庭”用于区分普通楼层个体。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 70，伤害 12～25。沿用凝神与连续攻击的逻辑。"
+      ],
+      [
+        "应对与用法",
+        "先消耗其招架，别把重击交给凝神状态。"
+      ]
+    ],
+    "links": [
+      "t/topic13-4",
+      "m/Monk"
+    ],
+    "src": "actors/mobs/DwarfKing.java#L644",
+    "tags": "DKMonk 矮人国王 随从",
+    "group": "首领随从"
+  },
+  {
+    "id": "encounter/DKWarlock",
+    "name": "王庭术士",
+    "sub": "首领随从 · 矮人国王 · 召唤物",
+    "art": "Warlock",
+    "desc": "国王召来的术士，生成时直接进入追猎。名字前的“王庭”用于区分普通楼层个体。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 70，普通伤害 12～18。以英雄为目标施法时，首领战分数会扣 400 点。"
+      ],
+      [
+        "应对与用法",
+        "卡住远程射线，第一时间接近或封锁施法。"
+      ]
+    ],
+    "links": [
+      "t/topic13-4",
+      "m/Warlock"
+    ],
+    "src": "actors/mobs/DwarfKing.java#L651",
+    "tags": "DKWarlock 矮人国王 随从",
+    "group": "首领随从"
+  },
+  {
+    "id": "encounter/DKGolem",
+    "name": "王庭魔像",
+    "sub": "首领随从 · 矮人国王 · 召唤物",
+    "art": "Golem",
+    "desc": "国王召来的魔像，生成时直接进入追猎。名字前的“王庭”用于区分普通楼层个体。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 120，伤害 25～30，减伤 0～12。强化首领挑战的召唤序列可以出现。"
+      ],
+      [
+        "应对与用法",
+        "提前给自己留出传送后的退路，避免被挤在怪群中心。"
+      ]
+    ],
+    "links": [
+      "t/topic13-4",
+      "m/Golem"
+    ],
+    "src": "actors/mobs/DwarfKing.java#L666",
+    "tags": "DKGolem 矮人国王 随从",
+    "group": "首领随从"
+  },
+  {
+    "id": "encounter/Larva",
+    "name": "古神幼虫",
+    "sub": "首领随从 · Yog-Dzewa · 召唤物",
+    "art": "YogDzewa",
+    "desc": "古神从周围召出的近战小型敌人，单体生命较少，围堵时会挤占躲避射线的空格。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 20，命中 30，闪避 12，伤害 15～25，减伤 0～4。"
+      ],
+      [
+        "应对与用法",
+        "优先清掉挡住撤离路线的幼虫。前几层遗留的恶魔血巢越多，召唤阵容越危险。"
+      ]
+    ],
+    "links": [
+      "t/topic13-5",
+      "encounter/DemonSpawner"
+    ],
+    "src": "actors/mobs/YogDzewa.java#L641",
+    "tags": "Larva",
+    "group": "首领随从"
+  },
+  {
+    "id": "encounter/BurningFist",
+    "name": "燃烧之拳",
+    "sub": "首领随从 · 古神之拳 · 火焰",
+    "art": "YogDzewa",
+    "desc": "周围的水会蒸发，近身逐渐积起火场。远程施法能点燃敌人与周边地面。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 300，命中 36，闪避 20，基础减伤 0～15。与古神相距不超过 4 格时无敌。"
+      ],
+      [
+        "应对与用法",
+        "先引到距古神至少 5 格。把它拉离草地和易燃物，优先准备抗火。不要把整段退路都寄托在同一小片水上。"
+      ]
+    ],
+    "links": [
+      "t/topic13-5",
+      "encounter/Larva"
+    ],
+    "src": "actors/mobs/YogFist.java#L216",
+    "tags": "BurningFist Yog-Dzewa 古神拳头",
+    "group": "首领随从"
+  },
+  {
+    "id": "encounter/SoiledFist",
+    "name": "大地之拳",
+    "sub": "首领随从 · 古神之拳 · 植被",
+    "art": "YogDzewa",
+    "desc": "脚下与周围八格的高草、犁过的草都会减伤。每格抵消原伤害的 1/6，远程命中还会束缚 3 个时间单位。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 300，命中 36，闪避 20，基础减伤 0～15。与古神相距不超过 4 格时无敌。"
+      ],
+      [
+        "应对与用法",
+        "先引到距古神至少 5 格。清草后再集中攻击。火可除草，但这只拳会忽略燃烧直接伤害。"
+      ]
+    ],
+    "links": [
+      "t/topic13-5",
+      "encounter/Larva"
+    ],
+    "src": "actors/mobs/YogFist.java#L289",
+    "tags": "SoiledFist Yog-Dzewa 古神拳头",
+    "group": "首领随从"
+  },
+  {
+    "id": "encounter/RottingFist",
+    "name": "腐烂之拳",
+    "sub": "首领随从 · 古神之拳 · 流血",
+    "art": "YogDzewa",
+    "desc": "许多直接伤害会转成流血。它在水上每次行动回复最大生命的 1/50，近战还可能附加淤泥。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 300，命中 36，闪避 20，基础减伤 0～15。与古神相距不超过 4 格时无敌。"
+      ],
+      [
+        "应对与用法",
+        "先引到距古神至少 5 格。先引离水面，打出强力一击后观察流血跳伤，留出躲毒气和射线的路线。"
+      ]
+    ],
+    "links": [
+      "t/topic13-5",
+      "encounter/Larva"
+    ],
+    "src": "actors/mobs/YogFist.java#L399",
+    "tags": "RottingFist Yog-Dzewa 古神拳头",
+    "group": "首领随从"
+  },
+  {
+    "id": "encounter/RustedFist",
+    "name": "锈蚀之拳",
+    "sub": "首领随从 · 古神之拳 · 延迟伤害",
+    "art": "YogDzewa",
+    "desc": "受到的直接伤害转入延迟伤害池。近战伤害提高至 22～44，远程会施加 4 个时间单位的残废。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 300，命中 36，闪避 20，基础减伤 0～15。与古神相距不超过 4 格时无敌。"
+      ],
+      [
+        "应对与用法",
+        "先引到距古神至少 5 格。估算已经挂上的延迟伤害，足够时转向走位，避免为追求即时血条变化多挨一击。"
+      ]
+    ],
+    "links": [
+      "t/topic13-5",
+      "encounter/Larva"
+    ],
+    "src": "actors/mobs/YogFist.java#L466",
+    "tags": "RustedFist Yog-Dzewa 古神拳头",
+    "group": "首领随从"
+  },
+  {
+    "id": "encounter/BrightFist",
+    "name": "辉耀之拳",
+    "sub": "首领随从 · 古神之拳 · 失明",
+    "art": "YogDzewa",
+    "desc": "远攻无常规技能冷却，光束命中造成 10～20 点伤害并施加失明。跨过半血且存活时会保留半血并传送。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 300，命中 36，闪避 20，基础减伤 0～15。与古神相距不超过 4 格时无敌。"
+      ],
+      [
+        "应对与用法",
+        "先引到距古神至少 5 格。先确定安全的墙角和撤离方向，再打过半血。视野受限时避免盲目追击。"
+      ]
+    ],
+    "links": [
+      "t/topic13-5",
+      "encounter/Larva"
+    ],
+    "src": "actors/mobs/YogFist.java#L501",
+    "tags": "BrightFist Yog-Dzewa 古神拳头",
+    "group": "首领随从"
+  },
+  {
+    "id": "encounter/DarkFist",
+    "name": "暗影之拳",
+    "sub": "首领随从 · 古神之拳 · 熄灯",
+    "art": "YogDzewa",
+    "desc": "远程暗影弹造成 10～20 点伤害。跨过半血且存活时保留半血，移除英雄的光照状态并传送，死亡时还会再熄灯。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 300，命中 36，闪避 20，基础减伤 0～15。与古神相距不超过 4 格时无敌。"
+      ],
+      [
+        "应对与用法",
+        "先引到距古神至少 5 格。留一支备用火把，先脱离古神的射线区域，再重新搜索它的位置。"
+      ]
+    ],
+    "links": [
+      "t/topic13-5",
+      "encounter/Larva"
+    ],
+    "src": "actors/mobs/YogFist.java#L569",
+    "tags": "DarkFist Yog-Dzewa 古神拳头",
+    "group": "首领随从"
+  },
+  {
+    "id": "encounter/Ghost",
+    "name": "悲伤幽灵",
+    "sub": "友方 · 下水道 · 任务",
+    "art": "DriedRose",
+    "desc": "在下水道向英雄求助。接下委托后，再去寻找与当前任务相符的敌人。",
+    "sections": [
+      [
+        "机制与数值",
+        "委托目标有腐臭老鼠、豺狼诡术师和巨钳螃蟹三种。完成后回去交谈，在武器与护甲中选一件。"
+      ],
+      [
+        "应对与用法",
+        "奖励先看力量需求，再与背包里的装备比较。若找到干枯玫瑰，完成委托也能帮助你召唤这位同伴。"
+      ]
+    ],
+    "links": [
+      "encounter/FetidRat",
+      "encounter/GnollTrickster",
+      "encounter/GreatCrab",
+      "i/DriedRose",
+      "encounter/GhostHero",
+      "t/topic10-3"
+    ],
+    "src": "actors/mobs/npcs/Ghost.java#L58",
+    "tags": "Ghost",
+    "group": "友方"
+  },
+  {
+    "id": "encounter/RatKing",
+    "name": "鼠王",
+    "sub": "友方 · 下水道 · 隐藏房间",
+    "art": "KingsCrown",
+    "desc": "在下水道首领层的密室里沉睡。首次找到他时，记下密室与楼梯的相对位置。",
+    "sections": [
+      [
+        "机制与数值",
+        "拿到矮人国王的王冠后，可以带着王冠返回这里，交给鼠王来解锁鼠王专属护甲技能。"
+      ],
+      [
+        "应对与用法",
+        "提前决定是否选择鼠化技能，保留王冠到交谈时再用，避免白跑一趟。"
+      ]
+    ],
+    "links": [
+      "i/KingsCrown",
+      "ability/RATMOGRIFY",
+      "t/topic13-1"
+    ],
+    "src": "actors/mobs/npcs/RatKing.java#L41",
+    "tags": "RatKing",
+    "group": "友方"
+  },
+  {
+    "id": "encounter/Shopkeeper",
+    "name": "店主",
+    "sub": "友方 · 商店 · 买卖",
+    "art": "Gold",
+    "desc": "和店主交谈可出售物品，选择商店地面的货物可查看购买价格。",
+    "sections": [
+      [
+        "机制与数值",
+        "商店基础售价为物品价值 × 5 ×（当前深度除以 5 向下取整 ＋ 1）。例如价值 20 的货物在第 6 层标价 200。"
+      ],
+      [
+        "应对与用法",
+        "零价值物品、非堆叠的独特物品、附有破损纹章的护甲和穿戴中的诅咒装备都会被出售筛选拦下。"
+      ]
+    ],
+    "links": [
+      "i/Gold",
+      "i/BrokenSeal",
+      "t/topic10-1"
+    ],
+    "src": "actors/mobs/npcs/Shopkeeper.java#L62",
+    "tags": "Shopkeeper",
+    "group": "友方"
+  },
+  {
+    "id": "encounter/Wandmaker",
+    "name": "老杖匠",
+    "sub": "友方 · 监狱 · 任务",
+    "art": "MagesStaff",
+    "desc": "监狱里的法杖工匠。根据本局任务，找回尸尘、元素余烬或腐莓种子后，可从两根法杖中选一根。",
+    "sections": [
+      [
+        "机制与数值",
+        "尸尘会招来怨灵，元素余烬来自仪式召出的新生火元素，腐莓则由藤蔓与植物心脏守护。"
+      ],
+      [
+        "应对与用法",
+        "拿取尸尘前先打通回程。处理仪式时先准备灭火手段，植物房则应提前确认心脏位置。"
+      ]
+    ],
+    "links": [
+      "i/CorpseDust",
+      "encounter/DustWraith",
+      "encounter/NewbornFireElemental",
+      "i/Embers",
+      "encounter/RotHeart",
+      "i/Rotberry.Seed"
+    ],
+    "src": "actors/mobs/npcs/Wandmaker.java#L61",
+    "tags": "Wandmaker",
+    "group": "友方"
+  },
+  {
+    "id": "encounter/Blacksmith",
+    "name": "巨魔铁匠",
+    "sub": "友方 · 矿洞 · 任务",
+    "art": "Pickaxe",
+    "desc": "接受委托后带镐子进入矿井。水晶矿与豺狼矿的主要敌人和首领各不相同。",
+    "sections": [
+      [
+        "机制与数值",
+        "每块暗金矿贡献 50 点人情，采矿部分封顶 2000 点。击败矿井首领另加 1000 点，两项合计最多 3000 点。"
+      ],
+      [
+        "应对与用法",
+        "想拿满采矿奖励就清点至 40 块。水晶矿优先规划接近尖塔的路线，豺狼矿先看清岩石和爆破位置。"
+      ]
+    ],
+    "links": [
+      "i/Pickaxe",
+      "i/DarkGold",
+      "encounter/CrystalSpire",
+      "encounter/GnollGeomancer",
+      "t/topic10-3"
+    ],
+    "src": "actors/mobs/npcs/Blacksmith.java#L53",
+    "tags": "Blacksmith",
+    "group": "友方"
+  },
+  {
+    "id": "encounter/Imp",
+    "name": "野心勃勃的小恶魔",
+    "sub": "友方 · 矮人都市 · 宝库任务",
+    "art": "ImpStatue",
+    "desc": "小恶魔想找回矮人宝库中的雕像。接下委托后走到入口中央，英雄会被单独传送，随身装备留在外面。",
+    "sections": [
+      [
+        "机制与数值",
+        "宝库内可临时搜集装备。传送带回的两件物品中，雕像归小恶魔，另一件由英雄挑选。任务结算对话以 1000 和 4000 分划档。"
+      ],
+      [
+        "应对与用法",
+        "先绕过巡逻守卫寻找装备，再处理固定哨卫与激光。撤离前确认雕像和自己想带走的藏品。"
+      ]
+    ],
+    "links": [
+      "i/ImpStatue",
+      "i/VaultBeacon",
+      "encounter/VaultSkeleton",
+      "encounter/VaultDM100",
+      "encounter/VaultShaman",
+      "encounter/VaultDM200",
+      "encounter/VaultSentry",
+      "encounter/VaultLaser",
+      "encounter/VaultBossElemental"
+    ],
+    "src": "actors/mobs/npcs/Imp.java#L55",
+    "tags": "Imp",
+    "group": "友方"
+  },
+  {
+    "id": "encounter/Sheep",
+    "name": "绵羊",
+    "sub": "友方 · 魔法造物 · 封路",
+    "art": "StoneOfFlock",
+    "desc": "占据格子的魔法绵羊，擅长临时堵住门口，也可能挡住英雄自己的退路。",
+    "sections": [
+      [
+        "机制与数值",
+        "存续时间在召唤参数上随机增减至多 2 个时间单位。闪避设为无限，忽略伤害并拒绝附加状态。"
+      ],
+      [
+        "应对与用法",
+        "与绵羊交互消耗 1 个时间单位。初始时长参数达到 20 时，交互会驱散它，例如绵绵炸弹召来的羊。"
+      ]
+    ],
+    "links": [
+      "i/StoneOfFlock",
+      "i/WoollyBomb"
+    ],
+    "src": "actors/mobs/npcs/Sheep.java#L36",
+    "tags": "Sheep",
+    "group": "友方"
+  },
+  {
+    "id": "encounter/Bee",
+    "name": "金色蜜蜂",
+    "sub": "友方 · 蜂蜜罐 · 阵营可变",
+    "art": "Honeypot",
+    "desc": "蜂蜜罐破碎后出现的守卫，会围绕碎罐所在位置或携带者寻找目标，投掷落点很关键。",
+    "sections": [
+      [
+        "机制与数值",
+        "设生成等级为 L，生命上限为 4 ×（L＋2），闪避为 9＋L，伤害下限和上限分别取生命上限的 1/10 和 1/4 向下取整。"
+      ],
+      [
+        "应对与用法",
+        "把罐子投向敌群，自己远离落点。若要让蜜蜂成为友军，可向它投掷圣愈蜜药。"
+      ]
+    ],
+    "links": [
+      "i/Honeypot",
+      "i/ElixirOfHoneyedHealing"
+    ],
+    "src": "actors/mobs/Bee.java#L37",
+    "tags": "Bee",
+    "group": "友方"
+  },
+  {
+    "id": "encounter/NecroSkeleton",
+    "name": "死灵法师的骷髅",
+    "sub": "召唤物 · 敌对 · 监狱",
+    "art": "Skeleton",
+    "desc": "死灵法师召来的骷髅，初始生命 20/25。召唤者死亡时随之消失。",
+    "sections": [
+      [
+        "机制与数值",
+        "法师支援时优先恢复骷髅生命上限的 1/5，满血且尚未加速时改为赋予 3 个时间单位的激素涌动。"
+      ],
+      [
+        "应对与用法",
+        "它没有常规经验或战利品，刷怪权重为 0。设法越过它，优先处理持续施法的死灵法师。"
+      ]
+    ],
+    "links": [
+      "m/Necromancer",
+      "m/Skeleton",
+      "encounter/SpectralNecromancer"
+    ],
+    "src": "actors/mobs/Necromancer.java#L409",
+    "tags": "NecroSkeleton",
+    "group": "召唤物"
+  },
+  {
+    "id": "encounter/DustWraith",
+    "name": "尸尘怨灵",
+    "sub": "召唤物 · 敌对 · 老杖匠",
+    "art": "CorpseDust",
+    "desc": "携带尸尘时，召唤进度每个时间单位增加 1。在场的尸尘怨灵越多，召来下一只所需的进度越高。",
+    "sections": [
+      [
+        "机制与数值",
+        "设场上存活的尸尘怨灵有 N 只，召唤消耗为（N＋1）的平方，封顶 49。依次为 1、4、9、16、25、36、49。"
+      ],
+      [
+        "应对与用法",
+        "清空后再度出现得很快。拿取前确认回程路线，优先交还尸尘，沿途只清理挡路的目标。"
+      ]
+    ],
+    "links": [
+      "i/CorpseDust",
+      "encounter/Wraith",
+      "encounter/Wandmaker"
+    ],
+    "src": "items/quest/CorpseDust.java#L185",
+    "tags": "DustWraith",
+    "group": "召唤物"
+  },
+  {
+    "id": "encounter/MirrorImage",
+    "name": "镜像",
+    "sub": "召唤物 · 镜像卷轴 · 分身",
+    "art": "ScrollOfMirrorImage",
+    "desc": "卷轴尝试在附近空位制造 2 个镜像，每个仅有 1 点生命。外观跟随英雄。",
+    "sections": [
+      [
+        "机制与数值",
+        "基础命中为英雄等级加 9，再应用精准之戒与武器修正。伤害取武器或徒手掷值的一半，向上取整，攻击耗时沿用英雄。"
+      ],
+      [
+        "应对与用法",
+        "可借长柄武器隔格攻击。施放前留出空格，并让镜像先分散敌方火力。"
+      ]
+    ],
+    "links": [
+      "i/ScrollOfMirrorImage",
+      "encounter/PrismaticImage"
+    ],
+    "src": "actors/mobs/npcs/MirrorImage.java#L50",
+    "tags": "MirrorImage",
+    "group": "召唤物"
+  },
+  {
+    "id": "encounter/PrismaticImage",
+    "name": "虹光幻像",
+    "sub": "召唤物 · 虹卫秘卷 · 护卫",
+    "art": "ScrollOfPrismaticImage",
+    "desc": "秘卷提供一名可以反复现身的护卫。离开战斗后，它会收回到英雄身边，以守护状态继续存在。",
+    "sections": [
+      [
+        "机制与数值",
+        "设英雄等级为 L，生命上限为 10＋⌊2.5×L⌋，伤害为 2＋⌊L/4⌋ 至 4＋⌊L/2⌋。"
+      ],
+      [
+        "应对与用法",
+        "适合提前使用。战斗结束后让护卫获得恢复时间，避免连续引入多批强敌。"
+      ]
+    ],
+    "links": [
+      "i/ScrollOfPrismaticImage",
+      "encounter/MirrorImage"
+    ],
+    "src": "actors/mobs/npcs/PrismaticImage.java#L47",
+    "tags": "PrismaticImage",
+    "group": "召唤物"
+  },
+  {
+    "id": "encounter/GhostHero",
+    "name": "悲伤幽灵（玫瑰）",
+    "sub": "召唤物 · 干枯玫瑰 · 可指挥",
+    "art": "DriedRose",
+    "desc": "完成悲伤幽灵的委托后，通过干枯玫瑰召唤。可以为幽灵分配装备并指挥行动。",
+    "sections": [
+      [
+        "机制与数值",
+        "设玫瑰等级为 L，生命上限为 40＋10×L，力量为 13＋⌊L/2⌋，基础闪避为英雄等级加 4。"
+      ],
+      [
+        "应对与用法",
+        "在力量够用的前提下，给幽灵换上闲置武器和护甲。让它守门，英雄从后方远程支援。"
+      ]
+    ],
+    "links": [
+      "i/DriedRose",
+      "encounter/Ghost"
+    ],
+    "src": "items/artifacts/DriedRose.java#L551",
+    "tags": "GhostHero",
+    "group": "召唤物"
+  },
+  {
+    "id": "encounter/Ward",
+    "name": "哨卫元素",
+    "sub": "召唤物 · 哨卫法杖 · 1～3 阶",
+    "art": "WandOfWarding",
+    "desc": "驻守原地自动发射魔弹。反复对同一哨卫施法可以升阶，每阶占用 1 点哨卫能量。",
+    "sections": [
+      [
+        "机制与数值",
+        "前 3 阶的累计发射上限依次为 1、3、5 次。设记录的法杖等级为 L，单发伤害为 2＋L 至 8＋4×L。"
+      ],
+      [
+        "应对与用法",
+        "每根参与充能的哨卫法杖提供自身等级加 2 的能量。想继续培养时，要在发射次数耗尽前升阶。"
+      ]
+    ],
+    "links": [
+      "i/WandOfWarding",
+      "encounter/WardSentry"
+    ],
+    "src": "items/wands/WandOfWarding.java#L233",
+    "tags": "Ward",
+    "group": "召唤物"
+  },
+  {
+    "id": "encounter/WardSentry",
+    "name": "哨卫结晶",
+    "sub": "召唤物 · 哨卫法杖 · 4～6 阶",
+    "art": "WandOfWarding",
+    "desc": "从第 4 阶开始，发射魔弹改为消耗自身生命，可通过法杖恢复。",
+    "sections": [
+      [
+        "机制与数值",
+        "4、5、6 阶生命上限依次为 35、54、84，每次发射分别消耗 5、6、7 点生命。占用能量仍等于阶数。"
+      ],
+      [
+        "应对与用法",
+        "同时留意敌人的攻击和哨卫发射后的剩余生命。选择能覆盖门口、又能从安全位置补充能量的格子。"
+      ]
+    ],
+    "links": [
+      "i/WandOfWarding",
+      "encounter/Ward"
+    ],
+    "src": "items/wands/WandOfWarding.java#L299",
+    "tags": "WardSentry",
+    "group": "召唤物"
+  },
+  {
+    "id": "encounter/EarthGuardian",
+    "name": "灵壤守卫",
+    "sub": "召唤物 · 灵壤法杖 · 前排",
+    "art": "WandOfLivingEarth",
+    "desc": "灵壤法杖积累的岩石护甲可以化为守卫。后续施法能继续为它补充生命。",
+    "sections": [
+      [
+        "机制与数值",
+        "法杖等级 L 对应生命上限 16＋8×L。闪避为（英雄等级＋4）的一半向下取整，命中为闪避的 2 倍加 5。"
+      ],
+      [
+        "应对与用法",
+        "基础伤害为 2 至 4＋⌊缩放深度/2⌋。让守卫堵住狭窄通道，自己留在后排继续施法。"
+      ]
+    ],
+    "links": [
+      "i/WandOfLivingEarth"
+    ],
+    "src": "items/wands/WandOfLivingEarth.java#L365",
+    "tags": "EarthGuardian",
+    "group": "召唤物"
+  },
+  {
+    "id": "encounter/Lotus",
+    "name": "黄金莲",
+    "sub": "召唤物 · 再生法杖 · 种子回收",
+    "art": "WandOfRegrowth",
+    "desc": "再生法杖单次消耗至少 3 点充能时，会尝试生成黄金莲。它固定在原地，影响附近的植物。",
+    "sections": [
+      [
+        "机制与数值",
+        "设法杖等级为 L，生命为 25＋3×L，每次行动减少 1。作用半径为 L，按直线距离计算，种子保留率为 40%＋4%×L，最高 100%。"
+      ],
+      [
+        "应对与用法",
+        "提前留出种植位置。在黄金莲存续期间触发周围的植物，对角方向要按实际距离估算覆盖范围。"
+      ]
+    ],
+    "links": [
+      "i/WandOfRegrowth"
+    ],
+    "src": "items/wands/WandOfRegrowth.java#L417",
+    "tags": "Lotus",
+    "group": "召唤物"
+  },
+  {
+    "id": "encounter/ShadowAlly",
+    "name": "暗影映像",
+    "sub": "召唤物 · 盗贼 · 暗影映像",
+    "art": "RogueArmor",
+    "desc": "可指挥的分身，基础生命 80，基础伤害 10～20。命中为英雄等级加 9，闪避为英雄等级加 4。",
+    "sections": [
+      [
+        "机制与数值",
+        "完美克隆每点增加（15＋5×英雄等级）的 10% 生命，按天赋点数合计后四舍五入。"
+      ],
+      [
+        "应对与用法",
+        "完美克隆还允许在天赋点数对应的格数内换位。让映像先接敌，同时为自己保留撤退位置。"
+      ]
+    ],
+    "links": [
+      "ability/SHADOW_CLONE",
+      "talent/PERFECT_COPY",
+      "talent/SHADOW_BLADE"
+    ],
+    "src": "actors/hero/abilities/rogue/ShadowClone.java#L159",
+    "tags": "ShadowAlly",
+    "group": "召唤物"
+  },
+  {
+    "id": "encounter/NinjaLog",
+    "name": "木桩替身",
+    "sub": "召唤物 · 盗贼 · 烟幕爆炸",
+    "art": "RogueArmor",
+    "desc": "投入替身掩护后，盗贼闪现时会在原地留下木桩，同一时间只保留一个。",
+    "sections": [
+      [
+        "机制与数值",
+        "设天赋点数为 P，生命为 20×P，基础减伤为 P 至 3×P。闪避为 0，对恐惧、狂乱、魅惑和睡眠等状态免疫。"
+      ],
+      [
+        "应对与用法",
+        "从门口或走廊闪现，让木桩占住追兵必经位置。再次闪现前先考虑旧木桩消失后的路线。"
+      ]
+    ],
+    "links": [
+      "ability/SMOKE_BOMB",
+      "talent/BODY_REPLACEMENT"
+    ],
+    "src": "actors/hero/abilities/rogue/SmokeBomb.java#L165",
+    "tags": "NinjaLog",
+    "group": "召唤物"
+  },
+  {
+    "id": "encounter/HawkAlly",
+    "name": "灵能飞鹰",
+    "sub": "召唤物 · 女猎手 · 侦察",
+    "art": "HuntressArmor",
+    "desc": "可以单独指挥的飞行伙伴，基础活动时间为 100 个时间单位。",
+    "sections": [
+      [
+        "机制与数值",
+        "生命 10，基础闪避和命中均为 60，伤害 5～10。闪避很高，可承受的实际伤害很少。"
+      ],
+      [
+        "应对与用法",
+        "先让飞鹰探查转角与岔路，再决定英雄的前进方向。留意必中的伤害来源。"
+      ]
+    ],
+    "links": [
+      "ability/SPIRIT_HAWK"
+    ],
+    "src": "actors/hero/abilities/huntress/SpiritHawk.java#L158",
+    "tags": "HawkAlly",
+    "group": "召唤物"
+  },
+  {
+    "id": "encounter/LightAlly",
+    "name": "圣天誓盟",
+    "sub": "召唤物 · 牧师 · 万物一心",
+    "art": "ClericArmor",
+    "desc": "万物一心可以召来一位可指挥的光之盟友。外观从五种英雄中随机选择，图示为战士形态。",
+    "sections": [
+      [
+        "机制与数值",
+        "基础生命 80，命中为英雄等级加 9，闪避为英雄等级加 4。伤害 5～30，基础减伤 1～5。"
+      ],
+      [
+        "应对与用法",
+        "技能增益基础持续 100 个时间单位。先安排盟友的位置，再挑选能与自己共同攻击的目标。"
+      ]
+    ],
+    "links": [
+      "ability/POWER_OF_MANY"
+    ],
+    "src": "actors/hero/abilities/cleric/PowerOfMany.java#L259",
+    "tags": "LightAlly",
+    "group": "召唤物"
+  },
+  {
+    "id": "encounter/AllyNewBornElemental",
+    "name": "友方新生火元素",
+    "sub": "召唤物 · 唤魔晶柱 · 近战",
+    "art": "SummonElemental",
+    "desc": "唤魔晶柱默认召来的友方火元素，使用近战点燃效果，远程技能的初始冷却设为极大值。",
+    "sections": [
+      [
+        "机制与数值",
+        "设区域系数为缩放深度除以 5 向下取整再加 1，最低为 2。每点系数提供 15 生命、5 闪避，命中为闪避加 5，伤害为闪避至闪避加 5。"
+      ],
+      [
+        "应对与用法",
+        "在附近预留空位，尽量远离可燃物。晶柱经灌注也能改为召唤其他元素。"
+      ]
+    ],
+    "links": [
+      "i/SummonElemental",
+      "encounter/NewbornFireElemental",
+      "encounter/FireElemental",
+      "encounter/FrostElemental",
+      "encounter/ShockElemental",
+      "encounter/ChaosElemental"
+    ],
+    "src": "actors/mobs/Elemental.java#L470",
+    "tags": "AllyNewBornElemental",
+    "group": "召唤物"
+  }
+]

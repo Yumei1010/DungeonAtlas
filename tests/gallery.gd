@@ -13,6 +13,19 @@ const PAGES := [
 	["09-bookshelf", {"id": "mine"}],
 	["10-mobs", {"id": "mobs"}],
 	["11-recipes", {"id": "recipes"}],
+	["12-heroes", {"id": "heroes"}],
+	["13-warrior", {"id": "hero/WARRIOR"}],
+	["14-mage-talents", {"id": "hero/MAGE", "part": 2}],
+	["15-talent", {"id": "talent/HEARTY_MEAL"}],
+	["16-subclass", {"id": "sub/GLADIATOR"}],
+	["17-ability", {"id": "ability/HEROIC_LEAP"}],
+	["18-challenges", {"id": "index", "kind": "challenge"}],
+	["19-encounters", {"id": "index", "kind": "encounter"}],
+	["20-traps", {"id": "index", "kind": "trap"}],
+	["21-terrain", {"id": "terrain/HIGH_GRASS"}],
+	["22-alchemy", {"id": "index", "kind": "formula"}],
+	["23-talents", {"id": "index", "kind": "talent", "filter": "牧师", "tier": 2}],
+	["24-rare", {"id": "encounter/Albino"}],
 ]
 const STARS := ["i/Longsword", "m/Skeleton", "i/MailArmor", "i/RunicBlade", "t/topic13-1"]
 const TABS := ["Torch", "LostBackpack", "Skeleton", "Guidebook", "@chest"]
@@ -93,6 +106,16 @@ func check_visuals(app) -> String:
 			for i in tools.size():
 				if not matches_art(app, tools[i].icon, TOOLS[i]):
 					return "tool icon " + TOOLS[i]
+		"heroes":
+			var paintings := shown(app.body, "TextureRect")
+			if paintings.size() != 6:
+				return "hero paintings"
+			for node in paintings:
+				if not node.texture or not node.texture.resource_path.ends_with(".jpg"):
+					return "missing original splash"
+		"talent/HEARTY_MEAL", "sub/GLADIATOR", "ability/HEROIC_LEAP":
+			if not portrait(app, app.body.get_child(0), app.extras[app.page.id].art):
+				return "original skill icon"
 		"i/Longsword", "m/Skeleton":
 			if not portrait(app, app.body.get_child(0), app.page.id.get_slice("/", 1)):
 				return "detail portrait"

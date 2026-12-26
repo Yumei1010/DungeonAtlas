@@ -21,7 +21,9 @@ internal sealed class NavigationBar(Atlas app) : AtlasView(app)
     {
         if (mode == "home") Sprite(top, "Amulet", 32);
         else SmallButton(top, "‹ 返回", App.Back, false, 62);
-        var title = Lab(top, Titles[mode], mode == "home" ? 21 : 17, mode == "home" ? Gold : Ink);
+        string kind = mode == "index" ? Page.Str("kind") : mode;
+        string caption = Titles.TryGetValue(mode, out var heading) ? heading : FieldGuide.Title(kind);
+        var title = Lab(top, caption, mode == "home" ? 21 : 17, mode == "home" ? Gold : Ink);
         title.VerticalAlignment = VerticalAlignment.Center;
         if (Entries.ContainsKey(Id))
         {
@@ -31,7 +33,8 @@ internal sealed class NavigationBar(Atlas app) : AtlasView(app)
         else if (mode == "home") SmallButton(top, "关于", () => Go("about"));
         if (mode is not ("home" or "search" or "recipes")) SmallButton(top, "搜索", () => Go("search"));
 
-        var current = mode switch { "i" => "items", "m" => "mobs", "t" or "c" => "guide", _ => mode };
+        var current = mode switch { "i" => "items", "m" or "encounter" => "mobs", "t" or "c" or "index" => "guide",
+            "hero" or "heroes" or "sub" or "ability" or "talent" => "home", _ => mode };
         foreach (var (key, label, icon) in Tabs)
         {
             bool selected = key == current;

@@ -1,5 +1,6 @@
 extends SceneTree
-# Semantic baseline recorded with the unmodified 50d6c86 C# build.
+# Semantic snapshots for both original and expanded routes. Regenerate in an
+# isolated XDG directory and inspect the -- raw records before accepting changes.
 var app
 var groups = {}
 var failed = 0
@@ -60,6 +61,12 @@ func exercise():
 	app.body.visible = false
 	for id in ["home","search","items","mobs","guide","mine","recipes","floors","compare","sim","about"]:
 		await capture(id)
+	await capture("heroes")
+	for kind in ["sub","ability","talent","challenge","encounter","trap","terrain","formula"]:
+		await capture("index",{"kind":kind})
+	for id in app.extras:
+		if id.begins_with("hero/"):
+			for part in [1,2,3]: await capture(id,{"part":part})
 	for ix in 14: await capture("c/"+str(ix+1))
 	for id in app.entries: await capture(id)
 	for ix in app.nums.floors.size(): await capture("floors",{"floor":ix})
@@ -71,6 +78,9 @@ func exercise():
 	await capture("i/Longsword",{"sources":true,"level":3})
 	await capture("m/Skeleton",{"sources":true})
 	if raw: record_file.close()
+	if count != 982:
+		failed += 1
+		push_error("Unexpected number of UI states " + str(count))
 	var digests = {}
 	for group in groups:
 		digests[group] = groups[group].finish().hex_encode()

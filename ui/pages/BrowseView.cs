@@ -31,6 +31,7 @@ internal sealed class BrowseView(Atlas app) : AtlasView(app)
             Text = Page.Str("query"),
             PlaceholderText = mode switch
             {
+                "index" => "查名称、效果或原版类名",
                 "items" => "搜物品名、用途或类名",
                 "mobs" => "搜怪物、掉落或首领",
                 "recipes" => "查产物或材料",
@@ -58,7 +59,8 @@ internal sealed class BrowseView(Atlas app) : AtlasView(app)
 
     private void Filters(string mode)
     {
-        if (mode == "items")
+        if (mode == "index") App.Field.Filters();
+        else if (mode == "items")
         {
             var filters = Row(Body);
             var categories = new List<string> { "全部分类" };
@@ -73,9 +75,13 @@ internal sealed class BrowseView(Atlas app) : AtlasView(app)
             foreach (var region in Regions) areas.Add(region.AsString());
             Pick(filters, areas, Page.Int("region"), i => Change("region", i));
             Art.Icon(Btn(filters, "按楼层查", () => Go("floors")), "Torch", 21);
+            App.Field.Shortcut(Body, "encounter", "特殊怪物、稀有变体与召唤物", "MimicTooth");
         }
         else if (mode == "recipes")
+        {
+            App.Field.Shortcut(Body, "formula", "动态配方与转化", "AlchemyPage");
             Btn(Body, "更多炼金规则与转化  ›", () => Go("c/6"));
+        }
     }
 
     public void QueryChanged(string text)
@@ -87,8 +93,9 @@ internal sealed class BrowseView(Atlas app) : AtlasView(app)
         ShowResults();
     }
 
-    private string[] ResultIds() =>
-        Bridge.Find(Id, Page.Str("query"), Page.Int("shelf"), Page.Int("tier"), Page.Int("region"));
+    private string[] ResultIds() => Id == "index"
+        ? App.Field.Results()
+        : Bridge.Find(Id, Page.Str("query"), Page.Int("shelf"), Page.Int("tier"), Page.Int("region"));
 
     public GArray FindResults()
     {

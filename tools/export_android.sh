@@ -23,7 +23,7 @@ case "${1:-release}" in
         ;;
     preview)
         preset='Preview ARM64'
-        package=io.github.yumei1010.dungeon.atlas.pixel
+        package=io.github.yumei1010.dungeon.atlas.heroes
         output=DungeonAtlas-Preview-arm64.apk
         # Create the temporary test key outside the checkout.
         umask 077
