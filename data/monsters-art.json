@@ -1,0 +1,205 @@
+{
+  "Rat": [
+    "rat.png",
+    0,
+    0,
+    16,
+    15
+  ],
+  "Snake": [
+    "snake.png",
+    0,
+    0,
+    12,
+    11
+  ],
+  "Gnoll": [
+    "gnoll.png",
+    0,
+    0,
+    12,
+    15
+  ],
+  "Swarm": [
+    "swarm.png",
+    0,
+    0,
+    16,
+    16
+  ],
+  "Crab": [
+    "crab.png",
+    0,
+    0,
+    16,
+    16
+  ],
+  "Slime": [
+    "slime.png",
+    0,
+    0,
+    14,
+    12
+  ],
+  "Skeleton": [
+    "skeleton.png",
+    0,
+    0,
+    12,
+    15
+  ],
+  "Thief": [
+    "thief.png",
+    0,
+    0,
+    12,
+    13
+  ],
+  "DM100": [
+    "dm100.png",
+    0,
+    0,
+    16,
+    14
+  ],
+  "Guard": [
+    "guard.png",
+    0,
+    0,
+    12,
+    16
+  ],
+  "Necromancer": [
+    "necromancer.png",
+    0,
+    0,
+    16,
+    16
+  ],
+  "Bat": [
+    "bat.png",
+    0,
+    0,
+    15,
+    15
+  ],
+  "Brute": [
+    "brute.png",
+    0,
+    0,
+    12,
+    16
+  ],
+  "Shaman": [
+    "shaman.png",
+    0,
+    0,
+    12,
+    15
+  ],
+  "Spinner": [
+    "spinner.png",
+    0,
+    0,
+    16,
+    16
+  ],
+  "DM200": [
+    "dm200.png",
+    0,
+    0,
+    21,
+    18
+  ],
+  "Ghoul": [
+    "ghoul.png",
+    0,
+    0,
+    12,
+    14
+  ],
+  "Elemental": [
+    "elemental.png",
+    0,
+    0,
+    12,
+    14
+  ],
+  "Warlock": [
+    "warlock.png",
+    0,
+    0,
+    12,
+    15
+  ],
+  "Monk": [
+    "monk.png",
+    15,
+    0,
+    15,
+    14
+  ],
+  "Golem": [
+    "golem.png",
+    0,
+    0,
+    17,
+    19
+  ],
+  "Succubus": [
+    "succubus.png",
+    0,
+    0,
+    12,
+    15
+  ],
+  "Eye": [
+    "eye.png",
+    0,
+    0,
+    16,
+    18
+  ],
+  "Scorpio": [
+    "scorpio.png",
+    0,
+    0,
+    17,
+    17
+  ],
+  "Goo": [
+    "goo.png",
+    40,
+    0,
+    20,
+    14
+  ],
+  "Tengu": [
+    "tengu.png",
+    0,
+    0,
+    14,
+    16
+  ],
+  "DM300": [
+    "dm300.png",
+    0,
+    0,
+    25,
+    22
+  ],
+  "DwarfKing": [
+    "king.png",
+    0,
+    0,
+    16,
+    16
+  ],
+  "YogDzewa": [
+    "yog.png",
+    0,
+    0,
+    20,
+    19
+  ]
+}

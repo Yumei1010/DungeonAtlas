@@ -1,0 +1,171 @@
+破碎的像素地牢 · 怪物图鉴静态插图出处
+
+原作 Shattered Pixel Dungeon v4.0.4（构建号 937）
+固定提交 2c0f83b57a248008c7db2c54f41c8f2a39c03475
+版本记录 https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/build.gradle
+项目主页 https://shatteredpixel.com/shatteredpd/
+图集文件名映射 https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/Assets.java
+
+原作署名
+Pixel Dungeon © 2012–2015 Oleg Dolya
+Shattered Pixel Dungeon © 2014–2026 Evan Debenham
+原项目许可证 GNU GPL v3，源码文件头注明可选后续版本。
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/LICENSE.txt
+
+本目录保存 24 种常规怪物与 5 位首领的原始 PNG 图集，供离线资料查阅。所有 PNG 均按原始字节保存，已与固定提交的 Git 对象 ID 核对。atlas.json 仅记录静态显示区域，依次为文件名、左上角横坐标、左上角纵坐标、宽度、高度，单位为像素，坐标以图集左上角为原点。
+
+按各类 Sprite 中 TextureFilm 的分格尺寸，取常规形态 idle.frames 的第一帧，帧序号从 0 开始。武僧取第 1 帧，粘咕取第 2 帧，其余取第 0 帧。骷髅用常规形态的 15 像素高度，DM-100 和 DM-200 用普通形态，DM-300 用未充能形态。多变体共用一个条目时，豺狼萨满取红色变体，元素生物取火焰变体。矮人国王和 Yog-Dzewa 分别按 KingSprite、YogSprite 定位。29 个区域均已核对图集边界并检查非透明像素。
+
+下列每项依次列出类标识、图集尺寸、静态帧坐标与尺寸、原图及选帧出处。
+
+Rat　rat.png　原图 256×64　帧 0　（0, 0）　16×15
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/rat.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/RatSprite.java#L32-L37
+Git blob 0783908faf6bf65d01e6a0b246d074898af7235a
+
+Snake　snake.png　原图 256×16　帧 0　（0, 0）　12×11
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/snake.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/SnakeSprite.java#L32-L38
+Git blob f302039cba6865ec8bca9d4401b87e5f4b069392
+
+Gnoll　gnoll.png　原图 256×64　帧 0　（0, 0）　12×15
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/gnoll.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/GnollSprite.java#L32-L37
+Git blob 7c74c6a3bc3c0dec5295ac9d0dc8e803f7e67a1b
+
+Swarm　swarm.png　原图 256×16　帧 0　（0, 0）　16×16
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/swarm.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/SwarmSprite.java#L32-L37
+Git blob b66dfbfbff8595a2f7c1b71cc6406dd0084642b9
+
+Crab　crab.png　原图 256×64　帧 0　（0, 0）　16×16
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/crab.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/CrabSprite.java#L32-L37
+Git blob be4c25beacc81d64271673b1981389588100a60a
+
+Slime　slime.png　原图 128×32　帧 0　（0, 0）　14×12
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/slime.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/SlimeSprite.java#L32-L37
+Git blob 38f2adf48a448e09905a85e6f0385edf951d8837
+
+Skeleton　skeleton.png　原图 256×32　帧 0　（0, 0）　12×15
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/skeleton.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/SkeletonSprite.java#L34-L41
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/SkeletonSprite.java#L55-L61
+Git blob a7a183f3b8d599e830ac577d74a2a21e538f5c98
+
+Thief　thief.png　原图 256×32　帧 0　（0, 0）　12×13
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/thief.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/ThiefSprite.java#L32-L36
+Git blob 2f1a0eabcbc108701fc6cd9df8114c9893438616
+
+DM100　dm100.png　原图 256×32　帧 0　（0, 0）　16×14
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/dm100.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/DM100Sprite.java#L39-L46
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/DM100Sprite.java#L63-L65
+Git blob c5f08c8a1e186e98a1cef235ea951da26ffa46ab
+
+Guard　guard.png　原图 256×16　帧 0　（0, 0）　12×16
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/guard.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/GuardSprite.java#L34-L39
+Git blob 6ccabf25005541019a7c22a0fb8d9fd1b7412e96
+
+Necromancer　necromancer.png　原图 256×64　帧 0　（0, 0）　16×16
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/necromancer.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/NecromancerSprite.java#L42-L46
+Git blob f17b14abf23292d49527fabf2112aba29b0ebce5
+
+Bat　bat.png　原图 128×16　帧 0　（0, 0）　15×15
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/bat.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/BatSprite.java#L32-L37
+Git blob 837abb944ba05a95478afe5ef6f835d2b082e7a6
+
+Brute　brute.png　原图 256×32　帧 0　（0, 0）　12×16
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/brute.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/BruteSprite.java#L32-L37
+Git blob 8eacd450d975b3b8921abcf5b32234ef665c53c0
+
+Shaman　shaman.png　原图 256×64　帧 0　（0, 0）　12×15
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/shaman.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/ShamanSprite.java#L42-L47
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/ShamanSprite.java#L88-L96
+Git blob 2558b505e6dd552a738d95ad49de07ce6dc6c051
+
+Spinner　spinner.png　原图 256×16　帧 0　（0, 0）　16×16
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/spinner.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/SpinnerSprite.java#L40-L45
+Git blob 7664cc1701faca700066dc220cf0e155806808e4
+
+DM200　dm200.png　原图 256×64　帧 0　（0, 0）　21×18
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/dm200.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/DM200Sprite.java#L39-L46
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/DM200Sprite.java#L63-L65
+Git blob 0b28eb523db80100fcad1938f3917dac53f128d3
+
+Ghoul　ghoul.png　原图 256×16　帧 0　（0, 0）　12×14
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/ghoul.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/GhoulSprite.java#L34-L39
+Git blob eba07634c658595a927440f477fb29948371f1fa
+
+Elemental　elemental.png　原图 512×32　帧 0　（0, 0）　12×14
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/elemental.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/ElementalSprite.java#L53-L58
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/ElementalSprite.java#L132-L141
+Git blob 5d2487d00e6edeb49f9a102c65fed17503cebefa
+
+Warlock　warlock.png　原图 256×16　帧 0　（0, 0）　12×15
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/warlock.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/WarlockSprite.java#L36-L41
+Git blob 25ca9e70b045c61cce79c217415cd2a701516f5b
+
+Monk　monk.png　原图 256×32　帧 1　（15, 0）　15×14
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/monk.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/MonkSprite.java#L35-L40
+Git blob 80f25c3a11c7362185eec559e8dc2038256aacc0
+
+Golem　golem.png　原图 256×32　帧 0　（0, 0）　17×19
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/golem.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/GolemSprite.java#L42-L47
+Git blob 0a5c517908d4a1fb3ab529c410be3e6f9677a362
+
+Succubus　succubus.png　原图 256×16　帧 0　（0, 0）　12×15
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/succubus.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/SuccubusSprite.java#L34-L39
+Git blob 1544fa799968211add73259884b30309db8454fc
+
+Eye　eye.png　原图 256×32　帧 0　（0, 0）　16×18
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/eye.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/EyeSprite.java#L45-L50
+Git blob b727e164320695edbea5f41a7e49ebd4d0556120
+
+Scorpio　scorpio.png　原图 256×64　帧 0　（0, 0）　17×17
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/scorpio.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/ScorpioSprite.java#L37-L42
+Git blob a65aebee9f5cd3ee9a3164223452acc357dc30e5
+
+Goo　goo.png　原图 256×16　帧 2　（40, 0）　20×14
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/goo.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/GooSprite.java#L54-L59
+Git blob 92a1d2ebde567eb9c8138951d56c1754b212f488
+
+Tengu　tengu.png　原图 256×16　帧 0　（0, 0）　14×16
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/tengu.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/TenguSprite.java#L36-L41
+Git blob 0856250282233216b31dc198653cb11ce2d51c75
+
+DM300　dm300.png　原图 256×64　帧 0　（0, 0）　25×22
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/dm300.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/DM300Sprite.java#L47-L60
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/DM300Sprite.java#L49-L56
+Git blob 4a6377aba2945e22f462b22a2ed1fd52830a6096
+
+DwarfKing　king.png　原图 256×16　帧 0　（0, 0）　16×16
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/king.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/KingSprite.java#L32-L37
+Git blob ea09c419d7de1ea47b2a3a5d327b15222da92338
+
+YogDzewa　yog.png　原图 256×32　帧 0　（0, 0）　20×19
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/yog.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/YogSprite.java#L36-L41
+Git blob db3432233ae33b98fec1d12e957d23004ddb8d48
+

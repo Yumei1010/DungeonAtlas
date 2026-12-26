@@ -1,0 +1,27 @@
+《破碎的像素地牢》物品图集索引
+Shattered Pixel Dungeon v4.0.4
+Git 提交 2c0f83b57a248008c7db2c54f41c8f2a39c03475
+
+本离线资料库收录 344 个条目，其中 294 个有可核实的原版静态图块。
+以原版类名为键，值为 [左上角 x, 左上角 y, 宽度, 高度]。单位为像素，原点在左上角。两张 PNG 均逐字节保留原图，裁剪范围取自原版 ItemSpriteSheet 对应的矩形定义。
+
+• items.png 与 atlas.json 对应 234 个条目，网格为 16 × 16 像素。可变外观的神器、炸弹、蜂蜜罐和节日食物等取初始常态。DocumentPage 和 Guidebook 共用 MASTERY，VaultBeacon 和 BeaconOfReturning 共用 RETURN_BEACON。
+• icons.png 与 icons.json 对应 60 个条目，网格为 8 × 8 像素。原文件名为 item_icons.png。基础药剂、合剂、基础卷轴、秘卷、戒指每类各 12 项。瓶色、符文和宝石外观随单局变化，资料库采用原版各类的固定识别符号。
+• 50 个条目保留文字。武器附魔与诅咒、护甲刻印与诅咒共 48 项，属于装备效果。Bag 的默认值 11 指向种子占位图。BlandfruitBush.Seed 在原版没有独立掉落图块。自定义扩展图集和状态特效未纳入静态索引。
+
+原作与许可
+Pixel Dungeon © 2012–2015 Oleg Dolya (Watabou)
+Shattered Pixel Dungeon © 2014–2026 Evan Debenham
+GNU General Public License v3.0 或后续版本
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/LICENSE.txt
+
+原始图集、索引与条目源码
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/items.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/assets/sprites/item_icons.png
+https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/sprites/ItemSpriteSheet.java
+https://github.com/00-Evan/shattered-pixel-dungeon/tree/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/items
+https://github.com/00-Evan/shattered-pixel-dungeon/tree/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/plants
+
+原图 SHA-256
+items.png  86b2fd9e99efc34718cb0194bfd4a4d856882cf3e97416283f44889e81e11404
+icons.png  38df728d32842d9fb032ddf5e6052b31ddb9987c2624a36048492c24d7eb9b72
