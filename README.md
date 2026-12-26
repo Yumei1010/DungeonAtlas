@@ -2,6 +2,8 @@
 
 **Android ARM64** · **应用 1.0.0** · **资料基准 v4.0.4** · **Godot 4.8**
 
+[**手机下载最新 APK**](https://github.com/Yumei1010/DungeonAtlas/releases/latest/download/DungeonAtlas-arm64.apk) · [历史测试版](https://github.com/Yumei1010/DungeonAtlas/releases) · [自动构建](https://github.com/Yumei1010/DungeonAtlas/actions/workflows/android.yml)
+
 ![地牢图鉴](images/library.webp)
 
 这是一份《破碎的像素地牢》v4.0.4 的非官方中文资料库。用 Godot 4.8 正式版与 GDScript 编写。运行时只读取随包内容和本机笔记，点击源码链接时交给外部浏览器。包名为 io.github.yumei1010.dungeon.atlas，独立于游戏工程和游戏存档。
@@ -15,7 +17,7 @@ cat fonts/noto.1.bin fonts/noto.2.bin | sha256sum
 
 ## 使用
 
-- 安卓 ARM64 设备可安装单独分发的签名测试 APK。最低 API 24，目标 API 36，使用 OpenGL ES 兼容渲染。
+- 安卓 ARM64 设备可直接点顶部的下载链接，打开 APK 安装。后续可用同一个链接覆盖更新。最低 API 24，目标 API 36，使用 OpenGL ES 兼容渲染。
 - 首页可查物品、怪物、机制章节和四个工具。全局搜索支持中文、常用别名、英文类名及正文。物品页额外提供分类和阶级筛选。
 - 打开长剑，调到 +3 后点「与其他武器对比」。长剑与符文之刃的上限在 +5 时均为 50，+6 时分别为 55 和 56。用同一等级检查两个成长曲线的交点。
 - 怪物页可进入伤害试算。默认骷髅对 +3 链甲，普通物理攻击命中后，平均扣血 0.3087，完全抵消概率 85.3021%。骨片爆炸另算。试算仅列 +0、+1、+3、+6、+10、+15 档位。
@@ -47,9 +49,24 @@ cat fonts/noto.1.bin fonts/noto.2.bin | sha256sum
 | `bash tools/check.sh` | 运行数据检查、Godot 资源导入、页面和交互测试。需要 Godot 4.8 与 GNU coreutils，运行时自动隔离测试存档 |
 | `bash tools/export_android.sh` | 使用已有签名环境导出 ARM64 安装包，并验证签名、对齐、包名、权限和内置数据 |
 
-打包前请将 Android Build Tools 和 Godot 加入 PATH，安装 unzip，并按下文设置签名环境变量。产物为 `build/DungeonAtlas-arm64.apk` 与对应的 SHA-256 校验文件。签名文件、口令和构建结果保留在版本库外。
+打包前请将 Android Build Tools 和 Godot 加入 PATH，安装 unzip，并按下文设置签名环境变量。产物为 `build/DungeonAtlas-arm64.apk` 与对应的 SHA-256 校验文件。明文密钥、口令和构建结果保留在版本库外。
 
 维护时可从 main 建短期分支，修改后运行检查再合并。更新原版资料时，核对提交号与图集矩形，再核对物品名称、牌数、伤害区间和脚本中的对照用例。发新版前同步 project.godot 的 config/version、export_presets.cfg 的 version/name，递增 version/code，并在真机验证覆盖安装、中文输入和收藏保留情况。
+
+## GitHub Actions
+
+每次推送到 `main` 后，Android APK 工作流会自动构建。也可以在 [Actions](https://github.com/Yumei1010/DungeonAtlas/actions/workflows/android.yml) 中选中 **Android APK**，点击 **Run workflow**，选择 `main` 手动运行。外部拉取请求不触发签名。
+
+工作流先核验固定版本的引擎与导出模板，再运行数据、布局和交互测试，最后验证 APK 包名、签名证书、ARM64 架构、对齐和随包数据。版本码等于 1000 加工作流运行编号。首次发布的测试包版本码为 1，同签名升级可以保留本机收藏和笔记。
+
+发布任务从构建产物单独下载并校验 SHA-256，只在构建提交仍是主分支最新提交时创建 GitHub Release。每版提供直接下载的 APK 及同名 .sha256 校验文件。Actions 中的构建产物另保留 14 天。下载入口指向最近一次成功发布的版本。
+
+### 测试签名
+
+仓库的 `.github/signing/android-test.gpg` 是按 [GitHub 加密文件方案](https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets#storing-large-secrets) 生成的 AES-256 密文。独立随机口令保存在仓库的 Actions Secret `ATLAS_SIGNING_PASSPHRASE`，只传给主分支构建任务的签名步骤。缺少口令或证书指纹不一致会终止发布。排查失败时请避免输出解密内容。
+
+- 签名证书 SHA-256 为 `6fa713c09f6dbda88166bbdd65d37a0969add4c4115e131f45c19df169de4bac`。
+- 维护者应审查合入主分支的工作流与脚本。独立分叉请改用自有签名、对应指纹和独立包名。
 
 ## 工程与复现
 
