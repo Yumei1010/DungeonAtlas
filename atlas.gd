@@ -9,22 +9,8 @@ const TILE = Color("#182333")
 const EDGE = Color("#28384b")
 const ACTIVE = Color("#20403e")
 const ROOT_URL = "https://github.com/00-Evan/shattered-pixel-dungeon/"
-const SHELVES = [
-	["武器","Greatsword",["近战武器","投掷武器","专属武器","飞镖"]],
-	["护甲","PlateArmor",["护甲"]],
-	["药剂","PotionOfHealing",["基础药剂","合剂","魔药","秘药"]],
-	["卷轴","ScrollOfUpgrade",["基础卷轴","秘卷"]],
-	["法杖","WandOfFrost",["法杖"]],
-	["戒指","RingOfHaste",["戒指"]],
-	["神器","DriedRose",["神器与相关类"]],
-	["种子","Sungrass.Seed",["种子与植物"]],
-	["词条","StoneOfEnchantment",["护甲诅咒","武器诅咒","武器附魔","护甲刻印"]],
-	["饰品","MimicTooth",["饰品"]],
-	["炼金","Bomb",["法术结晶","符石","炸弹"]],
-	["其他","Food",["主线与工具","食物","任务物品","遗物","容器","日志","钥匙"]]
-]
-const REGIONS = ["下水道","监狱","矿洞","矮人城","恶魔大厅"]
-const BOSSES = ["Goo","Tengu","DM300","DwarfKing","YogDzewa"]
+var SHELVES = []
+var REGIONS = []
 const TABS = {"home":"首页","items":"物品","mobs":"怪物","guide":"机制","mine":"收藏"}
 const TITLES = {"home":"地牢图鉴","items":"物品图鉴","mobs":"怪物图鉴","guide":"机制手册","mine":"我的书架","compare":"装备对比","sim":"护甲试算","floors":"楼层轮换","recipes":"炼金配方","about":"关于图鉴","search":"全局搜索","i":"物品详情","m":"怪物详情","t":"机制详解","c":"章节目录","license":"开源许可"}
 # 保持 Noto 字体原始字节，仓库里分成两段。加载完成后由 FontFile 持有。
@@ -57,9 +43,12 @@ var shell
 var nav
 var top
 var search_field
+var atlas_bridge
 var matches_box
 var note_editor
 var save_timer
+var reader_notice
+var reader_decoded = false
 var safe_y = 0
 var safe_b = 0
 var pagesize = 24
@@ -68,18 +57,23 @@ var last_keyboard = 0
 func read_json(path):
 	return JSON.parse_string(FileAccess.get_file_as_string("res://data/"+path+".json"))
 
-func norm(s):
-	return str(s).to_lower().replace(" ","").replace(".","").replace("-","").replace("·","").replace("_","").replace("　","")
-
-func register(id, key, title, sub, extra, picture):
-	var match_name = norm(title+" "+key+" "+aliases.get(key,""))
-	entries[id] = {"name":title,"sub":sub,"art":picture,"quick":match_name,"full":norm(sub+" "+extra)}
-
 func prepare():
-	nums = read_json("numbers")
-	book = read_json("guide")
-	tips = read_json("wiki-mobs")
-	aliases = read_json("aliases")
+	var docs = {}
+	for key in ["items","numbers","guide","wiki-mobs","aliases","categories"]:
+		docs[key] = FileAccess.get_file_as_string("res://data/"+key+".json")
+	atlas_bridge = preload("res://core/AtlasBridge.cs").new()
+	add_child(atlas_bridge)
+	entries = atlas_bridge.OpenCatalog(docs.items,docs.numbers,docs.guide,docs["wiki-mobs"],docs.aliases,docs.categories)
+	var categories = JSON.parse_string(docs.categories)
+	SHELVES = categories.SHELVES
+	REGIONS = categories.REGIONS
+	nums = JSON.parse_string(docs.numbers)
+	book = JSON.parse_string(docs.guide)
+	tips = JSON.parse_string(docs["wiki-mobs"])
+	aliases = JSON.parse_string(docs.aliases)
+	for it in JSON.parse_string(docs.items): items[it.key] = it
+	for mob in nums.mobs: mobs[mob.key] = mob
+	for t in book.topics: topics[t.id] = t
 	icons = read_json("icons")
 	for pair in [["items-art","items/items.png"],["icons","items/icons.png"],["monsters-art",""]]:
 		var atlas = read_json(pair[0])
@@ -87,35 +81,30 @@ func prepare():
 			var p = atlas[k].duplicate()
 			var filename = pair[1] if pair[1] else "monsters/"+p.pop_front()
 			art[k] = [filename, Rect2(p[0],p[1],p[2],p[3])]
-	for it in read_json("items"):
-		var k = it.key
-		items[k] = it
-		var sub = ("T%d  ·  "%it.tier if it.tier else "")+it.group
-		var s = it.desc + " " + " ".join(it.recipe)
-		for ext in book.more.get(k,[]): s += ext.plain
-		for shelf in SHELVES:
-			if it.group in shelf[2]: s += shelf[0]
-		register("i/"+k,k,it.name,sub,s,k)
-	for mob in nums.mobs:
-		var k = mob.key
-		mobs[k] = mob
-		register("m/"+k,k,mob.name,REGIONS[int(mob.floor/5)]+"  ·  第 %d 层起"%mob.floor,mob.loot+tips[k].tip+tips[k].rule,k)
-	for t in book.topics:
-		var k = t.id
-		topics[k] = t
-		var ix = int(t.chapter)-1
-		var a = BOSSES[int(k.get_slice("-",1))-1] if ix==12 and int(k.get_slice("-",1))<=5 else ""
-		register("t/"+k,k,t.name,"第 %02d 章  ·  "%int(t.chapter)+book.chapters[ix].name,t.plain,a)
-	if FileAccess.file_exists("user://reader.json"):
-		var r = JSON.parse_string(FileAccess.get_file_as_string("user://reader.json"))
-		if r is Dictionary and r.get("stars") is Array and r.get("recent") is Array and r.get("notes") is Dictionary:
-			record = r
+
+func load_record():
+	var decoded = JSON.parse_string(atlas_bridge.LoadReader())
+	reader_decoded = decoded is Dictionary
+	if reader_decoded:
+		record = decoded
+
+func reader_locked():
+	return not reader_decoded or atlas_bridge.ReaderReadOnly()
+
+func refresh_reader_notice():
+	if not is_instance_valid(reader_notice): return
+	var msg = atlas_bridge.ReaderNotice() if reader_decoded else "书架读取失败，已保留原文件并暂停保存。"
+	reader_notice.text = msg
+	reader_notice.visible = not msg.is_empty()
+	if is_instance_valid(note_editor):
+		note_editor.editable = not reader_locked()
 
 func save_data():
-	var f = FileAccess.open("user://reader.json",FileAccess.WRITE)
-	if f:
-		f.store_string(JSON.stringify(record))
-		f.close()
+	if is_instance_valid(save_timer): save_timer.stop()
+	# Preserve note insertion order along with the explicit favorites and recent arrays.
+	var saved = not reader_locked() and atlas_bridge.SaveReader(JSON.stringify(record, "", false))
+	refresh_reader_notice()
+	return saved
 
 func wipe(node):
 	for ch in node.get_children():
@@ -310,6 +299,7 @@ func _ready():
 	theme.default_font_size=15
 	get_tree().quit_on_go_back=false
 	prepare()
+	load_record()
 	save_timer = Timer.new()
 	save_timer.one_shot=true
 	save_timer.wait_time=0.4
@@ -322,6 +312,8 @@ func _ready():
 	frame.add_theme_constant_override("margin_right",14)
 	shell=col(frame,8)
 	top=row(shell,6)
+	reader_notice = lab(shell,"",14,GOLD)
+	refresh_reader_notice()
 	scroller=ScrollContainer.new()
 	shell.add_child(scroller)
 	scroller.size_flags_vertical=Control.SIZE_EXPAND_FILL
@@ -424,7 +416,7 @@ func repaint():
 	title.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	if entries.has(id):
 		var liked=id in record.stars
-		small_button(top,"★ 已藏" if liked else "☆ 收藏",toggle_star,liked,74)
+		small_button(top,"★ 已藏" if liked else "☆ 收藏",toggle_star,liked,74).disabled=reader_locked()
 	elif mode=="home": small_button(top,"关于",go.bind("about"))
 	if mode not in ["home","search","recipes"]: small_button(top,"搜索",go.bind("search"))
 	var current={"i":"items","m":"mobs","t":"guide","c":"guide"}.get(mode,mode)
@@ -455,6 +447,7 @@ func repaint():
 		if OS.get_name()=="Android": search_field.edit()
 
 func toggle_star():
+	if reader_locked(): return
 	if page.id in record.stars: record.stars.erase(page.id)
 	else: record.stars.push_front(page.id)
 	save_data()
@@ -554,32 +547,8 @@ func query_changed(s):
 	show_results()
 
 func find_results():
-	var mode=page.id
-	var q=norm(page.get("query",""))
-	var shelf=page.get("shelf",0)
-	var tier=page.get("tier",0)
-	var region=page.get("region",0)
-	var first=[]
-	var second=[]
-	var third=[]
-	for id in entries:
-		var e=entries[id]
-		var key=id.get_slice("/",1)
-		if mode=="items":
-			if not id.begins_with("i/"): continue
-			var it=items[key]
-			if shelf and it.group not in SHELVES[shelf-1][2]: continue
-			if tier and it.tier!=tier: continue
-		elif mode=="mobs":
-			if id.begins_with("m/"):
-				if region and int(mobs[key].floor/5)!=region-1: continue
-			elif e.art in BOSSES:
-				if region and e.art!=BOSSES[region-1]: continue
-			else: continue
-		if not q or q==norm(e.name) or q==norm(key): first.append(id)
-		elif q in e.quick: second.append(id)
-		elif q in e.full: third.append(id)
-	return first+second+third
+	return Array(atlas_bridge.Find(page.id, page.get("query",""),
+		page.get("shelf",0), page.get("tier",0), page.get("region",0)))
 
 func more_rows():
 	var old=scroller.scroll_vertical
@@ -590,16 +559,14 @@ func more_rows():
 
 func show_results():
 	wipe(matches_box)
-	var q=norm(page.get("query",""))
+	var q=page.get("query","")
 	if page.id=="recipes":
-		var chosen=[]
-		for r in nums.recipes:
-			if not q or q in norm(r.name+r.key+r.materials+aliases.get(r.key,"")): chosen.append(r)
+		var chosen = atlas_bridge.FindRecipes(q)
 		lab(matches_box,"固定配方  ·  %d 条"%chosen.size(),14,MUTED)
-		for r in chosen: recipe(matches_box,r)
-		if not chosen: lab(matches_box,"没有匹配的固定配方，可以查上方的转化规则。")
+		for index in chosen: recipe(matches_box,nums.recipes[index])
+		if chosen.is_empty(): lab(matches_box,"没有匹配的固定配方，可以查上方的转化规则。")
 		return
-	if page.id=="search" and q=="":
+	if page.id=="search" and atlas_bridge.IsEmptyQuery(q):
 		lab(matches_box,"常查内容",14,MUTED)
 		for id in ["i/PotionOfHealing","i/ScrollOfUpgrade","t/topic2-5","m/Skeleton","i/RunicBlade"]: entry(matches_box,id)
 		return
@@ -675,7 +642,7 @@ func item_page(v):
 	var first=identity("i/"+k)
 	lab(first,v.desc,15)
 	if icons.has(k): lab(first,"外观随对局变化，图中为原版识别符号。",12,MUTED)
-	if nums.gear.has(k): gear_panel(k,v.group=="护甲")
+	if atlas_bridge.HasGear(k): gear_panel(k,v.group=="护甲")
 	var summary_box=box(body)
 	stats(summary_box,[["单件价值",v.v],["分解能量",v.e]])
 	if v.v=="条件" or v.e=="条件": lab(summary_box,"数值会随物品状态变化。",13,MUTED)
@@ -687,15 +654,13 @@ func item_page(v):
 	var links=[["类定义",v.src]]+v.methods+[["初始牌组",v.deck],["物品价值",v.vl],["分解能量",v.el]]
 	var count=0
 	var refs=[]
-	for r in nums.recipes:
-		if r.key==k or v.name+" ×" in r.materials:
-			if count==0: heading("关联配方")
-			count+=1
-			recipe(body,r)
-			links.append(["配方 %d"%count,r.src])
-			for material in r.materials.split(" + "):
-				for idx in items:
-					if items[idx].name==material.get_slice(" ×",0): refs.append(idx)
+	for index in atlas_bridge.RelatedRecipes(k):
+		var r = nums.recipes[index]
+		if count==0: heading("关联配方")
+		count+=1
+		recipe(body,r)
+		links.append(["配方 %d"%count,r.src])
+		refs.append_array(Array(atlas_bridge.Ingredients(index)))
 	for art_part in book.more.get(k,[]):
 		var card=box(body)
 		lab(card,art_part.label,15,GOLD)
@@ -706,10 +671,11 @@ func item_page(v):
 	sources(links)
 
 func gear_panel(k,is_armor):
-	var g=nums.gear[k]
-	var bow=k=="SpiritBow"
-	var start=1 if bow else 0
-	var value=page.get("level",start)
+	var limits = atlas_bridge.GearLimits(k)
+	var start = limits[0]
+	var last = limits[1]
+	var bow = start == 1
+	var value = clampi(page.get("level",start), start, last)
 	var pane=box(body)
 	var bar=row(pane)
 	var caption=lab(bar,"英雄等级" if bow else "强化等级",15,MUTED)
@@ -720,10 +686,10 @@ func gear_panel(k,is_armor):
 	lv.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	lv.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	var plus=small_button(bar,"＋",adjust_level.bind(1),false,44)
-	plus.disabled=value==g.levels.size()-1
+	plus.disabled=value==last
 	var level_bar=HSlider.new()
 	level_bar.min_value=start
-	level_bar.max_value=g.levels.size()-1
+	level_bar.max_value=last
 	level_bar.step=1
 	level_bar.value=value
 	level_bar.custom_minimum_size.y=33
@@ -735,23 +701,21 @@ func gear_panel(k,is_armor):
 		page.level=int(x)
 		lv.text=("Lv. " if bow else "+")+str(int(x))
 		less.disabled=int(x)==start
-		plus.disabled=int(x)==g.levels.size()-1
+		plus.disabled=int(x)==last
 		gear_data(details,k,is_armor,int(x)))
 	if not bow:
 		btn(pane,"用这件护甲试算" if is_armor else "与其他武器对比",use_gear.bind(k,is_armor),true)
 
 func adjust_level(delta):
-	var k=page.id.get_slice("/",1)
-	expand("level",clampi(page.get("level",1 if k=="SpiritBow" else 0)+delta,1 if k=="SpiritBow" else 0,nums.gear[k].levels.size()-1))
+	var limits = atlas_bridge.GearLimits(page.id.get_slice("/",1))
+	expand("level",clampi(page.get("level",limits[0])+delta,limits[0],limits[1]))
 
 func use_gear(k,armor):
 	if armor:
 		tc_armor=k
-		tc_sim_level=page.get("level",0)
-		var previous=tc_sim_level
-		if tc_sim_level not in [0,1,3,6,10,15]:
-			for n in [0,1,3,6,10,15]:
-				if n<=previous: tc_sim_level=n
+		var previous=page.get("level",0)
+		tc_sim_level=atlas_bridge.ArmorLevel(previous)
+		if tc_sim_level!=previous:
 			go("sim",{"requested":previous,"selected":tc_sim_level})
 		else: go("sim")
 	else:
@@ -762,11 +726,11 @@ func use_gear(k,armor):
 
 func gear_data(parent,k,is_armor,level):
 	wipe(parent)
-	var g=nums.gear[k]
-	var d=g.levels[level]
-	var pairs=[["减伤" if is_armor else "伤害",tc_range(d[0],d[1])],["区间中点",tc_num((d[0]+d[1])*0.5)],["力量需求",d[2]]]
-	if d[3]!=null: pairs.append(["伏击伤害",tc_range(d[3],d[1])])
-	if g.block: pairs.append(["武器格挡",tc_range(g.block[level][0],g.block[level][1])])
+	var g=atlas_bridge.GearStats(k,level)
+	if g.is_empty(): return
+	var pairs=[["减伤" if is_armor else "伤害",tc_range(g.min,g.max)],["区间中点",tc_num(g.midpoint)],["力量需求",g.strength]]
+	if g.surprise!=null: pairs.append(["伏击伤害",tc_range(g.surprise,g.max)])
+	if g.block_min!=null: pairs.append(["武器格挡",tc_range(g.block_min,g.block_max)])
 	if g.acc!=null: pairs.append(["命中倍率","×"+str(g.acc)])
 	pairs.append_array([["攻击耗时",g.delay],["触及格数",g.reach],["基础耐久",g.uses],["武技",g.skill]])
 	stats(parent,pairs)
@@ -829,7 +793,8 @@ func notes_page(id):
 	heading("我的笔记")
 	note_editor=TextEdit.new()
 	note_editor.wrap_mode=TextEdit.LINE_WRAPPING_BOUNDARY
-	note_editor.placeholder_text="记录想法，自动保存在这台设备上"
+	note_editor.editable = not reader_locked()
+	note_editor.placeholder_text="书架处于只读状态" if reader_locked() else "记录想法，自动保存在这台设备上"
 	note_editor.text=record.notes.get(id,"")
 	note_editor.custom_minimum_size.y=125
 	note_editor.add_theme_stylebox_override("normal",shape(TILE))
@@ -854,15 +819,15 @@ func mine_page():
 
 func about_page():
 	var c=box(body)
-	lab(c,"地牢图鉴  1.0.0",21,GOLD)
+	lab(c,"地牢图鉴  1.1.0" + (" · 预览版" if OS.has_feature("atlas_preview") else ""),21,GOLD)
 	lab(c,"《破碎的像素地牢》非官方离线中文手册。资料基准为 v4.0.4，提交 2c0f83b57a24。")
 	lab(c,"原作 Evan Debenham 与贡献者，基于 Oleg Dolya（Watabou）的 Pixel Dungeon。原版静态图集用于条目辨识。",14,MUTED)
 	lab(body,"图鉴收录 344 个条目。234 个使用原版常态图，60 个随机外观条目使用识别符号，其他条目用文字说明。另有 24 种常规怪物和 5 位首领的静态插图。")
 	lab(body,"数据、攻略和计算均在本机读取。文内源码链接将交给外部浏览器打开。收藏、最近记录和笔记保存在应用私有目录，卸载会清除记录。",14,MUTED)
 	btn(body,"访问原作 v4.0.4  ·  需联网",open_src.bind(ROOT_URL+"releases/tag/v4.0.4"))
 	heading("开源许可与署名")
-	for id in ["items","monsters","shattered","OFL","dejavu","godot"]:
-		var labels={"items":"物品图集与出处","monsters":"怪物图集与出处","shattered":"图鉴与上游项目  ·  GPL v3","OFL":"Noto Sans CJK SC  ·  OFL","dejavu":"DejaVu Sans  ·  字形补充","godot":"Godot Engine  ·  MIT"}
+	for id in ["items","monsters","shattered","OFL","dejavu","godot","gframework","dotnet","dotnet-notices"]:
+		var labels={"items":"物品图集与出处","monsters":"怪物图集与出处","shattered":"图鉴与上游项目  ·  GPL v3","OFL":"Noto Sans CJK SC  ·  OFL","dejavu":"DejaVu Sans  ·  字形补充","godot":"Godot Engine  ·  MIT","gframework":"GFramework  ·  Apache 2.0","dotnet":".NET  ·  MIT","dotnet-notices":".NET 第三方声明"}
 		btn(body,labels[id],go.bind("license/"+id))
 
 func license_page(k):
@@ -939,42 +904,20 @@ func tc_columns(parent, title, first, second, accent = false):
 		cell.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if i == 0 else HORIZONTAL_ALIGNMENT_CENTER
 
 func tc_data(key, upgrade):
-	var gear = nums.gear[key]
-	var vals = gear.levels[upgrade]
-	var delay = gear.get("delay")
-	var mean = null
-	var rate = null
-	if vals[0] != null and vals[1] != null:
-		mean = (vals[0] + vals[1]) / 2.0
-	if delay != null and delay > 0:
-		rate = 1.0 / delay
-	var block = gear.get("block")
-	var guard = "—"
-	if block is Array and upgrade < block.size() and block[upgrade] is Array:
-		guard = tc_range(block[upgrade][0], block[upgrade][1])
-	var surprise = vals[3] if vals[3] != null else vals[0]
-	if key == "Flail":
+	var g = atlas_bridge.GearStats(key, upgrade)
+	if g.is_empty(): return []
+	var surprise = g.surprise if g.surprise != null else g.min
+	if not g.can_ambush:
 		surprise = "无伏击"
-	var acc = gear.get("acc")
 	return [
-		tc_range(vals[0], vals[1]), mean, vals[2],
-		"×" + tc_num(acc) if acc != null else null,
-		delay, rate, gear.get("reach"), surprise, guard, gear.get("skill"), gear.get("uses")
+		tc_range(g.min, g.max), g.midpoint, g.strength,
+		"×" + tc_num(g.acc) if g.acc != null else null,
+		g.delay, g.rate, g.reach, surprise, tc_range(g.block_min, g.block_max),
+		g.skill, g.uses
 	]
 
 func compare_page():
-	var choices = []
-	for tier in range(1, 6):
-		for key in nums.gear:
-			if key == "SpiritBow" or not items.has(key):
-				continue
-			var item = items[key]
-			if item.get("group") == "护甲" or int(item.get("tier", 0)) != tier:
-				continue
-			if nums.gear[key].get("levels", []).size() >= 21:
-				choices.append(key)
-	if nums.gear.has("TippedDart") and not choices.has("TippedDart"):
-		choices.append("TippedDart")
+	var choices = atlas_bridge.WeaponChoices(items)
 	if not choices.has(tc_left):
 		tc_left = "Longsword"
 	if not choices.has(tc_right):
@@ -1006,9 +949,11 @@ func compare_page():
 	lab(body, "各强化等级的伤害上限", 17, GOLD)
 	var growth = box(body)
 	tc_columns(growth, "等级", tc_label(tc_left), tc_label(tc_right), true)
+	var left_growth = atlas_bridge.GrowthCaps(tc_left)
+	var right_growth = atlas_bridge.GrowthCaps(tc_right)
 	for level in range(21):
 		if level in [0, 1, 3, 5, 6, 10, 15, 20] or level == tc_level:
-			tc_columns(growth, "+" + str(level), nums.gear[tc_left].levels[level][1], nums.gear[tc_right].levels[level][1], level == tc_level)
+			tc_columns(growth, "+" + str(level), left_growth[level], right_growth[level], level == tc_level)
 	lab(body, "查看装备", 17, GOLD)
 	if items.has(tc_left):
 		entry(body, "i/" + tc_left)
@@ -1047,16 +992,9 @@ func tc_meter(parent, title, value, tint):
 func sim_page():
 	if page.has("requested") and tc_sim_level==page.selected:
 		lab(body,"试算仅收录 6 个强化档位。已从 +%d 切到相邻的 +%d，可在下方切换。"%[page.requested,tc_sim_level],14,GOLD)
-	var enemies = []
-	var armors = []
-	var levels = []
-	for rec in nums.sim:
-		if mobs.has(rec[0]) and not enemies.has(rec[0]):
-			enemies.append(rec[0])
-		if items.has(rec[1]) and nums.gear.has(rec[1]) and not armors.has(rec[1]):
-			armors.append(rec[1])
-		if not levels.has(int(rec[2])):
-			levels.append(int(rec[2]))
+	var enemies = atlas_bridge.SimulationEnemies()
+	var armors = atlas_bridge.SimulationArmors()
+	var levels = atlas_bridge.SimulationLevels()
 	if enemies.is_empty() or armors.is_empty() or levels.is_empty():
 		lab(body, "本地试算表暂无可用记录。", 15, MUTED)
 		return
@@ -1064,31 +1002,27 @@ func sim_page():
 		tc_enemy = "Skeleton" if enemies.has("Skeleton") else enemies[0]
 	if not armors.has(tc_armor):
 		tc_armor = "MailArmor" if armors.has("MailArmor") else armors[0]
-	levels.sort()
 	if not levels.has(tc_sim_level):
 		tc_sim_level = levels[0]
 	var controls = box(body)
 	tc_pick(controls, "攻击方", enemies, tc_enemy, "enemy", GOLD)
 	tc_pick(controls, "护甲", armors, tc_armor, "armor", MINT)
 	tc_pick(controls, "强化等级", levels, tc_sim_level, "sim_level", MUTED)
-	var results = {}
-	for rec in nums.sim:
-		if rec[0] == tc_enemy and rec[1] == tc_armor:
-			results[int(rec[2])] = rec
+	var results = atlas_bridge.ArmorSeries(tc_enemy, tc_armor)
 	if not results.has(tc_sim_level):
 		lab(body, "当前组合缺少预计算结果，请改选其他等级。", 14, MUTED)
 		return
 	var chosen = results[tc_sim_level]
 	var target = mobs[tc_enemy]
-	var gear = nums.gear[tc_armor].levels[tc_sim_level]
+	var gear = atlas_bridge.GearStats(tc_armor, tc_sim_level)
 	var panel = box(body)
 	lab(panel, "普通物理攻击命中后 · 平均扣血", 14, MUTED)
-	lab(panel, tc_num(chosen[4]) + " 点", 28, INK)
-	tc_meter(panel, "完全抵消", chosen[3], MINT)
-	tc_meter(panel, "至少扣 10 点生命", chosen[5], GOLD)
+	lab(panel, tc_num(chosen[1]) + " 点", 28, INK)
+	tc_meter(panel, "完全抵消", chosen[0], MINT)
+	tc_meter(panel, "至少扣 10 点生命", chosen[2], GOLD)
 	panel.add_child(HSeparator.new())
 	tc_columns(panel, "伤害区间", "减伤区间", "力量需求")
-	tc_columns(panel, tc_range(target.get("min"), target.get("max")), tc_range(gear[0], gear[1]), gear[2], true)
+	tc_columns(panel, tc_range(target.get("min"), target.get("max")), tc_range(gear.min, gear.max), gear.strength, true)
 	lab(body, "按攻击已命中、力量达标计算。伤害与护甲减伤分别取样，已计入完全抵消的情况。未计闪避、武器格挡、技能、护盾和特殊攻击。", 13, MUTED)
 	if tc_enemy == "Skeleton":
 		lab(body, "骷髅死亡时的骨片爆炸另算，会独立掷两次减伤。", 13, GOLD)
@@ -1098,7 +1032,7 @@ func sim_page():
 	for level in levels:
 		if results.has(level):
 			var result = results[level]
-			tc_columns(growth, "+" + str(level), result[4], tc_pct(result[3]), level == tc_sim_level)
+			tc_columns(growth, "+" + str(level), result[1], tc_pct(result[0]), level == tc_sim_level)
 	entry(body, "m/" + tc_enemy)
 	entry(body, "i/" + tc_armor)
 

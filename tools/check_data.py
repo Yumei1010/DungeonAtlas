@@ -160,10 +160,8 @@ def check_mobs(items, mobs, data, regions):
 
 
 def main():
-    client = {}
-    src = (ROOT / "atlas.gd").read_text(encoding="utf-8")
-    for k in ("SHELVES", "BOSSES", "REGIONS"):
-        client[k], _ = json.JSONDecoder().raw_decode(src.split("const " + k + " = ", 1)[1])
+    client = read("categories")
+    require(len(client["REGIONS"]) == len(client["BOSSES"]) == 5, "首领与区域索引不一致")
     items = unique((it["key"], it) for it in read("items"))
     data = read("numbers")
     mobs = unique((m["key"], m) for m in data["mobs"])

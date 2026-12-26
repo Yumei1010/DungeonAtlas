@@ -1,0 +1,38 @@
+name: Android preview
+
+on:
+  push:
+    branches: [codex/atlas-dotnet]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atlas-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/codex/atlas-dotnet'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install Godot 4.8 .NET and SDKs
+        run: bash tools/ci_setup.sh
+      - name: Check catalogs, interactions and save recovery
+        run: bash tools/check.sh
+      - name: Build isolated preview with a temporary signing key
+        run: bash tools/export_android.sh preview
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: DungeonAtlas-Preview-arm64
+          path: |
+            build/DungeonAtlas-Preview-arm64.apk
+            build/DungeonAtlas-Preview-arm64.apk.sha256
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0

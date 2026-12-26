@@ -14,16 +14,27 @@ if [[ -e "$(dirname "$engine")/_sc_" || -e "$(dirname "$engine")/._sc_" ]]; then
     echo 'Please use a non-portable Godot binary for isolated tests.' >&2
     exit 1
 fi
-if [[ $("$engine" --version) != 4.8.* ]]; then
-    echo 'Expected Godot 4.8.x' >&2
+if [[ $("$engine" --version) != 4.8.*mono* ]]; then
+    echo 'Expected Godot 4.8 .NET' >&2
     exit 1
 fi
 python3 tools/check_data.py
+dotnet build DungeonAtlas.csproj
 export XDG_DATA_HOME="$test_dir/state"
 mkdir -p "$XDG_DATA_HOME"
-for task in import check actions; do
+for task in import search catalog combat check actions seed upgrade verify recovery; do
     case "$task" in
         import) args=(--import) ;;
+        combat|catalog) args=(--fixed-fps 60 --script "res://tests/${task}_parity.gd") ;;
+        recovery)
+            export XDG_DATA_HOME="$test_dir/reader-recovery"
+            mkdir -p "$XDG_DATA_HOME"
+            args=(--fixed-fps 60 --script res://tests/reader_recovery.gd) ;;
+        search) args=(--script res://tests/search_parity.gd) ;;
+        seed|upgrade|verify)
+            export XDG_DATA_HOME="$test_dir/reader-compat"
+            mkdir -p "$XDG_DATA_HOME"
+            args=(--fixed-fps 60 --script res://tests/reader_compat.gd -- "$task") ;;
         check) args=(--fixed-fps 60 --script res://tests/check.gd) ;;
         actions) args=(--script res://tests/actions.gd) ;;
     esac
@@ -34,6 +45,11 @@ for task in import check actions; do
     fi
     case "$task" in
         import) echo "Godot import OK" ;;
+        combat) grep -E '^COMBAT_PARITY .* OK$' "$log" ;;
+        catalog) grep -E '^CATALOG_PARITY [0-9]+ OK$' "$log" ;;
+        recovery) grep -E '^READER_RECOVERY [0-9]+ OK$' "$log" ;;
+        search) grep -E '^SEARCH_PARITY [0-9]+ ordered queries OK$' "$log" ;;
+        seed|upgrade|verify) grep -F "READER_COMPAT $task OK" "$log" ;;
         check) grep -E '^RESULT [1-9][0-9]* checks, 0 issues$' "$log" ;;
         actions) grep -F 'ACTIONS complete, problems 0' "$log" ;;
     esac
