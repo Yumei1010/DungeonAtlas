@@ -120,7 +120,7 @@ internal sealed class BrowseView(Atlas app) : AtlasView(app)
             var indices = Bridge.FindRecipes(query);
             var recipes = Nums.Arr("recipes");
             Lab(box, $"固定配方  ·  {indices.Length} 条", 14, Muted);
-            foreach (int index in indices) Recipe(box, recipes[index].AsGodotDictionary());
+            foreach (int index in indices) Recipe(box, recipes[index].AsGodotDictionary(), Bridge.Ingredients(index));
             if (indices.Length == 0) Lab(box, "没有匹配的固定配方，可以查上方的转化规则。");
             return;
         }
@@ -138,16 +138,21 @@ internal sealed class BrowseView(Atlas app) : AtlasView(app)
         if (ids.Length > limit) Btn(box, $"继续显示  ·  还有 {ids.Length - limit} 项", MoreRows);
     }
 
-    public void Recipe(Control parent, Map recipe)
+    public void Recipe(Control parent, Map recipe, string[] ingredients)
     {
         var card = Box(parent);
         var bar = Row(card);
         string key = recipe.Str("key");
         Art.Portrait(bar, key, 30, Mint);
-        Lab(bar, $"{recipe.Str("name")} ×{recipe.Int("count")}", 16, Gold);
+        Lab(bar, $"{recipe.Str("name")} ×{recipe.Int("count")}", 16, Gold).VerticalAlignment = VerticalAlignment.Center;
         SmallButton(bar, "详情", () => Go("i/" + key));
-        Lab(card, recipe.Str("materials"));
-        Lab(card, "炼金能量  " + Text(recipe.Val("cost")), 13, Mint);
+        var components = Row(card, 6);
+        foreach (string ingredient in ingredients)
+            Sprite(components, Art.EntryKey("i/" + ingredient), 20);
+        Lab(components, recipe.Str("materials")).VerticalAlignment = VerticalAlignment.Center;
+        var energy = Row(card, 6);
+        Sprite(energy, "EnergyCrystal", 18);
+        Lab(energy, "炼金能量  " + Text(recipe.Val("cost")), 13, Mint).VerticalAlignment = VerticalAlignment.Center;
     }
 
     public void FloorsPage()

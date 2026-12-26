@@ -80,9 +80,10 @@ internal sealed class DetailView(Atlas app) : AtlasView(app)
         {
             if (count == 0) Heading("关联配方");
             var recipe = Nums.Arr("recipes")[index].AsGodotDictionary();
-            App.Browse.Recipe(Body, recipe);
+            var ingredients = Bridge.Ingredients(index);
+            App.Browse.Recipe(Body, recipe, ingredients);
             links.Add(new GArray { $"配方 {++count}", recipe["src"] });
-            foreach (var ingredient in Bridge.Ingredients(index)) refs.Add(ingredient);
+            foreach (var ingredient in ingredients) refs.Add(ingredient);
         }
 
         var more = Book.Obj("more");

@@ -58,7 +58,7 @@ internal sealed class AtlasFrame
             thumb.ExpandMarginLeft = -5;
             scroll.AddThemeStyleboxOverride(state, thumb);
         }
-        Body = Flex(Col(Scroller, 9));
+        Body = Flex(Col(Scroller, 8));
         Nav = Row(shell, 4);
         app.Resized += SafeLayout;
         SafeLayout();

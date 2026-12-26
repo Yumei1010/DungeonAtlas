@@ -26,6 +26,13 @@ internal sealed partial class CombatView
             MinValue = start, MaxValue = last, Step = 1, Value = value,
             CustomMinimumSize = new Vector2(0, 33), Scrollable = false
         };
+        slider.TextureFilter = CanvasItem.TextureFilterEnum.Nearest;
+        var handle = Art.Texture("EnergyCrystal");
+        slider.AddThemeIconOverride("grabber", handle);
+        slider.AddThemeIconOverride("grabber_highlight", handle);
+        slider.AddThemeStyleboxOverride("slider", Shape(Bg, Edge, 2, 0, 3));
+        slider.AddThemeStyleboxOverride("grabber_area", Shape(new Color("#488d97"), Mint, 2, 0, 3));
+        slider.AddThemeStyleboxOverride("grabber_area_highlight", Shape(Mint, Ink, 2, 0, 3));
         panel.AddChild(slider);
         var details = Col(panel);
         void UpdateLevel(int current)

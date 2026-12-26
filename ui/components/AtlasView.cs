@@ -39,7 +39,7 @@ internal abstract class AtlasView(Atlas app)
     {
         var margin = new MarginContainer();
         (parent ?? Body).AddChild(margin);
-        margin.AddThemeConstantOverride("margin_top", 5);
+        margin.AddThemeConstantOverride("margin_top", 4);
         var strip = Row(margin);
         var marker = new ColorRect
         {

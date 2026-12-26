@@ -36,10 +36,14 @@ internal sealed class HomeView(Atlas app) : AtlasView(app)
         foreach (var (id, name, icon) in Tools)
         {
             var tool = Btn(tools, name, () => Go(id));
-            tool.CustomMinimumSize = new Vector2(0, 50);
-            tool.AddThemeStyleboxOverride("normal", Shape(new Color("#1b3139"), new Color("#396365"), 5, 12, 6));
+            tool.CustomMinimumSize = new Vector2(0, 48);
+            tool.Alignment = HorizontalAlignment.Left;
+            tool.AddThemeStyleboxOverride("normal", Shape(new Color("#1b3139"), new Color("#396365"), 5, 24, 10));
+            tool.AddThemeStyleboxOverride("hover", Shape(Active, Mint, 5, 24, 10));
+            tool.AddThemeStyleboxOverride("pressed", Shape(Active, Gold, 5, 24, 10));
             tool.AddThemeColorOverride("font_color", Mint);
             Art.Icon(tool, icon, 26);
+            tool.AddThemeConstantOverride("h_separation", 14);
         }
 
         Recent();
@@ -48,7 +52,7 @@ internal sealed class HomeView(Atlas app) : AtlasView(app)
 
     private void Cover()
     {
-        var hero = new PanelContainer { ClipContents = true, CustomMinimumSize = new Vector2(0, 119) };
+        var hero = new PanelContainer { ClipContents = true, CustomMinimumSize = new Vector2(0, 113) };
         hero.AddThemeStyleboxOverride("panel", Shape(Bg, Brass, 4, 2, 2));
         Body.AddChild(hero);
         hero.AddChild(new TextureRect
@@ -84,7 +88,7 @@ internal sealed class HomeView(Atlas app) : AtlasView(app)
     private void ShelfTile(Control parent, int shelf, string title, string icon)
     {
         var button = Btn(parent, "", () => Go("items", new Map { ["shelf"] = shelf }));
-        button.CustomMinimumSize = new Vector2(0, 78);
+        button.CustomMinimumSize = new Vector2(0, 74);
         var tint = ShelfAccents[(shelf - 1) % ShelfAccents.Length];
         button.TextureFilter = CanvasItem.TextureFilterEnum.Nearest;
         button.AddThemeStyleboxOverride("normal", Art.Frame(Tile.Lerp(tint, 0.045f), Edge.Lerp(tint, 0.23f)));
@@ -97,7 +101,8 @@ internal sealed class HomeView(Atlas app) : AtlasView(app)
         var illustration = icon switch
         {
             "PotionOfHealing" => "@potion", "ScrollOfUpgrade" => "@scroll",
-            "RingOfHaste" => "@ring", _ => icon
+            "RingOfHaste" => "@ring", "DriedRose" => "TimekeepersHourglass",
+            _ => icon
         };
         center.AddChild(new TextureRect
         {

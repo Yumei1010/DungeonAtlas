@@ -86,7 +86,9 @@ func check_visuals(app) -> String:
 			if tiles.size() != 12 or tools.size() != TOOLS.size():
 				return "expected twelve categories and four tools"
 			for i in tiles.size():
-				if not portrait(app, tiles[i], app.SHELVES[i][1]):
+				var key: String = app.SHELVES[i][1]
+				if key == "DriedRose": key = "TimekeepersHourglass"
+				if not portrait(app, tiles[i], key):
 					return "category icon " + app.SHELVES[i][0]
 			for i in tools.size():
 				if not matches_art(app, tools[i].icon, TOOLS[i]):
@@ -102,6 +104,12 @@ func check_visuals(app) -> String:
 			for i in cards.size():
 				if not portrait(app, cards[i], keys[i]):
 					return "chapter topic portrait"
+		"recipes":
+			var sample := shown(app.matches_box.get_child(1), "TextureRect")
+			if sample.size() != 3 or not matches_art(app, sample[0].texture, "StewedMeat") \
+					or not matches_art(app, sample[1].texture, "MysteryMeat") \
+					or not matches_art(app, sample[2].texture, "EnergyCrystal"):
+				return "recipe output, ingredient and energy illustrations"
 		"mine":
 			var images := shown(app.body, "TextureRect")
 			if images.size() != STARS.size() or not matches_art(app, images[0].texture, "Longsword") \

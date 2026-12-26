@@ -39,8 +39,11 @@ internal sealed class NavigationBar(Atlas app) : AtlasView(app)
             tab.CustomMinimumSize = new Vector2(0, 58);
             tab.AddThemeFontSizeOverride("font_size", 13);
             Art.Icon(tab, icon, 24, true);
-            tab.AddThemeStyleboxOverride("normal", selected
-                ? Art.Frame(new Color("#392e27"), Brass, true) : new StyleBoxEmpty());
+            StyleBox face = selected
+                ? (StyleBox)Art.Frame(new Color("#392e27"), Brass, true).Duplicate() : new StyleBoxEmpty();
+            face.ContentMarginTop = 5;
+            face.ContentMarginBottom = 3;
+            tab.AddThemeStyleboxOverride("normal", face);
             tab.AddThemeColorOverride("font_color", selected ? Gold : Muted);
             tab.AddThemeColorOverride("icon_normal_color", selected ? Colors.White : new Color("#c1c5d7"));
         }
