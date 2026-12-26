@@ -1,16 +1,16 @@
 # DungeonAtlas · 地牢图鉴
 
-**Android ARM64** · **1.1.0 预览** · **资料基准 v4.0.4** · **Godot 4.8 .NET**
+**Android ARM64** · **1.1.0 预览 2** · **资料基准 v4.0.4** · **Godot 4.8 .NET**
 
 [**正式版下载**](https://github.com/Yumei1010/DungeonAtlas/releases/latest/download/DungeonAtlas-arm64.apk) · [历史测试版](https://github.com/Yumei1010/DungeonAtlas/releases) · [自动构建](https://github.com/Yumei1010/DungeonAtlas/actions/workflows/android.yml)
 
 [预览版构建](https://github.com/Yumei1010/DungeonAtlas/actions/workflows/preview.yml) · 打开最新的成功记录，在 Artifacts 中下载 DungeonAtlas-Preview-arm64，解压后安装 APK。
 
-「地牢图鉴·预览版」与正式版使用不同包名，笔记和收藏独立保存。预览版每次打包采用临时签名。若已安装其他批次的预览版，请先另存重要笔记，再移除旧预览版。正式版可保留。
+「地牢图鉴·C#预览」使用独立包名 `io.github.yumei1010.dungeon.atlas.previewui`。它可与正式版和第一批预览版并存，三者的收藏与笔记分别保存。每次预览构建采用临时签名，同一包名的不同批次需要先另存重要笔记，再卸载旧批次。正式版的签名流程保持独立。
 
 ![地牢图鉴](images/library.webp)
 
-这是一份《破碎的像素地牢》v4.0.4 的非官方中文资料库。核心查询和存储使用 C#、.NET 10 和 GFramework.Core 3.8.0。界面保留 Godot 控件和 GDScript。运行时只读取随包内容和本机笔记，点击源码链接时交给外部浏览器。包名为 io.github.yumei1010.dungeon.atlas，独立于游戏工程和游戏存档。
+这是一份《破碎的像素地牢》v4.0.4 的非官方中文资料库。核心查询和存储使用 C#、.NET 10 和 GFramework.Core 3.8.0。运行时界面使用 C# 组合 Godot 原生控件。GDScript 仅用于独立回归测试。运行时只读取随包内容和本机笔记，点击源码链接时交给外部浏览器。包名为 io.github.yumei1010.dungeon.atlas，独立于游戏工程和游戏存档。
 
 字体文件按原字节顺序存为 `fonts/noto.1.bin` 和 `fonts/noto.2.bin`。Godot 在本地将两段直接读入 FontFile，保留原字体全部字形。首次使用无需下载或手动合并。可用下列命令验证合并结果的 SHA-256。
 
@@ -54,9 +54,19 @@ cat fonts/noto.1.bin fonts/noto.2.bin | sha256sum
 | catalog、search | 从离线资料建立卡片、别名、分类和配方索引，按完全匹配、名称或别名包含、正文包含的顺序返回结果 |
 | combat | 56 组装备成长、武器对比、护甲试算表查询。灵能弓按英雄等级处理，缺少的试算档位向下取值 |
 | reader | 兼容 reader.json，原子保存和上一版备份。损坏时尝试备份恢复，双份异常时保护原件并显示只读提示 |
-| atlas.gd、main.tscn | 移动端界面、图片显示、导航、筛选控件和笔记编辑 |
+| main.tscn、ui/Atlas.cs | 主场景挂载 C# 脚本，管理页面路由、返回栈、滚动位置和前后台事件 |
+| ui/AtlasData.cs、ui/UiTypes.cs | 准备页面数据和中文字体，缓存图集区域，统一 Godot 字段取值 |
+| ui/components | 共享控件样式、导航栏、列表卡片、移动端安全区域、键盘避让和笔记保存 |
+| ui/pages | 首页、检索、条目详情、机制章节、书架及装备工具。装备成长、对比与护甲试算各自维护 |
+| tests | 旧版行为对照、控件操作及读写恢复。Atlas.TestAccess.cs 只参与 Debug 构建 |
 
 复查物品筛选时可选择全部分类。T1 到 T5 应分别显示 11、11、10、11、11 项。无阶级物品的原始空字符串会转换成 0。材料按完整名称关联，蜂蜜罐和破碎蜂蜜罐各自独立。
+
+### 界面组件
+
+新增页面时，在 `ui/pages` 创建一个继承 `AtlasView` 的组件，使用 `Body` 放置控件，通过 `Go` 和 `Change` 更新导航状态。随后在 `NavigationBar` 登记标题，在 `Atlas.Repaint` 增加路由。通用布局、按钮及下拉框在 `Widgets` 中复用，列表卡片由 `EntryCards` 负责。
+
+页面切换会销毁旧控件。输入回调按当前控件实例判断有效性，滚动和焦点恢复检查页面版本。笔记编辑器按原始条目 ID 记录草稿，切页、暂停或关闭时立即读取文本，避免遗漏尚未触发变更信号的输入。
 
 ### 开发与构建
 
@@ -69,6 +79,8 @@ godot --path .
 ~~~
 
 自动化测试使用独立临时目录。数据检查后执行 1,413 组搜索排序、893 项卡片与配方检查、1,185 档装备成长、1,050 组武器对比、690 组试算、原有布局与交互检查，以及跨进程存档读写和 23 项异常恢复检查。搜索快照中 1,088 组来自旧版，325 组来自仅增加空阶级判断的参考版本。战斗快照从原版 1.0.0 的实际控件采集。
+
+界面测试另核对 505 个页面状态的控件树、内容和选择项，执行 201 项交互检查，以及 9 项笔记、焦点和延迟回调检查。参考数据来自提交 `66ef307`。测试目录与应用分离。APK 验证会检查主场景入口与各页面类型，发现 GDScript 或调试专用接口时中止导出。
 
 本机导出 Android 需安装 4.8 配套的 .NET 模板、JDK 17、Android SDK Platform 36 和 Build Tools 36.1.0。在编辑器配置 SDK 和 JDK 路径。将 keytool、aapt、apksigner、zipalign、openssl、sha256sum 和 unzip 加入 PATH。
 

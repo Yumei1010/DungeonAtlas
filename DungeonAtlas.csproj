@@ -5,6 +5,9 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
+  <ItemGroup Condition="'$(Configuration)' != 'Debug'">
+    <Compile Remove="tests/**/*.cs" />
+  </ItemGroup>
   <ItemGroup>
     <PackageReference Include="GeWuYou.GFramework.Core" Version="3.8.0" />
   </ItemGroup>

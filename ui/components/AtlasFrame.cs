@@ -1,0 +1,90 @@
+using Godot;
+using System;
+
+namespace DungeonAtlas.UI;
+
+// Persistent shell shared by every route. Only the three slot contents are rebuilt.
+internal sealed class AtlasFrame
+{
+    private readonly MarginContainer _frame = new();
+    private readonly Atlas _app;
+    private readonly bool _android = OS.GetName() == "Android";
+    private int _keyboard;
+    public HBoxContainer Top { get; }
+    public HBoxContainer Nav { get; }
+    public Label Notice { get; }
+    public ScrollContainer Scroller { get; }
+    public VBoxContainer Body { get; }
+
+    public AtlasFrame(Atlas app)
+    {
+        _app = app;
+        app.AddChild(_frame);
+        _frame.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
+        _frame.AddThemeConstantOverride("margin_left", 14);
+        _frame.AddThemeConstantOverride("margin_right", 14);
+        var shell = Col(_frame, 8);
+        Top = Row(shell, 6);
+        Notice = Lab(shell, "", 14, Gold);
+        Scroller = new ScrollContainer
+        {
+            SizeFlagsVertical = Control.SizeFlags.ExpandFill, ScrollDeadzone = 8,
+            HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled
+        };
+        shell.AddChild(Scroller);
+        Scroller.GetVScrollBar().CustomMinimumSize = new Vector2(3, 0);
+        Body = Flex(Col(Scroller, 9));
+        Nav = Row(shell, 4);
+        app.Resized += SafeLayout;
+        SafeLayout();
+    }
+
+    private float ScreenScale => _app.Size.Y / Math.Max(1, DisplayServer.ScreenGetSize().Y);
+
+    private void SafeLayout()
+    {
+        int top = 0, bottom = 0;
+        if (_android)
+        {
+            var safe = DisplayServer.GetDisplaySafeArea();
+            top = (int)(safe.Position.Y * ScreenScale);
+            bottom = (int)(Math.Max(0, DisplayServer.ScreenGetSize().Y - safe.End.Y) * ScreenScale);
+        }
+        _frame.AddThemeConstantOverride("margin_top", top + 7);
+        _frame.AddThemeConstantOverride("margin_bottom", Math.Max(_keyboard, bottom) + 9);
+    }
+
+    public void UpdateKeyboard()
+    {
+        if (!_android) return;
+        int height = Mathf.RoundToInt(DisplayServer.VirtualKeyboardGetHeight() * ScreenScale);
+        if (height == _keyboard) return;
+        _keyboard = height;
+        Nav.Visible = height <= 0;
+        SafeLayout();
+        if (height > 0 && _app.NoteEditor is { } editor && editor.HasFocus())
+            Callable.From(() =>
+            {
+                if (_app.NoteEditor == editor && GodotObject.IsInstanceValid(editor) && editor.IsInsideTree())
+                    Scroller.EnsureControlVisible(editor);
+            }).CallDeferred();
+    }
+
+    public bool DismissKeyboard()
+    {
+        if (_keyboard <= 0) return false;
+        DisplayServer.VirtualKeyboardHide();
+        _app.GetViewport().GuiReleaseFocus();
+        return true;
+    }
+
+    public void Clear()
+    {
+        _app.GetViewport().GuiReleaseFocus();
+        if (_android) DisplayServer.VirtualKeyboardHide();
+        Wipe(Top);
+        Wipe(Body);
+        Wipe(Nav);
+        Scroller.ScrollVertical = 0;
+    }
+}

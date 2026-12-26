@@ -22,10 +22,18 @@ python3 tools/check_data.py
 dotnet build DungeonAtlas.csproj
 export XDG_DATA_HOME="$test_dir/state"
 mkdir -p "$XDG_DATA_HOME"
-for task in import search catalog combat check actions seed upgrade verify recovery; do
+for task in import search catalog combat ui check actions ui_actions lifecycle seed upgrade verify recovery; do
     case "$task" in
         import) args=(--import) ;;
-        combat|catalog) args=(--fixed-fps 60 --script "res://tests/${task}_parity.gd") ;;
+        ui_actions|lifecycle)
+            export XDG_DATA_HOME="$test_dir/ui-$task"
+            mkdir -p "$XDG_DATA_HOME"
+            case "$task" in
+                ui_actions) script=ui_actions ;;
+                lifecycle) script=ui_lifecycle ;;
+            esac
+            args=(--fixed-fps 60 --script "res://tests/$script.gd") ;;
+        combat|catalog|ui) args=(--fixed-fps 60 --script "res://tests/${task}_parity.gd") ;;
         recovery)
             export XDG_DATA_HOME="$test_dir/reader-recovery"
             mkdir -p "$XDG_DATA_HOME"
@@ -45,6 +53,9 @@ for task in import search catalog combat check actions seed upgrade verify recov
     fi
     case "$task" in
         import) echo "Godot import OK" ;;
+        ui) grep -E '^UI_PARITY 505 scenes OK$' "$log" ;;
+        ui_actions) grep -E '^UI_ACTIONS [0-9]+ OK$' "$log" ;;
+        lifecycle) grep -E '^UI_LIFECYCLE [0-9]+ OK$' "$log" ;;
         combat) grep -E '^COMBAT_PARITY .* OK$' "$log" ;;
         catalog) grep -E '^CATALOG_PARITY [0-9]+ OK$' "$log" ;;
         recovery) grep -E '^READER_RECOVERY [0-9]+ OK$' "$log" ;;

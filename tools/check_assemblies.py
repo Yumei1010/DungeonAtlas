@@ -16,12 +16,18 @@ with ZipFile(Path(sys.argv[1])) as archive:
     if "GeWuYou.GFramework.Core/3.8.0" not in deps["libraries"]:
         sys.exit("Unexpected GFramework.Core version")
     image = archive.read(BASE + "DungeonAtlas.dll")
-    for name in [b"AtlasBridge", b"AtlasCatalog", b"AtlasSearch", b"CombatCatalog", b"ReaderStore"]:
+    for name in [b"AtlasBridge", b"AtlasCatalog", b"AtlasSearch", b"CombatCatalog", b"ReaderStore",
+                 b"AtlasFrame", b"NavigationBar", b"EntryCards", b"HomeView", b"BrowseView",
+                 b"DetailView", b"GuideView", b"ReaderView", b"CombatView", b"CombatWidgets"]:
         if name not in image:
             sys.exit("Missing module " + name.decode())
+    if b"get_tc_enemy" in image or b"res://ui/Atlas.cs" not in image:
+        sys.exit("Release UI entry or debug adapter mismatch")
+    if any(name.endswith((".gd", ".gdc", ".gd.remap")) for name in names):
+        sys.exit("Unexpected GDScript in the runtime package")
     if not archive.read("lib/arm64-v8a/libmonosgen-2.0.so").startswith(b"\x7fELF"):
         sys.exit("Missing Mono runtime")
     if any(name.startswith(("assets/.github/", "assets/tests/", "assets/tools/")) or
            name.endswith((".p12", ".jks", ".keystore", ".gpg", ".pem")) for name in names):
         sys.exit("Unexpected private or development files")
-    print("APK checked · DungeonAtlas AtlasBridge · GodotSharp · GFramework.Core 3.8.0 · Mono ARM64")
+    print("APK checked · C# UI · DungeonAtlas AtlasBridge · GodotSharp · GFramework.Core 3.8.0 · Mono ARM64")

@@ -1,0 +1,109 @@
+using Godot;
+using System;
+using FileAccess = Godot.FileAccess;
+
+namespace DungeonAtlas.UI;
+
+// This projection keeps the rich text and image fields required only for rendering.
+internal sealed class AtlasData
+{
+    public Map Items { get; } = new();
+    public Map Entries { get; }
+    public Map Mobs { get; } = new();
+    public Map Nums { get; }
+    public Map Book { get; }
+    public Map Topics { get; } = new();
+    public Map Tips { get; }
+    public Map Icons { get; }
+    public Map Aliases { get; }
+    public Map Art { get; } = new();
+    public Map Textures { get; } = new();
+    public GArray Shelves { get; }
+    public GArray Regions { get; }
+
+    private static string Source(string name) => FileAccess.GetFileAsString($"res://data/{name}.json");
+    public static Map Dictionary(string key) => Json.ParseString(Source(key)).AsGodotDictionary();
+
+    public AtlasData(AtlasBridge bridge)
+    {
+        string items = Source("items"), numbers = Source("numbers"), guide = Source("guide"),
+            tips = Source("wiki-mobs"), aliases = Source("aliases"), groups = Source("categories");
+        Entries = bridge.OpenCatalog(items, numbers, guide, tips, aliases, groups);
+        var categories = Json.ParseString(groups).AsGodotDictionary();
+        Shelves = categories.Arr("SHELVES");
+        Regions = categories.Arr("REGIONS");
+        Nums = Json.ParseString(numbers).AsGodotDictionary();
+        Book = Json.ParseString(guide).AsGodotDictionary();
+        Tips = Json.ParseString(tips).AsGodotDictionary();
+        Aliases = Json.ParseString(aliases).AsGodotDictionary();
+        Index(Json.ParseString(items).AsGodotArray(), Items, "key");
+        Index(Nums.Arr("mobs"), Mobs, "key");
+        Index(Book.Arr("topics"), Topics, "id");
+        Icons = Dictionary("icons");
+        AddRegions(Dictionary("items-art"), "items/items.png");
+        AddRegions(Icons, "items/icons.png");
+        AddRegions(Dictionary("monsters-art"), null);
+    }
+
+    private static void Index(GArray rows, Map index, string key)
+    {
+        foreach (var row in rows)
+            index[row.AsGodotDictionary()[key]] = row;
+    }
+
+    private void AddRegions(Map atlas, string? filename)
+    {
+        foreach (var pair in atlas)
+        {
+            var p = pair.Value.AsGodotArray();
+            int i = filename is null ? 1 : 0;
+            var name = filename ?? "monsters/" + p[0].AsString();
+            var rect = new Rect2(p[i].AsSingle(), p[i+1].AsSingle(), p[i+2].AsSingle(), p[i+3].AsSingle());
+            Art[pair.Key] = new GArray { name, rect };
+        }
+    }
+
+    public void Sprite(Control parent, string key, int side)
+    {
+        if (!Art.ContainsKey(key))
+        {
+            var marker = new Label
+            {
+                Text = key.Length == 0 ? "§" : "◇", HorizontalAlignment = HorizontalAlignment.Center,
+                CustomMinimumSize = new Vector2(side, side)
+            };
+            marker.AddThemeFontSizeOverride("font_size", 22);
+            marker.AddThemeColorOverride("font_color", Gold);
+            parent.AddChild(marker);
+            return;
+        }
+        if (!Textures.ContainsKey(key))
+        {
+            var image = Art.Arr(key);
+            Textures[key] = new AtlasTexture
+            {
+                Atlas = GD.Load<Texture2D>("res://images/" + image[0].AsString()),
+                Region = image[1].AsRect2(), FilterClip = true
+            };
+        }
+        parent.AddChild(new TextureRect
+        {
+            Texture = Textures[key].As<Texture2D>(),
+            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+            TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
+            SizeFlagsVertical = Control.SizeFlags.ShrinkCenter,
+            CustomMinimumSize = new Vector2(side, side)
+        });
+    }
+
+    public static FontFile LoadFont()
+    {
+        var first = FileAccess.GetFileAsBytes("res://fonts/noto.1.bin");
+        var second = FileAccess.GetFileAsBytes("res://fonts/noto.2.bin");
+        var bytes = new byte[first.Length + second.Length];
+        first.CopyTo(bytes, 0);
+        second.CopyTo(bytes, first.Length);
+        return new FontFile { Data = bytes, Fallbacks = new Godot.Collections.Array<Font> { GD.Load<Font>("res://fonts/symbols.ttf") } };
+    }
+}
