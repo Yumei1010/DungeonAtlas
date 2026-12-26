@@ -1,5 +1,5 @@
 extends SceneTree
-# This baseline comes from v1.1.0 at 66ef307. Only headless tests use GDScript.
+# Semantic baseline recorded with the unmodified 50d6c86 C# build.
 var app
 var groups = {}
 var failed = 0
@@ -10,29 +10,39 @@ var record_file
 func _initialize():
 	call_deferred("exercise")
 
-func collect(node, out):
-	var row = [node.get_class(), node.get_child_count()]
+# Compare the reading order and button ownership independently of decorative
+# sprites and container nesting. The harness hides body to avoid layout work.
+func collect(node, out, shown = true):
+	if node is CanvasItem and node != app.body:
+		shown = shown and node.visible
+	var row = [node.get_class(), shown]
 	if node is Label or node is RichTextLabel or node is Button or node is LineEdit or node is TextEdit:
-		var content = node.text
-		if content.begins_with("地牢图鉴  1."): content="地牢图鉴"
+		var content = node.text.strip_edges()
+		if content.begins_with("地牢图鉴  1."): content = "地牢图鉴"
 		row.append(content)
-	if node is Button: row.append(node.disabled)
-	if node is OptionButton:
-		var options = []
-		for i in node.item_count: options.append(node.get_item_text(i))
-		row.append([node.selected,options])
-	if node is LineEdit or node is TextEdit: row.append(node.placeholder_text)
-	if node is TextureRect and node.texture is AtlasTexture: row.append(str(node.texture.region))
-	if node is HSlider or node is ProgressBar: row.append([node.min_value,node.max_value,node.value])
-	out.append(row)
-	for child in node.get_children(): collect(child,out)
+		if node is Button: row.append(node.disabled)
+		if node is OptionButton:
+			var options = []
+			for i in node.item_count:
+				options.append([node.get_item_text(i).strip_edges(), node.is_item_disabled(i)])
+			row.append([node.selected, options])
+		if node is LineEdit or node is TextEdit:
+			row.append([node.placeholder_text.strip_edges(), node.editable])
+		# Old builds displayed these markers in place of missing artwork.
+		if not (node is Label and content in ["§", "◇"]):
+			out.append(row)
+	elif node is HSlider or node is ProgressBar:
+		row.append([node.min_value, node.max_value, node.value, node.step])
+		out.append(row)
+	for child in node.get_children(): collect(child, out, shown)
+	if node is Button: out.append(["/Button"])
 
 func capture(id, params={}):
 	app.page = {"id":id}
 	app.page.merge(params)
 	app.repaint()
 	var rows = []
-	collect(app.body, rows)
+	collect(app, rows)
 	var key = id+JSON.stringify(params)
 	var encoded = JSON.stringify(rows)
 	if raw: record_file.store_line(JSON.stringify([key,rows]))
@@ -71,7 +81,7 @@ func exercise():
 		for group in reference:
 			if digests.get(group) != reference[group]:
 				failed += 1
-				push_error("Visible control regression " + group)
+				push_error("UI content or control regression " + group)
 		if digests.size() != reference.size(): failed += 1
 	if not failed: print("UI_PARITY ", count, " scenes OK")
 	quit(1 if failed else 0)

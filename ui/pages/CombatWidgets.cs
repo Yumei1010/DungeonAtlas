@@ -23,12 +23,23 @@ internal static class CombatWidgets
     public static string Percent(double value) => Number(value) + "%";
 
     public static void Selector<T>(Control parent, string title, T[] options, T selected,
-        Color tint, Func<T, string> format, Action<T> change)
+        Color tint, Func<T, string> format, Action<T> change, Texture2D? sprite = null)
     {
         var bar = Row(parent);
+        if (sprite != null)
+        {
+            bar.AddChild(new TextureRect
+            {
+                Texture = sprite, CustomMinimumSize = new Vector2(24, 24),
+                TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
+                StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+                ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+                SizeFlagsVertical = Control.SizeFlags.ShrinkCenter
+            });
+        }
         var caption = Lab(bar, title, 14, tint);
         caption.SizeFlagsHorizontal = Control.SizeFlags.ShrinkBegin;
-        caption.CustomMinimumSize = new Vector2(70, caption.CustomMinimumSize.Y);
+        caption.CustomMinimumSize = new Vector2(62, caption.CustomMinimumSize.Y);
         caption.SizeFlagsVertical = Control.SizeFlags.ShrinkCenter;
         Pick(bar, options.Select(format), Math.Max(0, Array.IndexOf(options, selected)), index =>
         {

@@ -63,20 +63,8 @@ internal sealed class AtlasData
         }
     }
 
-    public void Sprite(Control parent, string key, int side)
+    public Texture2D Texture(string key)
     {
-        if (!Art.ContainsKey(key))
-        {
-            var marker = new Label
-            {
-                Text = key.Length == 0 ? "§" : "◇", HorizontalAlignment = HorizontalAlignment.Center,
-                CustomMinimumSize = new Vector2(side, side)
-            };
-            marker.AddThemeFontSizeOverride("font_size", 22);
-            marker.AddThemeColorOverride("font_color", Gold);
-            parent.AddChild(marker);
-            return;
-        }
         if (!Textures.ContainsKey(key))
         {
             var image = Art.Arr(key);
@@ -86,9 +74,14 @@ internal sealed class AtlasData
                 Region = image[1].AsRect2(), FilterClip = true
             };
         }
+        return Textures[key].As<Texture2D>();
+    }
+
+    public void Sprite(Control parent, string key, int side)
+    {
         parent.AddChild(new TextureRect
         {
-            Texture = Textures[key].As<Texture2D>(),
+            Texture = Texture(key),
             ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
             StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
             TextureFilter = CanvasItem.TextureFilterEnum.Nearest,

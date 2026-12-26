@@ -10,6 +10,7 @@ public partial class Atlas : Control
 {
     internal AtlasBridge Bridge { get; private set; } = null!;
     internal AtlasData Data { get; private set; } = null!;
+    internal AtlasArt Art { get; private set; } = null!;
     internal EntryCards Cards { get; private set; } = null!;
     internal CombatView Combat { get; private set; } = null!;
     internal BrowseView Browse { get; private set; } = null!;
@@ -40,6 +41,7 @@ public partial class Atlas : Control
         Bridge = new AtlasBridge();
         AddChild(Bridge);
         Data = new AtlasData(Bridge);
+        Art = new AtlasArt(Data);
         _session = new ReaderSession(this);
         _frame = new AtlasFrame(this);
         _navigation = new NavigationBar(this);

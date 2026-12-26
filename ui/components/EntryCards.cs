@@ -10,15 +10,17 @@ internal sealed class EntryCards(Atlas app) : AtlasView(app)
         if (!Entries.ContainsKey(id)) return;
         var entry = Entries.Obj(id);
         var button = Btn(parent, "", () => Go(id));
-        var row = Inset(button);
-        Sprite(row, entry.Str("art"), 36);
+        var row = Inset(button, 10, 7);
+        var key = Art.EntryKey(id);
+        var tint = id[0] switch { 'm' => Rose, 't' => Lilac, _ => Gold };
+        Art.Portrait(row, key, 32, tint);
         var lines = Flex(Col(row, 1));
         lines.Alignment = BoxContainer.AlignmentMode.Center;
         var title = entry.Str("name");
         var primary = Lab(lines, title, 16);
         primary.MaxLinesVisible = 2;
         primary.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis;
-        var secondary = Lab(lines, detail.Length == 0 ? entry.Str("sub") : detail, 12, Muted);
+        var secondary = Lab(lines, detail.Length == 0 ? entry.Str("sub") : detail, 13, Muted);
         secondary.MaxLinesVisible = 1;
         secondary.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis;
         if (Record.Arr("stars").Contains(id))
@@ -27,7 +29,7 @@ internal sealed class EntryCards(Atlas app) : AtlasView(app)
             star.AddThemeColorOverride("font_color", Gold);
             row.AddChild(star);
         }
-        button.CustomMinimumSize = new Vector2(0, id.StartsWith("t/", StringComparison.Ordinal) && title.Length > 14 ? 92 : 67);
+        button.CustomMinimumSize = new Vector2(0, id.StartsWith("t/", StringComparison.Ordinal) && title.Length > 14 ? 94 : 68);
         Passive(row);
     }
 }

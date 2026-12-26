@@ -8,9 +8,10 @@ namespace DungeonAtlas.UI;
 // Shared palette and control builders. Event handlers are owned by their controls.
 internal static class Widgets
 {
-    public static readonly Color Ink = new("#f0f1f6"), Muted = new("#abb8cd"),
-        Mint = new("#82dec9"), Gold = new("#ffd187"), Bg = new("#0c111b"),
-        Tile = new("#182333"), Edge = new("#28384b"), Active = new("#20403e");
+    public static readonly Color Ink = new("#f7f2e7"), Muted = new("#b4bed6"),
+        Mint = new("#80e3c6"), Gold = new("#ffcf78"), Bg = new("#10121e"),
+        Tile = new("#202539"), Edge = new("#414961"), Active = new("#163c3c"),
+        Brass = new("#9c7847"), Rose = new("#f49b86"), Lilac = new("#bea6ff");
     public const string RootUrl = "https://github.com/00-Evan/shattered-pixel-dungeon/";
 
     public static string Text(Variant value)
@@ -39,11 +40,11 @@ internal static class Widgets
         return n;
     }
 
-    public static StyleBoxFlat Shape(Color bg, Color? border = null, int radius = 12, int px = 12, int py = 10)
+    public static StyleBoxFlat Shape(Color bg, Color? border = null, int radius = 5, int px = 12, int py = 10)
     {
         var style = new StyleBoxFlat
         {
-            BgColor = bg, BorderColor = border ?? Edge, ContentMarginLeft = px,
+            AntiAliasing = false, CornerDetail = 1, BgColor = bg, BorderColor = border ?? Edge, ContentMarginLeft = px,
             ContentMarginRight = px, ContentMarginTop = py, ContentMarginBottom = py
         };
         style.SetBorderWidthAll(1);
@@ -90,12 +91,14 @@ internal static class Widgets
 
     public static void ThemeButton(Button b, bool on = false)
     {
-        b.AddThemeStyleboxOverride("normal", Shape(on ? Active : Tile, on ? new Color("#467e76") : Edge, 11, 7, 7));
-        b.AddThemeStyleboxOverride("pressed", Shape(new Color("#2c5552"), Mint, 11, 7, 7));
-        b.AddThemeStyleboxOverride("hover", Shape(new Color("#25394b"), new Color("#426074"), 11, 7, 7));
+        b.AddThemeStyleboxOverride("normal", Shape(on ? Active : Tile, on ? new Color("#4e9381") : Edge, 5, 7, 7));
+        b.AddThemeStyleboxOverride("pressed", Shape(new Color("#2c5552"), Mint, 5, 7, 7));
+        b.AddThemeStyleboxOverride("hover", Shape(new Color("#31374b"), new Color("#817458"), 5, 7, 7));
         b.AddThemeStyleboxOverride("focus", new StyleBoxEmpty());
         b.AddThemeColorOverride("font_color", on ? Mint : Ink);
-        b.AddThemeColorOverride("font_hover_color", Ink);
+        b.AddThemeColorOverride("font_hover_color", Gold);
+        b.AddThemeStyleboxOverride("disabled", Shape(Bg, Tile, 5, 7, 7));
+        b.AddThemeColorOverride("font_disabled_color", Muted.Darkened(0.23f));
         b.AddThemeColorOverride("font_pressed_color", Mint);
         b.AddThemeFontSizeOverride("font_size", 15);
         b.CustomMinimumSize = new Vector2(0, 45);
@@ -161,9 +164,19 @@ internal static class Widgets
         foreach (var (title, value) in pairs)
         {
             if (value is null or "—") continue;
-            var cell = Flex(Col(rows, 0));
+            var panel = Flex(new PanelContainer());
+            panel.AddThemeStyleboxOverride("panel", Shape(new Color("#161b2b"), new Color("#34394e"), 3, 9, 5));
+            rows.AddChild(panel);
+            var cell = Col(panel, 0);
             Lab(cell, title, 12, Muted);
-            Lab(cell, value, 17);
+            var tint = title switch
+            {
+                "伤害" or "普通伤害" or "单件价值" or "伏击伤害" => Gold,
+                "生命" or "力量需求" => Rose,
+                "基础减伤" or "减伤" or "分解能量" or "武器格挡" => Mint,
+                _ => Ink
+            };
+            Lab(cell, value, 17, tint);
         }
     }
 

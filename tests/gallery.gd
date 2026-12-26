@@ -1,0 +1,165 @@
+extends SceneTree
+# Exercise the same Debug adapter as the UI tests. The fixtures stay in the
+# isolated test process and never enter the Android build or a real bookshelf.
+const PAGES := [
+	["01-home", {"id": "home"}],
+	["02-items", {"id": "items"}],
+	["03-longsword", {"id": "i/Longsword", "level": 3}],
+	["04-skeleton", {"id": "m/Skeleton"}],
+	["05-chapter", {"id": "c/6"}],
+	["06-compare", {"id": "compare"}],
+	["07-armor", {"id": "sim"}],
+	["08-search", {"id": "search", "query": "剑"}],
+	["09-bookshelf", {"id": "mine"}],
+	["10-mobs", {"id": "mobs"}],
+	["11-recipes", {"id": "recipes"}],
+]
+const STARS := ["i/Longsword", "m/Skeleton", "i/MailArmor", "i/RunicBlade", "t/topic13-1"]
+const TABS := ["Torch", "LostBackpack", "Skeleton", "Guidebook", "@chest"]
+const TOOLS := ["RunicBlade", "RoundShield", "SkeletonKey", "AlchemistsToolkit"]
+const DECOR := {
+	"@chest": Rect2(80, 32, 16, 14), "PotionOfHealing": Rect2(0, 352, 12, 14),
+	"ScrollOfUpgrade": Rect2(32, 304, 15, 14), "RingOfHaste": Rect2(32, 224, 8, 10)
+}
+var regions := {}
+
+func _initialize():
+	call_deferred("capture")
+
+func fail(message: String):
+	push_error("Gallery: " + message)
+	quit(1)
+
+func shown(parent: Node, kind: String) -> Array:
+	return parent.find_children("*", kind, true, false).filter(
+		func(node): return node.is_visible_in_tree() and not node.is_queued_for_deletion())
+
+func index_regions(art: Dictionary):
+	regions["res://images/items/items.png"] = DECOR.values()
+	for pair in art.values():
+		var path: String = "res://images/" + pair[0]
+		if not regions.has(path):
+			regions[path] = []
+		regions[path].append(pair[1])
+
+func matches_art(app, texture, key: String) -> bool:
+	if not texture is AtlasTexture or not texture.atlas:
+		return false
+	var art = ["items/items.png", DECOR[key]] if DECOR.has(key) else app.art[key]
+	return texture.atlas.resource_path == "res://images/" + art[0] and texture.region == art[1]
+
+func portrait(app, card: Control, key: String) -> bool:
+	var images := shown(card, "TextureRect")
+	return images.size() == 1 and images[0].size.x > 0 and images[0].size.y > 0 \
+		and matches_art(app, images[0].texture, key)
+
+func check_visuals(app) -> String:
+	# Inspect mounted controls only. The shared cache also retains prior pages.
+	for control in shown(app, "Button") + shown(app, "TextureRect"):
+		var texture = control.icon if control is Button else control.texture
+		if texture is AtlasTexture:
+			if not texture.atlas or not texture.region.has_area() \
+					or texture.region not in regions.get(texture.atlas.resource_path, []) \
+					or not Rect2(Vector2.ZERO, texture.atlas.get_size()).encloses(texture.region):
+				return "invalid atlas region %s on %s" % [texture.region, control.get_path()]
+
+	var nav := shown(app.scroller.get_parent().get_child(-1), "Button")
+	if nav.size() != TABS.size():
+		return "expected five visible navigation buttons"
+	var right := 0.0
+	for i in TABS.size():
+		var rect: Rect2 = nav[i].get_global_rect()
+		if rect.size.x < 48 or rect.size.y < 48 or rect.position.x < right \
+				or not app.get_global_rect().encloses(rect):
+			return "navigation button %s at %s" % [TABS[i], rect]
+		right = rect.end.x
+		if not matches_art(app, nav[i].icon, TABS[i]):
+			return "navigation icon " + TABS[i]
+
+	match app.page.id:
+		"home":
+			var grids := shown(app.body, "GridContainer")
+			if grids.size() < 2:
+				return "missing home grids"
+			var tiles := shown(grids[0], "Button")
+			var tools := shown(grids[1], "Button")
+			if tiles.size() != 12 or tools.size() != TOOLS.size():
+				return "expected twelve categories and four tools"
+			for i in tiles.size():
+				if not portrait(app, tiles[i], app.SHELVES[i][1]):
+					return "category icon " + app.SHELVES[i][0]
+			for i in tools.size():
+				if not matches_art(app, tools[i].icon, TOOLS[i]):
+					return "tool icon " + TOOLS[i]
+		"i/Longsword", "m/Skeleton":
+			if not portrait(app, app.body.get_child(0), app.page.id.get_slice("/", 1)):
+				return "detail portrait"
+		"c/6":
+			var cards := shown(app.body, "Button")
+			if cards.size() != 7:
+				return "expected seven chapter topics"
+			var keys := ["StoneOfIntuition", "Sungrass.Seed", "StoneOfBlink", "Pasty", "EnergyCrystal", "Bomb", "AlchemyPage"]
+			for i in cards.size():
+				if not portrait(app, cards[i], keys[i]):
+					return "chapter topic portrait"
+		"mine":
+			var images := shown(app.body, "TextureRect")
+			if images.size() != STARS.size() or not matches_art(app, images[0].texture, "Longsword") \
+					or not matches_art(app, images[1].texture, "Skeleton"):
+				return "bookshelf portraits"
+	return ""
+
+func capture():
+	var state := OS.get_environment("XDG_DATA_HOME")
+	var output := OS.get_environment("GALLERY_OUTPUT")
+	if output.is_empty() or state.is_empty() or not OS.get_user_data_dir().begins_with(state + "/"):
+		return fail("launch with bash tools/gallery.sh for isolated user data")
+	var layout_only := OS.get_cmdline_user_args().has("--layout-only")
+	if not layout_only and DisplayServer.get_name() == "headless":
+		return fail("screenshots require a real display and an output directory")
+
+	var size := Vector2i(360, 800) if OS.get_cmdline_user_args().has("--narrow") else Vector2i(390, 844)
+	# Keep one logical pixel per physical pixel to stress small-width layouts.
+	root.content_scale_size = size
+	var screen := Control.new()
+	screen.size = size
+	root.add_child(screen)
+	if not layout_only:
+		Input.warp_mouse(Vector2(1, 1))
+	var app = load("res://main.tscn").instantiate()
+	screen.add_child(app)
+	for i in 4:
+		await process_frame
+	index_regions(app.art)
+	for entry in PAGES:
+		var name: String = entry[0]
+		app.page = entry[1].duplicate(true)
+		if app.page.id == "mine":
+			for id in STARS:
+				if not app.entries.has(id):
+					return fail("missing sample " + id)
+			app.record = {"stars": STARS.duplicate(), "recent": [], "notes": {}}
+		app.repaint()
+		for i in 6:
+			await process_frame
+		if app.body.get_child_count() < 2 or app.body.size.x <= 0 or app.body.size.x > app.scroller.size.x + 1:
+			return fail("%s invalid content %s in %s" % [name, app.body.size, app.scroller.size])
+		if app.scroller.get_global_rect().end.x > size.x or app.scroller.size.y <= 0:
+			return fail("%s viewport overflow at %s" % [name, size])
+		if app.page.id == "search" and not app.find_results().has("i/Longsword"):
+			return fail("missing search results")
+		var visual_issue := check_visuals(app)
+		if not visual_issue.is_empty():
+			return fail("%s: %s" % [name, visual_issue])
+		if layout_only:
+			continue
+		await RenderingServer.frame_post_draw
+		var image := root.get_texture().get_image()
+		if image == null or image.get_size() != size:
+			return fail("%s expected viewport %s" % [name, size])
+		var error := image.save_png(output.path_join(name + ".png"))
+		if error != OK:
+			return fail("%s: %s" % [name, error_string(error)])
+		print("Saved ", name, " ", size)
+	print("GALLERY ", PAGES.size(), " ", size.x, "x", size.y, " OK")
+	quit(0)

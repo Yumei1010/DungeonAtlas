@@ -25,6 +25,20 @@ jobs:
         run: bash tools/ci_setup.sh
       - name: Check catalogs, interactions and save recovery
         run: bash tools/check.sh
+      - name: Render the mobile gallery in Godot
+        run: |
+          if ! command -v xvfb-run || ! command -v xauth || ! dpkg -s libgl1-mesa-dri >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y xvfb xauth libgl1-mesa-dri
+          fi
+          bash tools/gallery.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: DungeonAtlas-Gallery
+          path: build/gallery/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
       - name: Build isolated preview with a temporary signing key
         run: bash tools/export_android.sh preview
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

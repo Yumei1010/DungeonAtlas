@@ -7,6 +7,7 @@ namespace DungeonAtlas.UI;
 internal abstract class AtlasView(Atlas app)
 {
     protected Atlas App { get; } = app;
+    protected AtlasArt Art => App.Art;
     protected AtlasBridge Bridge => App.Bridge;
     protected VBoxContainer Body => App.Body;
     protected ScrollContainer Scroller => App.Scroller;
@@ -38,8 +39,24 @@ internal abstract class AtlasView(Atlas app)
     {
         var margin = new MarginContainer();
         (parent ?? Body).AddChild(margin);
-        margin.AddThemeConstantOverride("margin_top", 7);
-        Lab(margin, text, 17, Gold);
+        margin.AddThemeConstantOverride("margin_top", 5);
+        var strip = Row(margin);
+        var marker = new ColorRect
+        {
+            Color = Brass, CustomMinimumSize = new Vector2(3, 14),
+            SizeFlagsVertical = Control.SizeFlags.ShrinkCenter
+        };
+        strip.AddChild(marker);
+        var label = Lab(strip, text, 16, Gold);
+        label.AutowrapMode = TextServer.AutowrapMode.Off;
+        label.SizeFlagsHorizontal = Control.SizeFlags.ShrinkBegin;
+        var rule = Flex(new ColorRect
+        {
+            Color = Edge, CustomMinimumSize = new Vector2(0, 1),
+            SizeFlagsVertical = Control.SizeFlags.ShrinkCenter
+        });
+        strip.AddChild(rule);
+        Passive(margin);
     }
 
     protected void Rich(Control parent, string bb)

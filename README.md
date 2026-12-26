@@ -1,12 +1,12 @@
 # DungeonAtlas · 地牢图鉴
 
-**Android ARM64** · **1.1.0 预览 2** · **资料基准 v4.0.4** · **Godot 4.8 .NET**
+**Android ARM64** · **1.1.0 预览 3** · **资料基准 v4.0.4** · **Godot 4.8 .NET**
 
 [**正式版下载**](https://github.com/Yumei1010/DungeonAtlas/releases/latest/download/DungeonAtlas-arm64.apk) · [历史测试版](https://github.com/Yumei1010/DungeonAtlas/releases) · [自动构建](https://github.com/Yumei1010/DungeonAtlas/actions/workflows/android.yml)
 
 [预览版构建](https://github.com/Yumei1010/DungeonAtlas/actions/workflows/preview.yml) · 打开最新的成功记录，在 Artifacts 中下载 DungeonAtlas-Preview-arm64，解压后安装 APK。
 
-「地牢图鉴·C#预览」使用独立包名 `io.github.yumei1010.dungeon.atlas.previewui`。它可与正式版和第一批预览版并存，三者的收藏与笔记分别保存。每次预览构建采用临时签名，同一包名的不同批次需要先另存重要笔记，再卸载旧批次。正式版的签名流程保持独立。
+「地牢图鉴·像素版」使用独立包名 `io.github.yumei1010.dungeon.atlas.pixel`。它可与正式版及前两批预览版并存，各自的收藏与笔记分别保存。每次预览构建采用临时签名，同一包名的不同批次需要先另存重要笔记，再卸载旧批次。正式版的签名流程保持独立。
 
 ![地牢图鉴](images/library.webp)
 
@@ -42,7 +42,7 @@ cat fonts/noto.1.bin fonts/noto.2.bin | sha256sum
 | data/monsters-art.json | 24 种怪物和 5 位首领，分别记录原图文件名与首帧矩形 |
 | data/aliases.json | 别名补充，查找时会忽略空格、点、下划线和连字符 |
 
-范围说明见机制手册第一章。48 项附魔、刻印和诅咒及 2 个特殊条目使用文字标记。外观随机的类别使用固定识别符号。物品名、牌组和配方规则以相应版本为准。区间中点适合先比较装备面板，试算关注已命中的普通物理攻击。特殊敌人、稀有变体和动态配方的覆盖范围以手册各节为准。
+范围说明见机制手册第一章。48 项附魔、刻印和诅咒及 2 个特殊条目使用共用的分类图标。药瓶、卷轴与戒指的彩色外观只用于首页分类，具体条目仍使用原版识别符号。物品名、牌组和配方规则以相应版本为准。区间中点适合先比较装备面板，试算关注已命中的普通物理攻击。特殊敌人、稀有变体和动态配方的覆盖范围以手册各节为准。
 
 ## 架构与复测
 
@@ -66,6 +66,8 @@ cat fonts/noto.1.bin fonts/noto.2.bin | sha256sum
 
 新增页面时，在 `ui/pages` 创建一个继承 `AtlasView` 的组件，使用 `Body` 放置控件，通过 `Go` 和 `Change` 更新导航状态。随后在 `NavigationBar` 登记标题，在 `Atlas.Repaint` 增加路由。通用布局、按钮及下拉框在 `Widgets` 中复用，列表卡片由 `EntryCards` 负责。
 
+像素主题复用已有物品和怪物图集。`data/topic-icons.json` 将 74 节手册分别映射至对应的原版图块。`AtlasArt` 管理首页分类插图、章节徽记、原版图块与九宫格边框。页面装饰与资料索引分开，`AtlasData.Art` 仍只包含 323 个有据可查的静态图块映射。
+
 页面切换会销毁旧控件。输入回调按当前控件实例判断有效性，滚动和焦点恢复检查页面版本。笔记编辑器按原始条目 ID 记录草稿，切页、暂停或关闭时立即读取文本，避免遗漏尚未触发变更信号的输入。
 
 ### 开发与构建
@@ -80,7 +82,7 @@ godot --path .
 
 自动化测试使用独立临时目录。数据检查后执行 1,413 组搜索排序、893 项卡片与配方检查、1,185 档装备成长、1,050 组武器对比、690 组试算、原有布局与交互检查，以及跨进程存档读写和 23 项异常恢复检查。搜索快照中 1,088 组来自旧版，325 组来自仅增加空阶级判断的参考版本。战斗快照从原版 1.0.0 的实际控件采集。
 
-界面测试另核对 505 个页面状态的控件树、内容和选择项，执行 201 项交互检查，以及 9 项笔记、焦点和延迟回调检查。参考数据来自提交 `66ef307`。测试目录与应用分离。APK 验证会检查主场景入口与各页面类型，发现 GDScript 或调试专用接口时中止导出。
+界面测试另核对 505 个页面状态的阅读顺序、控件内容、可见性、可用性、按钮归属、数值与选择项，执行 201 项交互检查和 9 项笔记、焦点及延迟回调检查。界面内容基准取自 `50d6c86`，与装饰图块和容器层级分开验证。测试目录与应用分离。APK 验证会检查主场景入口与各页面类型，发现 GDScript 或调试专用接口时中止导出。
 
 本机导出 Android 需安装 4.8 配套的 .NET 模板、JDK 17、Android SDK Platform 36 和 Build Tools 36.1.0。在编辑器配置 SDK 和 JDK 路径。将 keytool、aapt、apksigner、zipalign、openssl、sha256sum 和 unzip 加入 PATH。
 
@@ -91,6 +93,8 @@ bash tools/export_android.sh preview
 预览版位于 build/DungeonAtlas-Preview-arm64.apk。导出脚本会检查包名、签名、对齐、权限、数据与 C# 程序集。真机仍需检查启动、中文键盘、系统返回、长列表滚动和后台恢复。
 
 ## GitHub Actions
+
+运行检查后可用 `bash tools/gallery.sh --layout-only` 验证窄屏布局。安装 Xvfb、xauth、Mesa 后执行 `bash tools/gallery.sh`，由 Godot 渲染 390×844 和 360×800 各 11 张页面截图，保存在 `build/gallery`。书架使用隔离的示例记录。预览构建会另附 `DungeonAtlas-Gallery` 截图集。
 
 推送到 `codex/atlas-dotnet` 会触发预览构建。任务只读仓库、使用临时签名，保留 14 天构建产物。正式签名和 Releases 发布仍由主分支单独执行。
 

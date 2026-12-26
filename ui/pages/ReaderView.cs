@@ -68,7 +68,13 @@ internal sealed class ReaderView(Atlas app) : AtlasView(app)
         };
         Lab(Body, $"本机记录  ·  {ids.Count} 项", 14, Muted);
         if (ids.Count == 0)
-            Lab(Box(Body), "在物品、怪物或机制详情页点右上角的「收藏」，或在文末记下你的改版想法。");
+        {
+            var empty = Box(Body);
+            var center = new CenterContainer();
+            empty.AddChild(center);
+            Sprite(center, mode switch { 0 => "GoldenKey", 1 => "TimekeepersHourglass", _ => "GuidePage" }, 44);
+            Lab(empty, "在物品、怪物或机制详情页点右上角的「收藏」，或在文末记下你的改版想法。");
+        }
         foreach (var value in ids)
         {
             var id = value.AsString();

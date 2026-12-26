@@ -5,8 +5,9 @@ namespace DungeonAtlas.UI;
 
 internal sealed class NavigationBar(Atlas app) : AtlasView(app)
 {
-    private static readonly (string Id, string Title)[] Tabs =
-        [("home","首页"), ("items","物品"), ("mobs","怪物"), ("guide","机制"), ("mine","收藏")];
+    private static readonly (string Id, string Title, string Sprite)[] Tabs =
+        [("home","首页","Torch"), ("items","物品","LostBackpack"), ("mobs","怪物","Skeleton"),
+         ("guide","机制","Guidebook"), ("mine","收藏","@chest")];
 
     private static readonly Dictionary<string, string> Titles = new()
     {
@@ -20,7 +21,7 @@ internal sealed class NavigationBar(Atlas app) : AtlasView(app)
     {
         if (mode == "home") Sprite(top, "Amulet", 32);
         else SmallButton(top, "‹ 返回", App.Back, false, 62);
-        var title = Lab(top, Titles[mode], mode == "home" ? 20 : 17);
+        var title = Lab(top, Titles[mode], mode == "home" ? 21 : 17, mode == "home" ? Gold : Ink);
         title.VerticalAlignment = VerticalAlignment.Center;
         if (Entries.ContainsKey(Id))
         {
@@ -31,7 +32,17 @@ internal sealed class NavigationBar(Atlas app) : AtlasView(app)
         if (mode is not ("home" or "search" or "recipes")) SmallButton(top, "搜索", () => Go("search"));
 
         var current = mode switch { "i" => "items", "m" => "mobs", "t" or "c" => "guide", _ => mode };
-        foreach (var (key, label) in Tabs)
-            Btn(nav, label, () => App.SwitchTab(key), key == current);
+        foreach (var (key, label, icon) in Tabs)
+        {
+            bool selected = key == current;
+            var tab = Btn(nav, label, () => App.SwitchTab(key), selected);
+            tab.CustomMinimumSize = new Vector2(0, 58);
+            tab.AddThemeFontSizeOverride("font_size", 13);
+            Art.Icon(tab, icon, 24, true);
+            tab.AddThemeStyleboxOverride("normal", selected
+                ? Art.Frame(new Color("#392e27"), Brass, true) : new StyleBoxEmpty());
+            tab.AddThemeColorOverride("font_color", selected ? Gold : Muted);
+            tab.AddThemeColorOverride("icon_normal_color", selected ? Colors.White : new Color("#c1c5d7"));
+        }
     }
 }

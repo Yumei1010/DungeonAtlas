@@ -19,6 +19,22 @@ internal sealed class AtlasFrame
     public AtlasFrame(Atlas app)
     {
         _app = app;
+        var backdrop = new TextureRect
+        {
+            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+            MouseFilter = Control.MouseFilterEnum.Ignore,
+            Texture = new GradientTexture2D
+            {
+                FillTo = Vector2.Down,
+                Gradient = new Gradient
+                {
+                    Colors = [new Color("#20243b"), Bg, new Color("#141725")],
+                    Offsets = [0, 0.33f, 1]
+                }
+            }
+        };
+        app.AddChild(backdrop);
+        backdrop.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
         app.AddChild(_frame);
         _frame.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
         _frame.AddThemeConstantOverride("margin_left", 14);
@@ -32,7 +48,16 @@ internal sealed class AtlasFrame
             HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled
         };
         shell.AddChild(Scroller);
-        Scroller.GetVScrollBar().CustomMinimumSize = new Vector2(3, 0);
+        var scroll = Scroller.GetVScrollBar();
+        scroll.CustomMinimumSize = new Vector2(8, 0);
+        scroll.AddThemeStyleboxOverride("scroll", new StyleBoxEmpty { ContentMarginLeft = 4, ContentMarginRight = 4 });
+        foreach (string state in new[] { "grabber", "grabber_highlight", "grabber_pressed" })
+        {
+            var thumb = Shape(state == "grabber" ? Edge : Brass, Bg, 1, 4, 4);
+            thumb.SetBorderWidthAll(0);
+            thumb.ExpandMarginLeft = -5;
+            scroll.AddThemeStyleboxOverride(state, thumb);
+        }
         Body = Flex(Col(Scroller, 9));
         Nav = Row(shell, 4);
         app.Resized += SafeLayout;

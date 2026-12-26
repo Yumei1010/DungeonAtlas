@@ -35,12 +35,18 @@ internal sealed partial class CombatView(Atlas app) : AtlasView(app)
     private void Choose<T>(Control parent, string title, T[] keys, T selected, Color tint,
         Func<T, string> label, Action<T> update)
     {
+        string icon = selected switch
+        {
+            "TippedDart" => "Dart",
+            string key => key,
+            _ => "StoneOfAugmentation"
+        };
         Selector(parent, title, keys, selected, tint, label, value =>
         {
             Page.Remove("requested");
             update(value);
             Repaint();
-        });
+        }, Art.Texture(icon));
     }
 
     public void UseGear(string k, bool armor)

@@ -27,6 +27,7 @@ internal sealed class GuideView(Atlas app) : AtlasView(app)
             var number = i + 1;
             var name = chapters[i].AsGodotDictionary().Str("name");
             var button = Btn(Body, $"  {number:00}    {name}", () => Go($"c/{number}"));
+            Art.Icon(button, AtlasArt.Chapter(number), 26);
             button.Alignment = HorizontalAlignment.Left;
             button.CustomMinimumSize = new Vector2(button.CustomMinimumSize.X, 54);
         }
@@ -71,7 +72,7 @@ internal sealed class GuideView(Atlas app) : AtlasView(app)
     {
         var card = Box(Body);
         var version = ProjectSettings.GetSetting("application/config/version").AsString();
-        var channel = OS.HasFeature("atlas_preview") ? " · C# 预览 2" : "";
+        var channel = OS.HasFeature("atlas_preview") ? " · 像素预览 3" : "";
         Lab(card, $"地牢图鉴  {version}{channel}", 21, Gold);
         Lab(card, "《破碎的像素地牢》非官方离线中文手册。资料基准为 v4.0.4，提交 2c0f83b57a24。");
         Lab(card, "原作 Evan Debenham 与贡献者，基于 Oleg Dolya（Watabou）的 Pixel Dungeon。原版静态图集用于条目辨识。", 14, Muted);

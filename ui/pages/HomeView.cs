@@ -5,16 +5,21 @@ namespace DungeonAtlas.UI;
 
 internal sealed class HomeView(Atlas app) : AtlasView(app)
 {
-    private static readonly (string Id, string Name)[] Tools =
+    private static readonly (string Id, string Name, string Icon)[] Tools =
     [
-        ("compare", "装备对比"), ("sim", "护甲试算"), ("floors", "楼层轮换"), ("recipes", "炼金配方")
+        ("compare", "装备对比", "RunicBlade"), ("sim", "护甲试算", "RoundShield"),
+        ("floors", "楼层轮换", "SkeletonKey"), ("recipes", "炼金配方", "AlchemistsToolkit")
     ];
+
+    private static readonly Color[] ShelfAccents = [Gold, new("#91bfff"), Rose, Mint];
 
     public void Render()
     {
         Cover();
-        var search = Btn(Body, "    搜索物品、怪物、机制或类名…", () => Go("search"));
+        var search = Btn(Body, "搜索物品、怪物、机制或类名…", () => Go("search"));
         search.Alignment = HorizontalAlignment.Left;
+        Art.Icon(search, "LloydsBeacon", 22);
+        search.AddThemeStyleboxOverride("normal", Shape(new Color("#181d30"), Edge, 5, 13, 7));
         search.AddThemeColorOverride("font_color", Muted);
 
         Heading($"物品分类   ·   {Items.Count} 项");
@@ -28,8 +33,14 @@ internal sealed class HomeView(Atlas app) : AtlasView(app)
 
         Heading("改版工具");
         var tools = Grid(Body, 2);
-        foreach (var (id, name) in Tools)
-            Btn(tools, name, () => Go(id), true);
+        foreach (var (id, name, icon) in Tools)
+        {
+            var tool = Btn(tools, name, () => Go(id));
+            tool.CustomMinimumSize = new Vector2(0, 50);
+            tool.AddThemeStyleboxOverride("normal", Shape(new Color("#1b3139"), new Color("#396365"), 5, 12, 6));
+            tool.AddThemeColorOverride("font_color", Mint);
+            Art.Icon(tool, icon, 26);
+        }
 
         Recent();
         Btn(Body, "资料来源与开源许可", () => Go("about"));
@@ -38,7 +49,7 @@ internal sealed class HomeView(Atlas app) : AtlasView(app)
     private void Cover()
     {
         var hero = new PanelContainer { ClipContents = true, CustomMinimumSize = new Vector2(0, 119) };
-        hero.AddThemeStyleboxOverride("panel", new StyleBoxEmpty());
+        hero.AddThemeStyleboxOverride("panel", Shape(Bg, Brass, 4, 2, 2));
         Body.AddChild(hero);
         hero.AddChild(new TextureRect
         {
@@ -64,21 +75,39 @@ internal sealed class HomeView(Atlas app) : AtlasView(app)
         hero.AddChild(margin);
         var caption = Col(margin, 4);
         caption.Alignment = BoxContainer.AlignmentMode.Center;
-        Lab(caption, "破碎的像素地牢", 21);
-        Lab(caption, "v4.0.4   /   离线手册", 13, Gold);
+        var title = Lab(caption, "破碎的像素地牢", 22);
+        title.AddThemeConstantOverride("shadow_offset_y", 2);
+        title.AddThemeColorOverride("font_shadow_color", Colors.Black);
+        Lab(caption, "v4.0.4   /   离线手册", 14, Gold);
     }
 
     private void ShelfTile(Control parent, int shelf, string title, string icon)
     {
         var button = Btn(parent, "", () => Go("items", new Map { ["shelf"] = shelf }));
-        button.CustomMinimumSize = new Vector2(0, 76);
-        var content = Col(button, 1);
+        button.CustomMinimumSize = new Vector2(0, 78);
+        var tint = ShelfAccents[(shelf - 1) % ShelfAccents.Length];
+        button.TextureFilter = CanvasItem.TextureFilterEnum.Nearest;
+        button.AddThemeStyleboxOverride("normal", Art.Frame(Tile.Lerp(tint, 0.045f), Edge.Lerp(tint, 0.23f)));
+        button.AddThemeStyleboxOverride("pressed", Art.Frame(Active, Mint, true));
+        var content = Col(button, 4);
         content.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
         content.Alignment = BoxContainer.AlignmentMode.Center;
         var center = new CenterContainer();
         content.AddChild(center);
-        Sprite(center, icon, Icons.ContainsKey(icon) ? 26 : 32);
-        Lab(content, title, 14).HorizontalAlignment = HorizontalAlignment.Center;
+        var illustration = icon switch
+        {
+            "PotionOfHealing" => "@potion", "ScrollOfUpgrade" => "@scroll",
+            "RingOfHaste" => "@ring", _ => icon
+        };
+        center.AddChild(new TextureRect
+        {
+            Texture = Art.Texture(illustration),
+            TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
+            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+            CustomMinimumSize = new Vector2(32, 32)
+        });
+        Lab(content, title, 14, Ink).HorizontalAlignment = HorizontalAlignment.Center;
         Passive(content);
     }
 

@@ -42,7 +42,9 @@ internal sealed class BrowseView(Atlas app) : AtlasView(app)
             CustomMinimumSize = new Vector2(0, 48)
         };
         field.AddThemeFontSizeOverride("font_size", 16);
-        field.AddThemeStyleboxOverride("normal", Shape(Tile));
+        field.AddThemeStyleboxOverride("normal", Shape(Bg, Edge));
+        field.AddThemeColorOverride("font_color", Ink);
+        field.AddThemeColorOverride("caret_color", Gold);
         field.AddThemeStyleboxOverride("focus", Shape(Tile, Mint));
         field.AddThemeColorOverride("font_placeholder_color", Muted);
         field.TextSubmitted += _ =>
@@ -70,7 +72,7 @@ internal sealed class BrowseView(Atlas app) : AtlasView(app)
             var areas = new List<string> { "全部区域" };
             foreach (var region in Regions) areas.Add(region.AsString());
             Pick(filters, areas, Page.Int("region"), i => Change("region", i));
-            Btn(filters, "按楼层查", () => Go("floors"));
+            Art.Icon(Btn(filters, "按楼层查", () => Go("floors")), "Torch", 21);
         }
         else if (mode == "recipes")
             Btn(Body, "更多炼金规则与转化  ›", () => Go("c/6"));
@@ -141,7 +143,7 @@ internal sealed class BrowseView(Atlas app) : AtlasView(app)
         var card = Box(parent);
         var bar = Row(card);
         string key = recipe.Str("key");
-        Sprite(bar, key, 31);
+        Art.Portrait(bar, key, 30, Mint);
         Lab(bar, $"{recipe.Str("name")} ×{recipe.Int("count")}", 16, Gold);
         SmallButton(bar, "详情", () => Go("i/" + key));
         Lab(card, recipe.Str("materials"));
