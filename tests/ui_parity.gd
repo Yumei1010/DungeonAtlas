@@ -62,8 +62,15 @@ func exercise():
 	for id in ["home","search","items","mobs","guide","mine","recipes","floors","compare","sim","about"]:
 		await capture(id)
 	await capture("heroes")
-	for kind in ["sub","ability","talent","challenge","encounter","trap","terrain","formula"]:
+	for kind in ["sub","ability","talent","challenge","encounter","trap","terrain","formula","buff","room"]:
 		await capture("index",{"kind":kind})
+	await capture("index",{"kind":"buff","compact":true})
+	for group in ["增益","减益","中性"]:
+		await capture("index",{"kind":"buff","filter":group})
+	for group in ["区域与事件","特殊房间","隐藏房间"]:
+		await capture("index",{"kind":"room","filter":group})
+	await capture("index",{"kind":"buff","query":"Burning"})
+	await capture("index",{"kind":"room","query":"CrystalChoiceRoom"})
 	for id in app.extras:
 		if id.begins_with("hero/"):
 			for part in [1,2,3]: await capture(id,{"part":part})
@@ -78,7 +85,7 @@ func exercise():
 	await capture("i/Longsword",{"sources":true,"level":3})
 	await capture("m/Skeleton",{"sources":true})
 	if raw: record_file.close()
-	if count != 982:
+	if count != 543 + app.extras.size():
 		failed += 1
 		push_error("Unexpected number of UI states " + str(count))
 	var digests = {}

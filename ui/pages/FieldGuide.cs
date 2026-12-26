@@ -11,10 +11,11 @@ internal sealed partial class FieldGuide(Atlas app) : AtlasView(app)
     private static readonly (string Kind, string Label, string Art)[] DirectoriesList =
     [
         ("hero", "英雄职业", "Hero_WARRIOR"), ("talent", "天赋索引", "Talent_43"),
-        ("sub", "进阶专精", "HeroIcon_1"), ("ability", "护甲技能", "KingsCrown"),
+        ("sub", "进阶专精", "TengusMask"), ("ability", "护甲技能", "KingsCrown"),
         ("challenge", "九项挑战", "ChallengeBadge"), ("encounter", "特殊生物", "MimicTooth"),
         ("trap", "陷阱图鉴", "TrapMechanism"), ("terrain", "地形图鉴", "terrain/HIGH_GRASS"),
-        ("formula", "动态炼金", "AlchemistsToolkit")
+        ("formula", "动态炼金", "AlchemistsToolkit"), ("buff", "状态效果", "Buff_37"),
+        ("room", "房间图鉴", "CrystalKey"), ("areas", "区域事件", "terrain/ENTRANCE")
     ];
 
     private Map Extra => App.Data.Extra;
@@ -22,7 +23,7 @@ internal sealed partial class FieldGuide(Atlas app) : AtlasView(app)
     {
         "heroes" or "hero" => "英雄图鉴", "sub" => "进阶专精", "ability" => "护甲技能", "talent" => "英雄天赋",
         "challenge" => "挑战模式", "encounter" => "特殊生物", "trap" => "陷阱图鉴", "terrain" => "地形图鉴",
-        "formula" => "动态炼金", _ => "扩展图鉴"
+        "formula" => "动态炼金", "buff" => "状态效果", "room" => "房间图鉴", _ => "扩展图鉴"
     };
 
     public void Shortcut(Control parent, string kind, string label, string icon)
@@ -35,6 +36,7 @@ internal sealed partial class FieldGuide(Atlas app) : AtlasView(app)
     private void Open(string kind, string filter = "")
     {
         if (kind == "hero") Go("heroes");
+        else if (kind == "areas") Open("room", "区域与事件");
         else Go("index", new Map { ["kind"] = kind, ["filter"] = filter });
     }
 
@@ -54,6 +56,12 @@ internal sealed partial class FieldGuide(Atlas app) : AtlasView(app)
     public void Filters()
     {
         var kind = Page.Str("kind");
+        if (kind == "buff")
+        {
+            BuffFilters();
+            return;
+        }
+        if (kind == "room") AreaStrip();
         var filters = Row(Body);
         var groups = new List<string> { "" };
         foreach (var pair in Extra)
@@ -82,6 +90,11 @@ internal sealed partial class FieldGuide(Atlas app) : AtlasView(app)
                 int slot = i;
                 Btn(tabs, labels[i], () => SetFilter("style", slot), Page.Int("style") == i);
             }
+        }
+        else if (kind == "room")
+        {
+            bool events = Page.Str("filter") == "区域与事件";
+            Btn(filters, events ? "查看全部房间" : "区域与事件", () => SetFilter("filter", events ? "" : "区域与事件"), events);
         }
         else if (kind == "encounter")
             Btn(filters, "常规怪物", () => Go("mobs"));
@@ -168,6 +181,7 @@ internal sealed partial class FieldGuide(Atlas app) : AtlasView(app)
         if (kind == "hero") Hero(row, links);
         else
         {
+            if (kind == "room") AreaIllustration();
             var (key, title) = TalentIdentity(Id, Page.Str("origin"));
             var header = App.Details.Identity(Id, key, title);
             Lab(header, row.Str("desc"), 15);
@@ -179,6 +193,13 @@ internal sealed partial class FieldGuide(Atlas app) : AtlasView(app)
             }
             Sections(row);
             ReferenceList("相关条目", links, "moreOut");
+            if (App.Data.Backlinks.TryGetValue(Id, out var incoming))
+            {
+                // Keep the reverse route to a source or a counter without repeating two-way links.
+                var related = incoming.Except(links).Where(k => kind is "buff" or "room" ||
+                    k.StartsWith("buff/", StringComparison.Ordinal) || k.StartsWith("room/", StringComparison.Ordinal));
+                ReferenceList("另见专题", related.ToArray(), "moreIn");
+            }
         }
         App.Details.Sources(new GArray { new GArray { "原版实现",
             RootUrl + "blob/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/" + row.Str("src") } });

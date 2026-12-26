@@ -140,6 +140,11 @@ internal sealed class BrowseView(Atlas app) : AtlasView(app)
         var ids = ResultIds();
         Lab(box, $"找到 {ids.Length} 项", 14, Muted);
         if (ids.Length == 0) Lab(box, "试试更短的关键词，或清除筛选条件。");
+        if (Id == "index" && Page.Str("kind") == "buff" && Page.Flag("compact"))
+        {
+            App.Field.BuffIcons(box, ids);
+            return;
+        }
         int limit = Page.Int("limit", PageSize);
         for (int i = 0; i < Math.Min(limit, ids.Length); i++) Entry(box, ids[i]);
         if (ids.Length > limit) Btn(box, $"继续显示  ·  还有 {ids.Length - limit} 项", MoreRows);
@@ -184,6 +189,7 @@ internal sealed class BrowseView(Atlas app) : AtlasView(app)
             Entry(Body, "m/" + row[0].AsString(), $"每轮 ×{row[1].AsInt32()}");
         }
         Lab(Body, "轮换表还会尝试加入稀有怪物和替换变体，再随机打乱。实际刷新数量随楼层与房间变化。", 14, Muted);
+        App.Field.AreaLink(floor.Int("floor"));
         Heading("区域首领");
         Entry(Body, $"t/topic13-{floor.Int("floor") / 5 + 1}");
         Entry(Body, "t/topic12-2");

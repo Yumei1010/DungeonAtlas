@@ -30,7 +30,8 @@ internal sealed class AtlasData
     {
         string items = Source("items"), numbers = Source("numbers"), guide = Source("guide"),
             tips = Source("wiki-mobs"), aliases = Source("aliases"), groups = Source("categories");
-        string[] supplements = [Source("heroes"), Source("challenges"), Source("encounters"), Source("world"), Source("alchemy")];
+        string[] supplements = [Source("heroes"), Source("challenges"), Source("encounters"), Source("world"), Source("alchemy"),
+            Source("buffs"), Source("room-guides"), Source("rooms")];
         Entries = bridge.OpenCatalog(items, numbers, guide, tips, aliases, groups, supplements);
         foreach (string source in supplements)
             Index(Json.ParseString(source).AsGodotArray(), Extra, "id");
@@ -100,11 +101,20 @@ internal sealed class AtlasData
         return Textures[key].As<Texture2D>();
     }
 
-    public void Sprite(Control parent, string key, int side)
+    public void Sprite(Control parent, string key, int side, string? entryId = null)
     {
+        // Several status effects use one shape with different RGB multipliers.
+        // Apply them to each view, keeping the shared AtlasTexture unchanged.
+        var color = Colors.White;
+        if (entryId != null && entryId.StartsWith("buff/", StringComparison.Ordinal) &&
+            Extra.Obj(entryId).ContainsKey("tint"))
+        {
+            var tint = Extra.Obj(entryId).Arr("tint");
+            color = new Color(tint[0].AsSingle(), tint[1].AsSingle(), tint[2].AsSingle());
+        }
         parent.AddChild(new TextureRect
         {
-            Texture = Texture(key),
+            Texture = Texture(key), SelfModulate = color,
             ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
             StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
             TextureFilter = CanvasItem.TextureFilterEnum.Nearest,

@@ -74,12 +74,12 @@ internal sealed class GuideView(Atlas app) : AtlasView(app)
     {
         var card = Box(Body);
         var version = ProjectSettings.GetSetting("application/config/version").AsString();
-        var channel = OS.HasFeature("atlas_preview") ? " · 英雄预览 4" : "";
+        var channel = OS.HasFeature("atlas_preview") ? " · 探索预览 5" : "";
         Lab(card, $"地牢图鉴  {version}{channel}", 21, Gold);
         Lab(card, "《破碎的像素地牢》非官方离线中文手册。资料基准为 v4.0.4，提交 2c0f83b57a24。");
         Lab(card, "原作 Evan Debenham 与贡献者，基于 Oleg Dolya（Watabou）的 Pixel Dungeon。原版静态图集用于条目辨识。", 14, Muted);
-        Lab(Body, "图鉴收录 344 个条目。234 个使用原版常态图，60 个随机外观条目使用识别符号，其他条目用文字说明。另有 24 种常规怪物和 5 位首领的静态插图。");
-        Lab(Body, $"扩展图鉴另有 {App.Data.Extra.Count} 个条目，涵盖英雄、职业、天赋、挑战、特殊生物、陷阱、地形和动态炼金。部分变体与原型共用插图，地形展示单一环境下的静态示意。", 14, Muted);
+        Lab(Body, "物品图鉴收录 344 个条目。234 个使用原版常态图，60 个随机外观条目使用识别符号，其他条目用文字说明。另有 24 种常规怪物和 5 位首领的静态插图。");
+        Lab(Body, $"扩展图鉴另有 {App.Data.Extra.Count} 个条目，涵盖英雄、职业、天赋、挑战、特殊生物、陷阱、地形、动态炼金、状态效果、房间与区域事件。部分变体与原型共用插图，地形展示单一环境下的静态示意。", 14, Muted);
         Lab(Body, "数据、攻略和计算均在本机读取。文内源码链接将交给外部浏览器打开。收藏、最近记录和笔记保存在应用私有目录，卸载会清除记录。", 14, Muted);
         Btn(Body, "访问原作 v4.0.4  ·  需联网", () => OpenSrc(RootUrl + "releases/tag/v4.0.4"));
         Heading("开源许可与署名");

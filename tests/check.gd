@@ -66,7 +66,7 @@ func exercise():
 				total+=app.find_results().size()
 			check(total==344,"categories "+str(total))
 		if id=="mobs": check(app.find_results().size()==29,"monsters + bosses")
-	for kind in ["talent","sub","ability","challenge","encounter","trap","terrain","formula"]:
+	for kind in ["talent","sub","ability","challenge","encounter","trap","terrain","formula","buff","room"]:
 		await show("index",{"kind":kind})
 		check(app.find_results().size() > 0, "empty index " + kind)
 	for n in range(1,15): await show("c/"+str(n))

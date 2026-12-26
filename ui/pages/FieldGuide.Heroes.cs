@@ -54,7 +54,7 @@ internal sealed partial class FieldGuide
             Passive(contents);
         }
         var row = Row(Body);
-        Shortcut(row, "sub", "进阶专精", "HeroIcon_1");
+        Shortcut(row, "sub", "进阶专精", "TengusMask");
         Shortcut(row, "ability", "护甲技能", "KingsCrown");
         Shortcut(row, "talent", "天赋", "Talent_0");
         Shortcut(Body, "challenge", "挑战模式", "ChallengeBadge");

@@ -1,5 +1,5 @@
 extends SceneTree
-# Exercise all 892 cards and recipe links against the bundled reference data.
+# Exercise all indexed cards and recipe links against the bundled reference data.
 var app
 var failures = 0
 var count = 0

@@ -16,13 +16,14 @@ internal sealed class HomeView(Atlas app) : AtlasView(app)
     public void Render()
     {
         Cover();
-        var search = Btn(Body, "搜索物品、怪物、机制或类名…", () => Go("search"));
+        var search = Btn(Body, "搜索物品、天赋、状态、房间或类名…", () => Go("search"));
         search.Alignment = HorizontalAlignment.Left;
         Art.Icon(search, "LloydsBeacon", 22);
         search.AddThemeStyleboxOverride("normal", Shape(new Color("#181d30"), Edge, 5, 13, 7));
         search.AddThemeColorOverride("font_color", Muted);
 
         App.Field.HeroStrip();
+        App.Field.ExploreStrip();
         Heading($"物品分类   ·   {Items.Count} 项");
         var tiles = Grid(Body, 4);
         var shelves = Shelves;

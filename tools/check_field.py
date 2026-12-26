@@ -7,7 +7,7 @@ from check_data import check_rect, read, require, same, unique, ROOT
 from build_field_art import CLASSES, regions
 
 def check(source=None):
-    records = unique((row["id"], row) for kind in ("heroes", "challenges", "encounters", "world", "alchemy")
+    records = unique((row["id"], row) for kind in ("heroes", "challenges", "encounters", "world", "alchemy", "buffs", "room-guides", "rooms")
                      for row in read(kind))
     kinds = Counter(key.split("/")[0] for key in records)
     expected = {"hero": 6, "sub": 12, "ability": 19, "talent": 160, "challenge": 9, "trap": 33, "terrain": 40,
@@ -16,7 +16,21 @@ def check(source=None):
         require(kinds[key] == value, f"{key} 数量异常 {kinds[key]}")
     require(sum(key.startswith("formula/") and "-" not in key for key in records) == 14, "动态炼金规则")
     require(sum(row["maxPoints"] for key, row in records.items() if key.startswith("talent/")) == 484, "天赋等级")
-    same(kinds, set(expected) | {"encounter", "formula"}, "路由前缀")
+    same(kinds, set(expected) | {"buff", "room"}, "路由前缀")
+    require(kinds["buff"] == 75 and kinds["room"] == 191, "状态与房间")
+    require(len(read("rooms")) == 172 and len(read("room-guides")) == 19, "房间与区域数量")
+    if source:
+        same((r["id"] for r in read("rooms")), {"room/" + f.stem for f in (Path(source)/"levels/rooms").rglob("*.java")}, "房间类覆盖")
+    for row in read("buffs"):
+        require(row["id"].startswith("buff/") and row["art"].startswith("Buff_"), "状态标识")
+        if "tint" in row:
+            require(len(row["tint"]) == 3 and all(0 <= c <= 4 for c in row["tint"]), "RGB " + row["id"])
+    same({v["group"] for k,v in records.items() if k.startswith("buff/")}, {"增益","减益","中性"}, "状态分类")
+    for area in ("Sewers", "Prison", "Caves", "City", "Halls"):
+        require(records["room/Guide" + area]["group"] == "区域与事件", area)
+        require((ROOT / "images" / "world" / (area.lower() + ".jpg")).stat().st_size > 1000, area)
+    for key in ("buff/Burning","buff/Poison","buff/Haste","buff/Hunger","room/CrystalChoiceRoom"):
+        require(key in records, key)
     ids = set(records) | {"i/"+r["key"] for r in read("items")} | {"m/"+r["key"] for r in read("numbers")["mobs"]} | {"t/"+r["id"] for r in read("guide")["topics"]}
     atlas = read("field-art")
     require(atlas == regions(), "请重新运行 tools/build_field_art.py")

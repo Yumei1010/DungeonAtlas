@@ -1,0 +1,654 @@
+[
+  {
+    "id": "room/GuideSewers",
+    "name": "下水道",
+    "sub": "第 1～5 层 · 悲伤幽灵",
+    "art": "Rat",
+    "desc": "第 1 层先学会辨认门与陷阱。第 2～4 层在下行楼梯所在的房间找悲伤幽灵，第 5 层迎战粘咕。",
+    "group": "区域与事件",
+    "src": "levels/SewerLevel.java#L88",
+    "tags": "SewerLevel 下水道 幽灵 任务 出口 粘咕",
+    "sections": [
+      [
+        "常规层分布",
+        "标准房预算 4、5、6 点的概率分别为 20%、60%、20%。特殊房抽 1 或 2 间，概率为 20%、80%。广阔层改为 9 点和 3 间。全区基础隐藏房共 2 间，分配在第 2～4 层。"
+      ],
+      [
+        "开局先看什么",
+        "第 1 层预设 8 个普通刷怪名额，初次下行时常规补怪上限为 0。这层常规陷阱池仅有老化飞镖陷阱。遇到出口不明的情况，先在入口房周围搜索教学暗门。"
+      ],
+      [
+        "按楼层找委托",
+        "幽灵首次生成在出口房的空旷格。第 2 层遇到它，对应腐臭老鼠。第 3 层对应豺狼诡术师，第 4 层对应巨钳螃蟹。三层各有约 1/3 的机会成为任务层。先记下出口位置，再接任务。"
+      ],
+      [
+        "下楼前核对",
+        "前两层合计有一次力量药剂配额，第 3～4 层还有一次。第 3 层若未生成常规炼金房，第 4 层会安排一间。"
+      ]
+    ],
+    "links": [
+      "room/GuideLayout",
+      "room/GuideSecrets",
+      "encounter/Ghost",
+      "encounter/FetidRat",
+      "encounter/GnollTrickster",
+      "encounter/GreatCrab",
+      "room/SewerPipeRoom",
+      "room/CircleBasinRoom",
+      "t/topic13-1"
+    ]
+  },
+  {
+    "id": "room/GuidePrison",
+    "name": "监狱",
+    "sub": "第 6～10 层 · 老杖匠",
+    "art": "Necromancer",
+    "desc": "第 6 层补给。第 7～9 层留意上行楼梯所在的入口房，老杖匠与任务房会在同层出现。第 10 层迎战天狗。",
+    "group": "区域与事件",
+    "src": "levels/PrisonLevel.java#L84",
+    "tags": "PrisonLevel 监狱 天狗 法杖 尸尘 元素余烬 腐莓",
+    "sections": [
+      [
+        "常规层分布",
+        "标准房预算 5 或 6 点，各占一半。特殊房抽 1、2、3 间的概率为 20%、60%、20%。广阔层改为 9 点和 4 间。全区基础隐藏房有 2 间，另有 25% 的机会多 1 间。"
+      ],
+      [
+        "入口与任务房分开找",
+        "老杖匠在入口房生成。三个任务分支等概率抽取，另加一间对应的任务房。第 7 层未遇到他时，第 8 层出现的条件概率为 1/2，余下情况落在第 9 层。"
+      ],
+      [
+        "交付路线",
+        "尸尘路线先清出返回入口的走廊。仪式路线先找齐蜡烛并准备灭火。腐莓路线先确认核心位置，尽量远离火源。拿到材料后回到入口房交付。"
+      ]
+    ],
+    "links": [
+      "room/ShopRoom",
+      "encounter/Wandmaker",
+      "room/MassGraveRoom",
+      "room/RitualSiteRoom",
+      "room/RotGardenRoom",
+      "room/CellBlockRoom",
+      "room/GuideSupplies",
+      "t/topic13-2"
+    ]
+  },
+  {
+    "id": "room/GuideCaves",
+    "name": "矿洞",
+    "sub": "第 11～15 层 · 巨魔铁匠",
+    "art": "DM200",
+    "desc": "第 11 层有商店。第 12～14 层寻找铁匠的工坊，再从同层入口进入独立矿井。第 15 层迎战 DM-300。",
+    "group": "区域与事件",
+    "src": "levels/CavesLevel.java#L90",
+    "tags": "CavesLevel 矿洞 矿井 铁匠 暗金矿 DM300",
+    "sections": [
+      [
+        "常规层分布",
+        "标准房预算 6 或 7 点，概率为 2/3、1/3。特殊房抽 2 或 3 间，概率为 80%、20%。广阔层改为 11 点和 4 间。全区基础隐藏房有 2 或 3 间，各占一半。"
+      ],
+      [
+        "寻找工坊",
+        "工坊在第 12～14 层中选一层追加，三层机会均等。尚未遇到铁匠时，逐层出现的条件概率依次为 1/3、1/2、必定。工坊独立加入本层房间列表，数完普通特殊房后仍值得继续找。"
+      ],
+      [
+        "进入支线",
+        "与铁匠交谈确认委托、领取镐子并准备下矿。水晶矿和豺狼矿各占一半。矿井自带 2 间隐藏房，另走一套生成流程。"
+      ]
+    ],
+    "links": [
+      "room/BlacksmithRoom",
+      "encounter/Blacksmith",
+      "room/GuideMine",
+      "room/MineEntrance",
+      "room/CavesFissureRoom",
+      "room/CaveRoom",
+      "room/GuideSecrets",
+      "t/topic13-3"
+    ]
+  },
+  {
+    "id": "room/GuideCity",
+    "name": "矮人都市",
+    "sub": "第 16～20 层 · 小恶魔宝库",
+    "art": "Golem",
+    "desc": "第 16 层是常规商店的最后一站。第 17～19 层找小恶魔和宝库入口，完成委托有机会在第 20 层击败矮人国王后再补给。",
+    "group": "区域与事件",
+    "src": "levels/CityLevel.java#L93",
+    "tags": "CityLevel 矮人都市 矮人城 宝库 任务 小恶魔 矮人国王",
+    "sections": [
+      [
+        "常规层分布",
+        "标准房预算 6、7、8 点的概率分别为 20%、60%、20%。特殊房抽 2 或 3 间，概率为 2/3、1/3。广阔层改为 12 点和 4 间。全区基础隐藏房有 2 间，另有 75% 的机会多 1 间。"
+      ],
+      [
+        "小恶魔在哪里",
+        "第 17～19 层等概率选一层追加任务房。与小恶魔交谈，再走到入口中央进入宝库。原装备暂存，入场先找可用的武器和护甲。"
+      ],
+      [
+        "商店路线",
+        "带回黑曜石雕像可直接取得 4000 分。若决定提前撤离，先用逃脱棱晶查看可带走的物品档次。任务结算达到 1000 分就能解锁第 20 层战后商店。"
+      ]
+    ],
+    "links": [
+      "room/ShopRoom",
+      "room/AmbitiousImpRoom",
+      "encounter/Imp",
+      "room/GuideVault",
+      "room/GuideEscape",
+      "room/ImpShopRoom",
+      "room/LibraryHallRoom",
+      "t/topic13-4"
+    ]
+  },
+  {
+    "id": "room/GuideHalls",
+    "name": "恶魔大厅",
+    "sub": "第 21～25 层 · 恶魔血巢",
+    "art": "Eye",
+    "desc": "第 21～24 层每层追加一间恶魔血巢房。先处理血巢，再去下一层，能直接削弱第 25 层古神的召唤阵容。",
+    "group": "区域与事件",
+    "src": "levels/HallsLevel.java#L88",
+    "tags": "HallsLevel 恶魔大厅 古神 Yog-Dzewa 火把 血巢",
+    "sections": [
+      [
+        "常规层分布",
+        "标准房预算 8 或 9 点，概率为 2/3、1/3。特殊房抽 2 或 3 间，各占一半。广阔层改为 14 点和 4 间。血巢房单独追加。全区基础隐藏房共 3 间。"
+      ],
+      [
+        "视野逐层收窄",
+        "第 21、22、23、24 层先把基础视野上限依次压到 5、4、3、2 格，再考虑其他楼层效果。每层额外安排 2 支火把。先照亮分岔路和血巢所在方向，减少盲走回头路。"
+      ],
+      [
+        "进入终战前",
+        "普通首领战有 4 个常规召唤名额，每留下 1 个血巢，就有 1 个古神幼虫名额换成恶魔撕裂者。“绝命头目”挑战另有一套召唤分配。"
+      ]
+    ],
+    "links": [
+      "room/DemonSpawnerRoom",
+      "encounter/DemonSpawner",
+      "encounter/RipperDemon",
+      "encounter/Larva",
+      "i/Torch",
+      "room/GuideSummons",
+      "room/RuinsRoom",
+      "room/RitualRoom",
+      "t/topic13-5"
+    ]
+  },
+  {
+    "id": "room/GuideLayout",
+    "name": "一层会有几间房",
+    "sub": "标准房预算 · 布局生成",
+    "art": "IronKey",
+    "desc": "看房间分布时先区分标准房点数、特殊房间数和额外房间。三者各自结算，实际地图还会加入连接通道。",
+    "group": "区域与事件",
+    "src": "levels/RegularLevel.java#L125",
+    "tags": "RegularLevel initRooms 标准房 房间数量 预算 生成 环形 八字",
+    "sections": [
+      [
+        "从预算换算间数",
+        "普通、大型、巨型标准房分别消耗 1、2、3 点。生成时只接受剩余预算容得下的尺寸。例如 6 点可安排 6 间普通房，也可安排 1 间巨型、1 间大型和 1 间普通房，具体组合受房型尺寸限制。"
+      ],
+      [
+        "额外房间如何加入",
+        "入口和出口最先加入，另算标准房预算。随后检查商店、特殊房和隐藏房，再由区域逻辑追加任务房或血巢。第 6、11、16 层各有一间常规商店。"
+      ],
+      [
+        "为什么目测容易少算",
+        "常规布局等概率选择环形或八字形生成器。绘制时，合适的相邻房间可能合并为一片开阔区域。普通尺寸房至多合并一次，大型和巨型房可以继续参与合并。"
+      ]
+    ],
+    "links": [
+      "room/StandardRoom",
+      "room/EntranceRoom",
+      "room/ExitRoom",
+      "room/GuideTypes",
+      "room/GuideSpecials",
+      "room/GuideSecrets",
+      "room/GuideFeelings"
+    ]
+  },
+  {
+    "id": "room/GuideTypes",
+    "name": "哪些房型更常见",
+    "sub": "区域房型 · 抽取权重",
+    "art": "StoneOfIntuition",
+    "desc": "第 2～4、6～9、11～14、16～19、21～24 层每次初选标准房时，本区五个条目合计权重 40，十种通用房合计 10。",
+    "group": "区域与事件",
+    "src": "levels/rooms/standard/StandardRoom.java#L171",
+    "tags": "StandardRoom chances 标准房 概率 区域房型 权重",
+    "sections": [
+      [
+        "下水道与矿洞",
+        "下水道依次为管道、环形、水桥、区域装饰块、圆池。矿洞依次为洞穴、区域装饰桥、矿洞裂隙、圆坑、圆墙。两区五项权重均为 16、8、8、4、4。"
+      ],
+      [
+        "监狱、都市与大厅",
+        "三组权重均为 10、10、10、5、5。监狱依次为区域装饰线、分隔房、柱厅、深渊桥、牢房。都市为长廊、图书大厅、环形图书室、雕像、分隔图书室。大厅为废墟、区域装饰块、深渊、骸骨、仪式。"
+      ],
+      [
+        "第 1 层的例外",
+        "通用池只开放植物、平台、裂隙、条纹与书房五项，每项权重 1。管道房的初选概率为 16/45，第 2～4 层改为 16/50。若预算放不下抽中的房型，程序还会重抽。"
+      ]
+    ],
+    "links": [
+      "room/SewerPipeRoom",
+      "room/RingRoom",
+      "room/CellBlockRoom",
+      "room/CaveRoom",
+      "room/LibraryRingRoom",
+      "room/RuinsRoom",
+      "room/StudyRoom",
+      "room/MinefieldRoom",
+      "room/GuideLayout"
+    ]
+  },
+  {
+    "id": "room/GuideSpecials",
+    "name": "特殊房如何轮换",
+    "sub": "跨层队列 · 同层互斥",
+    "art": "CrystalKey",
+    "desc": "开局将 9 种偏装备的房间、10 种偏消耗品的房间分别洗牌，再从消耗品组开始交替排列。记下最近见过的房型，能帮助判断后面的候选。",
+    "group": "区域与事件",
+    "src": "levels/rooms/special/SpecialRoom.java#L111",
+    "tags": "SpecialRoom 特殊房 水晶钥匙 房间轮换 排除 药剂房",
+    "sections": [
+      [
+        "每次怎么抽",
+        "常规抽取按 60%、30%、10% 选择本层候选队列的前三位。抽中后，从本层列表移除，并将该类型移到全局队尾。每层重新复制全局列表。"
+      ],
+      [
+        "水晶钥匙组",
+        "坠落目标房、水晶宝库、水晶选择房和水晶路径房互斥。任一被选中，本层剩余候选就移除整组。找到其中一处后，可集中判断手里的水晶钥匙该怎么用。"
+      ],
+      [
+        "配套药剂组",
+        "水池、哨卫、储藏、毒气、魔法火焰、陷阱这六类特殊房共用另一条互斥规则。某类入选后，其余五类退出本层普通抽取。独立的隐藏房与任务房按各自规则生成。"
+      ]
+    ],
+    "links": [
+      "room/SpecialRoom",
+      "room/GuidePit",
+      "room/GuideSecrets",
+      "room/CrystalVaultRoom",
+      "room/CrystalChoiceRoom",
+      "room/CrystalPathRoom",
+      "room/PoolRoom",
+      "room/SentryRoom",
+      "room/StorageRoom"
+    ]
+  },
+  {
+    "id": "room/GuidePit",
+    "name": "炼金房与跨层落点",
+    "sub": "特殊房优先级 · 跨层事件",
+    "art": "TrinketCatalyst",
+    "desc": "下层预定的坠落目标房排在常规炼金房之前，两者都先于普通特殊房队列。它们对本层名额的影响不同。",
+    "group": "区域与事件",
+    "src": "levels/rooms/special/SpecialRoom.java#L158",
+    "tags": "SpecialRoom pitNeededDepth 炼金房 实验室 枯井 弱地板 落穴 水晶钥匙",
+    "sections": [
+      [
+        "炼金房在哪层",
+        "每区第 3 个常规层有 50% 机会安排常规炼金房，若未出现则安排在第 4 个常规层。对应第 3～4、8～9、13～14、18～19、23～24 层。它占用一个特殊房名额。"
+      ],
+      [
+        "跨层如何配对",
+        "抽到脆弱地板房后，系统先在下一层预定坠落目标房。若下一层是首领层，当前候选会移除脆弱地板房。预定落点与房间生成绑定，即使绕路走楼梯，下层仍会有该房。"
+      ],
+      [
+        "两个事件同层时",
+        "抽到坠落目标房，常规层会把特殊房总数再加 1。若原本抽取 2 间且这一层需要炼金房，结果就是坠落目标房、炼金房、另一个常规特殊房。"
+      ]
+    ],
+    "links": [
+      "room/WeakFloorRoom",
+      "room/PitRoom",
+      "room/LaboratoryRoom",
+      "room/SecretLaboratoryRoom",
+      "room/GuideSpecials",
+      "i/PotionOfLevitation"
+    ]
+  },
+  {
+    "id": "room/GuideSecrets",
+    "name": "隐藏房总数与分配",
+    "sub": "区域配额 · 逐层分配",
+    "art": "StoneOfClairvoyance",
+    "desc": "每局先确定五个区域的基础隐藏房总数。第 1 层分配 0 间，隐秘层另加 1 间。",
+    "group": "区域与事件",
+    "src": "levels/rooms/secret/SecretRoom.java#L47",
+    "tags": "SecretRoom 隐藏房 秘密房 密室 secret 房间数量",
+    "sections": [
+      [
+        "全局总数",
+        "下水道固定 2 间。监狱、矿洞、都市各有 2 间，另有 25%、50%、75% 的机会各多 1 间。大厅固定 3 间。五区基础总数为 11～14 间，平均 12.5 间。"
+      ],
+      [
+        "同区怎么分",
+        "把本区剩余配额除以剩余常规层数，整数部分直接分配，小数部分作为再加 1 间的概率。例如第 2 层分到 1 间的概率为 2/3。若这层分到 0 间，第 3、4 层就各分 1 间。"
+      ],
+      [
+        "额外隐藏房与房型",
+        "隐秘层的额外 1 间在分完配额后加入，不扣减后续层配额。12 种隐藏房开局洗牌，按 60%、30%、10% 抽取队首三项之一，再将抽中的房型移至队尾。矿井隐藏房另计。"
+      ]
+    ],
+    "links": [
+      "room/SecretRoom",
+      "room/GuideDoors",
+      "room/GuideFeelings",
+      "room/SecretGardenRoom",
+      "room/SecretLaboratoryRoom",
+      "room/SecretSummoningRoom",
+      "i/ScrollOfMagicMapping"
+    ]
+  },
+  {
+    "id": "room/GuideDoors",
+    "name": "暗门会藏在哪里",
+    "sub": "隐秘层 · 通路检查",
+    "art": "StoneOfClairvoyance",
+    "desc": "普通房之间也会出现暗门。找到一扇暗门后先看两侧连接的空间，另一端可能是已探索区域的捷径。",
+    "group": "区域与事件",
+    "src": "levels/painters/RegularPainter.java#L186",
+    "tags": "RegularPainter 暗门 隐藏门 隐秘层 秘密 搜索 路线",
+    "sections": [
+      [
+        "先抽取，再看通路",
+        "第 2 层起，普通门尝试隐藏的概率为层数除以 20，最高 100%。第 2 层为 10%，第 12 层为 60%。若隐藏后两侧失去连通，常规检查会让这扇门保持可见。"
+      ],
+      [
+        "隐秘层的不同之处",
+        "先取上述概率与 50% 的平均值。例如第 2 层变为 30%，第 12 层变为 55%。连通检查也会放宽，只要两侧各自还能到达至少两间非通道房，就可以保留隐藏门。"
+      ],
+      [
+        "找不到下行楼梯时",
+        "先沿走完的区域找成片空白与相邻墙面，尤其是隐秘层。普通层则优先确认有没有漏走可见通道。第 1、2 层还可能触发搜索教学，单独隐藏入口房的门。"
+      ]
+    ],
+    "links": [
+      "room/GuideSecrets",
+      "room/GuideExplore",
+      "terrain/SECRET_DOOR",
+      "terrain/DOOR",
+      "i/StoneOfClairvoyance",
+      "i/ScrollOfMagicMapping"
+    ]
+  },
+  {
+    "id": "room/GuideFeelings",
+    "name": "七种楼层特征",
+    "sub": "广阔层 · 陷阱层 · 隐秘层",
+    "art": "MossyClump",
+    "desc": "主线常规层从第 2 层开始抽取特征。深渊、流水、草木、黑暗、广阔、陷阱、隐秘各占 1/14，余下半数进入普通层分支。",
+    "group": "区域与事件",
+    "src": "levels/Level.java#L263",
+    "tags": "Level Feeling 楼层特征 地形 流水 草木 黑暗 深渊",
+    "sections": [
+      [
+        "广阔层多出什么",
+        "标准房取本区最高预算，乘 1.5 后向上取整。特殊房取本区上限再加 1 间。另多安排 1 份食物、2 次随机物品抽取，常规怪物上限乘 1.33 后向上取整。"
+      ],
+      [
+        "改变探索节奏的特征",
+        "黑暗层把当前基础视野乘 5/8 再四舍五入。陷阱层把常规铺设数量放大到 5 倍，额外四份会直接显示。隐秘层额外生成 1 间隐藏房，部分主路也可能藏在暗门后。"
+      ],
+      [
+        "饰品怎样改写抽取",
+        "苔藓丛簇和陷阱元件作用于普通层分支。+0 至 +3 的改写概率依次为 25%、50%、75%、100%。前者每组六次中有 4 次流水、2 次草木，后者则有 3 次陷阱、3 次深渊，组内顺序洗牌。"
+      ]
+    ],
+    "links": [
+      "room/GuideLayout",
+      "room/GuideDoors",
+      "room/GuideSecrets",
+      "room/GuideSpawns",
+      "i/MossyClump",
+      "i/TrapMechanism",
+      "i/Torch"
+    ]
+  },
+  {
+    "id": "room/GuideSupplies",
+    "name": "每区固定补给清单",
+    "sub": "力量药剂 · 升级卷轴 · 奥术刻笔",
+    "art": "Stylus",
+    "desc": "主线每个区域有四个常规层。按配额核对力量药剂、升级卷轴和奥术刻笔，能帮你判断是否值得回头找遗漏。",
+    "group": "区域与事件",
+    "src": "Dungeon.java#L529",
+    "tags": "Dungeon posNeeded souNeeded 升级卷轴 力量药剂 奥术刻笔 附魔符石 物品分布",
+    "sections": [
+      [
+        "每区至少去哪里找",
+        "力量药剂每区安排 2 瓶。前两层安排 1 瓶、后两层安排 1 瓶，每对楼层各有一半机会落在较早一层。若在第 6 层已找到本区首瓶，下一瓶安排在第 8 或 9 层。"
+      ],
+      [
+        "卷轴和刻笔",
+        "每区常规生成有 3 次升级卷轴和 1 次奥术刻笔配额。各层按剩余次数除以剩余层数抽取。禁忌咒文挑战移除全局偶数次的升级卷轴，五区共保留 8 次。"
+      ],
+      [
+        "一次性补给",
+        "感知符石与魔能触媒各自在第 1～3 层安排一次。附魔符石在监狱或矿洞的八个常规层中安排一次。以上清单只计算固定生成配额，其他房间和掉落可能另有收获。"
+      ]
+    ],
+    "links": [
+      "i/PotionOfStrength",
+      "i/ScrollOfUpgrade",
+      "i/Stylus",
+      "i/StoneOfIntuition",
+      "i/TrinketCatalyst",
+      "i/StoneOfEnchantment",
+      "challenge/NO_SCROLLS",
+      "room/GuidePit"
+    ]
+  },
+  {
+    "id": "room/GuideSpawns",
+    "name": "进门时敌人在哪里",
+    "sub": "初始怪物 · 房间权重",
+    "art": "Gnoll",
+    "desc": "普通楼层初始布怪时先排除入口附近的视野和短距离通路。离开入口区域后，大房间更值得谨慎探查。",
+    "group": "区域与事件",
+    "src": "levels/RegularLevel.java#L207",
+    "tags": "RegularLevel createMobs mobLimit 刷怪 初始敌人 安全距离",
+    "sections": [
+      [
+        "每层抽取多少",
+        "除第 1 层外，常规数量按 3 加本区层序，再加 0～2 的随机数计算。第 6、7、8、9 层依次为 4～6、5～7、6～8、7～9。任务敌人和房内单独生成的怪物另算。"
+      ],
+      [
+        "初始位置如何选",
+        "按刷怪权重将标准房放入列表并洗牌，逐间尝试。普通、大型、巨型房的默认权重为 1、2、3，入口房默认固定为 1。候选位置会排除入口 8 格视野与 8 步可达区域。"
+      ],
+      [
+        "哪些格子被排除",
+        "出口、已占用格、植物、陷阱和无法通过的地形会被跳过。大型怪物还要求开阔空间。进入楼层后，怪物会移动，接近楼梯时仍需观察。"
+      ]
+    ],
+    "links": [
+      "room/GuideLayout",
+      "room/GuideFeelings",
+      "room/StandardRoom",
+      "room/EntranceRoom",
+      "room/GuideSewers"
+    ]
+  },
+  {
+    "id": "room/GuideExplore",
+    "name": "离层前怎样查漏",
+    "sub": "常规层 · 探索评分",
+    "art": "IronKey",
+    "desc": "常规层按遗漏房间去重计分。漏 0、1、2、3 间及以上时，探索比例分别为 100%、50%、20%、0%。",
+    "group": "区域与事件",
+    "src": "levels/RegularLevel.java#L811",
+    "tags": "RegularLevel levelExplorePercent 探索度 结算 得分 全探索 宝箱",
+    "sections": [
+      [
+        "先查钥匙与容器",
+        "检查没看见的物堆、还没打开的普通箱子、地上的钥匙和本层剩余的水晶钥匙。已经看见的水晶宝箱可保留未选项，未花掉的本层水晶钥匙仍会标记对应房间。"
+      ],
+      [
+        "再查门和特殊遭遇",
+        "路障、锁门、暗门、未熄灭的魔法火焰和献祭火焰都会触发检查。仍存活且非友方的关卡雕像与宝箱怪也会计入遗漏。"
+      ],
+      [
+        "最后看地图",
+        "未看遍全部地格或遗留未发现的陷阱，本身不会扣减这套常规层探索比例。几项遗漏在同一房时只算一间。小恶魔宝库另按看到的地格计算。"
+      ]
+    ],
+    "links": [
+      "room/GuideDoors",
+      "room/GuideSpecials",
+      "room/GuideVault",
+      "terrain/LOCKED_DOOR",
+      "terrain/SECRET_DOOR",
+      "i/CrystalKey",
+      "encounter/Statue",
+      "encounter/Mimic"
+    ]
+  },
+  {
+    "id": "room/GuideMine",
+    "name": "矿井支线怎么搜",
+    "sub": "巨魔铁匠 · 采矿与首领",
+    "art": "Pickaxe",
+    "desc": "进入矿井后，先从入口沿双环向外探索。矿井固定生成 1 间巨型、3 间大型、6～8 间小型与 2 间隐藏矿室，另有独立入口。",
+    "group": "区域与事件",
+    "src": "levels/MiningLevel.java#L91",
+    "tags": "MiningLevel 水晶矿 豺狼矿 镐子 人情 采矿 暗金矿",
+    "sections": [
+      [
+        "暗金矿总量",
+        "全图目标量为 45～47 块。铺设矿脉前先扣除各房间已有的矿墙和散落矿石，余量再补到墙体。若主路已收集 40 块，采矿部分的人情已达上限。"
+      ],
+      [
+        "矿室藏在墙后",
+        "矿井画图时会把隐藏连接写为实体墙。用镐子向可疑空白处开路。豺狼矿隐藏室的箱子里有 4～5 块暗金矿，水晶矿则要在水晶之间寻找矿墙。"
+      ],
+      [
+        "何时回去交付",
+        "每块矿石换 50 点人情，上限 2000。击败矿井首领额外取得 1000。若只差几块矿石，先找两间隐藏矿室。若已经够 40 块，则看当前资源是否适合挑战首领。"
+      ]
+    ],
+    "links": [
+      "room/GuideCaves",
+      "room/MineEntrance",
+      "room/MineGiantRoom",
+      "room/MineLargeRoom",
+      "room/MineSmallRoom",
+      "room/MineSecretRoom",
+      "encounter/Blacksmith",
+      "encounter/CrystalSpire",
+      "encounter/GnollGeomancer",
+      "i/DarkGold"
+    ]
+  },
+  {
+    "id": "room/GuideVault",
+    "name": "矮人宝库的搜集路线",
+    "sub": "小恶魔 · 入口到终点",
+    "art": "VaultBeacon",
+    "desc": "宝库采用网格布局，普通门的额外隐藏概率为 0。入场先补装备和食物，再找矮人徽记，最后决定是否挑战巨型元素。",
+    "group": "区域与事件",
+    "src": "levels/VaultLevel.java#L149",
+    "tags": "VaultLevel 矮人宝库 潜行 徽记 传送门 记分",
+    "sections": [
+      [
+        "先找能用的装备",
+        "建图时另安排 4 次初级装备抽取、2 枚飞镖、5 次初级消耗品抽取和 3 份食物。原装备暂存，早期先绕开警戒区域更稳妥。"
+      ],
+      [
+        "沿网格推进",
+        "从入口开始，先生成累计尺寸值达到 9 的常规宝库房，再加入徽记房、简单守卫宝藏房、7 间宝藏房以及终点房。转角处留意扫描和激光节奏。"
+      ],
+      [
+        "探索与撤离",
+        "每看过 1% 的可发现地格，宝库探索比例增加 1.25%，看到 80% 即满。准备撤离前先确认徽记门状态与逃脱棱晶奖励档次。带回黑曜石雕像可直接取得最高档。"
+      ]
+    ],
+    "links": [
+      "room/GuideCity",
+      "room/VaultEntranceRoom",
+      "room/VaultTokensRoom",
+      "room/VaultSimpleEnemyTreasureRoom",
+      "room/VaultFinalRoom",
+      "room/GuideEscape",
+      "encounter/VaultSentry",
+      "encounter/VaultLaser",
+      "encounter/VaultBossElemental",
+      "i/DwarfToken"
+    ]
+  },
+  {
+    "id": "room/GuideEscape",
+    "name": "逃脱棱晶奖励怎么算",
+    "sub": "宝库结算 · 带走物品",
+    "art": "EscapeCrystal",
+    "desc": "拿到黑曜石雕像后结算 4000 分。未取得雕像时，探索、徽记与巨型元素合计最高 3000 分，总分向下取到 50 的整数倍。",
+    "group": "区域与事件",
+    "src": "items/quest/EscapeCrystal.java#L96",
+    "tags": "EscapeCrystal 分数 早退 雕像 结算 奖励 小恶魔商店",
+    "sections": [
+      [
+        "探索和徽记",
+        "宝库探索比例最多贡献 1000 分。徽记门未开时，每枚徽记 100 分，最高 1000 分。开门后这一项按 1250 分计算。"
+      ],
+      [
+        "巨型元素的特殊计算",
+        "v4.0.4 中，尚未召出巨型元素时此项为 0。召出后仍存活时，代码按 750 × 当前生命占比向下取整。例如剩余一半生命时计 375 分。召出后已消灭则计 750 分。"
+      ],
+      [
+        "能带走什么",
+        "低于 50 分需继续探索。50～249 分可空手撤离，250～499 分可保留一件普通消耗品。500、1000、2000 分起可保留的普通装备等级上限依次为 +0、+1、+2。4000 分解除等级限制，仍受独特物品限制。1000 分起解锁战后商店。"
+      ],
+      [
+        "装备例外",
+        "附有破损纹章的护甲与已灌注的法师魔杖，在中间奖励档可多算一级。离开时纹章拆下，魔杖则转回灌注的法杖并扣去一级。堆叠消耗品只保留 1 件。"
+      ]
+    ],
+    "links": [
+      "room/GuideVault",
+      "i/EscapeCrystal",
+      "i/ImpStatue",
+      "i/DwarfToken",
+      "room/VaultFinalRoom",
+      "encounter/VaultBossElemental",
+      "room/ImpShopRoom"
+    ]
+  },
+  {
+    "id": "room/GuideSummons",
+    "name": "血巢怎样影响终战",
+    "sub": "古神 · 召唤池",
+    "art": "YogDzewa",
+    "desc": "开战时按存活的恶魔血巢数量构建常规召唤池，然后打乱顺序。血巢数决定池内构成，实际出场先后仍会变化。",
+    "group": "区域与事件",
+    "src": "actors/mobs/YogDzewa.java#L131",
+    "tags": "YogDzewa YogRipper YogScorpio YogEye 古神 幼虫 巨蝎 邪眼 召唤",
+    "sections": [
+      [
+        "常规首领战",
+        "池内共 4 个名额。每个存活血巢贡献 1 个恶魔撕裂者，余下由古神幼虫补齐。留下 2 个血巢时，池内各有 2 个。"
+      ],
+      [
+        "“绝命头目”挑战",
+        "池内共 6 个名额，其中 2 个固定为恶魔撕裂者。其他 4 个名额按存活血巢数依次换成邪眼、巨蝎、邪眼、巨蝎，剩余位置由幼虫补齐。"
+      ],
+      [
+        "实战判断",
+        "若挑战下留了 1 个血巢，就要预留能绕开的射线位置。若留了 2 个以上，还要考虑巨蝎从远处夹击。出发前先核对第 21～24 层的血巢清理情况。"
+      ]
+    ],
+    "links": [
+      "room/GuideHalls",
+      "room/DemonSpawnerRoom",
+      "encounter/DemonSpawner",
+      "encounter/Larva",
+      "encounter/RipperDemon",
+      "m/Eye",
+      "m/Scorpio",
+      "challenge/STRONGER_BOSSES",
+      "t/topic13-5"
+    ]
+  }
+]

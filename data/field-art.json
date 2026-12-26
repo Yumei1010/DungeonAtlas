@@ -1,4 +1,606 @@
 {
+  "Buff_0": [
+    "world/large_buffs.png",
+    0,
+    0,
+    16,
+    16
+  ],
+  "Buff_1": [
+    "world/large_buffs.png",
+    16,
+    0,
+    16,
+    16
+  ],
+  "Buff_10": [
+    "world/large_buffs.png",
+    160,
+    0,
+    16,
+    16
+  ],
+  "Buff_11": [
+    "world/large_buffs.png",
+    176,
+    0,
+    16,
+    16
+  ],
+  "Buff_12": [
+    "world/large_buffs.png",
+    192,
+    0,
+    16,
+    16
+  ],
+  "Buff_13": [
+    "world/large_buffs.png",
+    208,
+    0,
+    16,
+    16
+  ],
+  "Buff_14": [
+    "world/large_buffs.png",
+    224,
+    0,
+    16,
+    16
+  ],
+  "Buff_15": [
+    "world/large_buffs.png",
+    240,
+    0,
+    16,
+    16
+  ],
+  "Buff_16": [
+    "world/large_buffs.png",
+    0,
+    16,
+    16,
+    16
+  ],
+  "Buff_17": [
+    "world/large_buffs.png",
+    16,
+    16,
+    16,
+    16
+  ],
+  "Buff_18": [
+    "world/large_buffs.png",
+    32,
+    16,
+    16,
+    16
+  ],
+  "Buff_19": [
+    "world/large_buffs.png",
+    48,
+    16,
+    16,
+    16
+  ],
+  "Buff_2": [
+    "world/large_buffs.png",
+    32,
+    0,
+    16,
+    16
+  ],
+  "Buff_20": [
+    "world/large_buffs.png",
+    64,
+    16,
+    16,
+    16
+  ],
+  "Buff_21": [
+    "world/large_buffs.png",
+    80,
+    16,
+    16,
+    16
+  ],
+  "Buff_22": [
+    "world/large_buffs.png",
+    96,
+    16,
+    16,
+    16
+  ],
+  "Buff_23": [
+    "world/large_buffs.png",
+    112,
+    16,
+    16,
+    16
+  ],
+  "Buff_24": [
+    "world/large_buffs.png",
+    128,
+    16,
+    16,
+    16
+  ],
+  "Buff_25": [
+    "world/large_buffs.png",
+    144,
+    16,
+    16,
+    16
+  ],
+  "Buff_26": [
+    "world/large_buffs.png",
+    160,
+    16,
+    16,
+    16
+  ],
+  "Buff_27": [
+    "world/large_buffs.png",
+    176,
+    16,
+    16,
+    16
+  ],
+  "Buff_28": [
+    "world/large_buffs.png",
+    192,
+    16,
+    16,
+    16
+  ],
+  "Buff_29": [
+    "world/large_buffs.png",
+    208,
+    16,
+    16,
+    16
+  ],
+  "Buff_3": [
+    "world/large_buffs.png",
+    48,
+    0,
+    16,
+    16
+  ],
+  "Buff_30": [
+    "world/large_buffs.png",
+    224,
+    16,
+    16,
+    16
+  ],
+  "Buff_31": [
+    "world/large_buffs.png",
+    240,
+    16,
+    16,
+    16
+  ],
+  "Buff_32": [
+    "world/large_buffs.png",
+    0,
+    32,
+    16,
+    16
+  ],
+  "Buff_33": [
+    "world/large_buffs.png",
+    16,
+    32,
+    16,
+    16
+  ],
+  "Buff_34": [
+    "world/large_buffs.png",
+    32,
+    32,
+    16,
+    16
+  ],
+  "Buff_35": [
+    "world/large_buffs.png",
+    48,
+    32,
+    16,
+    16
+  ],
+  "Buff_36": [
+    "world/large_buffs.png",
+    64,
+    32,
+    16,
+    16
+  ],
+  "Buff_37": [
+    "world/large_buffs.png",
+    80,
+    32,
+    16,
+    16
+  ],
+  "Buff_38": [
+    "world/large_buffs.png",
+    96,
+    32,
+    16,
+    16
+  ],
+  "Buff_39": [
+    "world/large_buffs.png",
+    112,
+    32,
+    16,
+    16
+  ],
+  "Buff_4": [
+    "world/large_buffs.png",
+    64,
+    0,
+    16,
+    16
+  ],
+  "Buff_40": [
+    "world/large_buffs.png",
+    128,
+    32,
+    16,
+    16
+  ],
+  "Buff_41": [
+    "world/large_buffs.png",
+    144,
+    32,
+    16,
+    16
+  ],
+  "Buff_42": [
+    "world/large_buffs.png",
+    160,
+    32,
+    16,
+    16
+  ],
+  "Buff_43": [
+    "world/large_buffs.png",
+    176,
+    32,
+    16,
+    16
+  ],
+  "Buff_44": [
+    "world/large_buffs.png",
+    192,
+    32,
+    16,
+    16
+  ],
+  "Buff_45": [
+    "world/large_buffs.png",
+    208,
+    32,
+    16,
+    16
+  ],
+  "Buff_46": [
+    "world/large_buffs.png",
+    224,
+    32,
+    16,
+    16
+  ],
+  "Buff_47": [
+    "world/large_buffs.png",
+    240,
+    32,
+    16,
+    16
+  ],
+  "Buff_48": [
+    "world/large_buffs.png",
+    0,
+    48,
+    16,
+    16
+  ],
+  "Buff_49": [
+    "world/large_buffs.png",
+    16,
+    48,
+    16,
+    16
+  ],
+  "Buff_5": [
+    "world/large_buffs.png",
+    80,
+    0,
+    16,
+    16
+  ],
+  "Buff_50": [
+    "world/large_buffs.png",
+    32,
+    48,
+    16,
+    16
+  ],
+  "Buff_51": [
+    "world/large_buffs.png",
+    48,
+    48,
+    16,
+    16
+  ],
+  "Buff_52": [
+    "world/large_buffs.png",
+    64,
+    48,
+    16,
+    16
+  ],
+  "Buff_53": [
+    "world/large_buffs.png",
+    80,
+    48,
+    16,
+    16
+  ],
+  "Buff_54": [
+    "world/large_buffs.png",
+    96,
+    48,
+    16,
+    16
+  ],
+  "Buff_55": [
+    "world/large_buffs.png",
+    112,
+    48,
+    16,
+    16
+  ],
+  "Buff_56": [
+    "world/large_buffs.png",
+    128,
+    48,
+    16,
+    16
+  ],
+  "Buff_57": [
+    "world/large_buffs.png",
+    144,
+    48,
+    16,
+    16
+  ],
+  "Buff_58": [
+    "world/large_buffs.png",
+    160,
+    48,
+    16,
+    16
+  ],
+  "Buff_59": [
+    "world/large_buffs.png",
+    176,
+    48,
+    16,
+    16
+  ],
+  "Buff_6": [
+    "world/large_buffs.png",
+    96,
+    0,
+    16,
+    16
+  ],
+  "Buff_60": [
+    "world/large_buffs.png",
+    192,
+    48,
+    16,
+    16
+  ],
+  "Buff_61": [
+    "world/large_buffs.png",
+    208,
+    48,
+    16,
+    16
+  ],
+  "Buff_62": [
+    "world/large_buffs.png",
+    224,
+    48,
+    16,
+    16
+  ],
+  "Buff_63": [
+    "world/large_buffs.png",
+    240,
+    48,
+    16,
+    16
+  ],
+  "Buff_64": [
+    "world/large_buffs.png",
+    0,
+    64,
+    16,
+    16
+  ],
+  "Buff_65": [
+    "world/large_buffs.png",
+    16,
+    64,
+    16,
+    16
+  ],
+  "Buff_66": [
+    "world/large_buffs.png",
+    32,
+    64,
+    16,
+    16
+  ],
+  "Buff_67": [
+    "world/large_buffs.png",
+    48,
+    64,
+    16,
+    16
+  ],
+  "Buff_68": [
+    "world/large_buffs.png",
+    64,
+    64,
+    16,
+    16
+  ],
+  "Buff_69": [
+    "world/large_buffs.png",
+    80,
+    64,
+    16,
+    16
+  ],
+  "Buff_7": [
+    "world/large_buffs.png",
+    112,
+    0,
+    16,
+    16
+  ],
+  "Buff_70": [
+    "world/large_buffs.png",
+    96,
+    64,
+    16,
+    16
+  ],
+  "Buff_71": [
+    "world/large_buffs.png",
+    112,
+    64,
+    16,
+    16
+  ],
+  "Buff_72": [
+    "world/large_buffs.png",
+    128,
+    64,
+    16,
+    16
+  ],
+  "Buff_73": [
+    "world/large_buffs.png",
+    144,
+    64,
+    16,
+    16
+  ],
+  "Buff_74": [
+    "world/large_buffs.png",
+    160,
+    64,
+    16,
+    16
+  ],
+  "Buff_75": [
+    "world/large_buffs.png",
+    176,
+    64,
+    16,
+    16
+  ],
+  "Buff_76": [
+    "world/large_buffs.png",
+    192,
+    64,
+    16,
+    16
+  ],
+  "Buff_77": [
+    "world/large_buffs.png",
+    208,
+    64,
+    16,
+    16
+  ],
+  "Buff_78": [
+    "world/large_buffs.png",
+    224,
+    64,
+    16,
+    16
+  ],
+  "Buff_79": [
+    "world/large_buffs.png",
+    240,
+    64,
+    16,
+    16
+  ],
+  "Buff_8": [
+    "world/large_buffs.png",
+    128,
+    0,
+    16,
+    16
+  ],
+  "Buff_80": [
+    "world/large_buffs.png",
+    0,
+    80,
+    16,
+    16
+  ],
+  "Buff_81": [
+    "world/large_buffs.png",
+    16,
+    80,
+    16,
+    16
+  ],
+  "Buff_82": [
+    "world/large_buffs.png",
+    32,
+    80,
+    16,
+    16
+  ],
+  "Buff_83": [
+    "world/large_buffs.png",
+    48,
+    80,
+    16,
+    16
+  ],
+  "Buff_84": [
+    "world/large_buffs.png",
+    64,
+    80,
+    16,
+    16
+  ],
+  "Buff_85": [
+    "world/large_buffs.png",
+    80,
+    80,
+    16,
+    16
+  ],
+  "Buff_9": [
+    "world/large_buffs.png",
+    144,
+    0,
+    16,
+    16
+  ],
   "ChallengeBadge": [
     "heroes/icons.png",
     144,

@@ -26,6 +26,12 @@ const PAGES := [
 	["22-alchemy", {"id": "index", "kind": "formula"}],
 	["23-talents", {"id": "index", "kind": "talent", "filter": "牧师", "tier": 2}],
 	["24-rare", {"id": "encounter/Albino"}],
+	["25-status", {"id":"index", "kind":"buff", "compact":true}],
+	["26-burning", {"id":"buff/Burning"}],
+	["27-rooms", {"id":"index", "kind":"room"}],
+	["28-sewers", {"id":"room/GuideSewers"}],
+	["29-crystal", {"id":"room/CrystalChoiceRoom"}],
+	["30-debuff", {"id":"index", "kind":"buff", "filter":"减益"}],
 ]
 const STARS := ["i/Longsword", "m/Skeleton", "i/MailArmor", "i/RunicBlade", "t/topic13-1"]
 const TABS := ["Torch", "LostBackpack", "Skeleton", "Guidebook", "@chest"]
@@ -113,7 +119,11 @@ func check_visuals(app) -> String:
 			for node in paintings:
 				if not node.texture or not node.texture.resource_path.ends_with(".jpg"):
 					return "missing original splash"
-		"talent/HEARTY_MEAL", "sub/GLADIATOR", "ability/HEROIC_LEAP":
+		"room/GuideSewers":
+			var splash = app.body.get_child(0)
+			if not splash is TextureRect or not splash.texture.resource_path.ends_with("/sewers.jpg"):
+				return "missing sewers illustration"
+		"buff/Burning", "room/CrystalChoiceRoom", "talent/HEARTY_MEAL", "sub/GLADIATOR", "ability/HEROIC_LEAP":
 			if not portrait(app, app.body.get_child(0), app.extras[app.page.id].art):
 				return "original skill icon"
 		"i/Longsword", "m/Skeleton":

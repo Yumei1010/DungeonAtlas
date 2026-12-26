@@ -15,10 +15,11 @@ internal sealed class DetailView(Atlas app) : AtlasView(app)
         {
             "m" or "encounter" or "trap" => Rose,
             "t" or "talent" or "ability" => Lilac,
+            "buff" => App.Data.Extra.Obj(id).Str("group") switch { "减益" => Rose, "增益" => Mint, _ => Gold },
             "formula" or "terrain" => Mint,
             _ => Gold
         };
-        Art.Portrait(header, artKey ?? Art.EntryKey(id), 52, accent);
+        Art.Portrait(header, artKey ?? Art.EntryKey(id), 52, accent, id);
         var right = Flex(Col(header, 2));
         Lab(right, entry.Str("sub"), 13, Mint);
         Lab(right, name ?? entry.Str("name"), 21, accent);

@@ -72,7 +72,7 @@ internal sealed class AtlasArt(AtlasData data)
         button.AddThemeConstantOverride("h_separation", above ? 2 : 8);
     }
 
-    public void Portrait(Control parent, string key, int side, Color accent)
+    public void Portrait(Control parent, string key, int side, Color accent, string? entryId = null)
     {
         var well = new PanelContainer
         {
@@ -84,7 +84,7 @@ internal sealed class AtlasArt(AtlasData data)
         parent.AddChild(well);
         var center = new CenterContainer { CustomMinimumSize = new Vector2(side + 12, side + 12) };
         well.AddChild(center);
-        data.Sprite(center, key, data.Icons.ContainsKey(key) ? side * 3 / 4 : side);
+        data.Sprite(center, key, data.Icons.ContainsKey(key) ? side * 3 / 4 : side, entryId);
     }
 
     // A tiny nine-patch keeps the stair-step corners and bevels at fixed
