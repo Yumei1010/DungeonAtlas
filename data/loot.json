@@ -1,0 +1,2012 @@
+[
+  {
+    "id": "encounter/Albino",
+    "group": "普通掉落",
+    "summary": "神秘的肉 100% · 英雄 7 级及以下",
+    "sections": [
+      [
+        "等级上限",
+        "沿用啮齿小鼠的经验上限 5 级。6～7 级仍有肉，8 级起跳过普通掉落。"
+      ],
+      [
+        "装备影响",
+        "敌对个体每只判定一份。若神偷袖章已成功取走这份肉，击杀时就跳过该份。"
+      ]
+    ],
+    "links": [
+      "i/MysteryMeat",
+      "i/MasterThievesArmband",
+      "m/Rat"
+    ],
+    "src": "actors/mobs/Albino.java#L31",
+    "products": [
+      "i/MysteryMeat"
+    ]
+  },
+  {
+    "id": "encounter/GnollExile",
+    "group": "特殊掉落",
+    "summary": "随机物品 2～3 件 · 英雄 10 级及以下",
+    "sections": [
+      [
+        "数量",
+        "先给两件，再有 50% 机会追加一件，平均每只 2.5 件。每件按默认物品权重抽取。"
+      ],
+      [
+        "散落位置",
+        "它取消了豺狼巡查原有的金币判定。额外物品分散在脚下和相邻八格，11 级起跳过整组奖励。"
+      ]
+    ],
+    "links": [
+      "m/Gnoll",
+      "i/RatSkull"
+    ],
+    "src": "actors/mobs/GnollExile.java#L41",
+    "products": []
+  },
+  {
+    "id": "encounter/HermitCrab",
+    "group": "特殊掉落",
+    "summary": "随机护甲 1 件，另有 50% 掉肉",
+    "sections": [
+      [
+        "两次结算",
+        "英雄 11 级及以下，先按 50% 基础概率判定神秘的肉，再额外掉一件护甲。12 级起两项都跳过。"
+      ],
+      [
+        "护甲阶级",
+        "护甲按当前楼层生成。在下水道第 1～4 层，皮甲、链甲、鳞甲、板甲的概率依次为 75%、20%、4%、1%。"
+      ]
+    ],
+    "links": [
+      "i/MysteryMeat",
+      "i/LeatherArmor",
+      "i/MailArmor",
+      "m/Crab",
+      "i/ScaleArmor",
+      "i/PlateArmor"
+    ],
+    "src": "actors/mobs/HermitCrab.java#L28",
+    "products": [
+      "i/MysteryMeat",
+      "i/LeatherArmor",
+      "i/MailArmor",
+      "i/ScaleArmor",
+      "i/PlateArmor"
+    ]
+  },
+  {
+    "id": "encounter/CausticSlime",
+    "group": "特殊掉落",
+    "summary": "粘咕球 1 个，另有机会掉二阶武器",
+    "sections": [
+      [
+        "英雄 11 级及以下",
+        "粘咕球落在相邻格。另按初始 20% 判定一把 +0 二阶近战武器。12 级起两项都跳过。"
+      ],
+      [
+        "共享递减",
+        "普通史莱姆与蚀化史莱姆共用本局武器计数。每生成一把，后续概率降至原来的 1/4，依次为 20%、5%、1.25%……"
+      ],
+      [
+        "武器池",
+        "短剑、手斧、长矛、铁头棍、长匕首和短柄镰等概率。镐子在此表中的权重为 0。"
+      ]
+    ],
+    "links": [
+      "i/GooBlob",
+      "m/Slime",
+      "i/Spear",
+      "i/Shortsword",
+      "i/HandAxe",
+      "i/Quarterstaff",
+      "i/Dirk",
+      "i/Sickle"
+    ],
+    "src": "actors/mobs/CausticSlime.java#L33",
+    "products": [
+      "i/GooBlob",
+      "i/Shortsword",
+      "i/HandAxe",
+      "i/Spear",
+      "i/Quarterstaff",
+      "i/Dirk",
+      "i/Sickle"
+    ]
+  },
+  {
+    "id": "encounter/Bandit",
+    "group": "特殊掉落",
+    "summary": "戒指或神器，另可追回被盗物",
+    "sections": [
+      [
+        "英雄 13 级及以下",
+        "戒指和神器各占一半，神器池耗尽时改发戒指。饰物基础概率从 100% 起，与疯狂小偷共享计数。每生成一件，后续概率乘 1/3。"
+      ],
+      [
+        "追击",
+        "逃跑时触发受击防御会落下金币。击杀时先归还仍在它身上的赃物，再检查等级和饰物。成功逃脱后它会清空赃物。"
+      ]
+    ],
+    "links": [
+      "m/Thief",
+      "i/Gold",
+      "i/MasterThievesArmband"
+    ],
+    "src": "actors/mobs/Bandit.java#L34",
+    "products": [
+      "i/Gold"
+    ]
+  },
+  {
+    "id": "encounter/SpectralNecromancer",
+    "group": "特殊掉落",
+    "summary": "祛邪卷轴 1 张，另有机会掉治疗药剂",
+    "sections": [
+      [
+        "英雄 16 级及以下",
+        "在相邻格额外掉落祛邪卷轴。它直接生成，奇异能晶只可能替换普通掉落的药剂。17 级起两项都跳过。"
+      ],
+      [
+        "共享递减",
+        "与死灵法师共享本局治疗药剂计数。基础概率为 20% ×（6 − 已生成瓶数）÷ 6，依次为 20%、约 16.67%、约 13.33%……第六瓶后归零。"
+      ]
+    ],
+    "links": [
+      "i/ScrollOfRemoveCurse",
+      "i/PotionOfHealing",
+      "m/Necromancer",
+      "i/ExoticCrystals",
+      "i/PotionOfShielding"
+    ],
+    "src": "actors/mobs/SpectralNecromancer.java#L40",
+    "products": [
+      "i/ScrollOfRemoveCurse",
+      "i/PotionOfHealing",
+      "i/PotionOfShielding"
+    ]
+  },
+  {
+    "id": "encounter/ArmoredBrute",
+    "group": "普通掉落",
+    "summary": "鳞甲 75% · 板甲 25%",
+    "sections": [
+      [
+        "英雄 18 级及以下",
+        "普通护甲判定的基础概率为 100%。成功后四选一，其中一份板甲、三份鳞甲，护甲属性另外随机。"
+      ],
+      [
+        "时机",
+        "狂暴仍能维持它的行动。等它真正死亡再找装备，19 级起已超过护甲的掉落上限。"
+      ]
+    ],
+    "links": [
+      "i/ScaleArmor",
+      "i/PlateArmor",
+      "m/Brute"
+    ],
+    "src": "actors/mobs/ArmoredBrute.java#L37",
+    "products": [
+      "i/ScaleArmor",
+      "i/PlateArmor"
+    ]
+  },
+  {
+    "id": "encounter/DM201",
+    "group": "特殊掉落",
+    "summary": "邪能碎片 1 份，另有机会掉高阶装备",
+    "sections": [
+      [
+        "英雄 19 级及以下",
+        "额外一份邪能碎片落在相邻格。装备初始概率为 20%，与 DM-200 共用本局计数，每生成一件，后续概率乘 1/3。20 级起两项都跳过。"
+      ],
+      [
+        "装备分布",
+        "武器、护甲各占一半。两者都用第 5 组阶级权重，四阶占 20%，五阶占 80%。"
+      ]
+    ],
+    "links": [
+      "i/MetalShard",
+      "m/DM200",
+      "i/ScaleArmor",
+      "i/PlateArmor"
+    ],
+    "src": "actors/mobs/DM201.java#L35",
+    "products": [
+      "i/MetalShard",
+      "i/ScaleArmor",
+      "i/PlateArmor"
+    ]
+  },
+  {
+    "id": "encounter/Senior",
+    "group": "普通掉落",
+    "summary": "馅饼 100% · 英雄 23 级及以下",
+    "sections": [
+      [
+        "食物",
+        "沿用矮人武僧的 21 级经验上限。普通战利品改成一份馅饼，24 级起跳过。"
+      ],
+      [
+        "小恶魔任务",
+        "新开局前往宝库取得矮人徽记。主路武僧的徽记判定只保留给已接取对应任务的旧存档。"
+      ]
+    ],
+    "links": [
+      "i/Pasty",
+      "m/Monk",
+      "quest/Imp"
+    ],
+    "src": "actors/mobs/Senior.java#L28",
+    "products": [
+      "i/Pasty"
+    ]
+  },
+  {
+    "id": "encounter/ChaosElemental",
+    "group": "普通掉落",
+    "summary": "嬗变卷轴 100% · 英雄 22 级及以下",
+    "sections": [
+      [
+        "普通判定",
+        "野生敌对个体每只独立判定，23 级起跳过。持有奇异能晶时，成功生成的嬗变卷轴有机会换成蜕变秘卷。"
+      ],
+      [
+        "形态区别",
+        "己方召唤的元素没有普通掉落。混沌元素出现时单独抽取，出现率和卷轴掉落率分开计算。"
+      ]
+    ],
+    "links": [
+      "i/ScrollOfTransmutation",
+      "i/ScrollOfMetamorphosis",
+      "i/ExoticCrystals",
+      "m/Elemental"
+    ],
+    "src": "actors/mobs/Elemental.java#L558",
+    "products": [
+      "i/ScrollOfTransmutation",
+      "i/ScrollOfMetamorphosis"
+    ]
+  },
+  {
+    "id": "encounter/Acidic",
+    "group": "普通掉落",
+    "summary": "经验药剂 100% · 英雄 29 级及以下",
+    "sections": [
+      [
+        "高等级提醒",
+        "经验上限是 27 级，28～29 级仍能取得药剂。英雄达到 30 级时，普通掉落流程会提前结束。"
+      ],
+      [
+        "特殊生成",
+        "酸液巨蝎直接创建经验药剂，跳过常规药剂的奇异能晶替换判定。"
+      ]
+    ],
+    "links": [
+      "i/PotionOfExperience",
+      "m/Scorpio",
+      "i/ExoticCrystals"
+    ],
+    "src": "actors/mobs/Acidic.java#L32",
+    "products": [
+      "i/PotionOfExperience"
+    ]
+  },
+  {
+    "id": "encounter/TormentedSpirit",
+    "group": "特殊掉落",
+    "summary": "相邻读祛邪卷轴，净化得装备",
+    "sections": [
+      [
+        "触发方法",
+        "直接击杀没有普通战利品。让它位于英雄相邻八格中，读一张祛邪卷轴净化一只。净化奖励独立于英雄等级。"
+      ],
+      [
+        "奖励",
+        "附魔近战武器和刻印护甲各占 50%，均解除诅咒并标明状态。若初始为 +0，另有 50% 机会提升一级。"
+      ]
+    ],
+    "links": [
+      "i/ScrollOfRemoveCurse",
+      "encounter/Wraith"
+    ],
+    "src": "actors/mobs/TormentedSpirit.java#L38",
+    "products": []
+  },
+  {
+    "id": "encounter/PhantomPiranha",
+    "group": "普通掉落",
+    "summary": "幻影鱼肉 100% · 全等级",
+    "sections": [
+      [
+        "替换原掉落",
+        "敌对个体死亡时判定一份幻影鱼肉，替换巨型食人鱼的神秘的肉。英雄 1～30 级都在范围内。"
+      ],
+      [
+        "取肉",
+        "远攻或离水可能触发传送。先看它最终出现的水格，等死亡结算后再去捡。"
+      ]
+    ],
+    "links": [
+      "i/PhantomMeat",
+      "encounter/Piranha"
+    ],
+    "src": "actors/mobs/PhantomPiranha.java#L41",
+    "products": [
+      "i/PhantomMeat"
+    ]
+  },
+  {
+    "id": "encounter/CrystalMimic",
+    "group": "特殊掉落",
+    "summary": "预装的水晶宝物与仍携带的赃物",
+    "sections": [
+      [
+        "奖品",
+        "生成时只为已有奖品解除诅咒并标记状态，跳过普通宝箱怪的额外抽奖和拟箱利齿加奖。"
+      ],
+      [
+        "抢救赃物",
+        "击杀后释放它仍携带的物品。若逃脱时已在视野外且与英雄相距至少 6 格，它会直接消失，宝物和赃物一起丢失。"
+      ]
+    ],
+    "links": [
+      "encounter/Mimic",
+      "i/CrystalKey",
+      "i/MimicTooth"
+    ],
+    "src": "actors/mobs/CrystalMimic.java#L50",
+    "products": []
+  },
+  {
+    "id": "encounter/ArmoredStatue",
+    "group": "特殊掉落",
+    "summary": "持有武器和护甲 · 各 1 件",
+    "sections": [
+      [
+        "实物",
+        "正常死亡时先掉已鉴定护甲，再掉已鉴定近战武器。生成时武器带附魔，护甲带刻印，两件都解除诅咒。"
+      ],
+      [
+        "例外",
+        "掉落由死亡时直接结算，独立于英雄等级。有腐化附魔的复制标记时，原个体会跳过装备掉落，避免复制两份装备。"
+      ]
+    ],
+    "links": [
+      "encounter/Statue",
+      "i/Corrupting"
+    ],
+    "src": "actors/mobs/ArmoredStatue.java#L35",
+    "products": []
+  },
+  {
+    "id": "encounter/RedShaman",
+    "group": "普通掉落",
+    "summary": "随机法杖初始 3% · 英雄 18 级及以下",
+    "sections": [
+      [
+        "三种面具共用",
+        "本局三种萨满共享法杖计数。每生成一支，后续概率降至原来的 1/3，依次为 3%、1%、约 0.33%……"
+      ],
+      [
+        "相似敌人",
+        "英雄 19 级起跳过普通法杖判定。宝库的受俘萨满改用矮人徽记表，独立于三种面具的法杖计数。"
+      ]
+    ],
+    "links": [
+      "m/Shaman",
+      "encounter/VaultShaman",
+      "i/RingOfWealth",
+      "i/WandOfMagicMissile",
+      "i/WandOfLightning",
+      "i/WandOfDisintegration",
+      "i/WandOfFireblast",
+      "i/WandOfCorrosion",
+      "i/WandOfBlastWave",
+      "i/WandOfLivingEarth",
+      "i/WandOfFrost",
+      "i/WandOfPrismaticLight",
+      "i/WandOfWarding",
+      "i/WandOfTransfusion",
+      "i/WandOfCorruption",
+      "i/WandOfRegrowth"
+    ],
+    "src": "actors/mobs/Shaman.java#L151",
+    "products": [
+      "i/WandOfMagicMissile",
+      "i/WandOfLightning",
+      "i/WandOfDisintegration",
+      "i/WandOfFireblast",
+      "i/WandOfCorrosion",
+      "i/WandOfBlastWave",
+      "i/WandOfLivingEarth",
+      "i/WandOfFrost",
+      "i/WandOfPrismaticLight",
+      "i/WandOfWarding",
+      "i/WandOfTransfusion",
+      "i/WandOfCorruption",
+      "i/WandOfRegrowth"
+    ]
+  },
+  {
+    "id": "encounter/BlueShaman",
+    "group": "普通掉落",
+    "summary": "随机法杖初始 3% · 英雄 18 级及以下",
+    "sections": [
+      [
+        "三种面具共用",
+        "本局三种萨满共享法杖计数。每生成一支，后续概率降至原来的 1/3，依次为 3%、1%、约 0.33%……"
+      ],
+      [
+        "相似敌人",
+        "英雄 19 级起跳过普通法杖判定。宝库的受俘萨满改用矮人徽记表，独立于三种面具的法杖计数。"
+      ]
+    ],
+    "links": [
+      "m/Shaman",
+      "encounter/VaultShaman",
+      "i/RingOfWealth",
+      "i/WandOfMagicMissile",
+      "i/WandOfLightning",
+      "i/WandOfDisintegration",
+      "i/WandOfFireblast",
+      "i/WandOfCorrosion",
+      "i/WandOfBlastWave",
+      "i/WandOfLivingEarth",
+      "i/WandOfFrost",
+      "i/WandOfPrismaticLight",
+      "i/WandOfWarding",
+      "i/WandOfTransfusion",
+      "i/WandOfCorruption",
+      "i/WandOfRegrowth"
+    ],
+    "src": "actors/mobs/Shaman.java#L162",
+    "products": [
+      "i/WandOfMagicMissile",
+      "i/WandOfLightning",
+      "i/WandOfDisintegration",
+      "i/WandOfFireblast",
+      "i/WandOfCorrosion",
+      "i/WandOfBlastWave",
+      "i/WandOfLivingEarth",
+      "i/WandOfFrost",
+      "i/WandOfPrismaticLight",
+      "i/WandOfWarding",
+      "i/WandOfTransfusion",
+      "i/WandOfCorruption",
+      "i/WandOfRegrowth"
+    ]
+  },
+  {
+    "id": "encounter/PurpleShaman",
+    "group": "普通掉落",
+    "summary": "随机法杖初始 3% · 英雄 18 级及以下",
+    "sections": [
+      [
+        "三种面具共用",
+        "本局三种萨满共享法杖计数。每生成一支，后续概率降至原来的 1/3，依次为 3%、1%、约 0.33%……"
+      ],
+      [
+        "相似敌人",
+        "英雄 19 级起跳过普通法杖判定。宝库的受俘萨满改用矮人徽记表，独立于三种面具的法杖计数。"
+      ]
+    ],
+    "links": [
+      "m/Shaman",
+      "encounter/VaultShaman",
+      "i/RingOfWealth",
+      "i/WandOfMagicMissile",
+      "i/WandOfLightning",
+      "i/WandOfDisintegration",
+      "i/WandOfFireblast",
+      "i/WandOfCorrosion",
+      "i/WandOfBlastWave",
+      "i/WandOfLivingEarth",
+      "i/WandOfFrost",
+      "i/WandOfPrismaticLight",
+      "i/WandOfWarding",
+      "i/WandOfTransfusion",
+      "i/WandOfCorruption",
+      "i/WandOfRegrowth"
+    ],
+    "src": "actors/mobs/Shaman.java#L173",
+    "products": [
+      "i/WandOfMagicMissile",
+      "i/WandOfLightning",
+      "i/WandOfDisintegration",
+      "i/WandOfFireblast",
+      "i/WandOfCorrosion",
+      "i/WandOfBlastWave",
+      "i/WandOfLivingEarth",
+      "i/WandOfFrost",
+      "i/WandOfPrismaticLight",
+      "i/WandOfWarding",
+      "i/WandOfTransfusion",
+      "i/WandOfCorruption",
+      "i/WandOfRegrowth"
+    ]
+  },
+  {
+    "id": "encounter/FireElemental",
+    "group": "普通掉落",
+    "summary": "液火药剂 12.5% · 英雄 22 级及以下",
+    "sections": [
+      [
+        "普通判定",
+        "野生敌对个体每只独立判定，23 级起跳过。持有奇异能晶时，成功生成的液火药剂有机会换成火龙吐息合剂。"
+      ],
+      [
+        "形态区别",
+        "己方召唤的元素没有普通掉落。宝库中的火、冰、电三种守卫另用矮人徽记表。"
+      ]
+    ],
+    "links": [
+      "i/PotionOfLiquidFlame",
+      "i/PotionOfDragonsBreath",
+      "i/ExoticCrystals",
+      "m/Elemental"
+    ],
+    "src": "actors/mobs/Elemental.java#L227",
+    "products": [
+      "i/PotionOfLiquidFlame",
+      "i/PotionOfDragonsBreath"
+    ]
+  },
+  {
+    "id": "encounter/FrostElemental",
+    "group": "普通掉落",
+    "summary": "冰霜药剂 12.5% · 英雄 22 级及以下",
+    "sections": [
+      [
+        "普通判定",
+        "野生敌对个体每只独立判定，23 级起跳过。持有奇异能晶时，成功生成的冰霜药剂有机会换成极速冰冻合剂。"
+      ],
+      [
+        "形态区别",
+        "己方召唤的元素没有普通掉落。宝库中的火、冰、电三种守卫另用矮人徽记表。"
+      ]
+    ],
+    "links": [
+      "i/PotionOfFrost",
+      "i/PotionOfSnapFreeze",
+      "i/ExoticCrystals",
+      "m/Elemental"
+    ],
+    "src": "actors/mobs/Elemental.java#L480",
+    "products": [
+      "i/PotionOfFrost",
+      "i/PotionOfSnapFreeze"
+    ]
+  },
+  {
+    "id": "encounter/ShockElemental",
+    "group": "普通掉落",
+    "summary": "充能卷轴 25% · 英雄 22 级及以下",
+    "sections": [
+      [
+        "普通判定",
+        "野生敌对个体每只独立判定，23 级起跳过。持有奇异能晶时，成功生成的充能卷轴有机会换成魔能秘卷。"
+      ],
+      [
+        "形态区别",
+        "己方召唤的元素没有普通掉落。宝库中的火、冰、电三种守卫另用矮人徽记表。"
+      ]
+    ],
+    "links": [
+      "i/ScrollOfRecharging",
+      "i/ScrollOfMysticalEnergy",
+      "i/ExoticCrystals",
+      "m/Elemental"
+    ],
+    "src": "actors/mobs/Elemental.java#L508",
+    "products": [
+      "i/ScrollOfRecharging",
+      "i/ScrollOfMysticalEnergy"
+    ]
+  },
+  {
+    "id": "encounter/DemonSpawner",
+    "group": "普通掉落",
+    "summary": "治疗药剂 100% · 全等级",
+    "sections": [
+      [
+        "血巢本体",
+        "普通治疗药剂的基础概率为 100%，英雄 30 级仍在范围内。持有奇异能晶时可能换成奥术护盾合剂。"
+      ],
+      [
+        "优先目标",
+        "恶魔撕裂者没有这份药剂。已计入存活数量的血巢被摧毁后，存活血巢数减一，也会影响末战召唤和得分。"
+      ]
+    ],
+    "links": [
+      "i/PotionOfHealing",
+      "i/PotionOfShielding",
+      "encounter/RipperDemon",
+      "t/topic13-5"
+    ],
+    "src": "actors/mobs/DemonSpawner.java#L41",
+    "products": [
+      "i/PotionOfHealing",
+      "i/PotionOfShielding"
+    ]
+  },
+  {
+    "id": "encounter/RipperDemon",
+    "group": "无战利品",
+    "summary": "无普通掉落 · 药剂来自血巢",
+    "sections": [
+      [
+        "结算说明",
+        "它的等级门槛将常规英雄排除在掉落范围外。想补给时应寻找仍在产出撕裂者的恶魔血巢。"
+      ]
+    ],
+    "links": [
+      "encounter/DemonSpawner",
+      "t/topic13-5"
+    ],
+    "src": "actors/mobs/RipperDemon.java#L45",
+    "products": []
+  },
+  {
+    "id": "encounter/Wraith",
+    "group": "无战利品",
+    "summary": "无普通掉落 · 留意咒缚灵",
+    "sections": [
+      [
+        "结算说明",
+        "普通怨灵的掉落等级上限为 0。见到咒缚灵再考虑消耗祛邪卷轴，普通怨灵没有净化装备奖励。"
+      ]
+    ],
+    "links": [
+      "encounter/TormentedSpirit",
+      "i/ScrollOfRemoveCurse"
+    ],
+    "src": "actors/mobs/Wraith.java#L40",
+    "products": []
+  },
+  {
+    "id": "encounter/Piranha",
+    "group": "普通掉落",
+    "summary": "神秘的肉 100% · 全等级",
+    "sections": [
+      [
+        "敌对个体",
+        "英雄 1～30 级均可判定一份神秘的肉。它的基础经验为 0，食物仍按普通掉落结算。"
+      ],
+      [
+        "离水",
+        "普通食人鱼在陆地上调用死亡流程，适合用锁链将它拉出水。幻影变体可能传送回水中。"
+      ]
+    ],
+    "links": [
+      "i/MysteryMeat",
+      "i/EtherealChains",
+      "encounter/PhantomPiranha"
+    ],
+    "src": "actors/mobs/Piranha.java#L42",
+    "products": [
+      "i/MysteryMeat"
+    ]
+  },
+  {
+    "id": "encounter/Mimic",
+    "group": "特殊掉落",
+    "summary": "预装物品 + 五选一随机奖品",
+    "sections": [
+      [
+        "额外抽奖",
+        "保留生成时放入的物品，再等概率抽取金币、投掷武器、护甲、近战武器或戒指之一。生成时有拟箱利齿，另加一件随机物品。"
+      ],
+      [
+        "结算",
+        "击杀时一次放出携带清单中的所有物品。清单在生成时确定，击杀时的英雄等级和普通掉落倍率不会增加抽奖次数。"
+      ]
+    ],
+    "links": [
+      "i/MimicTooth",
+      "i/Gold",
+      "encounter/CrystalMimic",
+      "encounter/GoldenMimic",
+      "encounter/EbonyMimic"
+    ],
+    "src": "actors/mobs/Mimic.java#L51",
+    "products": [
+      "i/Gold"
+    ]
+  },
+  {
+    "id": "encounter/GoldenMimic",
+    "group": "特殊掉落",
+    "summary": "基础奖品 + 解咒，符合条件有 50% 升级",
+    "sections": [
+      [
+        "额外抽奖",
+        "保留生成时放入的物品，再等概率抽取金币、投掷武器、护甲、近战武器或戒指之一。生成时有拟箱利齿，另加一件随机物品。"
+      ],
+      [
+        "装备与法杖",
+        "对奖品中的可装备物品和法杖逐件解咒，清除武器或护甲上的诅咒词条。非神器且恰为 +0 时，每件独立有 50% 机会升一级。"
+      ]
+    ],
+    "links": [
+      "encounter/Mimic",
+      "i/MimicTooth",
+      "i/Gold"
+    ],
+    "src": "actors/mobs/GoldenMimic.java#L44",
+    "products": [
+      "i/Gold"
+    ]
+  },
+  {
+    "id": "encounter/EbonyMimic",
+    "group": "特殊掉落",
+    "summary": "基础奖品再加 1 件，符合条件必升",
+    "sections": [
+      [
+        "额外抽奖",
+        "保留生成时放入的物品，再等概率抽取金币、投掷武器、护甲、近战武器或戒指之一。生成时有拟箱利齿，另加一件随机物品。"
+      ],
+      [
+        "黑檀加成",
+        "在上述物品之外再加一件随机物品。对可装备物品和法杖解咒，清除装备上的诅咒词条。非神器且恰为 +0 时直接升一级。"
+      ]
+    ],
+    "links": [
+      "encounter/Mimic",
+      "i/MimicTooth",
+      "i/Gold"
+    ],
+    "src": "actors/mobs/EbonyMimic.java#L44",
+    "products": [
+      "i/Gold"
+    ]
+  },
+  {
+    "id": "encounter/Statue",
+    "group": "特殊掉落",
+    "summary": "所持附魔近战武器 1 把",
+    "sections": [
+      [
+        "看清武器",
+        "先检查石像持有的武器。正常死亡后原武器会被鉴定并掉在脚下，生成时附带随机附魔并解除诅咒。"
+      ],
+      [
+        "例外",
+        "掉落由死亡时直接结算，独立于英雄等级。有腐化附魔的复制标记时，原个体会跳过装备掉落，避免复制两份装备。"
+      ]
+    ],
+    "links": [
+      "encounter/ArmoredStatue",
+      "encounter/Guardian",
+      "i/Corrupting"
+    ],
+    "src": "actors/mobs/Statue.java#L41",
+    "products": []
+  },
+  {
+    "id": "encounter/Guardian",
+    "group": "特殊掉落",
+    "summary": "已鉴定的 +0 近战武器 1 把",
+    "sections": [
+      [
+        "守卫陷阱",
+        "生成时武器设为 +0，并清除诅咒和附魔。召唤守卫基础经验为 0，正常死亡仍沿用活化石像的武器掉落。"
+      ],
+      [
+        "例外",
+        "掉落由死亡时直接结算，独立于英雄等级。有腐化附魔的复制标记时，原个体会跳过装备掉落，避免复制两份装备。"
+      ]
+    ],
+    "links": [
+      "encounter/Statue",
+      "i/Corrupting"
+    ],
+    "src": "levels/traps/GuardianTrap.java#L72",
+    "products": []
+  },
+  {
+    "id": "encounter/Sentry",
+    "group": "无战利品",
+    "summary": "奖品在房间宝箱中",
+    "sections": [
+      [
+        "结算说明",
+        "哨卫本体免伤。宝箱有 50% 机会先尝试取本层奖品。未取得时改抽高一区域的装备，近战、投掷、护甲权重为 2∶1∶2，解咒后有 1/3 机会再升一级。"
+      ]
+    ],
+    "links": [
+      "i/PotionOfHaste",
+      "t/topic11-4"
+    ],
+    "src": "levels/rooms/special/SentryRoom.java#L224",
+    "products": []
+  },
+  {
+    "id": "encounter/FetidRat",
+    "group": "任务奖励",
+    "summary": "完成幽灵委托 · 本体无普通物品",
+    "sections": [
+      [
+        "击杀",
+        "腐臭老鼠沿用普通小鼠的空掉落表。神秘的肉来自白化老鼠。"
+      ],
+      [
+        "回报幽灵",
+        "接取委托后在任务层完成击杀，再找悲伤幽灵从武器、护甲中选一件。地上战利品与这份报酬分别处理。"
+      ]
+    ],
+    "links": [
+      "quest/FetidRat",
+      "quest/GhostReward",
+      "encounter/Albino"
+    ],
+    "src": "actors/mobs/FetidRat.java#L37",
+    "products": []
+  },
+  {
+    "id": "encounter/GnollTrickster",
+    "group": "任务奖励",
+    "summary": "投掷武器 100% · 英雄 10 级及以下",
+    "sections": [
+      [
+        "掉落数量",
+        "原始一叠投掷武器的数量减半，向上取整。等级设为 +0，移除诅咒及诅咒附魔并鉴定。11 级起跳过这叠武器。"
+      ],
+      [
+        "回报幽灵",
+        "接取委托后在任务层完成击杀，再找悲伤幽灵从武器、护甲中选一件。地上战利品与这份报酬分别处理。"
+      ]
+    ],
+    "links": [
+      "quest/Trickster",
+      "quest/GhostReward",
+      "i/FishingSpear",
+      "i/ThrowingClub",
+      "i/Shuriken",
+      "i/ThrowingSpear",
+      "i/Kunai",
+      "i/Bolas",
+      "i/Javelin",
+      "i/Tomahawk",
+      "i/HeavyBoomerang",
+      "i/Trident",
+      "i/ThrowingHammer",
+      "i/ForceCube"
+    ],
+    "src": "actors/mobs/GnollTrickster.java#L43",
+    "products": [
+      "i/FishingSpear",
+      "i/ThrowingClub",
+      "i/Shuriken",
+      "i/ThrowingSpear",
+      "i/Kunai",
+      "i/Bolas",
+      "i/Javelin",
+      "i/Tomahawk",
+      "i/HeavyBoomerang",
+      "i/Trident",
+      "i/ThrowingHammer",
+      "i/ForceCube"
+    ]
+  },
+  {
+    "id": "encounter/GreatCrab",
+    "group": "任务奖励",
+    "summary": "神秘的肉 2 份 · 英雄 11 级及以下",
+    "sections": [
+      [
+        "掉落数量",
+        "基础概率为 100%，一次给两份肉。英雄 12 级起跳过这次食物判定。"
+      ],
+      [
+        "回报幽灵",
+        "接取委托后在任务层完成击杀，再找悲伤幽灵从武器、护甲中选一件。地上战利品与这份报酬分别处理。"
+      ]
+    ],
+    "links": [
+      "i/MysteryMeat",
+      "quest/GreatCrab",
+      "quest/GhostReward"
+    ],
+    "src": "actors/mobs/GreatCrab.java#L40",
+    "products": [
+      "i/MysteryMeat"
+    ]
+  },
+  {
+    "id": "encounter/NewbornFireElemental",
+    "group": "任务奖励",
+    "summary": "敌对个体掉元素余烬，另有机会掉液火药剂",
+    "sections": [
+      [
+        "任务材料",
+        "敌对个体死亡时，直接掉落一份元素余烬并增加 2,000 点任务基础分。这份材料独立于普通药剂的等级上限。"
+      ],
+      [
+        "额外机会",
+        "沿用火焰元素的普通掉落，英雄 22 级及以下有 12.5% 基础概率取得液火药剂。友方召唤物没有这两份奖励。"
+      ]
+    ],
+    "links": [
+      "i/Embers",
+      "i/PotionOfLiquidFlame",
+      "quest/Ritual",
+      "quest/WandReward",
+      "i/PotionOfDragonsBreath"
+    ],
+    "src": "actors/mobs/Elemental.java#L260",
+    "products": [
+      "i/Embers",
+      "i/PotionOfLiquidFlame",
+      "i/PotionOfDragonsBreath"
+    ]
+  },
+  {
+    "id": "encounter/RotHeart",
+    "group": "任务奖励",
+    "summary": "正常死亡掉腐莓之种 · 忌火",
+    "sections": [
+      [
+        "获取条件",
+        "正常击杀掉落一颗腐莓之种，并增加 2,000 点任务基础分。由燃烧效果直接摧毁时会跳过种子和分数。"
+      ],
+      [
+        "清理触手",
+        "摧毁核心会让本层剩余的腐莓触手依次死亡，各自仍有随机种子的判定。"
+      ]
+    ],
+    "links": [
+      "i/Rotberry.Seed",
+      "quest/Rotberry",
+      "encounter/RotLasher",
+      "quest/WandReward"
+    ],
+    "src": "actors/mobs/RotHeart.java#L37",
+    "products": [
+      "i/Rotberry.Seed"
+    ]
+  },
+  {
+    "id": "encounter/RotLasher",
+    "group": "普通掉落",
+    "summary": "随机种子 75% · 全等级",
+    "sections": [
+      [
+        "种子池",
+        "英雄 1～30 级均可判定。抽中种子时，星陨花占 1/21，其他十种各占 2/21。腐莓之种权重为 0，需要击杀核心。"
+      ],
+      [
+        "避火",
+        "核心被毁后，仍存活的触手也会走死亡结算。触手本身若被燃烧直接摧毁，会跳过普通种子。"
+      ]
+    ],
+    "links": [
+      "i/Starflower.Seed",
+      "encounter/RotHeart",
+      "quest/Rotberry",
+      "i/Sungrass.Seed",
+      "i/Fadeleaf.Seed",
+      "i/Icecap.Seed",
+      "i/Firebloom.Seed",
+      "i/Sorrowmoss.Seed",
+      "i/Swiftthistle.Seed",
+      "i/Blindweed.Seed",
+      "i/Stormvine.Seed",
+      "i/Earthroot.Seed",
+      "i/Mageroyal.Seed"
+    ],
+    "src": "actors/mobs/RotLasher.java#L37",
+    "products": [
+      "i/Sungrass.Seed",
+      "i/Fadeleaf.Seed",
+      "i/Icecap.Seed",
+      "i/Firebloom.Seed",
+      "i/Sorrowmoss.Seed",
+      "i/Swiftthistle.Seed",
+      "i/Blindweed.Seed",
+      "i/Stormvine.Seed",
+      "i/Earthroot.Seed",
+      "i/Mageroyal.Seed",
+      "i/Starflower.Seed"
+    ]
+  },
+  {
+    "id": "encounter/CrystalWisp",
+    "group": "无战利品",
+    "summary": "水晶灵簇无普通掉落",
+    "sections": [
+      [
+        "结算说明",
+        "常规掉落等级上限为 0。击杀用来解除远程威胁，暗金矿来自矿脉，矿区首领的人情另算。"
+      ]
+    ],
+    "links": [
+      "quest/CrystalMine",
+      "i/DarkGold"
+    ],
+    "src": "actors/mobs/CrystalWisp.java#L37",
+    "products": []
+  },
+  {
+    "id": "encounter/CrystalGuardian",
+    "group": "无战利品",
+    "summary": "倒地后恢复 · 无击杀奖品",
+    "sections": [
+      [
+        "结算说明",
+        "耗尽生命时守卫保留 1 点生命进入恢复，每次行动回复 5 点。掉在旁边的投掷物可能是先前扎在它身上的武器。"
+      ]
+    ],
+    "links": [
+      "quest/CrystalMine",
+      "encounter/CrystalSpire"
+    ],
+    "src": "actors/mobs/CrystalGuardian.java#L46",
+    "products": []
+  },
+  {
+    "id": "encounter/CrystalSpire",
+    "group": "任务奖励",
+    "summary": "摧毁尖塔 · 交差时加 1,000 人情",
+    "sections": [
+      [
+        "动手前",
+        "带上镐子并贴近尖塔互动。摧毁尖塔会登记矿区首领已击败，塔脚没有固定装备或暗金矿奖励。"
+      ],
+      [
+        "铁匠结算",
+        "击败矿区首领后再回去交差，可多得 1,000 人情。暗金矿每块另计 50 人情，最多计 40 块。"
+      ]
+    ],
+    "links": [
+      "i/Pickaxe",
+      "quest/CrystalMine",
+      "quest/Favor"
+    ],
+    "src": "actors/mobs/CrystalSpire.java#L60",
+    "products": []
+  },
+  {
+    "id": "encounter/GnollGuard",
+    "group": "无战利品",
+    "summary": "常规击杀无长矛掉落",
+    "sections": [
+      [
+        "结算说明",
+        "长矛的配置概率是 10%，但经验上限为 −2，普通掉落等级上限为 0。英雄从 1 级开始就会跳过这次判定。"
+      ]
+    ],
+    "links": [
+      "quest/GnollMine",
+      "encounter/GnollSapper"
+    ],
+    "src": "actors/mobs/GnollGuard.java#L35",
+    "products": []
+  },
+  {
+    "id": "encounter/GnollSapper",
+    "group": "无战利品",
+    "summary": "死亡解除连线 · 无普通掉落",
+    "sections": [
+      [
+        "结算说明",
+        "等级上限使普通掉落判定失效。击杀价值在于解除它与守卫或地卜师的连线，再去处理受保护的目标。"
+      ]
+    ],
+    "links": [
+      "quest/GnollMine",
+      "encounter/GnollGeomancer"
+    ],
+    "src": "actors/mobs/GnollSapper.java#L37",
+    "products": []
+  },
+  {
+    "id": "encounter/GnollGeomancer",
+    "group": "任务奖励",
+    "summary": "击败地卜师 · 交差时加 1,000 人情",
+    "sections": [
+      [
+        "战场拾取",
+        "地卜师冲刺破坏含矿石的墙壁时，矿格会掉出暗金矿。战后沿冲刺路线找矿，首领死亡处没有固定矿石奖励。"
+      ],
+      [
+        "铁匠结算",
+        "击败矿区首领后再回去交差，可多得 1,000 人情。暗金矿每块另计 50 人情，最多计 40 块。"
+      ]
+    ],
+    "links": [
+      "i/DarkGold",
+      "quest/GnollMine",
+      "quest/Favor"
+    ],
+    "src": "actors/mobs/GnollGeomancer.java#L66",
+    "products": [
+      "i/DarkGold"
+    ]
+  },
+  {
+    "id": "encounter/VaultSkeleton",
+    "group": "任务奖励",
+    "summary": "矮人徽记 1 枚 · 基础概率 100%",
+    "sections": [
+      [
+        "全等级",
+        "宝库骷髅改掉徽记，跳过骷髅的随机武器和递减计数。击杀前避开骨片。英雄 1～30 级均在掉落范围内。"
+      ],
+      [
+        "徽记门",
+        "收集至少 10 枚矮人徽记后与门互动。确认开启会交出身上全部徽记。用过镜子后，再拾取的徽记会被丢弃。"
+      ]
+    ],
+    "links": [
+      "i/DwarfToken",
+      "quest/VaultMirror",
+      "m/Skeleton"
+    ],
+    "src": "actors/mobs/quest/vault/VaultSkeleton.java#L30",
+    "products": [
+      "i/DwarfToken"
+    ]
+  },
+  {
+    "id": "encounter/VaultDM100",
+    "group": "任务奖励",
+    "summary": "矮人徽记 1 枚 · 基础概率 100%",
+    "sections": [
+      [
+        "全等级",
+        "宝库型号用徽记替换随机卷轴。英雄 1～30 级均在掉落范围内。"
+      ],
+      [
+        "徽记门",
+        "收集至少 10 枚矮人徽记后与门互动。确认开启会交出身上全部徽记。用过镜子后，再拾取的徽记会被丢弃。"
+      ]
+    ],
+    "links": [
+      "i/DwarfToken",
+      "quest/VaultMirror",
+      "m/DM100"
+    ],
+    "src": "actors/mobs/quest/vault/VaultDM100.java#L29",
+    "products": [
+      "i/DwarfToken"
+    ]
+  },
+  {
+    "id": "encounter/VaultShaman",
+    "group": "任务奖励",
+    "summary": "矮人徽记 1 枚 · 基础概率 100%",
+    "sections": [
+      [
+        "全等级",
+        "无论施加哪种减益，都改掉徽记，跳过萨满的法杖递减计数。英雄 1～30 级均在掉落范围内。"
+      ],
+      [
+        "徽记门",
+        "收集至少 10 枚矮人徽记后与门互动。确认开启会交出身上全部徽记。用过镜子后，再拾取的徽记会被丢弃。"
+      ]
+    ],
+    "links": [
+      "i/DwarfToken",
+      "quest/VaultMirror",
+      "m/Shaman"
+    ],
+    "src": "actors/mobs/quest/vault/VaultShaman.java#L36",
+    "products": [
+      "i/DwarfToken"
+    ]
+  },
+  {
+    "id": "encounter/VaultDM200",
+    "group": "任务奖励",
+    "summary": "矮人徽记 1 枚 · 基础概率 100%",
+    "sections": [
+      [
+        "全等级",
+        "宝库型号只用徽记表，跳过 DM-200 的装备递减计数。英雄 1～30 级均在掉落范围内。"
+      ],
+      [
+        "徽记门",
+        "收集至少 10 枚矮人徽记后与门互动。确认开启会交出身上全部徽记。用过镜子后，再拾取的徽记会被丢弃。"
+      ]
+    ],
+    "links": [
+      "i/DwarfToken",
+      "quest/VaultMirror",
+      "m/DM200"
+    ],
+    "src": "actors/mobs/quest/vault/VaultDM200.java#L30",
+    "products": [
+      "i/DwarfToken"
+    ]
+  },
+  {
+    "id": "encounter/VaultGhoul",
+    "group": "任务奖励",
+    "summary": "矮人徽记 1 枚 · 基础概率 100%",
+    "sections": [
+      [
+        "全等级",
+        "附近尸群能让它暂时倒地，复起前的倒地没有掉落。彻底死亡后才判定徽记。英雄 1～30 级均在掉落范围内。"
+      ],
+      [
+        "徽记门",
+        "收集至少 10 枚矮人徽记后与门互动。确认开启会交出身上全部徽记。用过镜子后，再拾取的徽记会被丢弃。"
+      ]
+    ],
+    "links": [
+      "i/DwarfToken",
+      "quest/VaultMirror",
+      "m/Ghoul"
+    ],
+    "src": "actors/mobs/quest/vault/VaultGhoul.java#L31",
+    "products": [
+      "i/DwarfToken"
+    ]
+  },
+  {
+    "id": "encounter/VaultGolem",
+    "group": "任务奖励",
+    "summary": "矮人徽记 1 枚 · 基础概率 100%",
+    "sections": [
+      [
+        "全等级",
+        "宝库魔像改掉徽记，跳过普通魔像的武器或护甲递减计数。英雄 1～30 级均在掉落范围内。"
+      ],
+      [
+        "徽记门",
+        "收集至少 10 枚矮人徽记后与门互动。确认开启会交出身上全部徽记。用过镜子后，再拾取的徽记会被丢弃。"
+      ]
+    ],
+    "links": [
+      "i/DwarfToken",
+      "quest/VaultMirror",
+      "m/Golem"
+    ],
+    "src": "actors/mobs/quest/vault/VaultGolem.java#L29",
+    "products": [
+      "i/DwarfToken"
+    ]
+  },
+  {
+    "id": "encounter/VaultElemental",
+    "group": "任务奖励",
+    "summary": "矮人徽记 1 枚 · 基础概率 100%",
+    "sections": [
+      [
+        "全等级",
+        "火、冰、电三种形态都换成徽记，药剂和卷轴留给普通楼层的元素。英雄 1～30 级均在掉落范围内。"
+      ],
+      [
+        "徽记门",
+        "收集至少 10 枚矮人徽记后与门互动。确认开启会交出身上全部徽记。用过镜子后，再拾取的徽记会被丢弃。"
+      ]
+    ],
+    "links": [
+      "i/DwarfToken",
+      "quest/VaultMirror",
+      "m/Elemental"
+    ],
+    "src": "actors/mobs/quest/vault/VaultElemental.java#L28",
+    "products": [
+      "i/DwarfToken"
+    ]
+  },
+  {
+    "id": "encounter/VaultSentry",
+    "group": "无战利品",
+    "summary": "宝库机关 · 无矮人徽记",
+    "sections": [
+      [
+        "结算说明",
+        "这是免疫伤害的固定机关。绕开扫描区域，寻找宝库内的巡逻守卫取得徽记。踩中机关还可能影响任务得分。"
+      ]
+    ],
+    "links": [
+      "quest/VaultMirror",
+      "quest/VaultScore"
+    ],
+    "src": "actors/mobs/npcs/VaultSentry.java#L48",
+    "products": []
+  },
+  {
+    "id": "encounter/VaultLaser",
+    "group": "无战利品",
+    "summary": "宝库机关 · 无矮人徽记",
+    "sections": [
+      [
+        "结算说明",
+        "这是免疫伤害的固定机关。绕开激光路径，寻找宝库内的巡逻守卫取得徽记。踩中机关还可能影响任务得分。"
+      ]
+    ],
+    "links": [
+      "quest/VaultMirror",
+      "quest/VaultScore"
+    ],
+    "src": "actors/mobs/npcs/VaultLaser.java#L46",
+    "products": []
+  },
+  {
+    "id": "encounter/VaultBossElemental",
+    "group": "任务奖励",
+    "summary": "击败巨型元素解封终室",
+    "sections": [
+      [
+        "奖励位置",
+        "巨型元素死亡时解封宝库，黑曜石雕像要另行拾取。战场上散落的投掷武器可能是它甩下的旧弹药。"
+      ],
+      [
+        "带走藏品",
+        "撤离前先确认拿到雕像，用宝库信标核对自己的战利品。带雕像撤离可拿 4,000 点任务基础分。"
+      ]
+    ],
+    "links": [
+      "i/ImpStatue",
+      "i/VaultBeacon",
+      "quest/VaultElemental",
+      "quest/VaultLoot"
+    ],
+    "src": "actors/mobs/quest/vault/VaultBossElemental.java#L81",
+    "products": []
+  },
+  {
+    "id": "encounter/Pylon",
+    "group": "无战利品",
+    "summary": "摧毁能量塔 · 无邪能碎片",
+    "sections": [
+      [
+        "结算说明",
+        "塔的普通掉落等级上限为 0。摧毁活动能量塔可中断充能，邪能碎片来自 DM-300 本体，也可从 DM-201 取得。"
+      ]
+    ],
+    "links": [
+      "t/topic13-3",
+      "i/MetalShard",
+      "encounter/DM201"
+    ],
+    "src": "actors/mobs/Pylon.java#L49",
+    "products": []
+  },
+  {
+    "id": "encounter/DKGhoul",
+    "group": "无战利品",
+    "summary": "国王召唤 · 无金币掉落",
+    "sections": [
+      [
+        "结算说明",
+        "召唤落地时，国王将随从的经验上限设为 −2。英雄从 1 级起就会跳过原型的金币判定。皇冠由矮人国王本人掉落。"
+      ]
+    ],
+    "links": [
+      "t/topic13-4",
+      "m/Ghoul",
+      "i/KingsCrown"
+    ],
+    "src": "actors/mobs/DwarfKing.java#L631",
+    "products": []
+  },
+  {
+    "id": "encounter/DKMonk",
+    "group": "无战利品",
+    "summary": "国王召唤 · 无食物掉落",
+    "sections": [
+      [
+        "结算说明",
+        "召唤落地时，国王将随从的经验上限设为 −2。英雄从 1 级起就会跳过原型的食物判定。皇冠由矮人国王本人掉落。"
+      ]
+    ],
+    "links": [
+      "t/topic13-4",
+      "m/Monk",
+      "i/KingsCrown"
+    ],
+    "src": "actors/mobs/DwarfKing.java#L644",
+    "products": []
+  },
+  {
+    "id": "encounter/DKWarlock",
+    "group": "无战利品",
+    "summary": "国王召唤 · 无随机药剂掉落",
+    "sections": [
+      [
+        "结算说明",
+        "召唤落地时，国王将随从的经验上限设为 −2。英雄从 1 级起就会跳过原型的随机药剂判定。皇冠由矮人国王本人掉落。"
+      ]
+    ],
+    "links": [
+      "t/topic13-4",
+      "m/Warlock",
+      "i/KingsCrown"
+    ],
+    "src": "actors/mobs/DwarfKing.java#L651",
+    "products": []
+  },
+  {
+    "id": "encounter/DKGolem",
+    "group": "无战利品",
+    "summary": "国王召唤 · 无随机装备掉落",
+    "sections": [
+      [
+        "结算说明",
+        "召唤落地时，国王将随从的经验上限设为 −2。英雄从 1 级起就会跳过原型的随机装备判定。皇冠由矮人国王本人掉落。"
+      ]
+    ],
+    "links": [
+      "t/topic13-4",
+      "m/Golem",
+      "i/KingsCrown"
+    ],
+    "src": "actors/mobs/DwarfKing.java#L666",
+    "products": []
+  },
+  {
+    "id": "encounter/Larva",
+    "group": "无战利品",
+    "summary": "末战召唤物 · 无普通掉落",
+    "sections": [
+      [
+        "结算说明",
+        "古神幼虫的普通掉落等级上限为 0。末战召唤的撕裂者、邪眼和巨蝎同样会跳过普通掉落。"
+      ]
+    ],
+    "links": [
+      "t/topic13-5",
+      "encounter/DemonSpawner"
+    ],
+    "src": "actors/mobs/YogDzewa.java#L641",
+    "products": []
+  },
+  {
+    "id": "encounter/BurningFist",
+    "group": "无战利品",
+    "summary": "古神之拳 · 无独立战利品",
+    "sections": [
+      [
+        "结算说明",
+        "六种拳头沿用同一掉落限制，英雄等级从 1 级起均跳过。拳头死亡会通知古神推进战斗，留好回复物资应对后续阶段。"
+      ]
+    ],
+    "links": [
+      "t/topic13-5",
+      "encounter/Larva"
+    ],
+    "src": "actors/mobs/YogFist.java#L216",
+    "products": []
+  },
+  {
+    "id": "encounter/SoiledFist",
+    "group": "无战利品",
+    "summary": "古神之拳 · 无独立战利品",
+    "sections": [
+      [
+        "结算说明",
+        "六种拳头沿用同一掉落限制，英雄等级从 1 级起均跳过。拳头死亡会通知古神推进战斗，留好回复物资应对后续阶段。"
+      ]
+    ],
+    "links": [
+      "t/topic13-5",
+      "encounter/Larva"
+    ],
+    "src": "actors/mobs/YogFist.java#L289",
+    "products": []
+  },
+  {
+    "id": "encounter/RottingFist",
+    "group": "无战利品",
+    "summary": "古神之拳 · 无独立战利品",
+    "sections": [
+      [
+        "结算说明",
+        "六种拳头沿用同一掉落限制，英雄等级从 1 级起均跳过。拳头死亡会通知古神推进战斗，留好回复物资应对后续阶段。"
+      ]
+    ],
+    "links": [
+      "t/topic13-5",
+      "encounter/Larva"
+    ],
+    "src": "actors/mobs/YogFist.java#L399",
+    "products": []
+  },
+  {
+    "id": "encounter/RustedFist",
+    "group": "无战利品",
+    "summary": "古神之拳 · 无独立战利品",
+    "sections": [
+      [
+        "结算说明",
+        "六种拳头沿用同一掉落限制，英雄等级从 1 级起均跳过。拳头死亡会通知古神推进战斗，留好回复物资应对后续阶段。"
+      ]
+    ],
+    "links": [
+      "t/topic13-5",
+      "encounter/Larva"
+    ],
+    "src": "actors/mobs/YogFist.java#L466",
+    "products": []
+  },
+  {
+    "id": "encounter/BrightFist",
+    "group": "无战利品",
+    "summary": "古神之拳 · 无独立战利品",
+    "sections": [
+      [
+        "结算说明",
+        "六种拳头沿用同一掉落限制，英雄等级从 1 级起均跳过。拳头死亡会通知古神推进战斗，留好回复物资应对后续阶段。"
+      ]
+    ],
+    "links": [
+      "t/topic13-5",
+      "encounter/Larva"
+    ],
+    "src": "actors/mobs/YogFist.java#L501",
+    "products": []
+  },
+  {
+    "id": "encounter/DarkFist",
+    "group": "无战利品",
+    "summary": "古神之拳 · 无独立战利品",
+    "sections": [
+      [
+        "结算说明",
+        "六种拳头沿用同一掉落限制，英雄等级从 1 级起均跳过。拳头死亡会通知古神推进战斗，留好回复物资应对后续阶段。"
+      ]
+    ],
+    "links": [
+      "t/topic13-5",
+      "encounter/Larva"
+    ],
+    "src": "actors/mobs/YogFist.java#L569",
+    "products": []
+  },
+  {
+    "id": "encounter/Ghost",
+    "group": "任务奖励",
+    "summary": "武器、护甲二选一",
+    "sections": [
+      [
+        "阶级",
+        "完成本层委托后找幽灵领奖。武器、护甲各抽一次阶级，二至五阶依次为 50%、30%、15%、5%。"
+      ],
+      [
+        "强化",
+        "两件装备共用一次等级抽取。+0、+1、+2、+3 依次为 50%、30%、15%、5%，另有基础 20% 机会附带附魔或刻印。"
+      ]
+    ],
+    "links": [
+      "quest/GhostReward",
+      "i/ParchmentScrap",
+      "i/DriedRose",
+      "i/LeatherArmor",
+      "i/MailArmor",
+      "i/ScaleArmor",
+      "i/PlateArmor"
+    ],
+    "src": "actors/mobs/npcs/Ghost.java#L58",
+    "products": [
+      "i/LeatherArmor",
+      "i/MailArmor",
+      "i/ScaleArmor",
+      "i/PlateArmor"
+    ]
+  },
+  {
+    "id": "encounter/RatKing",
+    "group": "任务奖励",
+    "summary": "交出皇冠，取得鼠化术",
+    "sections": [
+      [
+        "交付条件",
+        "保留第 20 层取得的矮人国王的皇冠，穿上想升级的护甲，回到第 5 层唤醒鼠王。再次交谈可选择鼠化术。"
+      ],
+      [
+        "获得方式",
+        "奖励作用于已穿戴的护甲。鼠王对伤害免疫，攻击没有装备收益。"
+      ]
+    ],
+    "links": [
+      "quest/RatKing",
+      "i/KingsCrown",
+      "ability/RATMOGRIFY"
+    ],
+    "src": "actors/mobs/npcs/RatKing.java#L41",
+    "products": []
+  },
+  {
+    "id": "encounter/Shopkeeper",
+    "group": "无战利品",
+    "summary": "商店交易 · 无击杀奖励",
+    "sections": [
+      [
+        "结算说明",
+        "店主首次遇袭会警告，若至少行动一次后再次受害就会逃走。离开时会清走本层在售商品，物品堆中与出售无关的物品会留下。要买回误售的装备请先与店主交谈。"
+      ]
+    ],
+    "links": [
+      "i/Gold",
+      "t/topic10-1"
+    ],
+    "src": "actors/mobs/npcs/Shopkeeper.java#L62",
+    "products": []
+  },
+  {
+    "id": "encounter/Wandmaker",
+    "group": "任务奖励",
+    "summary": "交任务材料，两支法杖选一支",
+    "sections": [
+      [
+        "材料",
+        "根据本层委托交出尸尘、元素余烬或腐莓之种。若想把材料留作其他用途，要权衡这支法杖的价值。"
+      ],
+      [
+        "品质",
+        "两支法杖种类不同，各自解除诅咒并从随机初始等级提升一级。"
+      ]
+    ],
+    "links": [
+      "quest/WandReward",
+      "i/CorpseDust",
+      "i/Embers",
+      "i/Rotberry.Seed",
+      "i/WandOfMagicMissile",
+      "i/WandOfLightning",
+      "i/WandOfDisintegration",
+      "i/WandOfFireblast",
+      "i/WandOfCorrosion",
+      "i/WandOfBlastWave",
+      "i/WandOfLivingEarth",
+      "i/WandOfFrost",
+      "i/WandOfPrismaticLight",
+      "i/WandOfWarding",
+      "i/WandOfTransfusion",
+      "i/WandOfCorruption",
+      "i/WandOfRegrowth"
+    ],
+    "src": "actors/mobs/npcs/Wandmaker.java#L61",
+    "products": [
+      "i/WandOfMagicMissile",
+      "i/WandOfLightning",
+      "i/WandOfDisintegration",
+      "i/WandOfFireblast",
+      "i/WandOfCorrosion",
+      "i/WandOfBlastWave",
+      "i/WandOfLivingEarth",
+      "i/WandOfFrost",
+      "i/WandOfPrismaticLight",
+      "i/WandOfWarding",
+      "i/WandOfTransfusion",
+      "i/WandOfCorruption",
+      "i/WandOfRegrowth"
+    ]
+  },
+  {
+    "id": "encounter/Blacksmith",
+    "group": "任务奖励",
+    "summary": "采矿与击败首领 · 最多 3,000 人情",
+    "sections": [
+      [
+        "铁匠结算",
+        "击败矿区首领后再回去交差，可多得 1,000 人情。暗金矿每块另计 50 人情，最多计 40 块。"
+      ],
+      [
+        "兑换",
+        "交还镐子和矿石后，可用人情兑换强化、重铸或锻造。结算时达到 2,500 人情可免费取回镐子。剩余人情可一次性等额换成金币。"
+      ]
+    ],
+    "links": [
+      "quest/Favor",
+      "quest/Reforge",
+      "quest/Smithing",
+      "i/DarkGold",
+      "i/Pickaxe",
+      "i/Gold",
+      "i/MailArmor",
+      "i/ScaleArmor",
+      "i/PlateArmor"
+    ],
+    "src": "actors/mobs/npcs/Blacksmith.java#L53",
+    "products": [
+      "i/Pickaxe",
+      "i/Gold",
+      "i/MailArmor",
+      "i/ScaleArmor",
+      "i/PlateArmor"
+    ]
+  },
+  {
+    "id": "encounter/Imp",
+    "group": "任务奖励",
+    "summary": "从宝库带回一件自选藏品",
+    "sections": [
+      [
+        "撤离前",
+        "用宝库信标选择自己的藏品。黑曜石雕像交给小恶魔，终室候选包括 +2～+4 板甲。带回物品的等级与数量受结算规则影响。"
+      ],
+      [
+        "后续商店",
+        "新任务完成且撤离基础分至少 1,000，才满足小恶魔开店的任务条件。主路刷徽记的委托来自旧存档。"
+      ]
+    ],
+    "links": [
+      "quest/VaultLoot",
+      "quest/VaultScore",
+      "quest/ImpShop",
+      "i/VaultBeacon",
+      "i/PlateArmor"
+    ],
+    "src": "actors/mobs/npcs/Imp.java#L55",
+    "products": [
+      "i/PlateArmor"
+    ]
+  },
+  {
+    "id": "encounter/Sheep",
+    "group": "无战利品",
+    "summary": "绵羊消失时无食物掉落",
+    "sections": [
+      [
+        "结算说明",
+        "绵羊的寿命结束后会直接消失，适合临时堵路。找肉可以留意食人鱼与白化老鼠。"
+      ]
+    ],
+    "links": [
+      "i/StoneOfFlock",
+      "i/WoollyBomb",
+      "encounter/Piranha"
+    ],
+    "src": "actors/mobs/npcs/Sheep.java#L36",
+    "products": []
+  },
+  {
+    "id": "encounter/Bee",
+    "group": "无战利品",
+    "summary": "金色蜜蜂无专属掉落",
+    "sections": [
+      [
+        "结算说明",
+        "蜜蜂围绕蜂蜜罐碎片或携带者活动。碎罐来自罐子破裂，击杀蜜蜂不会再生成一罐蜂蜜。"
+      ]
+    ],
+    "links": [
+      "i/Honeypot",
+      "i/ElixirOfHoneyedHealing"
+    ],
+    "src": "actors/mobs/Bee.java#L37",
+    "products": []
+  },
+  {
+    "id": "encounter/NecroSkeleton",
+    "group": "无战利品",
+    "summary": "召唤骷髅无武器掉落",
+    "sections": [
+      [
+        "结算说明",
+        "召唤体经验上限为 −5，直接跳过普通骷髅的武器判定。想刷武器应找监狱常驻的骷髅。"
+      ]
+    ],
+    "links": [
+      "m/Necromancer",
+      "m/Skeleton"
+    ],
+    "src": "actors/mobs/Necromancer.java#L409",
+    "products": []
+  },
+  {
+    "id": "encounter/DustWraith",
+    "group": "无战利品",
+    "summary": "尸尘召来的怨灵无普通掉落",
+    "sections": [
+      [
+        "结算说明",
+        "沿用怨灵的等级限制。每只对英雄的第二、三次攻击各扣 100 点任务分。尽早把尸尘交给杖匠。"
+      ]
+    ],
+    "links": [
+      "i/CorpseDust",
+      "quest/CorpseDust"
+    ],
+    "src": "items/quest/CorpseDust.java#L185",
+    "products": []
+  },
+  {
+    "id": "encounter/MirrorImage",
+    "group": "无战利品",
+    "summary": "镜像消散无装备掉落",
+    "sections": [
+      [
+        "结算说明",
+        "镜像属于己方。即使借用英雄武器的战斗表现，消散时也没有可拾取的武器副本。"
+      ]
+    ],
+    "links": [
+      "i/ScrollOfMirrorImage",
+      "encounter/PrismaticImage"
+    ],
+    "src": "actors/mobs/npcs/MirrorImage.java#L50",
+    "products": []
+  },
+  {
+    "id": "encounter/PrismaticImage",
+    "group": "无战利品",
+    "summary": "虹光幻像无装备掉落",
+    "sections": [
+      [
+        "结算说明",
+        "己方幻像在普通致命伤后进入短暂倒地状态，护甲外观随英雄变化，消散后没有护甲奖励。"
+      ]
+    ],
+    "links": [
+      "i/ScrollOfPrismaticImage",
+      "encounter/MirrorImage"
+    ],
+    "src": "actors/mobs/npcs/PrismaticImage.java#L47",
+    "products": []
+  },
+  {
+    "id": "encounter/GhostHero",
+    "group": "无战利品",
+    "summary": "同伴倒下，装备留在玫瑰中",
+    "sections": [
+      [
+        "结算说明",
+        "幽灵被击败时会重置干枯玫瑰的充能并解除召唤。要取回借出的武器或护甲，打开玫瑰的装备界面。"
+      ]
+    ],
+    "links": [
+      "i/DriedRose",
+      "encounter/Ghost"
+    ],
+    "src": "items/artifacts/DriedRose.java#L551",
+    "products": []
+  },
+  {
+    "id": "encounter/Ward",
+    "group": "无战利品",
+    "summary": "哨卫元素无战利品",
+    "sections": [
+      [
+        "结算说明",
+        "由哨卫法杖建立的友方单位。消失时没有法杖或充能物品，继续向同一目标施法可以强化它。"
+      ]
+    ],
+    "links": [
+      "i/WandOfWarding",
+      "encounter/WardSentry"
+    ],
+    "src": "items/wands/WandOfWarding.java#L233",
+    "products": []
+  },
+  {
+    "id": "encounter/WardSentry",
+    "group": "无战利品",
+    "summary": "哨卫结晶无战利品",
+    "sections": [
+      [
+        "结算说明",
+        "它与哨卫元素共用友方结算，升级后的结晶也没有可拆出的法杖或材料。"
+      ]
+    ],
+    "links": [
+      "i/WandOfWarding",
+      "encounter/Ward"
+    ],
+    "src": "items/wands/WandOfWarding.java#L299",
+    "products": []
+  },
+  {
+    "id": "encounter/EarthGuardian",
+    "group": "无战利品",
+    "summary": "归队时可转化为岩甲",
+    "sections": [
+      [
+        "结算说明",
+        "守卫归队时可将剩余生命转成英雄岩甲。该效果直接加在英雄身上，守卫死亡没有可拾取的护甲。"
+      ]
+    ],
+    "links": [
+      "i/WandOfLivingEarth"
+    ],
+    "src": "items/wands/WandOfLivingEarth.java#L365",
+    "products": []
+  },
+  {
+    "id": "encounter/Lotus",
+    "group": "无战利品",
+    "summary": "黄金莲消散无种子奖励",
+    "sections": [
+      [
+        "结算说明",
+        "黄金莲的种子收益来自存续期间的植物保种效果。莲花本身消失时没有专属种子。"
+      ]
+    ],
+    "links": [
+      "i/WandOfRegrowth"
+    ],
+    "src": "items/wands/WandOfRegrowth.java#L417",
+    "products": []
+  },
+  {
+    "id": "encounter/ShadowAlly",
+    "group": "无战利品",
+    "summary": "暗影映像无装备掉落",
+    "sections": [
+      [
+        "结算说明",
+        "这是护甲技能召出的友军。天赋能强化映像的战斗表现，消散后没有英雄武器副本。"
+      ]
+    ],
+    "links": [
+      "ability/SHADOW_CLONE",
+      "talent/PERFECT_COPY"
+    ],
+    "src": "actors/hero/abilities/rogue/ShadowClone.java#L159",
+    "products": []
+  },
+  {
+    "id": "encounter/NinjaLog",
+    "group": "无战利品",
+    "summary": "木桩替身无材料掉落",
+    "sections": [
+      [
+        "结算说明",
+        "替身由烟幕技能的天赋产生，作用是留在原地吸引攻击。被摧毁后没有木料或装备。"
+      ]
+    ],
+    "links": [
+      "ability/SMOKE_BOMB",
+      "talent/BODY_REPLACEMENT"
+    ],
+    "src": "actors/hero/abilities/rogue/SmokeBomb.java#L165",
+    "products": []
+  },
+  {
+    "id": "encounter/HawkAlly",
+    "group": "无战利品",
+    "summary": "灵能飞鹰无战利品",
+    "sections": [
+      [
+        "结算说明",
+        "可指挥的友军。技能结束或飞鹰被击败都不会留下专属物品。"
+      ]
+    ],
+    "links": [
+      "ability/SPIRIT_HAWK"
+    ],
+    "src": "actors/hero/abilities/huntress/SpiritHawk.java#L158",
+    "products": []
+  },
+  {
+    "id": "encounter/LightAlly",
+    "group": "无战利品",
+    "summary": "圣天誓盟无战利品",
+    "sections": [
+      [
+        "结算说明",
+        "由护甲技能召来的友方单位。退场时没有装备或可拾取的奖励。"
+      ]
+    ],
+    "links": [
+      "ability/POWER_OF_MANY"
+    ],
+    "src": "actors/hero/abilities/cleric/PowerOfMany.java#L259",
+    "products": []
+  },
+  {
+    "id": "encounter/AllyNewBornElemental",
+    "group": "无战利品",
+    "summary": "友方新生火元素无元素余烬",
+    "sections": [
+      [
+        "结算说明",
+        "召唤物处于友方时跳过普通掉落和敌对个体的余烬奖励。要完成老杖匠的任务，须通过仪式召出敌对个体。"
+      ]
+    ],
+    "links": [
+      "i/SummonElemental",
+      "encounter/NewbornFireElemental",
+      "quest/Ritual"
+    ],
+    "src": "actors/mobs/Elemental.java#L470",
+    "products": []
+  }
+]

@@ -22,6 +22,9 @@ https://github.com/00-Evan/shattered-pixel-dungeon/blob/2c0f83b57a248008c7db2c54
 https://github.com/00-Evan/shattered-pixel-dungeon/tree/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/items
 https://github.com/00-Evan/shattered-pixel-dungeon/tree/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main/java/com/shatteredpixel/shatteredpixeldungeon/plants
 
+界面用图补充
+首页分类采用 items.png 中的药瓶 [0,352,12,14]、卷轴 [32,304,15,14]、戒指 [32,224,8,10]，收藏标签使用宝箱 [80,32,16,14]。这些示意图与条目索引分开。手册各章、工具入口和导航栏复用同一批静态图块，50 个无专属图块的条目采用分类徽记。图块选择见 ui/components/AtlasArt.cs。
+
 原图 SHA-256
 items.png  86b2fd9e99efc34718cb0194bfd4a4d856882cf3e97416283f44889e81e11404
 icons.png  38df728d32842d9fb032ddf5e6052b31ddb9987c2624a36048492c24d7eb9b72

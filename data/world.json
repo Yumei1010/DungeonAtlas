@@ -1,0 +1,2022 @@
+[
+  {
+    "id": "trap/WornDartTrap",
+    "name": "老化飞镖陷阱",
+    "sub": "一次性 · 固定明示",
+    "art": "Dart",
+    "color": 7,
+    "shape": 5,
+    "group": "远程机关",
+    "desc": "向目标发射飞镖，基础伤害 4～8，扣除目标当次减伤。上下限之间以中间值较常见。",
+    "sections": [
+      [
+        "应对与例外",
+        "下水道首层的常规陷阱池只有这一种。等敌人贴近发射口，再从掩体后投物触发。"
+      ],
+      [
+        "选敌顺序",
+        "先检查机关格的有效目标，再找弹道可达的最近活体。射程为楼层视距和 6 中的较大值再加 0.5。隐形目标按至少最大射程计距，英雄与其他目标等距时，优先瞄准其他目标。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "第 1 层  1/1\n下水道 2～4 层  4/25\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ]
+    ],
+    "src": "levels/traps/WornDartTrap.java#L42",
+    "tags": "陷阱 WornDartTrap 第 1 层  1/1 下水道 2～4 层  4/25",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/Dart"
+    ]
+  },
+  {
+    "id": "trap/PoisonDartTrap",
+    "name": "毒镖陷阱",
+    "sub": "一次性 · 固定明示",
+    "art": "PoisonDart",
+    "color": 3,
+    "shape": 5,
+    "group": "远程机关",
+    "desc": "飞镖基础伤害 4～8，扣除当次减伤后另施中毒，毒量为 9 + 四舍五入(2 × 深度 / 3)。",
+    "sections": [
+      [
+        "应对与例外",
+        "直击被护甲抵消仍有中毒判定。毒量是传给中毒状态的参数，后续会分次扣血。"
+      ],
+      [
+        "选敌顺序",
+        "先检查机关格的有效目标，再找弹道可达的最近活体。射程为楼层视距和 6 中的较大值再加 0.5。隐形目标按至少最大射程计距，英雄与其他目标等距时，优先瞄准其他目标。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "监狱  4/32\n矿洞  4/32\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ],
+      [
+        "深度口径",
+        "地图原生机关按实际深度计算，回收后再使用或脱离原格的机关取缩放深度。"
+      ]
+    ],
+    "src": "levels/traps/PoisonDartTrap.java#L44",
+    "tags": "陷阱 PoisonDartTrap 监狱  4/32 矿洞  4/32",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/PoisonDart"
+    ]
+  },
+  {
+    "id": "trap/TenguDartTrap",
+    "name": "天狗毒镖陷阱",
+    "sub": "一次性 · 隐藏后常规搜索无效",
+    "art": "TengusMask",
+    "color": 3,
+    "shape": 5,
+    "group": "远程机关",
+    "desc": "天狗布置的毒镖机关沿用 4～8 的飞镖伤害和护甲判定。常规毒量 9，开启绝命头目挑战后为 16。",
+    "sections": [
+      [
+        "应对与例外",
+        "天狗自身排除在选敌范围外。刚铺设时记下格子，隐藏后普通搜索无效。"
+      ],
+      [
+        "选敌顺序",
+        "先检查机关格的有效目标，再找弹道可达的最近活体。射程为楼层视距和 6 中的较大值再加 0.5。隐形目标按至少最大射程计距，英雄与其他目标等距时，优先瞄准其他目标。"
+      ],
+      [
+        "特殊来源",
+        "第 10 层天狗战。"
+      ]
+    ],
+    "src": "levels/traps/TenguDartTrap.java#L29",
+    "tags": "陷阱 TenguDartTrap ",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/TengusMask",
+      "t/topic13-2",
+      "trap/PoisonDartTrap",
+      "challenge/STRONGER_BOSSES"
+    ]
+  },
+  {
+    "id": "trap/DisintegrationTrap",
+    "name": "解离陷阱",
+    "sub": "一次性 · 固定明示",
+    "art": "WandOfDisintegration",
+    "color": 5,
+    "shape": 5,
+    "group": "远程机关",
+    "desc": "对目标造成 30～50 加深度的射线伤害。机关本格若有物品堆，还会先调用物品堆的爆炸结算。",
+    "sections": [
+      [
+        "应对与例外",
+        "远投前先让敌人进入射线，再检查脚下和机关上的战利品。代码处理的是机关所在格的物品堆。"
+      ],
+      [
+        "选敌顺序",
+        "先检查机关格的有效目标，再找弹道可达的最近活体。射程为楼层视距和 6 中的较大值再加 0.5。隐形目标按至少最大射程计距，英雄与其他目标等距时，优先瞄准其他目标。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "矮人城  4/36\n恶魔大厅  4/37\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ],
+      [
+        "深度口径",
+        "地图原生机关按实际深度计算，回收后再使用或脱离原格的机关取缩放深度。"
+      ]
+    ],
+    "src": "levels/traps/DisintegrationTrap.java#L42",
+    "tags": "陷阱 DisintegrationTrap 矮人城  4/36 恶魔大厅  4/37",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/WandOfDisintegration"
+    ]
+  },
+  {
+    "id": "trap/GrimTrap",
+    "name": "即死陷阱",
+    "sub": "一次性 · 固定明示",
+    "art": "RatSkull",
+    "color": 7,
+    "shape": 6,
+    "group": "远程机关",
+    "desc": "伤害为生命上限与当前生命的平均值四舍五入。对英雄额外限制到生命上限的 90%，向下取整。",
+    "sections": [
+      [
+        "应对与例外",
+        "满血英雄通常能扛下这一击，残血时风险极高。投掷触发前先确认射线通路与最近目标。"
+      ],
+      [
+        "选敌顺序",
+        "先检查机关格的有效目标，再找弹道可达的最近活体。射程为楼层视距和 6 中的较大值再加 0.5。隐形目标按至少最大射程计距，英雄与其他目标等距时，优先瞄准其他目标。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "恶魔大厅  1/37\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ]
+    ],
+    "src": "levels/traps/GrimTrap.java#L42",
+    "tags": "陷阱 GrimTrap 恶魔大厅  1/37",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/RatSkull"
+    ]
+  },
+  {
+    "id": "trap/BurningTrap",
+    "name": "烈焰陷阱",
+    "sub": "一次性 · 可隐藏",
+    "art": "Firebomb",
+    "color": 1,
+    "shape": 0,
+    "group": "元素区域",
+    "desc": "中心及周围八格内，每个非实体格生成 2 单位火焰。",
+    "sections": [
+      [
+        "应对与例外",
+        "先离开草丛、木门和书架再触发。火焰继续传播时会改变原本的视线遮挡。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "监狱  4/32\n矿洞  4/32\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ]
+    ],
+    "src": "levels/traps/BurningTrap.java#L37",
+    "tags": "陷阱 BurningTrap 监狱  4/32 矿洞  4/32",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/Firebomb"
+    ]
+  },
+  {
+    "id": "trap/BlazingTrap",
+    "name": "爆炎陷阱",
+    "sub": "一次性 · 可隐藏",
+    "art": "WandOfFireblast",
+    "color": 1,
+    "shape": 3,
+    "group": "元素区域",
+    "desc": "在非实体格中沿可达路径扩散到距离 2。普通格生成 5 单位火焰，深坑和水面各为 1。",
+    "sections": [
+      [
+        "应对与例外",
+        "覆盖范围最大为 5×5，掩体会影响传播。邻近可燃地形还可能再次引火。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "矮人城  4/36\n恶魔大厅  4/37\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ]
+    ],
+    "src": "levels/traps/BlazingTrap.java#L38",
+    "tags": "陷阱 BlazingTrap 矮人城  4/36 恶魔大厅  4/37",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/WandOfFireblast"
+    ]
+  },
+  {
+    "id": "trap/ChillingTrap",
+    "name": "寒气陷阱",
+    "sub": "一次性 · 可隐藏",
+    "art": "Icecap.Seed",
+    "color": 6,
+    "shape": 0,
+    "group": "元素区域",
+    "desc": "中心及周围八格内，每个非实体格生成 10 单位冻结区域。",
+    "sections": [
+      [
+        "应对与例外",
+        "先撤出范围再处理追兵。水面会加重冻结类效果，别把水当作所有元素的掩护。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "下水道 2～4 层  4/25\n监狱  4/32\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ]
+    ],
+    "src": "levels/traps/ChillingTrap.java#L36",
+    "tags": "陷阱 ChillingTrap 下水道 2～4 层  4/25 监狱  4/32",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/Icecap.Seed"
+    ]
+  },
+  {
+    "id": "trap/FrostTrap",
+    "name": "冰霜陷阱",
+    "sub": "一次性 · 可隐藏",
+    "art": "FrostBomb",
+    "color": 6,
+    "shape": 3,
+    "group": "元素区域",
+    "desc": "在非实体格中向外扩散到距离 2，每个被覆盖的格子生成 20 单位冻结区域。",
+    "sections": [
+      [
+        "应对与例外",
+        "覆盖范围最大为 5×5。与寒气陷阱相比，覆盖更广，单格的初始冻结量也翻倍。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "矿洞  4/32\n矮人城  4/36\n恶魔大厅  4/37\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ]
+    ],
+    "src": "levels/traps/FrostTrap.java#L37",
+    "tags": "陷阱 FrostTrap 矿洞  4/32 矮人城  4/36 恶魔大厅  4/37",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/FrostBomb"
+    ]
+  },
+  {
+    "id": "trap/ShockingTrap",
+    "name": "电击陷阱",
+    "sub": "一次性 · 可隐藏",
+    "art": "StoneOfShock",
+    "color": 2,
+    "shape": 0,
+    "group": "元素区域",
+    "desc": "中心及周围八格内，每个非实体格生成 10 单位电场。",
+    "sections": [
+      [
+        "应对与例外",
+        "在敌人进入狭窄通道后投物触发，自己留在电场外。留意水面导电。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "下水道 2～4 层  4/25\n监狱  4/32\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ]
+    ],
+    "src": "levels/traps/ShockingTrap.java#L35",
+    "tags": "陷阱 ShockingTrap 下水道 2～4 层  4/25 监狱  4/32",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/StoneOfShock"
+    ]
+  },
+  {
+    "id": "trap/StormTrap",
+    "name": "雷暴陷阱",
+    "sub": "一次性 · 可隐藏",
+    "art": "WandOfLightning",
+    "color": 2,
+    "shape": 3,
+    "group": "元素区域",
+    "desc": "沿非实体格向外扩散到距离 2，每格生成 20 单位电场。",
+    "sections": [
+      [
+        "应对与例外",
+        "比电击陷阱覆盖更大，单格初始电量翻倍。先留好干地退路，再用投物引爆。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "矿洞  4/32\n矮人城  4/36\n恶魔大厅  4/37\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ]
+    ],
+    "src": "levels/traps/StormTrap.java#L36",
+    "tags": "陷阱 StormTrap 矿洞  4/32 矮人城  4/36 恶魔大厅  4/37",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/WandOfLightning"
+    ]
+  },
+  {
+    "id": "trap/GeyserTrap",
+    "name": "激流陷阱",
+    "sub": "一次性 · 可隐藏",
+    "art": "AquaBrew",
+    "color": 4,
+    "shape": 4,
+    "group": "元素区域",
+    "desc": "中心与相邻格灭火并尝试造水，距离 2 的可达格逐格以 2/3 概率参与。中心及邻格角色会被尝试击退 2 格。",
+    "sections": [
+      [
+        "应对与例外",
+        "对火属性目标额外造成 5 + 深度 至 10 + 2 × 深度 的伤害，外围一圈的伤害乘 0.67 后取整。留意击退路线上的深渊。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "监狱  1/32\n矿洞  1/32\n矮人城  1/36\n恶魔大厅  1/37\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ],
+      [
+        "深度口径",
+        "地图原生机关按实际深度计算，回收后再使用或脱离原格的机关取缩放深度。"
+      ]
+    ],
+    "src": "levels/traps/GeyserTrap.java#L44",
+    "tags": "陷阱 GeyserTrap 监狱  1/32 矿洞  1/32 矮人城  1/36 恶魔大厅  1/37",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/AquaBrew"
+    ]
+  },
+  {
+    "id": "trap/ConfusionTrap",
+    "name": "致眩气体陷阱",
+    "sub": "一次性 · 可隐藏",
+    "art": "Stormvine.Seed",
+    "color": 4,
+    "shape": 2,
+    "group": "气体与异常",
+    "desc": "在机关格释放致眩气体，初始总量为 300 + 20 × 深度。",
+    "sections": [
+      [
+        "应对与例外",
+        "气体扩散后会干扰走位。深渊旁优先用净化手段或等气体散去，避免失控移动。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "下水道 2～4 层  1/25\n监狱  1/32\n矿洞  1/32\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ],
+      [
+        "深度口径",
+        "地图原生机关按实际深度计算，回收后再使用或脱离原格的机关取缩放深度。"
+      ]
+    ],
+    "src": "levels/traps/ConfusionTrap.java#L34",
+    "tags": "陷阱 ConfusionTrap 下水道 2～4 层  1/25 监狱  1/32 矿洞  1/32",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/Stormvine.Seed"
+    ]
+  },
+  {
+    "id": "trap/ToxicTrap",
+    "name": "毒气陷阱",
+    "sub": "一次性 · 可隐藏",
+    "art": "Sorrowmoss.Seed",
+    "color": 3,
+    "shape": 2,
+    "group": "气体与异常",
+    "desc": "在机关格释放毒气，初始总量为 300 + 20 × 深度。",
+    "sections": [
+      [
+        "应对与例外",
+        "先留一条通向开阔区域的退路。狭小房间里毒气会维持较高浓度。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "下水道 2～4 层  4/25\n监狱  4/32\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ],
+      [
+        "深度口径",
+        "地图原生机关按实际深度计算，回收后再使用或脱离原格的机关取缩放深度。"
+      ]
+    ],
+    "src": "levels/traps/ToxicTrap.java#L34",
+    "tags": "陷阱 ToxicTrap 下水道 2～4 层  4/25 监狱  4/32",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/Sorrowmoss.Seed"
+    ]
+  },
+  {
+    "id": "trap/CorrosionTrap",
+    "name": "腐蚀酸雾陷阱",
+    "sub": "一次性 · 可隐藏",
+    "art": "CausticBrew",
+    "color": 7,
+    "shape": 2,
+    "group": "气体与异常",
+    "desc": "在机关格释放腐蚀酸雾。初始总量为 80 + 5 × 深度，强度为 1 + 向下取整(深度 / 4)。",
+    "sections": [
+      [
+        "应对与例外",
+        "酸雾有独立强度参数。比较不同楼层危险度时，除总量外也要核对强度跨档。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "矿洞  4/32\n矮人城  4/36\n恶魔大厅  4/37\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ],
+      [
+        "深度口径",
+        "地图原生机关按实际深度计算，回收后再使用或脱离原格的机关取缩放深度。"
+      ]
+    ],
+    "src": "levels/traps/CorrosionTrap.java#L34",
+    "tags": "陷阱 CorrosionTrap 矿洞  4/32 矮人城  4/36 恶魔大厅  4/37",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/CausticBrew"
+    ]
+  },
+  {
+    "id": "trap/OozeTrap",
+    "name": "淤泥陷阱",
+    "sub": "一次性 · 可隐藏",
+    "art": "GooBlob",
+    "color": 3,
+    "shape": 0,
+    "group": "气体与异常",
+    "desc": "中心及周围八格的非实体格内，给地面角色施加淤泥，基础持续 20 个时间单位。",
+    "sections": [
+      [
+        "应对与例外",
+        "尽快走到水潭清洗。踩入水格会立即执行淤泥的状态处理，仍可能结算尚未发生的首跳伤害。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "下水道 2～4 层  2/25\n监狱  2/32\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ]
+    ],
+    "src": "levels/traps/OozeTrap.java#L33",
+    "tags": "陷阱 OozeTrap 下水道 2～4 层  2/25 监狱  2/32",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/GooBlob"
+    ]
+  },
+  {
+    "id": "trap/WeakeningTrap",
+    "name": "虚弱陷阱",
+    "sub": "一次性 · 可隐藏",
+    "art": "CurseInfusion",
+    "color": 3,
+    "shape": 1,
+    "group": "气体与异常",
+    "desc": "对本格角色施加虚弱，常规调用时长为基础值 20 的 3 倍，结算还受抗性影响。",
+    "sections": [
+      [
+        "应对与例外",
+        "代码对首领与小首领先调用半时长，再无条件调用三倍时长。两次 prolong 取较晚结束时间，复刻时要保留这段顺序。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "矮人城  2/36\n恶魔大厅  2/37\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ]
+    ],
+    "src": "levels/traps/WeakeningTrap.java#L33",
+    "tags": "陷阱 WeakeningTrap 矮人城  2/36 恶魔大厅  2/37",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/CurseInfusion"
+    ]
+  },
+  {
+    "id": "trap/GrippingTrap",
+    "name": "捕猎陷阱",
+    "sub": "可重复触发 · 可隐藏",
+    "art": "TrapMechanism",
+    "color": 7,
+    "shape": 0,
+    "group": "气体与异常",
+    "desc": "对本格地面目标施加流血和残废。流血强度为 2 + 深度的一半 − 本次减伤的一半，两次除法各向下取整，最低为 0。",
+    "sections": [
+      [
+        "应对与例外",
+        "残废基础持续 10 个时间单位。钳口会复位，可以绕圈引敌多次踩中。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "监狱  2/32\n矿洞  2/32\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ],
+      [
+        "深度口径",
+        "地图原生机关按实际深度计算，回收后再使用或脱离原格的机关取缩放深度。"
+      ]
+    ],
+    "src": "levels/traps/GrippingTrap.java#L32",
+    "tags": "陷阱 GrippingTrap 监狱  2/32 矿洞  2/32",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/TrapMechanism"
+    ]
+  },
+  {
+    "id": "trap/FlashingTrap",
+    "name": "闪光陷阱",
+    "sub": "可重复触发 · 可隐藏",
+    "art": "FlashBangBomb",
+    "color": 7,
+    "shape": 3,
+    "group": "气体与异常",
+    "desc": "对本格角色施加流血、失明和残废。流血强度为 4 + 深度的一半 − 本次减伤的一半，两次除法各向下取整，最低为 0。",
+    "sections": [
+      [
+        "应对与例外",
+        "失明与残废的基础时长分别为 10 和 20。追猎中的怪物还会转为游荡，便于脱离。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "矮人城  2/36\n恶魔大厅  2/37\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ],
+      [
+        "深度口径",
+        "地图原生机关按实际深度计算，回收后再使用或脱离原格的机关取缩放深度。"
+      ]
+    ],
+    "src": "levels/traps/FlashingTrap.java#L36",
+    "tags": "陷阱 FlashingTrap 矮人城  2/36 恶魔大厅  2/37",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/FlashBangBomb"
+    ]
+  },
+  {
+    "id": "trap/CursingTrap",
+    "name": "诅咒陷阱",
+    "sub": "一次性 · 可隐藏",
+    "art": "CurseInfusion",
+    "color": 5,
+    "shape": 1,
+    "group": "装备干扰",
+    "desc": "诅咒本格物品堆中可升级的非投掷装备等物品。若英雄站在本格地面上，再从主副手武器和护甲中挑选一件，法师魔杖除外。",
+    "sections": [
+      [
+        "应对与例外",
+        "优先选尚无附魔或刻印的装备，并给空白位置附加随机诅咒。已有词条的装备也可能被标记为受诅咒。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "矮人城  1/36\n恶魔大厅  1/37\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ]
+    ],
+    "src": "levels/traps/CursingTrap.java#L44",
+    "tags": "陷阱 CursingTrap 矮人城  1/36 恶魔大厅  1/37",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/CurseInfusion"
+    ]
+  },
+  {
+    "id": "trap/DisarmingTrap",
+    "name": "缴械陷阱",
+    "sub": "一次性 · 可隐藏",
+    "art": "StoneOfBlink",
+    "color": 0,
+    "shape": 6,
+    "group": "装备干扰",
+    "desc": "尝试传走脚下普通物品堆顶部的一件物品。本格石像会直接死亡。若英雄站在本格地面上，还会尝试传走未受诅咒的主手武器。",
+    "sections": [
+      [
+        "应对与例外",
+        "寻找武器落点时要求沿可通行格的距离在 10～20 之间，超出尝试次数会放弃。成功时落点周围九格会标在地图上。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "矮人城  1/36\n恶魔大厅  1/37\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ]
+    ],
+    "src": "levels/traps/DisarmingTrap.java#L41",
+    "tags": "陷阱 DisarmingTrap 矮人城  1/36 恶魔大厅  1/37",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/StoneOfBlink"
+    ]
+  },
+  {
+    "id": "trap/AlarmTrap",
+    "name": "警报陷阱",
+    "sub": "一次性 · 可隐藏",
+    "art": "Noisemaker",
+    "color": 0,
+    "shape": 0,
+    "group": "警报与召唤",
+    "desc": "向本层的怪物逐个发送召集指令，目标位置设为陷阱所在格。",
+    "sections": [
+      [
+        "应对与例外",
+        "远投触发后换位，尽量让敌人从单一门口进入。实际响应还要看怪物自身的召集逻辑。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "下水道 2～4 层  2/25\n监狱  2/32\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ]
+    ],
+    "src": "levels/traps/AlarmTrap.java#L33",
+    "tags": "陷阱 AlarmTrap 下水道 2～4 层  2/25 监狱  2/32",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/Noisemaker"
+    ]
+  },
+  {
+    "id": "trap/GuardianTrap",
+    "name": "守卫陷阱",
+    "sub": "一次性 · 可隐藏",
+    "art": "Greatshield",
+    "color": 0,
+    "shape": 3,
+    "group": "警报与召唤",
+    "desc": "先向本层怪物发出警报，再尝试召唤守卫。数量按 (深度 − 5) / 5 取整，低于 1 时没有守卫。",
+    "sections": [
+      [
+        "应对与例外",
+        "守卫从随机重生格出现，携带 +0 无附魔、无诅咒武器，经验为 0。它们会向英雄的位置集合。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "矿洞  2/32\n矮人城  2/36\n恶魔大厅  2/37\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ],
+      [
+        "深度口径",
+        "地图原生机关按实际深度计算，回收后再使用或脱离原格的机关取缩放深度。"
+      ]
+    ],
+    "src": "levels/traps/GuardianTrap.java#L38",
+    "tags": "陷阱 GuardianTrap 矿洞  2/32 矮人城  2/36 恶魔大厅  2/37",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/Greatshield"
+    ]
+  },
+  {
+    "id": "trap/SummoningTrap",
+    "name": "召唤陷阱",
+    "sub": "一次性 · 可隐藏",
+    "art": "SummonElemental",
+    "color": 4,
+    "shape": 1,
+    "group": "警报与召唤",
+    "desc": "按 50%、25%、25% 的概率分别尝试召唤 1、2、3 只怪物，候选位置是相邻八格中无人且可走或可避让的格子。",
+    "sections": [
+      [
+        "应对与例外",
+        "本层怪物池和空位会限制实际数量。常规召唤物加入场景时带 2 个时间单位的延迟，但落脚机关会先行触发。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "下水道 2～4 层  1/25\n监狱  1/32\n矿洞  1/32\n矮人城  1/36\n恶魔大厅  1/37\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ]
+    ],
+    "src": "levels/traps/SummoningTrap.java#L36",
+    "tags": "陷阱 SummoningTrap 下水道 2～4 层  1/25 监狱  1/32 矿洞  1/32 矮人城  1/36 恶魔大厅  1/37",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/SummonElemental"
+    ]
+  },
+  {
+    "id": "trap/DistortionTrap",
+    "name": "重构陷阱",
+    "sub": "一次性 · 可隐藏",
+    "art": "MimicTooth",
+    "color": 4,
+    "shape": 6,
+    "group": "警报与召唤",
+    "desc": "按 50%、25%、25% 的概率分别尝试召唤 3、4、5 个单位。第一、三、五位通常取其他随机常规层的轮换怪，第一位另有鼠王彩蛋。",
+    "sections": [
+      [
+        "应对与例外",
+        "第二位可能是怨灵、食人鱼、宝箱怪或石像，第四位取稀有替代种。空位、大型单位占地和落脚机关都会改变最终结果。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "矮人城  1/36\n恶魔大厅  1/37\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ]
+    ],
+    "src": "levels/traps/DistortionTrap.java#L53",
+    "tags": "陷阱 DistortionTrap 矮人城  1/36 恶魔大厅  1/37",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/MimicTooth"
+    ]
+  },
+  {
+    "id": "trap/FlockTrap",
+    "name": "羊群陷阱",
+    "sub": "一次性 · 可隐藏",
+    "art": "StoneOfFlock",
+    "color": 6,
+    "shape": 1,
+    "group": "警报与召唤",
+    "desc": "在非实体路径距离 2 内的无人、非深坑格放出魔法绵羊，以 6 为初始化时长。",
+    "sections": [
+      [
+        "应对与例外",
+        "羊会挡路，还会触发落脚处的机关。借羊群隔开追兵时，也要留意周围尚未触发的陷阱。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "下水道 2～4 层  1/25\n监狱  1/32\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ]
+    ],
+    "src": "levels/traps/FlockTrap.java#L40",
+    "tags": "陷阱 FlockTrap 下水道 2～4 层  1/25 监狱  1/32",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/StoneOfFlock"
+    ]
+  },
+  {
+    "id": "trap/TeleportationTrap",
+    "name": "传送陷阱",
+    "sub": "一次性 · 可隐藏",
+    "art": "PhaseShift",
+    "color": 4,
+    "shape": 0,
+    "group": "空间位移",
+    "desc": "遍历中心及周围八格，尝试分别传送其中的角色与普通物品堆顶部的一件物品。",
+    "sections": [
+      [
+        "应对与例外",
+        "传送成功的追猎怪物转为游荡。投掷触发前先退出相邻范围，避免自己或战利品也被送走。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "下水道 2～4 层  1/25\n监狱  1/32\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ]
+    ],
+    "src": "levels/traps/TeleportationTrap.java#L39",
+    "tags": "陷阱 TeleportationTrap 下水道 2～4 层  1/25 监狱  1/32",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/PhaseShift"
+    ]
+  },
+  {
+    "id": "trap/GatewayTrap",
+    "name": "虫洞陷阱",
+    "sub": "可重复触发 · 可隐藏",
+    "art": "BeaconOfReturning",
+    "color": 4,
+    "shape": 5,
+    "group": "空间位移",
+    "desc": "首次成功传送角色或地面物品时记录目的地。之后把中心及周围八格的目标传往锚点或其附近。",
+    "sections": [
+      [
+        "应对与例外",
+        "锚点位置会保存。目的地被占用时尝试邻格，大型目标还需要开阔空间。预留落脚点可重复利用这条通路。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "下水道 2～4 层  1/25\n监狱  1/32\n矿洞  1/32\n矮人城  1/36\n恶魔大厅  1/37\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ]
+    ],
+    "src": "levels/traps/GatewayTrap.java#L43",
+    "tags": "陷阱 GatewayTrap 下水道 2～4 层  1/25 监狱  1/32 矿洞  1/32 矮人城  1/36 恶魔大厅  1/37",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/BeaconOfReturning"
+    ]
+  },
+  {
+    "id": "trap/WarpingTrap",
+    "name": "扭曲陷阱",
+    "sub": "一次性 · 可隐藏",
+    "art": "Fadeleaf.Seed",
+    "color": 4,
+    "shape": 3,
+    "group": "空间位移",
+    "desc": "先检查英雄与机关的格距。距离在 1 以内时清除本层的已访问和已测绘记录，随后执行九格传送并刷新视野。",
+    "sections": [
+      [
+        "应对与例外",
+        "距离大于 1 时投物引爆，可避开遗忘地图的判定。传送规则和普通传送陷阱相同。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "矿洞  1/32\n矮人城  1/36\n恶魔大厅  1/37\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ]
+    ],
+    "src": "levels/traps/WarpingTrap.java#L28",
+    "tags": "陷阱 WarpingTrap 矿洞  1/32 矮人城  1/36 恶魔大厅  1/37",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/Fadeleaf.Seed"
+    ]
+  },
+  {
+    "id": "trap/ExplosiveTrap",
+    "name": "爆炸陷阱",
+    "sub": "一次性 · 可隐藏",
+    "art": "Bomb",
+    "color": 1,
+    "shape": 4,
+    "group": "爆炸与塌方",
+    "desc": "直接在机关处引爆普通炸弹。半径 1，伤害为 4 + 缩放深度 至 12 + 3 × 缩放深度，再扣除当次减伤。",
+    "sections": [
+      [
+        "应对与例外",
+        "爆炸会破坏可燃地形，并结算地面物品堆爆炸和连锁引爆。先转移重要战利品。"
+      ],
+      [
+        "特殊来源",
+        "雷区房和部分陷阱房。"
+      ]
+    ],
+    "src": "levels/traps/ExplosiveTrap.java#L32",
+    "tags": "陷阱 ExplosiveTrap ",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/Bomb"
+    ]
+  },
+  {
+    "id": "trap/RockfallTrap",
+    "name": "落石陷阱",
+    "sub": "一次性 · 固定明示",
+    "art": "ThrowingStone",
+    "color": 7,
+    "shape": 4,
+    "group": "爆炸与塌方",
+    "desc": "自然放置且能定位房间时，覆盖整间房的非实体格。其他情形改用非实体路径距离 2。伤害取 5 + 深度 至 10 + 2 × 深度，再扣除当次减伤。",
+    "sections": [
+      [
+        "应对与例外",
+        "仍处于活动状态的目标会受到基础 10 个时间单位的麻痹。走到同一房间的另一端仍有风险。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "矿洞  2/32\n矮人城  2/36\n恶魔大厅  2/37\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ],
+      [
+        "深度口径",
+        "地图原生机关按实际深度计算，回收后再使用或脱离原格的机关取缩放深度。"
+      ]
+    ],
+    "src": "levels/traps/RockfallTrap.java#L47",
+    "tags": "陷阱 RockfallTrap 矿洞  2/32 矮人城  2/36 恶魔大厅  2/37",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/ThrowingStone"
+    ]
+  },
+  {
+    "id": "trap/GnollRockfallTrap",
+    "name": "豺狼落石陷阱",
+    "sub": "一次性 · 固定明示",
+    "art": "Pickaxe",
+    "color": 7,
+    "shape": 4,
+    "group": "爆炸与塌方",
+    "desc": "沿非实体格向外扩散到距离 2。矿井中排除支架所在格及其周围八格。落石直接造成 6～12 伤害，跳过常规护甲减伤，豺狼地卜师除外。",
+    "sections": [
+      [
+        "应对与例外",
+        "豺狼守卫会麻痹 10 个时间单位，其他受影响角色为 3。矿井中无人、无陷阱、无植物的受影响格有一半概率变成巨石。"
+      ],
+      [
+        "特殊来源",
+        "铁匠支线的豺狼矿井。"
+      ]
+    ],
+    "src": "levels/traps/GnollRockfallTrap.java#L50",
+    "tags": "陷阱 GnollRockfallTrap ",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/Pickaxe",
+      "terrain/MINE_BOULDER",
+      "trap/RockfallTrap"
+    ]
+  },
+  {
+    "id": "trap/PitfallTrap",
+    "name": "塌方陷阱",
+    "sub": "一次性 · 可隐藏",
+    "art": "ElixirOfFeatherFall",
+    "color": 0,
+    "shape": 4,
+    "group": "爆炸与塌方",
+    "desc": "标记中心及周围八格中非实体或可通行的位置，延迟 1 个时间单位结算坠落。首领层、深度超过 25 的楼层和支线区域会直接失效。",
+    "sections": [
+      [
+        "应对与例外",
+        "离开整片标记区域或及时浮空。站在中心时常规一步仍在危险区内。结算还会复查楼层、分支和地形。"
+      ],
+      [
+        "常规生成池 · 权重 / 总权重",
+        "矿洞  1/32\n矮人城  1/36\n恶魔大厅  1/37\n数值仅描述常规抽取池，房间布置和可放置格还会限制实际生成。"
+      ]
+    ],
+    "src": "levels/traps/PitfallTrap.java#L43",
+    "tags": "陷阱 PitfallTrap 矿洞  1/32 矮人城  1/36 恶魔大厅  1/37",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/ElixirOfFeatherFall"
+    ]
+  },
+  {
+    "id": "terrain/CHASM",
+    "name": "深渊",
+    "terrainId": 0,
+    "group": "地表与植被",
+    "sub": "地形 00 · 寻路避让 · 深坑",
+    "art": "ElixirOfFeatherFall",
+    "desc": "地面角色进入后先走坠落流程。英雄常规落地会承受伤害、流血和残废，羽落保护会优先处理落地。浮空适合跨越，羽落适合主动跳下。",
+    "sections": [
+      [
+        "地形标志",
+        "AVOID | PIT"
+      ],
+      [
+        "内部编号",
+        "CHASM = 0"
+      ]
+    ],
+    "tags": "地形 CHASM 寻路避让 · 深坑",
+    "links": [
+      "i/PotionOfLevitation",
+      "t/topic11-3",
+      "trap/PitfallTrap",
+      "i/ElixirOfFeatherFall"
+    ],
+    "src": "levels/Terrain.java#L84"
+  },
+  {
+    "id": "terrain/EMPTY",
+    "name": "地板",
+    "terrainId": 1,
+    "group": "地表与植被",
+    "sub": "地形 01 · 常规通行",
+    "art": "ThrowingStone",
+    "desc": "普通可通行格。与隐藏陷阱的默认地面名称相同，但这里没有隐藏标志。造水或植被效果可按各自条件改写地板。",
+    "sections": [
+      [
+        "地形标志",
+        "PASSABLE"
+      ],
+      [
+        "内部编号",
+        "EMPTY = 1"
+      ]
+    ],
+    "tags": "地形 EMPTY 常规通行",
+    "links": [
+      "terrain/SECRET_TRAP",
+      "terrain/WATER",
+      "i/ThrowingStone"
+    ],
+    "src": "levels/Terrain.java#L85"
+  },
+  {
+    "id": "terrain/EMPTY_SP",
+    "name": "特殊地板",
+    "terrainId": 14,
+    "group": "地表与植被",
+    "sub": "地形 14 · 常规通行",
+    "art": "StoneOfAugmentation",
+    "desc": "使用特殊地面贴图，基础通行标记沿用普通地板。造水判定单独列出了这类地板。",
+    "sections": [
+      [
+        "地形标志",
+        "PASSABLE"
+      ],
+      [
+        "内部编号",
+        "EMPTY_SP = 14"
+      ]
+    ],
+    "tags": "地形 EMPTY_SP 常规通行",
+    "links": [
+      "terrain/EMPTY",
+      "terrain/WATER",
+      "i/StoneOfAugmentation"
+    ],
+    "src": "levels/Terrain.java#L102"
+  },
+  {
+    "id": "terrain/EMPTY_DECO",
+    "name": "装饰地板",
+    "terrainId": 20,
+    "group": "地表与植被",
+    "sub": "地形 20 · 常规通行",
+    "art": "MetalShard",
+    "desc": "带细节变化的普通地面。默认名称、移动和基础标志均按普通地板处理，造水可覆盖。",
+    "sections": [
+      [
+        "地形标志",
+        "PASSABLE"
+      ],
+      [
+        "内部编号",
+        "EMPTY_DECO = 20"
+      ]
+    ],
+    "tags": "地形 EMPTY_DECO 常规通行",
+    "links": [
+      "terrain/EMPTY",
+      "terrain/CUSTOM_DECO_EMPTY",
+      "i/MetalShard"
+    ],
+    "src": "levels/Terrain.java#L111"
+  },
+  {
+    "id": "terrain/WATER",
+    "name": "水潭",
+    "terrainId": 29,
+    "group": "地表与植被",
+    "sub": "地形 29 · 常规通行 · 液体",
+    "art": "AquaBrew",
+    "desc": "非飞行角色踏入水面会立即处理燃烧和淤泥状态。首跳尚未结算时仍可能先扣血。水也会影响电场和冻结，遇到元素攻击要先看退路。",
+    "sections": [
+      [
+        "地形标志",
+        "PASSABLE | LIQUID"
+      ],
+      [
+        "内部编号",
+        "WATER = 29"
+      ]
+    ],
+    "tags": "地形 WATER 常规通行 · 液体",
+    "links": [
+      "t/topic11-2",
+      "trap/GeyserTrap",
+      "trap/OozeTrap",
+      "i/PotionOfStormClouds",
+      "i/AquaBrew"
+    ],
+    "src": "levels/Terrain.java#L88"
+  },
+  {
+    "id": "terrain/GRASS",
+    "name": "草",
+    "terrainId": 2,
+    "group": "地表与植被",
+    "sub": "地形 02 · 常规通行 · 可燃",
+    "art": "MossyClump",
+    "desc": "低矮植被可燃且视线通透。普通踩踏不走高草掉落分支。符合条件的复春步伐能让草或余烬重新长出高草。",
+    "sections": [
+      [
+        "地形标志",
+        "PASSABLE | FLAMABLE"
+      ],
+      [
+        "内部编号",
+        "GRASS = 2"
+      ]
+    ],
+    "tags": "地形 GRASS 常规通行 · 可燃",
+    "links": [
+      "terrain/HIGH_GRASS",
+      "terrain/EMBERS",
+      "talent/REJUVENATING_STEPS",
+      "t/topic11-1",
+      "i/MossyClump"
+    ],
+    "src": "levels/Terrain.java#L86"
+  },
+  {
+    "id": "terrain/HIGH_GRASS",
+    "name": "高草",
+    "terrainId": 15,
+    "group": "地表与植被",
+    "sub": "地形 15 · 常规通行 · 阻挡视线 · 可燃",
+    "art": "SandalsOfNature",
+    "desc": "可遮挡视线。常规踩踏后变为草，女猎手走过则留下枯萎植被。无修正时分别以 1/25 和 1/6 的基础概率判定种子与露珠，植被楼层露珠概率减半。鞋类神器、饰品和特殊区域会改变结果。",
+    "sections": [
+      [
+        "地形标志",
+        "PASSABLE | LOS_BLOCKING | FLAMABLE"
+      ],
+      [
+        "内部编号",
+        "HIGH_GRASS = 15"
+      ]
+    ],
+    "tags": "地形 HIGH_GRASS 常规通行 · 阻挡视线 · 可燃",
+    "links": [
+      "terrain/FURROWED_GRASS",
+      "i/Dewdrop",
+      "i/PetrifiedSeed",
+      "hero/HUNTRESS",
+      "talent/NATURES_BOUNTY",
+      "t/topic11-1",
+      "i/SandalsOfNature"
+    ],
+    "src": "levels/Terrain.java#L103"
+  },
+  {
+    "id": "terrain/FURROWED_GRASS",
+    "name": "枯萎的植被",
+    "terrainId": 30,
+    "group": "地表与植被",
+    "sub": "地形 30 · 常规通行 · 阻挡视线 · 可燃",
+    "art": "PetrifiedSeed",
+    "desc": "保留视线遮挡。女猎手再次走过会保留植被，其他常规踩踏会把它压成草。这里跳过首次踩高草时的种子与露珠判定。",
+    "sections": [
+      [
+        "地形标志",
+        "PASSABLE | LOS_BLOCKING | FLAMABLE"
+      ],
+      [
+        "内部编号",
+        "FURROWED_GRASS = 30"
+      ]
+    ],
+    "tags": "地形 FURROWED_GRASS 常规通行 · 阻挡视线 · 可燃",
+    "links": [
+      "terrain/HIGH_GRASS",
+      "terrain/GRASS",
+      "hero/HUNTRESS",
+      "t/topic11-1",
+      "i/PetrifiedSeed"
+    ],
+    "src": "levels/Terrain.java#L104"
+  },
+  {
+    "id": "terrain/EMBERS",
+    "name": "余烬",
+    "terrainId": 9,
+    "group": "地表与植被",
+    "sub": "地形 09 · 常规通行",
+    "art": "Embers",
+    "desc": "可燃地形被破坏后可能留下余烬。余烬只标记地表，持续火焰另存于区域效果层。复春步伐与造水均可改写该格。",
+    "sections": [
+      [
+        "地形标志",
+        "PASSABLE"
+      ],
+      [
+        "内部编号",
+        "EMBERS = 9"
+      ]
+    ],
+    "tags": "地形 EMBERS 常规通行",
+    "links": [
+      "terrain/HIGH_GRASS",
+      "trap/BurningTrap",
+      "talent/REJUVENATING_STEPS",
+      "t/topic11-2",
+      "i/Embers"
+    ],
+    "src": "levels/Terrain.java#L95"
+  },
+  {
+    "id": "terrain/DOOR",
+    "name": "关着的门",
+    "terrainId": 5,
+    "group": "门与通道",
+    "sub": "地形 05 · 常规通行 · 阻挡视线 · 可燃 · 实体",
+    "art": "IronKey",
+    "desc": "可走入，同时具有实体、挡视线和可燃标志。踏入会变成开门，飞行角色也会开门。借门伏击时要让双方的视线先断开。",
+    "sections": [
+      [
+        "地形标志",
+        "PASSABLE | LOS_BLOCKING | FLAMABLE | SOLID"
+      ],
+      [
+        "内部编号",
+        "DOOR = 5"
+      ]
+    ],
+    "tags": "地形 DOOR 常规通行 · 阻挡视线 · 可燃 · 实体",
+    "links": [
+      "terrain/OPEN_DOOR",
+      "terrain/LOCKED_DOOR",
+      "t/topic2-5",
+      "i/IronKey"
+    ],
+    "src": "levels/Terrain.java#L90"
+  },
+  {
+    "id": "terrain/OPEN_DOOR",
+    "name": "开着的门",
+    "terrainId": 6,
+    "group": "门与通道",
+    "sub": "地形 06 · 常规通行 · 可燃",
+    "art": "AssassinsBlade",
+    "desc": "开门时视线贯通。角色离开且门格上没有物品堆或其他角色时会关门。丢物品压门可以保持通路，也会破坏借门伏击的条件。",
+    "sections": [
+      [
+        "地形标志",
+        "PASSABLE | FLAMABLE"
+      ],
+      [
+        "内部编号",
+        "OPEN_DOOR = 6"
+      ]
+    ],
+    "tags": "地形 OPEN_DOOR 常规通行 · 可燃",
+    "links": [
+      "terrain/DOOR",
+      "t/topic2-5",
+      "i/AssassinsBlade"
+    ],
+    "src": "levels/Terrain.java#L91"
+  },
+  {
+    "id": "terrain/LOCKED_DOOR",
+    "name": "锁着的门",
+    "terrainId": 10,
+    "group": "门与通道",
+    "sub": "地形 10 · 阻挡视线 · 实体",
+    "art": "IronKey",
+    "desc": "常规主线流程消耗本层铁钥匙，解锁后变为关着的普通门。支线区域对普通钥匙另有限制。",
+    "sections": [
+      [
+        "地形标志",
+        "LOS_BLOCKING | SOLID"
+      ],
+      [
+        "内部编号",
+        "LOCKED_DOOR = 10"
+      ]
+    ],
+    "tags": "地形 LOCKED_DOOR 阻挡视线 · 实体",
+    "links": [
+      "i/SkeletonKey",
+      "terrain/DOOR",
+      "terrain/CRYSTAL_DOOR",
+      "i/IronKey"
+    ],
+    "src": "levels/Terrain.java#L96"
+  },
+  {
+    "id": "terrain/HERO_LKD_DR",
+    "name": "骷髅钥匙上锁的门",
+    "terrainId": 38,
+    "group": "门与通道",
+    "sub": "地形 38 · 阻挡视线 · 实体",
+    "art": "SkeletonKey",
+    "desc": "由神器骷髅钥匙锁上的门。基础标志与普通锁门一致，但对应单独的解锁分支。检查神器的充能、诅咒与当前持有情况。",
+    "sections": [
+      [
+        "地形标志",
+        "LOS_BLOCKING | SOLID"
+      ],
+      [
+        "内部编号",
+        "HERO_LKD_DR = 38"
+      ]
+    ],
+    "tags": "地形 HERO_LKD_DR 阻挡视线 · 实体",
+    "links": [
+      "terrain/LOCKED_DOOR",
+      "terrain/DOOR",
+      "i/SkeletonKey"
+    ],
+    "src": "levels/Terrain.java#L97"
+  },
+  {
+    "id": "terrain/CRYSTAL_DOOR",
+    "name": "水晶之门",
+    "terrainId": 31,
+    "group": "门与通道",
+    "sub": "地形 31 · 实体",
+    "art": "CrystalKey",
+    "desc": "门体阻挡移动，但保留视线。用本层水晶钥匙打开后整格变为普通地板，无法再利用关门阻断视线。",
+    "sections": [
+      [
+        "地形标志",
+        "SOLID"
+      ],
+      [
+        "内部编号",
+        "CRYSTAL_DOOR = 31"
+      ]
+    ],
+    "tags": "地形 CRYSTAL_DOOR 实体",
+    "links": [
+      "terrain/EMPTY",
+      "terrain/DOOR",
+      "i/CrystalKey"
+    ],
+    "src": "levels/Terrain.java#L98"
+  },
+  {
+    "id": "terrain/SECRET_DOOR",
+    "name": "隐藏门",
+    "terrainId": 16,
+    "group": "门与通道",
+    "sub": "地形 16 · 阻挡视线 · 实体 · 隐藏",
+    "art": "StoneOfClairvoyance",
+    "desc": "发现前以墙壁显示，拥有实体、挡视线和隐藏标志。发现后转为普通关门，进入时再开门。",
+    "sections": [
+      [
+        "地形标志",
+        "LOS_BLOCKING | SOLID | SECRET"
+      ],
+      [
+        "内部编号",
+        "SECRET_DOOR = 16"
+      ]
+    ],
+    "tags": "地形 SECRET_DOOR 阻挡视线 · 实体 · 隐藏",
+    "links": [
+      "terrain/WALL",
+      "terrain/DOOR",
+      "t/topic2-3",
+      "i/StoneOfClairvoyance"
+    ],
+    "src": "levels/Terrain.java#L106"
+  },
+  {
+    "id": "terrain/ENTRANCE",
+    "name": "楼层入口",
+    "terrainId": 7,
+    "group": "门与通道",
+    "sub": "地形 07 · 常规通行",
+    "art": "Torch",
+    "desc": "通常承载通向上一层的楼梯。格子本身可通过，实际目的地与可交互范围由楼层的过渡对象记录。",
+    "sections": [
+      [
+        "地形标志",
+        "PASSABLE"
+      ],
+      [
+        "内部编号",
+        "ENTRANCE = 7"
+      ]
+    ],
+    "tags": "地形 ENTRANCE 常规通行",
+    "links": [
+      "terrain/ENTRANCE_SP",
+      "terrain/EXIT",
+      "i/Torch"
+    ],
+    "src": "levels/Terrain.java#L92"
+  },
+  {
+    "id": "terrain/ENTRANCE_SP",
+    "name": "特殊楼层入口",
+    "terrainId": 37,
+    "group": "门与通道",
+    "sub": "地形 37 · 常规通行",
+    "art": "Pickaxe",
+    "desc": "使用入口的基础标志，视觉表现另作区分。制作支线时还需核对过渡对象的类型、区域和目的楼层。",
+    "sections": [
+      [
+        "地形标志",
+        "PASSABLE"
+      ],
+      [
+        "内部编号",
+        "ENTRANCE_SP = 37"
+      ]
+    ],
+    "tags": "地形 ENTRANCE_SP 常规通行",
+    "links": [
+      "terrain/ENTRANCE",
+      "terrain/EXIT",
+      "i/Pickaxe"
+    ],
+    "src": "levels/Terrain.java#L93"
+  },
+  {
+    "id": "terrain/EXIT",
+    "name": "楼层出口",
+    "terrainId": 8,
+    "group": "门与通道",
+    "sub": "地形 08 · 常规通行",
+    "art": "SkeletonKey",
+    "desc": "通常通往下一层。可通行状态和实际换层操作分开处理，部分楼层会在战斗期间封锁出口。",
+    "sections": [
+      [
+        "地形标志",
+        "PASSABLE"
+      ],
+      [
+        "内部编号",
+        "EXIT = 8"
+      ]
+    ],
+    "tags": "地形 EXIT 常规通行",
+    "links": [
+      "terrain/LOCKED_EXIT",
+      "terrain/UNLOCKED_EXIT",
+      "i/SkeletonKey"
+    ],
+    "src": "levels/Terrain.java#L94"
+  },
+  {
+    "id": "terrain/LOCKED_EXIT",
+    "name": "锁着的楼层出口",
+    "terrainId": 21,
+    "group": "门与通道",
+    "sub": "地形 21 · 实体",
+    "art": "WornKey",
+    "desc": "铁栏封锁的出口，带实体标志。常规钥匙解锁分支会检查本层磨损钥匙，特殊战斗还有自己的封锁逻辑。",
+    "sections": [
+      [
+        "地形标志",
+        "SOLID"
+      ],
+      [
+        "内部编号",
+        "LOCKED_EXIT = 21"
+      ]
+    ],
+    "tags": "地形 LOCKED_EXIT 实体",
+    "links": [
+      "terrain/UNLOCKED_EXIT",
+      "i/WornKey"
+    ],
+    "src": "levels/Terrain.java#L112"
+  },
+  {
+    "id": "terrain/UNLOCKED_EXIT",
+    "name": "开放的楼层出口",
+    "terrainId": 22,
+    "group": "门与通道",
+    "sub": "地形 22 · 常规通行",
+    "art": "WornKey",
+    "desc": "出口解锁后的可通行状态。与普通出口共用默认说明，但保留独立地形编号，以区分解锁前后的视觉和交互。",
+    "sections": [
+      [
+        "地形标志",
+        "PASSABLE"
+      ],
+      [
+        "内部编号",
+        "UNLOCKED_EXIT = 22"
+      ]
+    ],
+    "tags": "地形 UNLOCKED_EXIT 常规通行",
+    "links": [
+      "terrain/LOCKED_EXIT",
+      "terrain/EXIT",
+      "i/WornKey"
+    ],
+    "src": "levels/Terrain.java#L113"
+  },
+  {
+    "id": "terrain/SECRET_TRAP",
+    "name": "隐藏陷阱格",
+    "terrainId": 17,
+    "group": "机关与设施",
+    "sub": "地形 17 · 常规通行 · 隐藏",
+    "art": "TrapMechanism",
+    "desc": "伪装为普通地板。英雄、绵羊和强制按压会触发，常规怪物的轻按压会略过。发现后改为明示陷阱格，风险标志随之变化。",
+    "sections": [
+      [
+        "地形标志",
+        "PASSABLE | SECRET"
+      ],
+      [
+        "内部编号",
+        "SECRET_TRAP = 17"
+      ]
+    ],
+    "tags": "地形 SECRET_TRAP 常规通行 · 隐藏",
+    "links": [
+      "terrain/TRAP",
+      "t/topic11-4",
+      "i/TrapMechanism"
+    ],
+    "src": "levels/Terrain.java#L107"
+  },
+  {
+    "id": "terrain/TRAP",
+    "name": "已发现的陷阱格",
+    "terrainId": 18,
+    "group": "机关与设施",
+    "sub": "地形 18 · 寻路避让",
+    "art": "ReclaimTrap",
+    "desc": "带寻路避让标志。轻按压与强制按压都能触发，飞行角色通常跳过地面按压。时间气泡或沙漏时停可以把结算推迟，部分造水效果能覆盖并移除机关。",
+    "sections": [
+      [
+        "地形标志",
+        "AVOID"
+      ],
+      [
+        "内部编号",
+        "TRAP = 18"
+      ]
+    ],
+    "tags": "地形 TRAP 寻路避让",
+    "links": [
+      "terrain/SECRET_TRAP",
+      "terrain/INACTIVE_TRAP",
+      "i/TimekeepersHourglass",
+      "i/AquaBrew",
+      "t/topic11-4",
+      "i/ReclaimTrap"
+    ],
+    "src": "levels/Terrain.java#L108"
+  },
+  {
+    "id": "terrain/INACTIVE_TRAP",
+    "name": "已触发的陷阱",
+    "terrainId": 19,
+    "group": "机关与设施",
+    "sub": "地形 19 · 常规通行",
+    "art": "TrapMechanism",
+    "desc": "解除后的陷阱格按普通地板通行。捕猎、闪光和虫洞陷阱可重复触发，经过一次激活后仍需检查它们的状态。",
+    "sections": [
+      [
+        "地形标志",
+        "PASSABLE"
+      ],
+      [
+        "内部编号",
+        "INACTIVE_TRAP = 19"
+      ]
+    ],
+    "tags": "地形 INACTIVE_TRAP 常规通行",
+    "links": [
+      "terrain/TRAP",
+      "trap/GrippingTrap",
+      "trap/FlashingTrap",
+      "trap/GatewayTrap",
+      "i/TrapMechanism"
+    ],
+    "src": "levels/Terrain.java#L109"
+  },
+  {
+    "id": "terrain/WELL",
+    "name": "井",
+    "terrainId": 24,
+    "group": "机关与设施",
+    "sub": "地形 24 · 寻路避让",
+    "art": "Waterskin",
+    "desc": "生命之泉可用于治疗、解除已装备物品诅咒和补充饱食，也能装满水袋或祝福重生十字架。觉察之泉可检查装备、揭示秘密并提供感知，也能鉴定一件投入的未知物品。效果成功才会耗尽井水。",
+    "sections": [
+      [
+        "地形标志",
+        "AVOID"
+      ],
+      [
+        "内部编号",
+        "WELL = 24"
+      ]
+    ],
+    "tags": "地形 WELL 寻路避让",
+    "links": [
+      "terrain/EMPTY_WELL",
+      "i/Ankh",
+      "t/topic11-3",
+      "i/Waterskin"
+    ],
+    "src": "levels/Terrain.java#L114"
+  },
+  {
+    "id": "terrain/EMPTY_WELL",
+    "name": "干涸的井",
+    "terrainId": 3,
+    "group": "机关与设施",
+    "sub": "地形 03 · 常规通行",
+    "art": "Dewdrop",
+    "desc": "井水效果成功后转入此状态，格子恢复普通通行。尝试投入无效物品时，井会把物品移到附近合适格子并保留水源。",
+    "sections": [
+      [
+        "地形标志",
+        "PASSABLE"
+      ],
+      [
+        "内部编号",
+        "EMPTY_WELL = 3"
+      ]
+    ],
+    "tags": "地形 EMPTY_WELL 常规通行",
+    "links": [
+      "terrain/WELL",
+      "t/topic11-3",
+      "i/Dewdrop"
+    ],
+    "src": "levels/Terrain.java#L87"
+  },
+  {
+    "id": "terrain/ALCHEMY",
+    "name": "炼金釜",
+    "terrainId": 28,
+    "group": "机关与设施",
+    "sub": "地形 28 · 实体",
+    "art": "AlchemistsToolkit",
+    "desc": "实体格。英雄靠近后可进入炼金界面。配方按投入栏位数匹配，种子制药、卷轴转化和炼金拆解各有独立条件。",
+    "sections": [
+      [
+        "地形标志",
+        "SOLID"
+      ],
+      [
+        "内部编号",
+        "ALCHEMY = 28"
+      ]
+    ],
+    "tags": "地形 ALCHEMY 实体",
+    "links": [
+      "formula/SeedToPotion",
+      "formula/ScrollToStone",
+      "t/topic6-5",
+      "i/AlchemistsToolkit"
+    ],
+    "src": "levels/Terrain.java#L116"
+  },
+  {
+    "id": "terrain/PEDESTAL",
+    "name": "基座",
+    "terrainId": 11,
+    "group": "机关与设施",
+    "sub": "地形 11 · 常规通行",
+    "art": "Amulet",
+    "desc": "可站立的展示台。地形只提供基座外观，台上的物品和房间机关需分别查看物品堆与楼层脚本。",
+    "sections": [
+      [
+        "地形标志",
+        "PASSABLE"
+      ],
+      [
+        "内部编号",
+        "PEDESTAL = 11"
+      ]
+    ],
+    "tags": "地形 PEDESTAL 常规通行",
+    "links": [
+      "terrain/EMPTY",
+      "t/topic5-1",
+      "i/Amulet"
+    ],
+    "src": "levels/Terrain.java#L99"
+  },
+  {
+    "id": "terrain/WALL",
+    "name": "墙壁",
+    "terrainId": 4,
+    "group": "墙壁与装饰",
+    "sub": "地形 04 · 阻挡视线 · 实体",
+    "art": "Pickaxe",
+    "desc": "常规实心墙同时遮挡视线。隐藏门默认看起来也是墙壁，探索时可对异常的房间边界使用搜索。",
+    "sections": [
+      [
+        "地形标志",
+        "LOS_BLOCKING | SOLID"
+      ],
+      [
+        "内部编号",
+        "WALL = 4"
+      ]
+    ],
+    "tags": "地形 WALL 阻挡视线 · 实体",
+    "links": [
+      "terrain/SECRET_DOOR",
+      "terrain/WALL_DECO",
+      "t/topic2-3",
+      "i/Pickaxe"
+    ],
+    "src": "levels/Terrain.java#L89"
+  },
+  {
+    "id": "terrain/WALL_DECO",
+    "name": "装饰墙壁",
+    "terrainId": 12,
+    "group": "墙壁与装饰",
+    "sub": "地形 12 · 阻挡视线 · 实体",
+    "art": "DarkGold",
+    "desc": "基础碰撞和视线标志与墙壁一致。不同区域会赋予不同外观，矿井中的矿脉还需核对挖掘规则。",
+    "sections": [
+      [
+        "地形标志",
+        "LOS_BLOCKING | SOLID"
+      ],
+      [
+        "内部编号",
+        "WALL_DECO = 12"
+      ]
+    ],
+    "tags": "地形 WALL_DECO 阻挡视线 · 实体",
+    "links": [
+      "terrain/WALL",
+      "terrain/MINE_CRYSTAL",
+      "i/DarkGold"
+    ],
+    "src": "levels/Terrain.java#L100"
+  },
+  {
+    "id": "terrain/BARRICADE",
+    "name": "路障",
+    "terrainId": 13,
+    "group": "墙壁与装饰",
+    "sub": "地形 13 · 可燃 · 实体 · 阻挡视线",
+    "art": "Firebloom.Seed",
+    "desc": "木质路障会同时挡路与遮挡视线，火焰或爆炸能破坏它。矿井的同类标志还用于支架，豺狼落石会避开支架周围。",
+    "sections": [
+      [
+        "地形标志",
+        "FLAMABLE | SOLID | LOS_BLOCKING"
+      ],
+      [
+        "内部编号",
+        "BARRICADE = 13"
+      ]
+    ],
+    "tags": "地形 BARRICADE 可燃 · 实体 · 阻挡视线",
+    "links": [
+      "terrain/BOOKSHELF",
+      "trap/GnollRockfallTrap",
+      "i/Bomb",
+      "i/Firebloom.Seed"
+    ],
+    "src": "levels/Terrain.java#L101"
+  },
+  {
+    "id": "terrain/BOOKSHELF",
+    "name": "书架",
+    "terrainId": 27,
+    "group": "墙壁与装饰",
+    "sub": "地形 27 · 可燃 · 实体 · 阻挡视线",
+    "art": "Guidebook",
+    "desc": "书架采用路障的可燃、实体和挡视线标志。火焰和爆炸可能打开通道，同时也会让原本被隔开的单位互相看见。",
+    "sections": [
+      [
+        "地形标志",
+        "FLAMABLE | SOLID | LOS_BLOCKING"
+      ],
+      [
+        "内部编号",
+        "BOOKSHELF = 27"
+      ]
+    ],
+    "tags": "地形 BOOKSHELF 可燃 · 实体 · 阻挡视线",
+    "links": [
+      "terrain/BARRICADE",
+      "trap/BurningTrap",
+      "i/Guidebook"
+    ],
+    "src": "levels/Terrain.java#L115"
+  },
+  {
+    "id": "terrain/STATUE",
+    "name": "雕像",
+    "terrainId": 25,
+    "group": "墙壁与装饰",
+    "sub": "地形 25 · 实体",
+    "art": "ImpStatue",
+    "desc": "不可通行的实体装饰。基础标志允许视线通过。活动石像拥有独立的角色和战斗逻辑，辨认时查看目标信息。",
+    "sections": [
+      [
+        "地形标志",
+        "SOLID"
+      ],
+      [
+        "内部编号",
+        "STATUE = 25"
+      ]
+    ],
+    "tags": "地形 STATUE 实体",
+    "links": [
+      "terrain/STATUE_SP",
+      "terrain/WALL",
+      "i/ImpStatue"
+    ],
+    "src": "levels/Terrain.java#L121"
+  },
+  {
+    "id": "terrain/STATUE_SP",
+    "name": "特殊雕像",
+    "terrainId": 26,
+    "group": "墙壁与装饰",
+    "sub": "地形 26 · 实体",
+    "art": "ImpStatue",
+    "desc": "特殊地面版本的雕像，沿用普通雕像的通行与视线标志。区域渲染器决定周围地表如何衔接。",
+    "sections": [
+      [
+        "地形标志",
+        "SOLID"
+      ],
+      [
+        "内部编号",
+        "STATUE_SP = 26"
+      ]
+    ],
+    "tags": "地形 STATUE_SP 实体",
+    "links": [
+      "terrain/STATUE",
+      "terrain/EMPTY_SP",
+      "i/ImpStatue"
+    ],
+    "src": "levels/Terrain.java#L122"
+  },
+  {
+    "id": "terrain/REGION_DECO",
+    "name": "区域装饰",
+    "terrainId": 33,
+    "group": "墙壁与装饰",
+    "sub": "地形 33 · 实体",
+    "art": "DwarfToken",
+    "desc": "外观随章节环境变化，基础标志沿用雕像。制作改版时区分实体碰撞和视线阻挡，两者有各自的标记。",
+    "sections": [
+      [
+        "地形标志",
+        "SOLID"
+      ],
+      [
+        "内部编号",
+        "REGION_DECO = 33"
+      ]
+    ],
+    "tags": "地形 REGION_DECO 实体",
+    "links": [
+      "terrain/STATUE",
+      "terrain/REGION_DECO_ALT",
+      "i/DwarfToken"
+    ],
+    "src": "levels/Terrain.java#L124"
+  },
+  {
+    "id": "terrain/REGION_DECO_ALT",
+    "name": "区域装饰变体",
+    "terrainId": 34,
+    "group": "墙壁与装饰",
+    "sub": "地形 34 · 实体",
+    "art": "DwarfToken",
+    "desc": "区域装饰的另一种表现，基础标志沿用特殊雕像。楼层可覆盖这类格子的名称、描述和图块。",
+    "sections": [
+      [
+        "地形标志",
+        "SOLID"
+      ],
+      [
+        "内部编号",
+        "REGION_DECO_ALT = 34"
+      ]
+    ],
+    "tags": "地形 REGION_DECO_ALT 实体",
+    "links": [
+      "terrain/STATUE_SP",
+      "terrain/REGION_DECO",
+      "i/DwarfToken"
+    ],
+    "src": "levels/Terrain.java#L125"
+  },
+  {
+    "id": "terrain/CUSTOM_DECO",
+    "name": "自定义实体装饰",
+    "terrainId": 23,
+    "group": "墙壁与装饰",
+    "sub": "地形 23 · 实体",
+    "art": "Stylus",
+    "desc": "由额外图层提供外观，底层地形负责实体碰撞。定位这类装饰时要同时核对地形表和楼层的自定义贴图。",
+    "sections": [
+      [
+        "地形标志",
+        "SOLID"
+      ],
+      [
+        "内部编号",
+        "CUSTOM_DECO = 23"
+      ]
+    ],
+    "tags": "地形 CUSTOM_DECO 实体",
+    "links": [
+      "terrain/CUSTOM_DECO_EMPTY",
+      "terrain/CUSTOM_DECO_WTR",
+      "i/Stylus"
+    ],
+    "src": "levels/Terrain.java#L119"
+  },
+  {
+    "id": "terrain/CUSTOM_DECO_EMPTY",
+    "name": "自定义装饰地板",
+    "terrainId": 32,
+    "group": "墙壁与装饰",
+    "sub": "地形 32 · 常规通行",
+    "art": "Stylus",
+    "desc": "允许通过的自定义视觉占位地板。基础标志与普通地板一致，常规造水分支会跳过该编号。",
+    "sections": [
+      [
+        "地形标志",
+        "PASSABLE"
+      ],
+      [
+        "内部编号",
+        "CUSTOM_DECO_EMPTY = 32"
+      ]
+    ],
+    "tags": "地形 CUSTOM_DECO_EMPTY 常规通行",
+    "links": [
+      "terrain/EMPTY",
+      "terrain/CUSTOM_DECO",
+      "i/Stylus"
+    ],
+    "src": "levels/Terrain.java#L118"
+  },
+  {
+    "id": "terrain/CUSTOM_DECO_WTR",
+    "name": "水面自定义装饰",
+    "terrainId": 39,
+    "group": "墙壁与装饰",
+    "sub": "地形 39 · 实体",
+    "art": "Dewdrop",
+    "desc": "为需要水面透显的自定义装饰保留的实体格。通行与液体标志仍由底层编号决定，判断能否踩水时要检查实际液体标记。",
+    "sections": [
+      [
+        "地形标志",
+        "SOLID"
+      ],
+      [
+        "内部编号",
+        "CUSTOM_DECO_WTR = 39"
+      ]
+    ],
+    "tags": "地形 CUSTOM_DECO_WTR 实体",
+    "links": [
+      "terrain/WATER",
+      "terrain/CUSTOM_DECO",
+      "i/Dewdrop"
+    ],
+    "src": "levels/Terrain.java#L120"
+  },
+  {
+    "id": "terrain/MINE_CRYSTAL",
+    "name": "水晶尖刺",
+    "terrainId": 35,
+    "group": "矿井障碍",
+    "sub": "地形 35 · 实体",
+    "art": "ExoticCrystals",
+    "desc": "矿井中的脆弱水晶，带实体标志。可用镐子直接破坏，挖掘邻近位置也可能顺带清除它。",
+    "sections": [
+      [
+        "地形标志",
+        "SOLID"
+      ],
+      [
+        "内部编号",
+        "MINE_CRYSTAL = 35"
+      ]
+    ],
+    "tags": "地形 MINE_CRYSTAL 实体",
+    "links": [
+      "i/Pickaxe",
+      "terrain/MINE_BOULDER",
+      "i/ExoticCrystals"
+    ],
+    "src": "levels/Terrain.java#L126"
+  },
+  {
+    "id": "terrain/MINE_BOULDER",
+    "name": "岩砾",
+    "terrainId": 36,
+    "group": "矿井障碍",
+    "sub": "地形 36 · 实体",
+    "art": "ThrowingStone",
+    "desc": "阻挡矿井通道的岩石，可用镐子破坏。豺狼落石还能在符合条件的空位上重新形成岩砾，撤退时预留挖掘时间。",
+    "sections": [
+      [
+        "地形标志",
+        "SOLID"
+      ],
+      [
+        "内部编号",
+        "MINE_BOULDER = 36"
+      ]
+    ],
+    "tags": "地形 MINE_BOULDER 实体",
+    "links": [
+      "i/Pickaxe",
+      "trap/GnollRockfallTrap",
+      "i/ThrowingStone"
+    ],
+    "src": "levels/Terrain.java#L127"
+  }
+]

@@ -1,0 +1,2933 @@
+[
+  {
+    "id": "badge/UNLOCK_MAGE",
+    "name": "解锁法师！",
+    "sub": "青铜徽章 · 单局",
+    "art": "Badge_1",
+    "desc": "使用一张升级卷轴以解锁法师",
+    "group": "青铜",
+    "src": "Badges.java#L992",
+    "icon": 1,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge UNLOCK_MAGE 单局",
+    "sections": [
+      [
+        "判定细节",
+        "检查已使用的升级卷轴数。仅拾取卷轴时还不计数。"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "hero/MAGE",
+      "i/ScrollOfUpgrade"
+    ]
+  },
+  {
+    "id": "badge/UNLOCK_ROGUE",
+    "name": "解锁盗贼！",
+    "sub": "青铜徽章 · 单局",
+    "art": "Badge_2",
+    "desc": "在一场游戏中进行十次伏击以解锁盗贼",
+    "group": "青铜",
+    "src": "Badges.java#L998",
+    "icon": 2,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge UNLOCK_ROGUE 单局",
+    "sections": [
+      [
+        "判定细节",
+        "单局累计 10 次伏击。可借门口和视野转角制造机会。"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "hero/ROGUE",
+      "t/topic2-5"
+    ]
+  },
+  {
+    "id": "badge/UNLOCK_HUNTRESS",
+    "name": "解锁女猎手！",
+    "sub": "青铜徽章 · 单局",
+    "art": "Badge_3",
+    "desc": "在一场游戏中使用投掷武器命中十次敌人以解锁女猎手",
+    "group": "青铜",
+    "src": "Badges.java#L1004",
+    "icon": 3,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge UNLOCK_HUNTRESS 单局",
+    "sections": [
+      [
+        "判定细节",
+        "看单局投掷命中次数，尽量在敌人贴身前出手。"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "hero/HUNTRESS",
+      "t/topic4-6"
+    ]
+  },
+  {
+    "id": "badge/UNLOCK_DUELIST",
+    "name": "解锁决斗家！",
+    "sub": "青铜徽章 · 单局",
+    "art": "Badge_4",
+    "desc": "不受力量惩罚地装备一个2阶或更高阶的武器以解锁决斗家",
+    "group": "青铜",
+    "src": "Badges.java#L1010",
+    "icon": 4,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge UNLOCK_DUELIST 单局",
+    "sections": [
+      [
+        "判定细节",
+        "主手需装备二阶以上近战武器并满足当前力量需求。若武器尚未鉴定，还需满足它在 +0 时的力量要求。"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "hero/DUELIST",
+      "t/topic3-2"
+    ]
+  },
+  {
+    "id": "badge/UNLOCK_CLERIC",
+    "name": "解锁牧师！",
+    "sub": "青铜徽章 · 单局",
+    "art": "Badge_5",
+    "desc": "完全净化任何一件被诅咒装备的诅咒以解锁牧师",
+    "group": "青铜",
+    "src": "Badges.java#L1027",
+    "icon": 5,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge UNLOCK_CLERIC 单局",
+    "sections": [
+      [
+        "判定细节",
+        "选中受诅咒的装备并完成净化。只鉴定出诅咒还差一步。"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "hero/CLERIC",
+      "i/ScrollOfRemoveCurse"
+    ]
+  },
+  {
+    "id": "badge/MONSTERS_SLAIN_1",
+    "name": "新晋怪物猎人",
+    "sub": "青铜徽章 · 单局",
+    "art": "Badge_6",
+    "desc": "在一局游戏中击败10个敌人",
+    "group": "青铜",
+    "src": "Badges.java#L378",
+    "icon": 6,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge MONSTERS_SLAIN_1 单局",
+    "sections": [
+      [
+        "判定细节",
+        "按本局敌人击败数累计。换层后接着计算。"
+      ],
+      [
+        "系列进度  1 / 5",
+        "新晋怪物猎人 → 进阶怪物猎人 → 专业怪物猎人 → 大师怪物猎人 → 宗师怪物猎人"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/MONSTERS_SLAIN_2",
+      "t/topic12-1"
+    ]
+  },
+  {
+    "id": "badge/MONSTERS_SLAIN_2",
+    "name": "进阶怪物猎人",
+    "sub": "青铜徽章 · 单局",
+    "art": "Badge_7",
+    "desc": "在一局游戏中击败50个敌人",
+    "group": "青铜",
+    "src": "Badges.java#L382",
+    "icon": 7,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge MONSTERS_SLAIN_2 单局",
+    "sections": [
+      [
+        "判定细节",
+        "按本局敌人击败数累计。换层后接着计算。"
+      ],
+      [
+        "系列进度  2 / 5",
+        "新晋怪物猎人 → 进阶怪物猎人 → 专业怪物猎人 → 大师怪物猎人 → 宗师怪物猎人"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/MONSTERS_SLAIN_1",
+      "badge/MONSTERS_SLAIN_3",
+      "t/topic12-1"
+    ]
+  },
+  {
+    "id": "badge/GOLD_COLLECTED_1",
+    "name": "新晋财宝猎人",
+    "sub": "青铜徽章 · 单局",
+    "art": "Badge_8",
+    "desc": "在一局游戏中收集250金币",
+    "group": "青铜",
+    "src": "Badges.java#L409",
+    "icon": 8,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge GOLD_COLLECTED_1 单局",
+    "sections": [
+      [
+        "判定细节",
+        "按本局金币累计收集量结算。在商店花掉的金币仍算在内。"
+      ],
+      [
+        "系列进度  1 / 5",
+        "新晋财宝猎人 → 进阶财宝猎人 → 专业财宝猎人 → 大师财宝猎人 → 宗师财宝猎人"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/GOLD_COLLECTED_2",
+      "i/Gold",
+      "t/topic10-1"
+    ]
+  },
+  {
+    "id": "badge/GOLD_COLLECTED_2",
+    "name": "进阶财宝猎人",
+    "sub": "青铜徽章 · 单局",
+    "art": "Badge_9",
+    "desc": "在一局游戏中收集1000金币",
+    "group": "青铜",
+    "src": "Badges.java#L414",
+    "icon": 9,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge GOLD_COLLECTED_2 单局",
+    "sections": [
+      [
+        "判定细节",
+        "按本局金币累计收集量结算。在商店花掉的金币仍算在内。"
+      ],
+      [
+        "系列进度  2 / 5",
+        "新晋财宝猎人 → 进阶财宝猎人 → 专业财宝猎人 → 大师财宝猎人 → 宗师财宝猎人"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/GOLD_COLLECTED_1",
+      "badge/GOLD_COLLECTED_3",
+      "i/Gold",
+      "t/topic10-1"
+    ]
+  },
+  {
+    "id": "badge/ITEM_LEVEL_1",
+    "name": "新晋附魔师",
+    "sub": "青铜徽章 · 单局",
+    "art": "Badge_10",
+    "desc": "获得一件等级大于等于3的物品",
+    "group": "青铜",
+    "src": "Badges.java#L597",
+    "icon": 10,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge ITEM_LEVEL_1 单局",
+    "sections": [
+      [
+        "判定细节",
+        "检查物品等级是否已知，神器排除在外。获得高等级装备后记得鉴定。"
+      ],
+      [
+        "系列进度  1 / 5",
+        "新晋附魔师 → 进阶附魔师 → 专业附魔师 → 大师附魔师 → 宗师附魔师"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/ITEM_LEVEL_2",
+      "i/ScrollOfUpgrade",
+      "t/topic3-2"
+    ]
+  },
+  {
+    "id": "badge/LEVEL_REACHED_1",
+    "name": "新晋冒险家",
+    "sub": "青铜徽章 · 单局",
+    "art": "Badge_11",
+    "desc": "升到6级",
+    "group": "青铜",
+    "src": "Badges.java#L441",
+    "icon": 11,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge LEVEL_REACHED_1 单局",
+    "sections": [
+      [
+        "判定细节",
+        "查看英雄面板等级。这里的等级指角色成长，与当前楼层无关。"
+      ],
+      [
+        "系列进度  1 / 5",
+        "新晋冒险家 → 进阶冒险家 → 专业冒险家 → 大师冒险家 → 宗师冒险家"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/LEVEL_REACHED_2",
+      "t/topic2-1",
+      "i/PotionOfExperience"
+    ]
+  },
+  {
+    "id": "badge/STRENGTH_ATTAINED_1",
+    "name": "健身菜鸟",
+    "sub": "青铜徽章 · 单局",
+    "art": "Badge_12",
+    "desc": "基础力量达到12点",
+    "group": "青铜",
+    "src": "Badges.java#L472",
+    "icon": 12,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge STRENGTH_ATTAINED_1 单局",
+    "sections": [
+      [
+        "判定细节",
+        "检查英雄的基础力量 STR。装备或状态提供的临时加成不计入。"
+      ],
+      [
+        "系列进度  1 / 5",
+        "健身菜鸟 → 健身学徒 → 健身专家 → 健身大佬 → 健身巨佬"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/STRENGTH_ATTAINED_2",
+      "i/PotionOfStrength",
+      "i/RingOfMight"
+    ]
+  },
+  {
+    "id": "badge/FOOD_EATEN_1",
+    "name": "新晋美食家",
+    "sub": "青铜徽章 · 单局",
+    "art": "Badge_13",
+    "desc": "在一场游戏中进食10次",
+    "group": "青铜",
+    "src": "Badges.java#L503",
+    "icon": 13,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge FOOD_EATEN_1 单局",
+    "sections": [
+      [
+        "判定细节",
+        "累计本局进食次数。单次回复的饱食度大小不影响目标次数。"
+      ],
+      [
+        "系列进度  1 / 5",
+        "新晋美食家 → 进阶美食家 → 专业美食家 → 大师美食家 → 宗师美食家"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/FOOD_EATEN_2",
+      "i/Food",
+      "t/topic6-4"
+    ]
+  },
+  {
+    "id": "badge/ITEMS_CRAFTED_1",
+    "name": "炼金学徒",
+    "sub": "青铜徽章 · 单局",
+    "art": "Badge_14",
+    "desc": "在一局游戏中通过炼金术合成3个物品",
+    "group": "青铜",
+    "src": "Badges.java#L534",
+    "icon": 14,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge ITEMS_CRAFTED_1 单局",
+    "sections": [
+      [
+        "判定细节",
+        "读取单局炼金制作计数。收集材料和积攒炼金能量都在制作之前。"
+      ],
+      [
+        "系列进度  1 / 5",
+        "炼金学徒 → 炼金熟手 → 炼金专家 → 炼金大师 → 炼金宗师"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/ITEMS_CRAFTED_2",
+      "terrain/ALCHEMY",
+      "t/topic6-5"
+    ]
+  },
+  {
+    "id": "badge/BOSS_SLAIN_1",
+    "name": "粘液保洁员",
+    "sub": "青铜徽章 · 单局",
+    "art": "Badge_15",
+    "desc": "击败下水道尽头的Boss",
+    "group": "青铜",
+    "src": "Badges.java#L866",
+    "icon": 15,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge BOSS_SLAIN_1 单局",
+    "sections": [
+      [
+        "判定细节",
+        "在第 5 层击败粘咕。游戏还会登记这次获胜的职业，用于「千面手」。"
+      ],
+      [
+        "系列进度  1 / 4",
+        "粘液保洁员 → 典狱长 → 五金回收工 → 弑王者"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/BOSS_SLAIN_2",
+      "badge/BOSS_CHALLENGE_1",
+      "t/topic13-1",
+      "i/GooBlob",
+      "badge/BOSS_SLAIN_1_ALL_CLASSES"
+    ]
+  },
+  {
+    "id": "badge/CATALOG_ONE_EQUIPMENT",
+    "name": "百武精通",
+    "sub": "青铜徽章 · 日志",
+    "art": "Badge_16",
+    "desc": "在日志中解锁每种装备的任一图鉴条目",
+    "group": "青铜",
+    "src": "Badges.java#L715",
+    "icon": 16,
+    "scope": "JOURNAL",
+    "tags": "徽章 成就 勋章 badge CATALOG_ONE_EQUIPMENT 日志",
+    "sections": [
+      [
+        "判定细节",
+        "每个装备图鉴类别至少发现一项即可，附魔和刻印这两类跳过。"
+      ],
+      [
+        "记录范围",
+        "随游戏内日志跨局累计，自定义种子局也可解锁。"
+      ]
+    ],
+    "links": [
+      "t/topic3-1"
+    ]
+  },
+  {
+    "id": "badge/DEATH_FROM_FIRE",
+    "name": "燃尽",
+    "sub": "青铜徽章 · 单局",
+    "art": "Badge_17",
+    "desc": "死于火焰",
+    "group": "青铜",
+    "src": "Badges.java#L737",
+    "icon": 17,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge DEATH_FROM_FIRE 单局",
+    "sections": [
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/DEATH_FROM_ALL",
+      "buff/Burning"
+    ]
+  },
+  {
+    "id": "badge/DEATH_FROM_POISON",
+    "name": "中毒",
+    "sub": "青铜徽章 · 单局",
+    "art": "Badge_18",
+    "desc": "死于中毒",
+    "group": "青铜",
+    "src": "Badges.java#L745",
+    "icon": 18,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge DEATH_FROM_POISON 单局",
+    "sections": [
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/DEATH_FROM_ALL",
+      "buff/Poison"
+    ]
+  },
+  {
+    "id": "badge/DEATH_FROM_GAS",
+    "name": "窒息",
+    "sub": "青铜徽章 · 单局",
+    "art": "Badge_19",
+    "desc": "死于毒气",
+    "group": "青铜",
+    "src": "Badges.java#L753",
+    "icon": 19,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge DEATH_FROM_GAS 单局",
+    "sections": [
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/DEATH_FROM_ALL",
+      "i/PotionOfToxicGas",
+      "trap/ToxicTrap"
+    ]
+  },
+  {
+    "id": "badge/DEATH_FROM_HUNGER",
+    "name": "饿毙",
+    "sub": "青铜徽章 · 单局",
+    "art": "Badge_20",
+    "desc": "死于饥饿",
+    "group": "青铜",
+    "src": "Badges.java#L761",
+    "icon": 20,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge DEATH_FROM_HUNGER 单局",
+    "sections": [
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/DEATH_FROM_ALL",
+      "buff/Hunger"
+    ]
+  },
+  {
+    "id": "badge/DEATH_FROM_FALLING",
+    "name": "变成薄饼",
+    "sub": "青铜徽章 · 单局",
+    "art": "Badge_21",
+    "desc": "死于坠落",
+    "group": "青铜",
+    "src": "Badges.java#L769",
+    "icon": 21,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge DEATH_FROM_FALLING 单局",
+    "sections": [
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/DEATH_FROM_ALL",
+      "terrain/CHASM"
+    ]
+  },
+  {
+    "id": "badge/RESEARCHER_1",
+    "name": "新晋调查员",
+    "sub": "青铜徽章 · 日志",
+    "art": "Badge_22",
+    "desc": "在日志中解锁40个图鉴条目",
+    "group": "青铜",
+    "src": "Badges.java#L683",
+    "icon": 22,
+    "scope": "JOURNAL",
+    "tags": "徽章 成就 勋章 badge RESEARCHER_1 日志",
+    "sections": [
+      [
+        "判定细节",
+        "累计游戏中物品图鉴、生物图鉴和非背景故事文档的已发现页。最高档要求三部分合计全部发现。"
+      ],
+      [
+        "系列进度  1 / 5",
+        "新晋调查员 → 进阶调查员 → 专业调查员 → 高级调查员 → 特级调查员"
+      ],
+      [
+        "记录范围",
+        "随游戏内日志跨局累计，自定义种子局也可解锁。"
+      ]
+    ],
+    "links": [
+      "badge/RESEARCHER_2",
+      "i/Guidebook",
+      "t/topic1-2"
+    ]
+  },
+  {
+    "id": "badge/GAMES_PLAYED_1",
+    "name": "新晋地牢人",
+    "sub": "青铜徽章 · 跨局",
+    "art": "Badge_23",
+    "desc": "进行10场游戏或通关1场游戏",
+    "group": "青铜",
+    "src": "Badges.java#L1110",
+    "icon": 23,
+    "scope": "GLOBAL",
+    "tags": "徽章 成就 勋章 badge GAMES_PLAYED_1 跨局",
+    "sections": [
+      [
+        "判定细节",
+        "总场次与获胜场次任一达到要求即可。排行榜统计排除每日挑战与自定义种子局。"
+      ],
+      [
+        "系列进度  1 / 5",
+        "新晋地牢人 → 进阶地牢人 → 资深地牢人 → 大师地牢人 → 究极地牢人"
+      ],
+      [
+        "记录范围",
+        "同一档案跨局累计。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/GAMES_PLAYED_2",
+      "badge/VICTORY"
+    ]
+  },
+  {
+    "id": "badge/HIGH_SCORE_1",
+    "name": "新晋角逐者",
+    "sub": "青铜徽章 · 单局",
+    "art": "Badge_24",
+    "desc": "在结束游戏时达到5000分或更高",
+    "group": "青铜",
+    "src": "Badges.java#L1135",
+    "icon": 24,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge HIGH_SCORE_1 单局",
+    "sections": [
+      [
+        "判定细节",
+        "取本局结束时排行榜的最终得分。只比较单局分数，不跨局相加。"
+      ],
+      [
+        "系列进度  1 / 5",
+        "新晋角逐者 → 进阶角逐者 → 专业角逐者 → 大师角逐者 → 宗师角逐者"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/HIGH_SCORE_2",
+      "t/topic10-4"
+    ]
+  },
+  {
+    "id": "badge/NO_MONSTERS_SLAIN",
+    "name": "和平主义者",
+    "sub": "白银徽章 · 单局",
+    "art": "Badge_32",
+    "desc": "在不击败任何敌人的情况下通过一个楼层",
+    "group": "白银",
+    "src": "Badges.java#L1083",
+    "icon": 32,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge NO_MONSTERS_SLAIN 单局",
+    "sections": [
+      [
+        "判定细节",
+        "在普通层通往下一层时结算。敌对生物的死亡可能打断资格，即使最后一击来自环境。"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "i/PotionOfInvisibility",
+      "t/topic2-3"
+    ]
+  },
+  {
+    "id": "badge/BOSS_SLAIN_REMAINS",
+    "name": "复仇的滋味！",
+    "sub": "白银徽章 · 单局",
+    "art": "Badge_33",
+    "desc": "在持有死于某Boss的英雄的遗物的情况下击败该Boss",
+    "group": "白银",
+    "src": "Badges.java#L926",
+    "icon": 33,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge BOSS_SLAIN_REMAINS 单局",
+    "sections": [
+      [
+        "判定细节",
+        "原版在第 5、10、15、20 层检查首领遗物资格和背包里的英雄遗物。需把遗物保留到战斗结束。"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "i/BrokenHilt",
+      "badge/HAPPY_END_REMAINS"
+    ]
+  },
+  {
+    "id": "badge/MONSTERS_SLAIN_3",
+    "name": "专业怪物猎人",
+    "sub": "白银徽章 · 单局",
+    "art": "Badge_34",
+    "desc": "在一局游戏中击败100个敌人",
+    "group": "白银",
+    "src": "Badges.java#L387",
+    "icon": 34,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge MONSTERS_SLAIN_3 单局",
+    "sections": [
+      [
+        "判定细节",
+        "按本局敌人击败数累计。换层后接着计算。"
+      ],
+      [
+        "系列进度  3 / 5",
+        "新晋怪物猎人 → 进阶怪物猎人 → 专业怪物猎人 → 大师怪物猎人 → 宗师怪物猎人"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/MONSTERS_SLAIN_2",
+      "badge/MONSTERS_SLAIN_4",
+      "t/topic12-1"
+    ]
+  },
+  {
+    "id": "badge/MONSTERS_SLAIN_4",
+    "name": "大师怪物猎人",
+    "sub": "白银徽章 · 单局",
+    "art": "Badge_35",
+    "desc": "在一局游戏中击败250个敌人",
+    "group": "白银",
+    "src": "Badges.java#L392",
+    "icon": 35,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge MONSTERS_SLAIN_4 单局",
+    "sections": [
+      [
+        "判定细节",
+        "按本局敌人击败数累计。换层后接着计算。"
+      ],
+      [
+        "系列进度  4 / 5",
+        "新晋怪物猎人 → 进阶怪物猎人 → 专业怪物猎人 → 大师怪物猎人 → 宗师怪物猎人"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/MONSTERS_SLAIN_3",
+      "badge/MONSTERS_SLAIN_5",
+      "t/topic12-1"
+    ]
+  },
+  {
+    "id": "badge/GOLD_COLLECTED_3",
+    "name": "专业财宝猎人",
+    "sub": "白银徽章 · 单局",
+    "art": "Badge_36",
+    "desc": "在一局游戏中收集2500金币",
+    "group": "白银",
+    "src": "Badges.java#L419",
+    "icon": 36,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge GOLD_COLLECTED_3 单局",
+    "sections": [
+      [
+        "判定细节",
+        "按本局金币累计收集量结算。在商店花掉的金币仍算在内。"
+      ],
+      [
+        "系列进度  3 / 5",
+        "新晋财宝猎人 → 进阶财宝猎人 → 专业财宝猎人 → 大师财宝猎人 → 宗师财宝猎人"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/GOLD_COLLECTED_2",
+      "badge/GOLD_COLLECTED_4",
+      "i/Gold",
+      "t/topic10-1"
+    ]
+  },
+  {
+    "id": "badge/GOLD_COLLECTED_4",
+    "name": "大师财宝猎人",
+    "sub": "白银徽章 · 单局",
+    "art": "Badge_37",
+    "desc": "在一局游戏中收集7500金币",
+    "group": "白银",
+    "src": "Badges.java#L424",
+    "icon": 37,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge GOLD_COLLECTED_4 单局",
+    "sections": [
+      [
+        "判定细节",
+        "按本局金币累计收集量结算。在商店花掉的金币仍算在内。"
+      ],
+      [
+        "系列进度  4 / 5",
+        "新晋财宝猎人 → 进阶财宝猎人 → 专业财宝猎人 → 大师财宝猎人 → 宗师财宝猎人"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/GOLD_COLLECTED_3",
+      "badge/GOLD_COLLECTED_5",
+      "i/Gold",
+      "t/topic10-1"
+    ]
+  },
+  {
+    "id": "badge/ITEM_LEVEL_2",
+    "name": "进阶附魔师",
+    "sub": "白银徽章 · 单局",
+    "art": "Badge_38",
+    "desc": "获得一件等级大于等于6的物品",
+    "group": "白银",
+    "src": "Badges.java#L601",
+    "icon": 38,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge ITEM_LEVEL_2 单局",
+    "sections": [
+      [
+        "判定细节",
+        "检查物品等级是否已知，神器排除在外。获得高等级装备后记得鉴定。"
+      ],
+      [
+        "系列进度  2 / 5",
+        "新晋附魔师 → 进阶附魔师 → 专业附魔师 → 大师附魔师 → 宗师附魔师"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/ITEM_LEVEL_1",
+      "badge/ITEM_LEVEL_3",
+      "i/ScrollOfUpgrade",
+      "t/topic3-2"
+    ]
+  },
+  {
+    "id": "badge/ITEM_LEVEL_3",
+    "name": "专业附魔师",
+    "sub": "白银徽章 · 单局",
+    "art": "Badge_39",
+    "desc": "获得一件等级大于等于9的物品",
+    "group": "白银",
+    "src": "Badges.java#L606",
+    "icon": 39,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge ITEM_LEVEL_3 单局",
+    "sections": [
+      [
+        "判定细节",
+        "检查物品等级是否已知，神器排除在外。获得高等级装备后记得鉴定。"
+      ],
+      [
+        "系列进度  3 / 5",
+        "新晋附魔师 → 进阶附魔师 → 专业附魔师 → 大师附魔师 → 宗师附魔师"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/ITEM_LEVEL_2",
+      "badge/ITEM_LEVEL_4",
+      "i/ScrollOfUpgrade",
+      "t/topic3-2"
+    ]
+  },
+  {
+    "id": "badge/LEVEL_REACHED_2",
+    "name": "进阶冒险家",
+    "sub": "白银徽章 · 单局",
+    "art": "Badge_40",
+    "desc": "升到12级",
+    "group": "白银",
+    "src": "Badges.java#L445",
+    "icon": 40,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge LEVEL_REACHED_2 单局",
+    "sections": [
+      [
+        "判定细节",
+        "查看英雄面板等级。这里的等级指角色成长，与当前楼层无关。"
+      ],
+      [
+        "系列进度  2 / 5",
+        "新晋冒险家 → 进阶冒险家 → 专业冒险家 → 大师冒险家 → 宗师冒险家"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/LEVEL_REACHED_1",
+      "badge/LEVEL_REACHED_3",
+      "t/topic2-1",
+      "i/PotionOfExperience"
+    ]
+  },
+  {
+    "id": "badge/LEVEL_REACHED_3",
+    "name": "专业冒险家",
+    "sub": "白银徽章 · 单局",
+    "art": "Badge_41",
+    "desc": "升到18级",
+    "group": "白银",
+    "src": "Badges.java#L450",
+    "icon": 41,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge LEVEL_REACHED_3 单局",
+    "sections": [
+      [
+        "判定细节",
+        "查看英雄面板等级。这里的等级指角色成长，与当前楼层无关。"
+      ],
+      [
+        "系列进度  3 / 5",
+        "新晋冒险家 → 进阶冒险家 → 专业冒险家 → 大师冒险家 → 宗师冒险家"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/LEVEL_REACHED_2",
+      "badge/LEVEL_REACHED_4",
+      "t/topic2-1",
+      "i/PotionOfExperience"
+    ]
+  },
+  {
+    "id": "badge/STRENGTH_ATTAINED_2",
+    "name": "健身学徒",
+    "sub": "白银徽章 · 单局",
+    "art": "Badge_42",
+    "desc": "基础力量达到14点",
+    "group": "白银",
+    "src": "Badges.java#L476",
+    "icon": 42,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge STRENGTH_ATTAINED_2 单局",
+    "sections": [
+      [
+        "判定细节",
+        "检查英雄的基础力量 STR。装备或状态提供的临时加成不计入。"
+      ],
+      [
+        "系列进度  2 / 5",
+        "健身菜鸟 → 健身学徒 → 健身专家 → 健身大佬 → 健身巨佬"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/STRENGTH_ATTAINED_1",
+      "badge/STRENGTH_ATTAINED_3",
+      "i/PotionOfStrength",
+      "i/RingOfMight"
+    ]
+  },
+  {
+    "id": "badge/STRENGTH_ATTAINED_3",
+    "name": "健身专家",
+    "sub": "白银徽章 · 单局",
+    "art": "Badge_43",
+    "desc": "基础力量达到16点",
+    "group": "白银",
+    "src": "Badges.java#L481",
+    "icon": 43,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge STRENGTH_ATTAINED_3 单局",
+    "sections": [
+      [
+        "判定细节",
+        "检查英雄的基础力量 STR。装备或状态提供的临时加成不计入。"
+      ],
+      [
+        "系列进度  3 / 5",
+        "健身菜鸟 → 健身学徒 → 健身专家 → 健身大佬 → 健身巨佬"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/STRENGTH_ATTAINED_2",
+      "badge/STRENGTH_ATTAINED_4",
+      "i/PotionOfStrength",
+      "i/RingOfMight"
+    ]
+  },
+  {
+    "id": "badge/FOOD_EATEN_2",
+    "name": "进阶美食家",
+    "sub": "白银徽章 · 单局",
+    "art": "Badge_44",
+    "desc": "在一场游戏中进食20次",
+    "group": "白银",
+    "src": "Badges.java#L507",
+    "icon": 44,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge FOOD_EATEN_2 单局",
+    "sections": [
+      [
+        "判定细节",
+        "累计本局进食次数。单次回复的饱食度大小不影响目标次数。"
+      ],
+      [
+        "系列进度  2 / 5",
+        "新晋美食家 → 进阶美食家 → 专业美食家 → 大师美食家 → 宗师美食家"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/FOOD_EATEN_1",
+      "badge/FOOD_EATEN_3",
+      "i/Food",
+      "t/topic6-4"
+    ]
+  },
+  {
+    "id": "badge/FOOD_EATEN_3",
+    "name": "专业美食家",
+    "sub": "白银徽章 · 单局",
+    "art": "Badge_45",
+    "desc": "在一场游戏中进食30次",
+    "group": "白银",
+    "src": "Badges.java#L512",
+    "icon": 45,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge FOOD_EATEN_3 单局",
+    "sections": [
+      [
+        "判定细节",
+        "累计本局进食次数。单次回复的饱食度大小不影响目标次数。"
+      ],
+      [
+        "系列进度  3 / 5",
+        "新晋美食家 → 进阶美食家 → 专业美食家 → 大师美食家 → 宗师美食家"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/FOOD_EATEN_2",
+      "badge/FOOD_EATEN_4",
+      "i/Food",
+      "t/topic6-4"
+    ]
+  },
+  {
+    "id": "badge/ITEMS_CRAFTED_2",
+    "name": "炼金熟手",
+    "sub": "白银徽章 · 单局",
+    "art": "Badge_46",
+    "desc": "在一局游戏中通过炼金术合成8个物品",
+    "group": "白银",
+    "src": "Badges.java#L538",
+    "icon": 46,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge ITEMS_CRAFTED_2 单局",
+    "sections": [
+      [
+        "判定细节",
+        "读取单局炼金制作计数。收集材料和积攒炼金能量都在制作之前。"
+      ],
+      [
+        "系列进度  2 / 5",
+        "炼金学徒 → 炼金熟手 → 炼金专家 → 炼金大师 → 炼金宗师"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/ITEMS_CRAFTED_1",
+      "badge/ITEMS_CRAFTED_3",
+      "terrain/ALCHEMY",
+      "t/topic6-5"
+    ]
+  },
+  {
+    "id": "badge/ITEMS_CRAFTED_3",
+    "name": "炼金专家",
+    "sub": "白银徽章 · 单局",
+    "art": "Badge_47",
+    "desc": "在一局游戏中通过炼金术合成15个物品",
+    "group": "白银",
+    "src": "Badges.java#L543",
+    "icon": 47,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge ITEMS_CRAFTED_3 单局",
+    "sections": [
+      [
+        "判定细节",
+        "读取单局炼金制作计数。收集材料和积攒炼金能量都在制作之前。"
+      ],
+      [
+        "系列进度  3 / 5",
+        "炼金学徒 → 炼金熟手 → 炼金专家 → 炼金大师 → 炼金宗师"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/ITEMS_CRAFTED_2",
+      "badge/ITEMS_CRAFTED_4",
+      "terrain/ALCHEMY",
+      "t/topic6-5"
+    ]
+  },
+  {
+    "id": "badge/BOSS_SLAIN_2",
+    "name": "典狱长",
+    "sub": "白银徽章 · 单局",
+    "art": "Badge_48",
+    "desc": "击败监狱尽头的Boss",
+    "group": "白银",
+    "src": "Badges.java#L869",
+    "icon": 48,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge BOSS_SLAIN_2 单局",
+    "sections": [
+      [
+        "判定细节",
+        "在第 10 层击败天狗，随后可用面具选择专精。"
+      ],
+      [
+        "系列进度  2 / 4",
+        "粘液保洁员 → 典狱长 → 五金回收工 → 弑王者"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/BOSS_SLAIN_1",
+      "badge/BOSS_SLAIN_3",
+      "badge/BOSS_CHALLENGE_2",
+      "t/topic13-2",
+      "i/TengusMask"
+    ]
+  },
+  {
+    "id": "badge/BOSS_SLAIN_3",
+    "name": "五金回收工",
+    "sub": "白银徽章 · 单局",
+    "art": "Badge_49",
+    "desc": "击败洞穴尽头的Boss",
+    "group": "白银",
+    "src": "Badges.java#L872",
+    "icon": 49,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge BOSS_SLAIN_3 单局",
+    "sections": [
+      [
+        "判定细节",
+        "在第 15 层击败 DM-300。游戏还会登记这次获胜的专精，用于「万事通」。"
+      ],
+      [
+        "系列进度  3 / 4",
+        "粘液保洁员 → 典狱长 → 五金回收工 → 弑王者"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/BOSS_SLAIN_2",
+      "badge/BOSS_SLAIN_4",
+      "badge/BOSS_CHALLENGE_3",
+      "t/topic13-3",
+      "i/MetalShard",
+      "badge/BOSS_SLAIN_3_ALL_SUBCLASSES"
+    ]
+  },
+  {
+    "id": "badge/CATALOG_POTIONS_SCROLLS",
+    "name": "万物通识",
+    "sub": "白银徽章 · 单局",
+    "art": "Badge_50",
+    "desc": "在一局游戏中鉴定每种药剂和卷轴",
+    "group": "白银",
+    "src": "Badges.java#L719",
+    "icon": 50,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge CATALOG_POTIONS_SCROLLS 单局",
+    "sections": [
+      [
+        "判定细节",
+        "同一局内检查药剂和卷轴两套识别记录，英雄需存活。两套都要全部识别。"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "t/topic6-1",
+      "i/ScrollOfIdentify"
+    ]
+  },
+  {
+    "id": "badge/DEATH_FROM_ENEMY_MAGIC",
+    "name": "伏“法”",
+    "sub": "白银徽章 · 单局",
+    "art": "Badge_51",
+    "desc": "死于敌方法术攻击",
+    "group": "白银",
+    "src": "Badges.java#L777",
+    "icon": 51,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge DEATH_FROM_ENEMY_MAGIC 单局",
+    "sections": [
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/DEATH_FROM_ALL",
+      "t/topic2-7"
+    ]
+  },
+  {
+    "id": "badge/DEATH_FROM_FRIENDLY_MAGIC",
+    "name": "闹乌龙",
+    "sub": "白银徽章 · 单局",
+    "art": "Badge_52",
+    "desc": "死于你自己的魔法物品",
+    "group": "白银",
+    "src": "Badges.java#L785",
+    "icon": 52,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge DEATH_FROM_FRIENDLY_MAGIC 单局",
+    "sections": [
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/DEATH_FROM_ALL",
+      "t/topic8-4"
+    ]
+  },
+  {
+    "id": "badge/DEATH_FROM_SACRIFICE",
+    "name": "上好祭品",
+    "sub": "白银徽章 · 单局",
+    "art": "Badge_53",
+    "desc": "死在献祭之火中",
+    "group": "白银",
+    "src": "Badges.java#L793",
+    "icon": 53,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge DEATH_FROM_SACRIFICE 单局",
+    "sections": [
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/DEATH_FROM_ALL",
+      "room/SacrificeRoom"
+    ]
+  },
+  {
+    "id": "badge/BOSS_SLAIN_1_ALL_CLASSES",
+    "name": "千面手",
+    "sub": "白银徽章 · 跨局",
+    "art": "Badge_54",
+    "desc": "以所有职业击败第一个Boss",
+    "group": "白银",
+    "src": "Badges.java#L898",
+    "icon": 54,
+    "scope": "GLOBAL",
+    "tags": "徽章 成就 勋章 badge BOSS_SLAIN_1_ALL_CLASSES 跨局",
+    "sections": [
+      [
+        "判定细节",
+        "分别用战士、法师、盗贼、女猎手、决斗家和牧师击败粘咕。同一职业重复通关只点亮该职业一次。"
+      ],
+      [
+        "记录范围",
+        "同一档案跨局累计。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/BOSS_SLAIN_1",
+      "hero/WARRIOR",
+      "hero/MAGE",
+      "hero/ROGUE",
+      "hero/HUNTRESS",
+      "hero/DUELIST",
+      "hero/CLERIC"
+    ],
+    "steps": [
+      "hero/WARRIOR",
+      "hero/MAGE",
+      "hero/ROGUE",
+      "hero/HUNTRESS",
+      "hero/DUELIST",
+      "hero/CLERIC"
+    ]
+  },
+  {
+    "id": "badge/RESEARCHER_2",
+    "name": "进阶调查员",
+    "sub": "白银徽章 · 日志",
+    "art": "Badge_55",
+    "desc": "在日志中解锁80个图鉴条目",
+    "group": "白银",
+    "src": "Badges.java#L687",
+    "icon": 55,
+    "scope": "JOURNAL",
+    "tags": "徽章 成就 勋章 badge RESEARCHER_2 日志",
+    "sections": [
+      [
+        "判定细节",
+        "累计游戏中物品图鉴、生物图鉴和非背景故事文档的已发现页。最高档要求三部分合计全部发现。"
+      ],
+      [
+        "系列进度  2 / 5",
+        "新晋调查员 → 进阶调查员 → 专业调查员 → 高级调查员 → 特级调查员"
+      ],
+      [
+        "记录范围",
+        "随游戏内日志跨局累计，自定义种子局也可解锁。"
+      ]
+    ],
+    "links": [
+      "badge/RESEARCHER_1",
+      "badge/RESEARCHER_3",
+      "i/Guidebook",
+      "t/topic1-2"
+    ]
+  },
+  {
+    "id": "badge/GAMES_PLAYED_2",
+    "name": "进阶地牢人",
+    "sub": "白银徽章 · 跨局",
+    "art": "Badge_56",
+    "desc": "进行25场游戏或通关3场游戏",
+    "group": "白银",
+    "src": "Badges.java#L1114",
+    "icon": 56,
+    "scope": "GLOBAL",
+    "tags": "徽章 成就 勋章 badge GAMES_PLAYED_2 跨局",
+    "sections": [
+      [
+        "判定细节",
+        "总场次与获胜场次任一达到要求即可。排行榜统计排除每日挑战与自定义种子局。"
+      ],
+      [
+        "系列进度  2 / 5",
+        "新晋地牢人 → 进阶地牢人 → 资深地牢人 → 大师地牢人 → 究极地牢人"
+      ],
+      [
+        "记录范围",
+        "同一档案跨局累计。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/GAMES_PLAYED_1",
+      "badge/GAMES_PLAYED_3",
+      "badge/VICTORY"
+    ]
+  },
+  {
+    "id": "badge/HIGH_SCORE_2",
+    "name": "进阶角逐者",
+    "sub": "白银徽章 · 单局",
+    "art": "Badge_57",
+    "desc": "在结束游戏时达到25,000分或更高",
+    "group": "白银",
+    "src": "Badges.java#L1140",
+    "icon": 57,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge HIGH_SCORE_2 单局",
+    "sections": [
+      [
+        "判定细节",
+        "取本局结束时排行榜的最终得分。只比较单局分数，不跨局相加。"
+      ],
+      [
+        "系列进度  2 / 5",
+        "新晋角逐者 → 进阶角逐者 → 专业角逐者 → 大师角逐者 → 宗师角逐者"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/HIGH_SCORE_1",
+      "badge/HIGH_SCORE_3",
+      "t/topic10-4"
+    ]
+  },
+  {
+    "id": "badge/ENEMY_HAZARDS",
+    "name": "安全隐患",
+    "sub": "黄金徽章 · 单局",
+    "art": "Badge_64",
+    "desc": "在一局游戏中通过特殊地形(陷阱、植物或深渊)击败10个敌人",
+    "group": "黄金",
+    "src": "Badges.java#L563",
+    "icon": 64,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge ENEMY_HAZARDS 单局",
+    "sections": [
+      [
+        "判定细节",
+        "单局累计 10 次。敌人死亡时会检查地形助攻标记，注意陷阱与植物的落点。"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "terrain/CHASM",
+      "t/topic11-4"
+    ]
+  },
+  {
+    "id": "badge/PIRANHAS",
+    "name": "非主流垂钓",
+    "sub": "黄金徽章 · 单局",
+    "art": "Badge_65",
+    "desc": "在一场游戏中杀死6只食人鱼",
+    "group": "黄金",
+    "src": "Badges.java#L572",
+    "icon": 65,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge PIRANHAS 单局",
+    "sections": [
+      [
+        "判定细节",
+        "统计本局食人鱼击败数，可跨楼层累计。"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "encounter/Piranha",
+      "room/PoolRoom"
+    ]
+  },
+  {
+    "id": "badge/GRIM_WEAPON",
+    "name": "死神来了",
+    "sub": "黄金徽章 · 单局",
+    "art": "Badge_66",
+    "desc": "使用死神附魔击败一个敌人",
+    "group": "黄金",
+    "src": "Badges.java#L1092",
+    "icon": 66,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge GRIM_WEAPON 单局",
+    "sections": [
+      [
+        "判定细节",
+        "目标是触发死神附魔的击杀效果。仅持有这件武器还不够。"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "i/Grim",
+      "t/topic9-2"
+    ]
+  },
+  {
+    "id": "badge/ALL_BAGS_BOUGHT",
+    "name": "背包客",
+    "sub": "黄金徽章 · 单局",
+    "art": "Badge_67",
+    "desc": "完全扩充你的背包",
+    "group": "黄金",
+    "src": "Badges.java#L642",
+    "icon": 67,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge ALL_BAGS_BOUGHT 单局",
+    "sections": [
+      [
+        "判定细节",
+        "在同一局凑齐绒布袋、卷轴筒、药剂挎带和魔法筒袋四个标记。"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "i/VelvetPouch",
+      "i/ScrollHolder",
+      "i/PotionBandolier",
+      "i/MagicalHolster"
+    ]
+  },
+  {
+    "id": "badge/MASTERY_COMBO",
+    "name": "角斗士之怒",
+    "sub": "黄金徽章 · 单局",
+    "art": "Badge_68",
+    "desc": "达成十连击",
+    "group": "黄金",
+    "src": "Badges.java#L1033",
+    "icon": 68,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge MASTERY_COMBO 单局",
+    "sections": [
+      [
+        "判定细节",
+        "连击计数到 10 时触发。使用会消耗连击数的招式前先看当前层数。"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "sub/GLADIATOR",
+      "buff/Combo"
+    ]
+  },
+  {
+    "id": "badge/MONSTERS_SLAIN_5",
+    "name": "宗师怪物猎人",
+    "sub": "黄金徽章 · 单局",
+    "art": "Badge_69",
+    "desc": "在一局游戏中击败500个敌人",
+    "group": "黄金",
+    "src": "Badges.java#L397",
+    "icon": 69,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge MONSTERS_SLAIN_5 单局",
+    "sections": [
+      [
+        "判定细节",
+        "按本局敌人击败数累计。换层后接着计算。"
+      ],
+      [
+        "系列进度  5 / 5",
+        "新晋怪物猎人 → 进阶怪物猎人 → 专业怪物猎人 → 大师怪物猎人 → 宗师怪物猎人"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/MONSTERS_SLAIN_4",
+      "t/topic12-1"
+    ]
+  },
+  {
+    "id": "badge/GOLD_COLLECTED_5",
+    "name": "宗师财宝猎人",
+    "sub": "黄金徽章 · 单局",
+    "art": "Badge_70",
+    "desc": "在一局游戏中收集15000金币",
+    "group": "黄金",
+    "src": "Badges.java#L429",
+    "icon": 70,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge GOLD_COLLECTED_5 单局",
+    "sections": [
+      [
+        "判定细节",
+        "按本局金币累计收集量结算。在商店花掉的金币仍算在内。"
+      ],
+      [
+        "系列进度  5 / 5",
+        "新晋财宝猎人 → 进阶财宝猎人 → 专业财宝猎人 → 大师财宝猎人 → 宗师财宝猎人"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/GOLD_COLLECTED_4",
+      "i/Gold",
+      "t/topic10-1"
+    ]
+  },
+  {
+    "id": "badge/ITEM_LEVEL_4",
+    "name": "大师附魔师",
+    "sub": "黄金徽章 · 单局",
+    "art": "Badge_71",
+    "desc": "获得一件等级大于等于12的物品",
+    "group": "黄金",
+    "src": "Badges.java#L611",
+    "icon": 71,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge ITEM_LEVEL_4 单局",
+    "sections": [
+      [
+        "判定细节",
+        "检查物品等级是否已知，神器排除在外。获得高等级装备后记得鉴定。"
+      ],
+      [
+        "系列进度  4 / 5",
+        "新晋附魔师 → 进阶附魔师 → 专业附魔师 → 大师附魔师 → 宗师附魔师"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/ITEM_LEVEL_3",
+      "badge/ITEM_LEVEL_5",
+      "i/ScrollOfUpgrade",
+      "t/topic3-2"
+    ]
+  },
+  {
+    "id": "badge/LEVEL_REACHED_4",
+    "name": "大师冒险家",
+    "sub": "黄金徽章 · 单局",
+    "art": "Badge_72",
+    "desc": "升到24级",
+    "group": "黄金",
+    "src": "Badges.java#L455",
+    "icon": 72,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge LEVEL_REACHED_4 单局",
+    "sections": [
+      [
+        "判定细节",
+        "查看英雄面板等级。这里的等级指角色成长，与当前楼层无关。"
+      ],
+      [
+        "系列进度  4 / 5",
+        "新晋冒险家 → 进阶冒险家 → 专业冒险家 → 大师冒险家 → 宗师冒险家"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/LEVEL_REACHED_3",
+      "badge/LEVEL_REACHED_5",
+      "t/topic2-1",
+      "i/PotionOfExperience"
+    ]
+  },
+  {
+    "id": "badge/STRENGTH_ATTAINED_4",
+    "name": "健身大佬",
+    "sub": "黄金徽章 · 单局",
+    "art": "Badge_73",
+    "desc": "基础力量达到18点",
+    "group": "黄金",
+    "src": "Badges.java#L486",
+    "icon": 73,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge STRENGTH_ATTAINED_4 单局",
+    "sections": [
+      [
+        "判定细节",
+        "检查英雄的基础力量 STR。装备或状态提供的临时加成不计入。"
+      ],
+      [
+        "系列进度  4 / 5",
+        "健身菜鸟 → 健身学徒 → 健身专家 → 健身大佬 → 健身巨佬"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/STRENGTH_ATTAINED_3",
+      "badge/STRENGTH_ATTAINED_5",
+      "i/PotionOfStrength",
+      "i/RingOfMight"
+    ]
+  },
+  {
+    "id": "badge/STRENGTH_ATTAINED_5",
+    "name": "健身巨佬",
+    "sub": "黄金徽章 · 单局",
+    "art": "Badge_74",
+    "desc": "基础力量达到20点",
+    "group": "黄金",
+    "src": "Badges.java#L491",
+    "icon": 74,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge STRENGTH_ATTAINED_5 单局",
+    "sections": [
+      [
+        "判定细节",
+        "检查英雄的基础力量 STR。装备或状态提供的临时加成不计入。"
+      ],
+      [
+        "系列进度  5 / 5",
+        "健身菜鸟 → 健身学徒 → 健身专家 → 健身大佬 → 健身巨佬"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/STRENGTH_ATTAINED_4",
+      "i/PotionOfStrength",
+      "i/RingOfMight"
+    ]
+  },
+  {
+    "id": "badge/FOOD_EATEN_4",
+    "name": "大师美食家",
+    "sub": "黄金徽章 · 单局",
+    "art": "Badge_75",
+    "desc": "在一场游戏中进食40次",
+    "group": "黄金",
+    "src": "Badges.java#L517",
+    "icon": 75,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge FOOD_EATEN_4 单局",
+    "sections": [
+      [
+        "判定细节",
+        "累计本局进食次数。单次回复的饱食度大小不影响目标次数。"
+      ],
+      [
+        "系列进度  4 / 5",
+        "新晋美食家 → 进阶美食家 → 专业美食家 → 大师美食家 → 宗师美食家"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/FOOD_EATEN_3",
+      "badge/FOOD_EATEN_5",
+      "i/Food",
+      "t/topic6-4"
+    ]
+  },
+  {
+    "id": "badge/FOOD_EATEN_5",
+    "name": "宗师美食家",
+    "sub": "黄金徽章 · 单局",
+    "art": "Badge_76",
+    "desc": "在一场游戏中进食50次",
+    "group": "黄金",
+    "src": "Badges.java#L522",
+    "icon": 76,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge FOOD_EATEN_5 单局",
+    "sections": [
+      [
+        "判定细节",
+        "累计本局进食次数。单次回复的饱食度大小不影响目标次数。"
+      ],
+      [
+        "系列进度  5 / 5",
+        "新晋美食家 → 进阶美食家 → 专业美食家 → 大师美食家 → 宗师美食家"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/FOOD_EATEN_4",
+      "i/Food",
+      "t/topic6-4"
+    ]
+  },
+  {
+    "id": "badge/ITEMS_CRAFTED_4",
+    "name": "炼金大师",
+    "sub": "黄金徽章 · 单局",
+    "art": "Badge_77",
+    "desc": "在一局游戏中通过炼金术合成24个物品",
+    "group": "黄金",
+    "src": "Badges.java#L548",
+    "icon": 77,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge ITEMS_CRAFTED_4 单局",
+    "sections": [
+      [
+        "判定细节",
+        "读取单局炼金制作计数。收集材料和积攒炼金能量都在制作之前。"
+      ],
+      [
+        "系列进度  4 / 5",
+        "炼金学徒 → 炼金熟手 → 炼金专家 → 炼金大师 → 炼金宗师"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/ITEMS_CRAFTED_3",
+      "badge/ITEMS_CRAFTED_5",
+      "terrain/ALCHEMY",
+      "t/topic6-5"
+    ]
+  },
+  {
+    "id": "badge/ITEMS_CRAFTED_5",
+    "name": "炼金宗师",
+    "sub": "黄金徽章 · 单局",
+    "art": "Badge_78",
+    "desc": "在一局游戏中通过炼金术合成35个物品",
+    "group": "黄金",
+    "src": "Badges.java#L553",
+    "icon": 78,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge ITEMS_CRAFTED_5 单局",
+    "sections": [
+      [
+        "判定细节",
+        "读取单局炼金制作计数。收集材料和积攒炼金能量都在制作之前。"
+      ],
+      [
+        "系列进度  5 / 5",
+        "炼金学徒 → 炼金熟手 → 炼金专家 → 炼金大师 → 炼金宗师"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/ITEMS_CRAFTED_4",
+      "terrain/ALCHEMY",
+      "t/topic6-5"
+    ]
+  },
+  {
+    "id": "badge/BOSS_SLAIN_4",
+    "name": "弑王者",
+    "sub": "黄金徽章 · 单局",
+    "art": "Badge_79",
+    "desc": "击败矮人都城尽头的Boss",
+    "group": "黄金",
+    "src": "Badges.java#L875",
+    "icon": 79,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge BOSS_SLAIN_4 单局",
+    "sections": [
+      [
+        "判定细节",
+        "在第 20 层击败矮人国王。第 25 层的特殊战斗条件见「制霸无敌」。"
+      ],
+      [
+        "系列进度  4 / 4",
+        "粘液保洁员 → 典狱长 → 五金回收工 → 弑王者"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/BOSS_SLAIN_3",
+      "badge/BOSS_CHALLENGE_4",
+      "t/topic13-4",
+      "i/KingsCrown"
+    ]
+  },
+  {
+    "id": "badge/ALL_RARE_ENEMIES",
+    "name": "王牌猎人",
+    "sub": "黄金徽章 · 日志",
+    "art": "Badge_80",
+    "desc": "在日志中解锁十个稀有敌人的图鉴条目",
+    "group": "黄金",
+    "src": "Badges.java#L727",
+    "icon": 80,
+    "scope": "JOURNAL",
+    "tags": "徽章 成就 勋章 badge ALL_RARE_ENEMIES 日志",
+    "sections": [
+      [
+        "判定细节",
+        "读取稀有生物图鉴的已发现条目数。发现 10 种即可，重复遇到同一种只占一项。"
+      ],
+      [
+        "记录范围",
+        "随游戏内日志跨局累计，自定义种子局也可解锁。"
+      ]
+    ],
+    "links": [
+      "encounter/Albino",
+      "encounter/DM201",
+      "encounter/PhantomPiranha"
+    ]
+  },
+  {
+    "id": "badge/DEATH_FROM_GRIM_TRAP",
+    "name": "致命失足",
+    "sub": "黄金徽章 · 单局",
+    "art": "Badge_81",
+    "desc": "死于即死陷阱或解离陷阱",
+    "group": "黄金",
+    "src": "Badges.java#L801",
+    "icon": 81,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge DEATH_FROM_GRIM_TRAP 单局",
+    "sections": [
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/DEATH_FROM_ALL",
+      "trap/GrimTrap",
+      "trap/DisintegrationTrap"
+    ]
+  },
+  {
+    "id": "badge/VICTORY",
+    "name": "通关！",
+    "sub": "黄金徽章 · 单局",
+    "art": "Badge_82",
+    "desc": "获得Yendor护符",
+    "group": "黄金",
+    "src": "Badges.java#L1042",
+    "icon": 82,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge VICTORY 单局",
+    "sections": [
+      [
+        "判定细节",
+        "取得护符就可达成。将护符带回地表另有「幸福结局」。"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/BOSS_CHALLENGE_5",
+      "badge/TAKING_THE_MICK",
+      "i/Amulet",
+      "badge/HAPPY_END",
+      "badge/VICTORY_RANDOM",
+      "badge/VICTORY_ALL_CLASSES"
+    ]
+  },
+  {
+    "id": "badge/BOSS_CHALLENGE_1",
+    "name": "完杀无瑕",
+    "sub": "黄金徽章 · 单局",
+    "art": "Badge_83",
+    "desc": "在未触发蓄力攻击与水面治疗的情况下，击败下水道区域Boss",
+    "group": "黄金",
+    "src": "Badges.java#L938",
+    "icon": 83,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge BOSS_CHALLENGE_1 单局",
+    "sections": [
+      [
+        "判定细节",
+        "粘咕朝英雄打出蓄力攻击时即失去资格，闪避也有风险。看到蓄力就离开攻击范围，并防止受伤的粘咕在水上回血。"
+      ],
+      [
+        "列表显示",
+        "原版待解锁列表会先显示「粘液保洁员」。此规则只影响列表可见性。"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/BOSS_SLAIN_1",
+      "t/topic13-1",
+      "terrain/WATER"
+    ]
+  },
+  {
+    "id": "badge/BOSS_CHALLENGE_2",
+    "name": "机巧无用",
+    "sub": "黄金徽章 · 单局",
+    "art": "Badge_84",
+    "desc": "在不被任何机关陷阱击中的情况下，击败监狱区域Boss",
+    "group": "黄金",
+    "src": "Badges.java#L941",
+    "icon": 84,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge BOSS_CHALLENGE_2 单局",
+    "sections": [
+      [
+        "判定细节",
+        "躲开机关毒镖。第二阶段还要防范天狗的炸弹、火焰与电击装置。"
+      ],
+      [
+        "列表显示",
+        "原版待解锁列表会先显示「典狱长」。此规则只影响列表可见性。"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/BOSS_SLAIN_2",
+      "t/topic13-2",
+      "trap/TenguDartTrap"
+    ]
+  },
+  {
+    "id": "badge/RESEARCHER_3",
+    "name": "专业调查员",
+    "sub": "黄金徽章 · 日志",
+    "art": "Badge_85",
+    "desc": "在日志中解锁160个图鉴条目",
+    "group": "黄金",
+    "src": "Badges.java#L691",
+    "icon": 85,
+    "scope": "JOURNAL",
+    "tags": "徽章 成就 勋章 badge RESEARCHER_3 日志",
+    "sections": [
+      [
+        "判定细节",
+        "累计游戏中物品图鉴、生物图鉴和非背景故事文档的已发现页。最高档要求三部分合计全部发现。"
+      ],
+      [
+        "系列进度  3 / 5",
+        "新晋调查员 → 进阶调查员 → 专业调查员 → 高级调查员 → 特级调查员"
+      ],
+      [
+        "记录范围",
+        "随游戏内日志跨局累计，自定义种子局也可解锁。"
+      ]
+    ],
+    "links": [
+      "badge/RESEARCHER_2",
+      "badge/RESEARCHER_4",
+      "i/Guidebook",
+      "t/topic1-2"
+    ]
+  },
+  {
+    "id": "badge/GAMES_PLAYED_3",
+    "name": "资深地牢人",
+    "sub": "黄金徽章 · 跨局",
+    "art": "Badge_86",
+    "desc": "进行50场游戏或通关5场游戏",
+    "group": "黄金",
+    "src": "Badges.java#L1118",
+    "icon": 86,
+    "scope": "GLOBAL",
+    "tags": "徽章 成就 勋章 badge GAMES_PLAYED_3 跨局",
+    "sections": [
+      [
+        "判定细节",
+        "总场次与获胜场次任一达到要求即可。排行榜统计排除每日挑战与自定义种子局。"
+      ],
+      [
+        "系列进度  3 / 5",
+        "新晋地牢人 → 进阶地牢人 → 资深地牢人 → 大师地牢人 → 究极地牢人"
+      ],
+      [
+        "记录范围",
+        "同一档案跨局累计。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/GAMES_PLAYED_2",
+      "badge/GAMES_PLAYED_4",
+      "badge/VICTORY"
+    ]
+  },
+  {
+    "id": "badge/HIGH_SCORE_3",
+    "name": "专业角逐者",
+    "sub": "黄金徽章 · 单局",
+    "art": "Badge_87",
+    "desc": "在结束游戏时达到100,000分或更高",
+    "group": "黄金",
+    "src": "Badges.java#L1145",
+    "icon": 87,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge HIGH_SCORE_3 单局",
+    "sections": [
+      [
+        "判定细节",
+        "取本局结束时排行榜的最终得分。只比较单局分数，不跨局相加。"
+      ],
+      [
+        "系列进度  3 / 5",
+        "新晋角逐者 → 进阶角逐者 → 专业角逐者 → 大师角逐者 → 宗师角逐者"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/HIGH_SCORE_2",
+      "badge/HIGH_SCORE_4",
+      "t/topic10-4"
+    ]
+  },
+  {
+    "id": "badge/MANY_BUFFS",
+    "name": "异彩缭乱",
+    "sub": "铂金徽章 · 单局",
+    "art": "Badge_96",
+    "desc": "同时获有至少10种增益/减益图标",
+    "group": "铂金",
+    "src": "Badges.java#L1100",
+    "icon": 96,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge MANY_BUFFS 单局",
+    "sections": [
+      [
+        "判定细节",
+        "统计英雄状态栏里显示的图标按钮数，包括减益。没有图标的内部状态不占名额。"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "t/topic11-5",
+      "buff/Haste",
+      "buff/Bless"
+    ]
+  },
+  {
+    "id": "badge/ITEM_LEVEL_5",
+    "name": "宗师附魔师",
+    "sub": "铂金徽章 · 单局",
+    "art": "Badge_97",
+    "desc": "获得一件等级大于等于15的物品",
+    "group": "铂金",
+    "src": "Badges.java#L616",
+    "icon": 97,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge ITEM_LEVEL_5 单局",
+    "sections": [
+      [
+        "判定细节",
+        "检查物品等级是否已知，神器排除在外。获得高等级装备后记得鉴定。"
+      ],
+      [
+        "系列进度  5 / 5",
+        "新晋附魔师 → 进阶附魔师 → 专业附魔师 → 大师附魔师 → 宗师附魔师"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/ITEM_LEVEL_4",
+      "i/ScrollOfUpgrade",
+      "t/topic3-2"
+    ]
+  },
+  {
+    "id": "badge/LEVEL_REACHED_5",
+    "name": "宗师冒险家",
+    "sub": "铂金徽章 · 单局",
+    "art": "Badge_98",
+    "desc": "升到30级",
+    "group": "铂金",
+    "src": "Badges.java#L460",
+    "icon": 98,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge LEVEL_REACHED_5 单局",
+    "sections": [
+      [
+        "判定细节",
+        "查看英雄面板等级。这里的等级指角色成长，与当前楼层无关。"
+      ],
+      [
+        "系列进度  5 / 5",
+        "新晋冒险家 → 进阶冒险家 → 专业冒险家 → 大师冒险家 → 宗师冒险家"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/LEVEL_REACHED_4",
+      "t/topic2-1",
+      "i/PotionOfExperience"
+    ]
+  },
+  {
+    "id": "badge/HAPPY_END",
+    "name": "幸福结局",
+    "sub": "铂金徽章 · 单局",
+    "art": "Badge_99",
+    "desc": "将Yendor护符带出地牢",
+    "group": "铂金",
+    "src": "Badges.java#L1163",
+    "icon": 99,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge HAPPY_END 单局",
+    "sections": [
+      [
+        "判定细节",
+        "拿到护符后选择返程，把它带到地表。返程途中还可尝试「和平凯旋」。"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/PACIFIST_ASCENT",
+      "badge/VICTORY",
+      "badge/HAPPY_END_REMAINS",
+      "i/Amulet",
+      "buff/AscensionChallenge"
+    ]
+  },
+  {
+    "id": "badge/VICTORY_RANDOM",
+    "name": "随机获胜！",
+    "sub": "铂金徽章 · 单局",
+    "art": "Badge_100",
+    "desc": "在英雄、天赋、专精与护甲技能均为随机的条件下获得Yendor护符",
+    "group": "铂金",
+    "src": "Badges.java#L1050",
+    "icon": 100,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge VICTORY_RANDOM 单局",
+    "sections": [
+      [
+        "判定细节",
+        "保持随机资格，并确保已经获得专精和护甲技能。只随机初始职业还不够。"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/VICTORY",
+      "i/TengusMask",
+      "i/KingsCrown"
+    ]
+  },
+  {
+    "id": "badge/HAPPY_END_REMAINS",
+    "name": "现在...你也...",
+    "sub": "铂金徽章 · 单局",
+    "art": "Badge_101",
+    "desc": "将一位英雄的遗物带回地表",
+    "group": "铂金",
+    "src": "Badges.java#L1167",
+    "icon": 101,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge HAPPY_END_REMAINS 单局",
+    "sections": [
+      [
+        "判定细节",
+        "带着护符返回地表时，背包里还需保留任一英雄遗物。"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/HAPPY_END",
+      "badge/BOSS_SLAIN_REMAINS",
+      "i/BrokenHilt"
+    ]
+  },
+  {
+    "id": "badge/RODNEY",
+    "name": "泯然众人",
+    "sub": "铂金徽章 · 日志",
+    "art": "Badge_102",
+    "desc": "在背景故事的终幕中知晓矮人国王的真名",
+    "group": "铂金",
+    "src": "Badges.java#L731",
+    "icon": 102,
+    "scope": "JOURNAL",
+    "tags": "徽章 成就 勋章 badge RODNEY 日志",
+    "sections": [
+      [
+        "判定细节",
+        "检查矮人国王背景故事终幕页的已读记录。收集之后记得打开阅读。"
+      ],
+      [
+        "记录范围",
+        "随游戏内日志跨局累计，自定义种子局也可解锁。"
+      ]
+    ],
+    "links": [
+      "t/topic13-4"
+    ]
+  },
+  {
+    "id": "badge/VICTORY_ALL_CLASSES",
+    "name": "全能宗师",
+    "sub": "铂金徽章 · 跨局",
+    "art": "Badge_103",
+    "desc": "以所有职业取得Yendor护符",
+    "group": "铂金",
+    "src": "Badges.java#L1068",
+    "icon": 103,
+    "scope": "GLOBAL",
+    "tags": "徽章 成就 勋章 badge VICTORY_ALL_CLASSES 跨局",
+    "sections": [
+      [
+        "判定细节",
+        "六个职业各取得一次护符。按职业累计，同一职业的两种专精共用一项进度。"
+      ],
+      [
+        "记录范围",
+        "同一档案跨局累计。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/VICTORY",
+      "hero/WARRIOR",
+      "hero/MAGE",
+      "hero/ROGUE",
+      "hero/HUNTRESS",
+      "hero/DUELIST",
+      "hero/CLERIC"
+    ],
+    "steps": [
+      "hero/WARRIOR",
+      "hero/MAGE",
+      "hero/ROGUE",
+      "hero/HUNTRESS",
+      "hero/DUELIST",
+      "hero/CLERIC"
+    ]
+  },
+  {
+    "id": "badge/DEATH_FROM_ALL",
+    "name": "另类死亡爱好者",
+    "sub": "铂金徽章 · 跨局",
+    "art": "Badge_104",
+    "desc": "解锁所有关于死因的徽章",
+    "group": "铂金",
+    "src": "Badges.java#L819",
+    "icon": 104,
+    "scope": "GLOBAL",
+    "tags": "徽章 成就 勋章 badge DEATH_FROM_ALL 跨局",
+    "sections": [
+      [
+        "判定细节",
+        "同一档案累计九种死因徽章。解锁后，原版列表用这一枚汇总显示。"
+      ],
+      [
+        "记录范围",
+        "同一档案跨局累计。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/DEATH_FROM_FIRE",
+      "badge/DEATH_FROM_GAS",
+      "badge/DEATH_FROM_HUNGER",
+      "badge/DEATH_FROM_POISON",
+      "badge/DEATH_FROM_FALLING",
+      "badge/DEATH_FROM_ENEMY_MAGIC",
+      "badge/DEATH_FROM_FRIENDLY_MAGIC",
+      "badge/DEATH_FROM_SACRIFICE",
+      "badge/DEATH_FROM_GRIM_TRAP"
+    ]
+  },
+  {
+    "id": "badge/BOSS_SLAIN_3_ALL_SUBCLASSES",
+    "name": "万事通",
+    "sub": "铂金徽章 · 跨局",
+    "art": "Badge_105",
+    "desc": "以所有专精后的职业击败第三个Boss",
+    "group": "铂金",
+    "src": "Badges.java#L918",
+    "icon": 105,
+    "scope": "GLOBAL",
+    "tags": "徽章 成就 勋章 badge BOSS_SLAIN_3_ALL_SUBCLASSES 跨局",
+    "sections": [
+      [
+        "判定细节",
+        "六个职业各有两个专精。逐个使用这 12 种专精击败 DM-300，每次登记击败首领时的专精。"
+      ],
+      [
+        "记录范围",
+        "同一档案跨局累计。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/BOSS_SLAIN_3",
+      "i/TengusMask",
+      "sub/BERSERKER",
+      "sub/GLADIATOR",
+      "sub/BATTLEMAGE",
+      "sub/WARLOCK",
+      "sub/ASSASSIN",
+      "sub/FREERUNNER",
+      "sub/SNIPER",
+      "sub/WARDEN",
+      "sub/CHAMPION",
+      "sub/MONK",
+      "sub/PRIEST",
+      "sub/PALADIN"
+    ],
+    "steps": [
+      "sub/BERSERKER",
+      "sub/GLADIATOR",
+      "sub/BATTLEMAGE",
+      "sub/WARLOCK",
+      "sub/ASSASSIN",
+      "sub/FREERUNNER",
+      "sub/SNIPER",
+      "sub/WARDEN",
+      "sub/CHAMPION",
+      "sub/MONK",
+      "sub/PRIEST",
+      "sub/PALADIN"
+    ]
+  },
+  {
+    "id": "badge/BOSS_CHALLENGE_3",
+    "name": "疾行无影",
+    "sub": "铂金徽章 · 单局",
+    "art": "Badge_106",
+    "desc": "在过载期间完全规避所有攻击和伤害来源的情况下，击败洞穴区域Boss",
+    "group": "铂金",
+    "src": "Badges.java#L944",
+    "icon": 106,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge BOSS_CHALLENGE_3 单局",
+    "sections": [
+      [
+        "判定细节",
+        "过载期间优先拉开距离。DM-300 一旦对英雄发动过载近战，即使闪避也会失去资格。"
+      ],
+      [
+        "列表显示",
+        "原版待解锁列表会先显示「五金回收工」。此规则只影响列表可见性。"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/BOSS_SLAIN_3",
+      "t/topic13-3",
+      "encounter/Pylon"
+    ]
+  },
+  {
+    "id": "badge/BOSS_CHALLENGE_4",
+    "name": "掣君无刃",
+    "sub": "铂金徽章 · 单局",
+    "art": "Badge_107",
+    "desc": "在不使用武器、戒指、法杖或攻击性法术进行对其直接攻击的情况下，击败都城区域Boss",
+    "group": "铂金",
+    "src": "Badges.java#L947",
+    "icon": 107,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge BOSS_CHALLENGE_4 单局",
+    "sections": [
+      [
+        "判定细节",
+        "注意矮人国王本体受到的直接伤害。徒手攻击也要留意武力之戒的效果，可优先处理仆从。"
+      ],
+      [
+        "列表显示",
+        "原版待解锁列表会先显示「弑王者」。此规则只影响列表可见性。"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/BOSS_SLAIN_4",
+      "t/topic13-4",
+      "i/RingOfForce"
+    ]
+  },
+  {
+    "id": "badge/RESEARCHER_4",
+    "name": "高级调查员",
+    "sub": "铂金徽章 · 日志",
+    "art": "Badge_108",
+    "desc": "在日志中解锁320个图鉴条目",
+    "group": "铂金",
+    "src": "Badges.java#L695",
+    "icon": 108,
+    "scope": "JOURNAL",
+    "tags": "徽章 成就 勋章 badge RESEARCHER_4 日志",
+    "sections": [
+      [
+        "判定细节",
+        "累计游戏中物品图鉴、生物图鉴和非背景故事文档的已发现页。最高档要求三部分合计全部发现。"
+      ],
+      [
+        "系列进度  4 / 5",
+        "新晋调查员 → 进阶调查员 → 专业调查员 → 高级调查员 → 特级调查员"
+      ],
+      [
+        "记录范围",
+        "随游戏内日志跨局累计，自定义种子局也可解锁。"
+      ]
+    ],
+    "links": [
+      "badge/RESEARCHER_3",
+      "badge/RESEARCHER_5",
+      "i/Guidebook",
+      "t/topic1-2"
+    ]
+  },
+  {
+    "id": "badge/GAMES_PLAYED_4",
+    "name": "大师地牢人",
+    "sub": "铂金徽章 · 跨局",
+    "art": "Badge_109",
+    "desc": "进行200场游戏或通关10场游戏",
+    "group": "铂金",
+    "src": "Badges.java#L1122",
+    "icon": 109,
+    "scope": "GLOBAL",
+    "tags": "徽章 成就 勋章 badge GAMES_PLAYED_4 跨局",
+    "sections": [
+      [
+        "判定细节",
+        "总场次与获胜场次任一达到要求即可。排行榜统计排除每日挑战与自定义种子局。"
+      ],
+      [
+        "系列进度  4 / 5",
+        "新晋地牢人 → 进阶地牢人 → 资深地牢人 → 大师地牢人 → 究极地牢人"
+      ],
+      [
+        "记录范围",
+        "同一档案跨局累计。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/GAMES_PLAYED_3",
+      "badge/GAMES_PLAYED_5",
+      "badge/VICTORY"
+    ]
+  },
+  {
+    "id": "badge/HIGH_SCORE_4",
+    "name": "大师角逐者",
+    "sub": "铂金徽章 · 单局",
+    "art": "Badge_110",
+    "desc": "在结束游戏时达到250,000分或更高",
+    "group": "铂金",
+    "src": "Badges.java#L1150",
+    "icon": 110,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge HIGH_SCORE_4 单局",
+    "sections": [
+      [
+        "判定细节",
+        "取本局结束时排行榜的最终得分。只比较单局分数，不跨局相加。"
+      ],
+      [
+        "系列进度  4 / 5",
+        "新晋角逐者 → 进阶角逐者 → 专业角逐者 → 大师角逐者 → 宗师角逐者"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/HIGH_SCORE_3",
+      "badge/HIGH_SCORE_5",
+      "t/topic10-4"
+    ]
+  },
+  {
+    "id": "badge/CHAMPION_1",
+    "name": "青铜斗士",
+    "sub": "铂金徽章 · 单局",
+    "art": "Badge_111",
+    "desc": "在启用一个或更多挑战的情况下通关",
+    "group": "铂金",
+    "src": "Badges.java#L1181",
+    "icon": 111,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge CHAMPION_1 单局",
+    "sections": [
+      [
+        "判定细节",
+        "在挑战开启时通关。按本局启用的挑战数判断，多个单挑战胜场不会累加成高阶徽章。"
+      ],
+      [
+        "系列进度  1 / 3",
+        "青铜斗士 → 白银斗士 → 黄金斗士"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/CHAMPION_2",
+      "badge/VICTORY",
+      "t/topic10-4"
+    ]
+  },
+  {
+    "id": "badge/PACIFIST_ASCENT",
+    "name": "和平凯旋",
+    "sub": "钻石徽章 · 单局",
+    "art": "Badge_120",
+    "desc": "将其诅咒未曾减弱的Yendor护符带出地牢",
+    "group": "钻石",
+    "src": "Badges.java#L1172",
+    "icon": 120,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge PACIFIST_ASCENT 单局",
+    "sections": [
+      [
+        "判定细节",
+        "返程时检查护符的诅咒是否曾因击杀受到强化的敌人而减弱。只要触发过一次，后来诅咒重新增强也无法恢复资格。"
+      ],
+      [
+        "列表显示",
+        "原版待解锁列表会先显示「幸福结局」。此规则只影响列表可见性。"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/HAPPY_END",
+      "buff/AscensionChallenge",
+      "i/Amulet"
+    ]
+  },
+  {
+    "id": "badge/TAKING_THE_MICK",
+    "name": "你在镐神么",
+    "sub": "钻石徽章 · 单局",
+    "art": "Badge_121",
+    "desc": "以一把至少20级的镐子对最终boss打出致命一击",
+    "group": "钻石",
+    "src": "Badges.java#L1077",
+    "icon": 121,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge TAKING_THE_MICK 单局",
+    "sections": [
+      [
+        "判定细节",
+        "最终首领倒下时检查攻击武器。需为至少 +20 的镐子，击杀来源为英雄本人或易爆诅咒的炸弹。"
+      ],
+      [
+        "列表显示",
+        "原版待解锁列表会先显示「通关！」。此规则只影响列表可见性。"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/VICTORY",
+      "i/Pickaxe",
+      "i/Explosive",
+      "encounter/Blacksmith",
+      "t/topic13-5"
+    ]
+  },
+  {
+    "id": "badge/BOSS_CHALLENGE_5",
+    "name": "制霸无敌",
+    "sub": "钻石徽章 · 单局",
+    "art": "Badge_122",
+    "desc": "在开启“绝命头目”挑战、且所有恶魔血巢存活的情况下击败最终Boss",
+    "group": "钻石",
+    "src": "Badges.java#L950",
+    "icon": 122,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge BOSS_CHALLENGE_5 单局",
+    "sections": [
+      [
+        "判定细节",
+        "击败最终首领时，同时检查绝命头目挑战和存活的恶魔血巢数量。四座血巢都要保留。"
+      ],
+      [
+        "列表显示",
+        "原版待解锁列表会先显示「通关！」。此规则只影响列表可见性。"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/VICTORY",
+      "challenge/STRONGER_BOSSES",
+      "encounter/DemonSpawner",
+      "t/topic13-5"
+    ]
+  },
+  {
+    "id": "badge/RESEARCHER_5",
+    "name": "特级调查员",
+    "sub": "钻石徽章 · 日志",
+    "art": "Badge_123",
+    "desc": "在日志中解锁所有图鉴条目",
+    "group": "钻石",
+    "src": "Badges.java#L699",
+    "icon": 123,
+    "scope": "JOURNAL",
+    "tags": "徽章 成就 勋章 badge RESEARCHER_5 日志",
+    "sections": [
+      [
+        "判定细节",
+        "累计游戏中物品图鉴、生物图鉴和非背景故事文档的已发现页。最高档要求三部分合计全部发现。"
+      ],
+      [
+        "系列进度  5 / 5",
+        "新晋调查员 → 进阶调查员 → 专业调查员 → 高级调查员 → 特级调查员"
+      ],
+      [
+        "记录范围",
+        "随游戏内日志跨局累计，自定义种子局也可解锁。"
+      ]
+    ],
+    "links": [
+      "badge/RESEARCHER_4",
+      "i/Guidebook",
+      "t/topic1-2"
+    ]
+  },
+  {
+    "id": "badge/GAMES_PLAYED_5",
+    "name": "究极地牢人",
+    "sub": "钻石徽章 · 跨局",
+    "art": "Badge_124",
+    "desc": "进行1000场游戏或通关25场游戏",
+    "group": "钻石",
+    "src": "Badges.java#L1126",
+    "icon": 124,
+    "scope": "GLOBAL",
+    "tags": "徽章 成就 勋章 badge GAMES_PLAYED_5 跨局",
+    "sections": [
+      [
+        "判定细节",
+        "总场次与获胜场次任一达到要求即可。排行榜统计排除每日挑战与自定义种子局。"
+      ],
+      [
+        "系列进度  5 / 5",
+        "新晋地牢人 → 进阶地牢人 → 资深地牢人 → 大师地牢人 → 究极地牢人"
+      ],
+      [
+        "记录范围",
+        "同一档案跨局累计。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/GAMES_PLAYED_4",
+      "badge/VICTORY"
+    ]
+  },
+  {
+    "id": "badge/HIGH_SCORE_5",
+    "name": "宗师角逐者",
+    "sub": "钻石徽章 · 单局",
+    "art": "Badge_125",
+    "desc": "在结束游戏时达到1,000,000分或更高",
+    "group": "钻石",
+    "src": "Badges.java#L1155",
+    "icon": 125,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge HIGH_SCORE_5 单局",
+    "sections": [
+      [
+        "判定细节",
+        "取本局结束时排行榜的最终得分。只比较单局分数，不跨局相加。"
+      ],
+      [
+        "系列进度  5 / 5",
+        "新晋角逐者 → 进阶角逐者 → 专业角逐者 → 大师角逐者 → 宗师角逐者"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/HIGH_SCORE_4",
+      "t/topic10-4"
+    ]
+  },
+  {
+    "id": "badge/CHAMPION_2",
+    "name": "白银斗士",
+    "sub": "钻石徽章 · 单局",
+    "art": "Badge_126",
+    "desc": "在启用三个或更多挑战的情况下通关",
+    "group": "钻石",
+    "src": "Badges.java#L1185",
+    "icon": 126,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge CHAMPION_2 单局",
+    "sections": [
+      [
+        "判定细节",
+        "在挑战开启时通关。按本局启用的挑战数判断，多个单挑战胜场不会累加成高阶徽章。"
+      ],
+      [
+        "系列进度  2 / 3",
+        "青铜斗士 → 白银斗士 → 黄金斗士"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/CHAMPION_1",
+      "badge/CHAMPION_3",
+      "badge/VICTORY",
+      "t/topic10-4"
+    ]
+  },
+  {
+    "id": "badge/CHAMPION_3",
+    "name": "黄金斗士",
+    "sub": "钻石徽章 · 单局",
+    "art": "Badge_127",
+    "desc": "在启用六个或更多挑战的情况下通关",
+    "group": "钻石",
+    "src": "Badges.java#L1189",
+    "icon": 127,
+    "scope": "LOCAL",
+    "tags": "徽章 成就 勋章 badge CHAMPION_3 单局",
+    "sections": [
+      [
+        "判定细节",
+        "在挑战开启时通关。按本局启用的挑战数判断，多个单挑战胜场不会累加成高阶徽章。"
+      ],
+      [
+        "系列进度  3 / 3",
+        "青铜斗士 → 白银斗士 → 黄金斗士"
+      ],
+      [
+        "记录范围",
+        "本局达标可解锁。自定义种子局不计入个人徽章记录。"
+      ]
+    ],
+    "links": [
+      "badge/CHAMPION_2",
+      "badge/VICTORY",
+      "t/topic10-4"
+    ]
+  }
+]

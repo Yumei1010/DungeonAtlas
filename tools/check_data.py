@@ -83,6 +83,13 @@ def check_art(items, mobs, client):
 def check_guide(items, mobs):
     guide = read("guide")
     topics = unique((t["id"], t) for t in guide["topics"])
+    art = read("topic-icons")
+    same(art.keys(), topics.keys(), "手册插图")
+    indexed = read("items-art").keys() | read("icons").keys() | read("monsters-art").keys()
+    for topic, key in art.items():
+        require(key in indexed, f"{topic} 插图 {key} 缺失")
+    for number, boss in enumerate(read("categories")["BOSSES"], 1):
+        require(art[f"topic13-{number}"] == boss, f"{boss} 首领插图错误")
     same([t["chapter"] for t in topics.values()], range(1, len(guide["chapters"]) + 1), "章节编号")
     for key, t in topics.items():
         require(re.fullmatch(r"topic%d-[1-9]\d*" % t["chapter"], key), f"章节编号错误 {key}")
@@ -160,10 +167,8 @@ def check_mobs(items, mobs, data, regions):
 
 
 def main():
-    client = {}
-    src = (ROOT / "atlas.gd").read_text(encoding="utf-8")
-    for k in ("SHELVES", "BOSSES", "REGIONS"):
-        client[k], _ = json.JSONDecoder().raw_decode(src.split("const " + k + " = ", 1)[1])
+    client = read("categories")
+    require(len(client["REGIONS"]) == len(client["BOSSES"]) == 5, "首领与区域索引不一致")
     items = unique((it["key"], it) for it in read("items"))
     data = read("numbers")
     mobs = unique((m["key"], m) for m in data["mobs"])

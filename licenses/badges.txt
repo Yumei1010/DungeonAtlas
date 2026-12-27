@@ -1,0 +1,14 @@
+《破碎的像素地牢》徽章图鉴 · v4.0.4
+Shattered Pixel Dungeon © 2014–2026 Evan Debenham and contributors
+Pixel Dungeon © 2012–2015 Oleg Dolya (Watabou)
+按 GNU GPL v3 或更高版本发布，完整许可见仓库 LICENSE.txt 及应用内「关于图鉴」。
+
+上游固定版本
+https://github.com/00-Evan/shattered-pixel-dungeon/tree/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main
+
+images/world/badges.png 保留上游 assets/interfaces/badges.png 原始字节。
+SHA-256  f83721c75a37d8d8e788e00e81845d3019f6644be71cde25d9b7f32273201df3
+
+中文名称和说明来自上游 assets/messages 简体中文资源。徽章编号和类别依据 Badges.java，图标依照 effects/BadgeBanner.java 的 image 方法读取。原图宽 128 像素、高 256 像素，按每行 8 格、每格 16 × 16 像素从左到右、从上到下切片。Badge.image 的值 i 是从 0 开始的图块编号，左上角横坐标为 (i % 8) × 16，纵坐标为 floor(i / 8) × 16。
+
+本版展示 98 枚徽章，图块区间依次为 1–24、32–57、64–87、96–111、120–127。图块 0 和空白格留在原图中，内部追踪用的隐藏标记不单独列出。图鉴展示静态纹理，游戏内解锁时的高光与动画由原作另行绘制。

@@ -1,0 +1,6893 @@
+[
+  {
+    "id": "hero/WARRIOR",
+    "name": "战士",
+    "sub": "初始职业 · 英雄",
+    "art": "Hero_WARRIOR",
+    "fallback": "WarriorArmor",
+    "desc": "战士用他的破损纹章生成护盾以额外减免伤害。纹章可以在护甲之间转移，并且可以携带一级升级。",
+    "group": "战士",
+    "src": "actors/hero/HeroClass.java#L174",
+    "tags": "Warrior 职业 开局 装备",
+    "sections": [
+      [
+        "解锁条件",
+        "战士开局即解锁。"
+      ],
+      [
+        "开局装备",
+        "破旧的短剑、投石 ×3，破损纹章附在布甲上。换甲时可以转移纹章及它携带的一级升级。常规开局另有布甲、口粮、水袋和绒布包。"
+      ],
+      [
+        "开局已鉴定",
+        "鉴定卷轴、治疗药剂、盛怒卷轴。这些是已知外观，背包里不会额外获得这些消耗品。"
+      ],
+      [
+        "天赋点数",
+        "常规升级每级获得 1 点，按阶分别分配。\n一阶  2–6 级，共 5 点\n二阶  7–12 级，共 6 点\n三阶  13–20 级，共 8 点，需选定专精\n四阶  21–30 级，共 10 点，需选定护甲技能。\n神意启发合剂可为选定的阶层额外提供 2 点，每阶限一次。"
+      ]
+    ],
+    "links": [
+      "sub/BERSERKER",
+      "sub/GLADIATOR",
+      "ability/HEROIC_LEAP",
+      "ability/SHOCKWAVE",
+      "ability/ENDURE",
+      "ability/RATMOGRIFY",
+      "talent/HEARTY_MEAL",
+      "talent/VETERANS_INTUITION",
+      "talent/PROVOKED_ANGER",
+      "talent/IRON_WILL",
+      "talent/IRON_STOMACH",
+      "talent/LIQUID_WILLPOWER",
+      "talent/RUNIC_TRANSFERENCE",
+      "talent/LETHAL_MOMENTUM",
+      "talent/IMPROVISED_PROJECTILES",
+      "talent/HOLD_FAST",
+      "talent/STRONGMAN",
+      "i/WornShortsword",
+      "i/ThrowingStone",
+      "i/BrokenSeal",
+      "i/ScrollOfIdentify",
+      "i/PotionOfHealing",
+      "i/ScrollOfRage",
+      "i/ClothArmor",
+      "i/Food",
+      "i/Waterskin",
+      "i/VelvetPouch",
+      "i/TengusMask",
+      "i/KingsCrown",
+      "i/PotionOfDivineInspiration",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "kit": [
+      "WornShortsword",
+      "ThrowingStone",
+      "BrokenSeal"
+    ],
+    "identified": [
+      "ScrollOfIdentify",
+      "PotionOfHealing",
+      "ScrollOfRage"
+    ]
+  },
+  {
+    "id": "hero/MAGE",
+    "name": "法师",
+    "sub": "初始职业 · 英雄",
+    "art": "Hero_MAGE",
+    "fallback": "MageArmor",
+    "desc": "法师是一位奥术专家，开局持有一根强于法杖的魔杖。魔杖可以灌注法师找到的任何法杖。",
+    "group": "法师",
+    "src": "actors/hero/HeroClass.java#L190",
+    "tags": "Mage 职业 开局 装备",
+    "sections": [
+      [
+        "解锁条件",
+        "使用一张升级卷轴强化一个物品以解锁法师。"
+      ],
+      [
+        "开局装备",
+        "法师魔杖，初始已灌注魔弹法杖。魔杖比普通法杖多 1 点充能上限，自动充能也更快。常规开局另有布甲、口粮、水袋和绒布包。"
+      ],
+      [
+        "开局已鉴定",
+        "鉴定卷轴、升级卷轴、液火药剂。这些是已知外观，背包里不会额外获得这些消耗品。"
+      ],
+      [
+        "天赋点数",
+        "常规升级每级获得 1 点，按阶分别分配。\n一阶  2–6 级，共 5 点\n二阶  7–12 级，共 6 点\n三阶  13–20 级，共 8 点，需选定专精\n四阶  21–30 级，共 10 点，需选定护甲技能。\n神意启发合剂可为选定的阶层额外提供 2 点，每阶限一次。"
+      ]
+    ],
+    "links": [
+      "sub/BATTLEMAGE",
+      "sub/WARLOCK",
+      "ability/ELEMENTAL_BLAST",
+      "ability/WILD_MAGIC",
+      "ability/WARP_BEACON",
+      "ability/RATMOGRIFY",
+      "talent/EMPOWERING_MEAL",
+      "talent/SCHOLARS_INTUITION",
+      "talent/LINGERING_MAGIC",
+      "talent/BACKUP_BARRIER",
+      "talent/ENERGIZING_MEAL",
+      "talent/INSCRIBED_POWER",
+      "talent/WAND_PRESERVATION",
+      "talent/ARCANE_VISION",
+      "talent/SHIELD_BATTERY",
+      "talent/DESPERATE_POWER",
+      "talent/ALLY_WARP",
+      "i/MagesStaff",
+      "i/WandOfMagicMissile",
+      "i/ScrollOfIdentify",
+      "i/ScrollOfUpgrade",
+      "i/PotionOfLiquidFlame",
+      "i/ClothArmor",
+      "i/Food",
+      "i/Waterskin",
+      "i/VelvetPouch",
+      "i/TengusMask",
+      "i/KingsCrown",
+      "i/PotionOfDivineInspiration",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "kit": [
+      "MagesStaff",
+      "WandOfMagicMissile"
+    ],
+    "identified": [
+      "ScrollOfIdentify",
+      "ScrollOfUpgrade",
+      "PotionOfLiquidFlame"
+    ]
+  },
+  {
+    "id": "hero/ROGUE",
+    "name": "盗贼",
+    "sub": "初始职业 · 英雄",
+    "art": "Hero_ROGUE",
+    "fallback": "RogueArmor",
+    "desc": "盗贼能借助他的暗影斗篷来躲避和偷袭敌人。他还可以从更远的距离探测秘密与陷阱。",
+    "group": "盗贼",
+    "src": "actors/hero/HeroClass.java#L204",
+    "tags": "Rogue 职业 开局 装备",
+    "sections": [
+      [
+        "解锁条件",
+        "在一场游戏中进行十次伏击以解锁盗贼。"
+      ],
+      [
+        "开局装备",
+        "匕首、暗影斗篷、飞刀 ×3。斗篷已装备并激活。常规开局另有布甲、口粮、水袋和绒布包。"
+      ],
+      [
+        "开局已鉴定",
+        "鉴定卷轴、探地卷轴、隐形药剂。这些是已知外观，背包里不会额外获得这些消耗品。"
+      ],
+      [
+        "天赋点数",
+        "常规升级每级获得 1 点，按阶分别分配。\n一阶  2–6 级，共 5 点\n二阶  7–12 级，共 6 点\n三阶  13–20 级，共 8 点，需选定专精\n四阶  21–30 级，共 10 点，需选定护甲技能。\n神意启发合剂可为选定的阶层额外提供 2 点，每阶限一次。"
+      ]
+    ],
+    "links": [
+      "sub/ASSASSIN",
+      "sub/FREERUNNER",
+      "ability/SMOKE_BOMB",
+      "ability/DEATH_MARK",
+      "ability/SHADOW_CLONE",
+      "ability/RATMOGRIFY",
+      "talent/CACHED_RATIONS",
+      "talent/THIEFS_INTUITION",
+      "talent/SUCKER_PUNCH",
+      "talent/PROTECTIVE_SHADOWS",
+      "talent/MYSTICAL_MEAL",
+      "talent/INSCRIBED_STEALTH",
+      "talent/WIDE_SEARCH",
+      "talent/SILENT_STEPS",
+      "talent/ROGUES_FORESIGHT",
+      "talent/ENHANCED_RINGS",
+      "talent/LIGHT_CLOAK",
+      "i/Dagger",
+      "i/CloakOfShadows",
+      "i/ThrowingKnife",
+      "i/ScrollOfIdentify",
+      "i/ScrollOfMagicMapping",
+      "i/PotionOfInvisibility",
+      "i/ClothArmor",
+      "i/Food",
+      "i/Waterskin",
+      "i/VelvetPouch",
+      "i/TengusMask",
+      "i/KingsCrown",
+      "i/PotionOfDivineInspiration",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "kit": [
+      "Dagger",
+      "CloakOfShadows",
+      "ThrowingKnife"
+    ],
+    "identified": [
+      "ScrollOfIdentify",
+      "ScrollOfMagicMapping",
+      "PotionOfInvisibility"
+    ]
+  },
+  {
+    "id": "hero/HUNTRESS",
+    "name": "女猎手",
+    "sub": "初始职业 · 英雄",
+    "art": "Hero_HUNTRESS",
+    "fallback": "HuntressArmor",
+    "desc": "女猎手精通投掷武器，并且具有一把能无限射击的灵能弓。女猎手可以穿过高草丛而不将其践踏成草地。",
+    "group": "女猎手",
+    "src": "actors/hero/HeroClass.java#L221",
+    "tags": "Huntress 职业 开局 装备",
+    "sections": [
+      [
+        "解锁条件",
+        "在一场游戏中使用投掷武器命中十次敌人以解锁女猎手。"
+      ],
+      [
+        "开局装备",
+        "镶钉手套和灵能弓。灵能弓的魔法箭矢可重复发射，随英雄等级成长。常规开局另有布甲、口粮、水袋和绒布包。"
+      ],
+      [
+        "开局已鉴定",
+        "鉴定卷轴、灵视药剂、催眠卷轴。这些是已知外观，背包里不会额外获得这些消耗品。"
+      ],
+      [
+        "天赋点数",
+        "常规升级每级获得 1 点，按阶分别分配。\n一阶  2–6 级，共 5 点\n二阶  7–12 级，共 6 点\n三阶  13–20 级，共 8 点，需选定专精\n四阶  21–30 级，共 10 点，需选定护甲技能。\n神意启发合剂可为选定的阶层额外提供 2 点，每阶限一次。"
+      ]
+    ],
+    "links": [
+      "sub/SNIPER",
+      "sub/WARDEN",
+      "ability/SPECTRAL_BLADES",
+      "ability/NATURES_POWER",
+      "ability/SPIRIT_HAWK",
+      "ability/RATMOGRIFY",
+      "talent/NATURES_BOUNTY",
+      "talent/SURVIVALISTS_INTUITION",
+      "talent/FOLLOWUP_STRIKE",
+      "talent/NATURES_AID",
+      "talent/INVIGORATING_MEAL",
+      "talent/LIQUID_NATURE",
+      "talent/REJUVENATING_STEPS",
+      "talent/HEIGHTENED_SENSES",
+      "talent/DURABLE_PROJECTILES",
+      "talent/POINT_BLANK",
+      "talent/SEER_SHOT",
+      "i/Gloves",
+      "i/SpiritBow",
+      "i/ScrollOfIdentify",
+      "i/PotionOfMindVision",
+      "i/ScrollOfLullaby",
+      "i/ClothArmor",
+      "i/Food",
+      "i/Waterskin",
+      "i/VelvetPouch",
+      "i/TengusMask",
+      "i/KingsCrown",
+      "i/PotionOfDivineInspiration",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "kit": [
+      "Gloves",
+      "SpiritBow"
+    ],
+    "identified": [
+      "ScrollOfIdentify",
+      "PotionOfMindVision",
+      "ScrollOfLullaby"
+    ]
+  },
+  {
+    "id": "hero/DUELIST",
+    "name": "决斗家",
+    "sub": "初始职业 · 英雄",
+    "art": "Hero_DUELIST",
+    "fallback": "DuelistArmor",
+    "desc": "决斗家是一名武器大师，她能够用武器使出独特的武技。使出的武技依不同武器而异。",
+    "group": "决斗家",
+    "src": "actors/hero/HeroClass.java#L233",
+    "tags": "Duelist 职业 开局 装备",
+    "sections": [
+      [
+        "解锁条件",
+        "力量达标时装备一把 2 阶或更高阶的近战武器。若武器尚未鉴定，力量还须达到其 +0 时的需求。"
+      ],
+      [
+        "开局装备",
+        "刺剑和飞刺 ×2。刺剑的武技会随时间恢复充能。常规开局另有布甲、口粮、水袋和绒布包。"
+      ],
+      [
+        "开局已鉴定",
+        "鉴定卷轴、力量药剂、镜像卷轴。这些是已知外观，背包里不会额外获得这些消耗品。"
+      ],
+      [
+        "天赋点数",
+        "常规升级每级获得 1 点，按阶分别分配。\n一阶  2–6 级，共 5 点\n二阶  7–12 级，共 6 点\n三阶  13–20 级，共 8 点，需选定专精\n四阶  21–30 级，共 10 点，需选定护甲技能。\n神意启发合剂可为选定的阶层额外提供 2 点，每阶限一次。"
+      ]
+    ],
+    "links": [
+      "sub/CHAMPION",
+      "sub/MONK",
+      "ability/CHALLENGE",
+      "ability/ELEMENTAL_STRIKE",
+      "ability/FEINT",
+      "ability/RATMOGRIFY",
+      "talent/STRENGTHENING_MEAL",
+      "talent/ADVENTURERS_INTUITION",
+      "talent/PATIENT_STRIKE",
+      "talent/AGGRESSIVE_BARRIER",
+      "talent/FOCUSED_MEAL",
+      "talent/LIQUID_AGILITY",
+      "talent/WEAPON_RECHARGING",
+      "talent/LETHAL_HASTE",
+      "talent/SWIFT_EQUIP",
+      "talent/PRECISE_ASSAULT",
+      "talent/DEADLY_FOLLOWUP",
+      "i/Rapier",
+      "i/ThrowingSpike",
+      "i/ScrollOfIdentify",
+      "i/PotionOfStrength",
+      "i/ScrollOfMirrorImage",
+      "i/ClothArmor",
+      "i/Food",
+      "i/Waterskin",
+      "i/VelvetPouch",
+      "i/TengusMask",
+      "i/KingsCrown",
+      "i/PotionOfDivineInspiration",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "kit": [
+      "Rapier",
+      "ThrowingSpike"
+    ],
+    "identified": [
+      "ScrollOfIdentify",
+      "PotionOfStrength",
+      "ScrollOfMirrorImage"
+    ]
+  },
+  {
+    "id": "hero/CLERIC",
+    "name": "牧师",
+    "sub": "初始职业 · 英雄",
+    "art": "Hero_CLERIC",
+    "fallback": "ClericArmor",
+    "desc": "牧师是一名使用其独特的神圣法典引导神圣魔法的神圣施法者。其能通过天赋学习并升级法术。",
+    "group": "牧师",
+    "src": "actors/hero/HeroClass.java#L248",
+    "tags": "Cleric 职业 开局 装备",
+    "sections": [
+      [
+        "解锁条件",
+        "完全净化任何一件被诅咒装备的诅咒以解锁牧师。"
+      ],
+      [
+        "开局装备",
+        "权杖和神圣法典。法典已装备并激活，初始可施放神导之光、神圣武器和神圣护甲。常规开局另有布甲、口粮、水袋和绒布包。"
+      ],
+      [
+        "开局已鉴定",
+        "鉴定卷轴、净化药剂、祛邪卷轴。这些是已知外观，背包里不会额外获得这些消耗品。"
+      ],
+      [
+        "天赋点数",
+        "常规升级每级获得 1 点，按阶分别分配。\n一阶  2–6 级，共 5 点\n二阶  7–12 级，共 6 点\n三阶  13–20 级，共 8 点，需选定专精\n四阶  21–30 级，共 10 点，需选定护甲技能。\n神意启发合剂可为选定的阶层额外提供 2 点，每阶限一次。"
+      ],
+      [
+        "神导之光",
+        "牧师发射一束魔能光矢攻击目标，造成2~8点伤害并施加光耀。对光耀敌人的下一次不超力的物理攻击必定命中。"
+      ],
+      [
+        "神圣武器",
+        "牧师赋予其手持武器神圣附魔，使武器每次攻击敌人额外造成2点魔法伤害。该法术施法不耗时。\n\n该附魔持续50回合，并会在持续时间内覆盖任何武器已有的正面附魔。赤手空拳攻击敌人也能触发神圣附魔效果。"
+      ],
+      [
+        "神圣护甲",
+        "牧师赋予其身穿护甲神圣刻印，增加护甲1点防御。该法术施法不耗时。\n\n该刻印持续50回合，并会在持续时间内覆盖任何护甲已有的正面刻印。牧师即使没有护甲也能触发神圣刻印效果。"
+      ]
+    ],
+    "links": [
+      "sub/PRIEST",
+      "sub/PALADIN",
+      "ability/ASCENDED_FORM",
+      "ability/TRINITY",
+      "ability/POWER_OF_MANY",
+      "ability/RATMOGRIFY",
+      "talent/SATIATED_SPELLS",
+      "talent/HOLY_INTUITION",
+      "talent/SEARING_LIGHT",
+      "talent/SHIELD_OF_LIGHT",
+      "talent/ENLIGHTENING_MEAL",
+      "talent/RECALL_INSCRIPTION",
+      "talent/SUNRAY",
+      "talent/DIVINE_SENSE",
+      "talent/BLESS",
+      "talent/CLEANSE",
+      "talent/LIGHT_READING",
+      "i/Cudgel",
+      "i/HolyTome",
+      "i/ScrollOfIdentify",
+      "i/PotionOfPurity",
+      "i/ScrollOfRemoveCurse",
+      "i/ClothArmor",
+      "i/Food",
+      "i/Waterskin",
+      "i/VelvetPouch",
+      "i/TengusMask",
+      "i/KingsCrown",
+      "i/PotionOfDivineInspiration",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "kit": [
+      "Cudgel",
+      "HolyTome"
+    ],
+    "identified": [
+      "ScrollOfIdentify",
+      "PotionOfPurity",
+      "ScrollOfRemoveCurse"
+    ]
+  },
+  {
+    "id": "sub/BERSERKER",
+    "name": "狂战士",
+    "sub": "战士 · 专精",
+    "art": "HeroIcon_0",
+    "fallback": "WarriorArmor",
+    "desc": "狂战士会在他受到物理伤害时获得怒气，甚至包括被其护甲所格挡的伤害！怒气会随时间稳定流逝，但会在狂战士生命值较低时流逝更慢。\n\n怒气可使狂战士造成最多50%额外伤害。怒气为满时，狂战士可以进行狂暴，获得爆发性护盾，而只要狂战士仍有护盾剩余，其怒气也会保持不变。护盾会随狂战士护甲等级的增长而增长，并且在其生命值较低时护盾可被大幅强化。在他进行狂暴之后，狂战士需要时间稍作休息。",
+    "group": "战士",
+    "src": "actors/hero/HeroSubClass.java#L35",
+    "tags": "BERSERKER 子职业 转职 天狗 面具",
+    "sections": [
+      [
+        "选择专精",
+        "击败天狗后使用天狗的面具，从战士的两个专精中选择一个。三项专精天赋和两项职业三阶天赋共用三阶点数。"
+      ]
+    ],
+    "links": [
+      "talent/ENDLESS_RAGE",
+      "talent/DEATHLESS_FURY",
+      "talent/ENRAGED_CATALYST",
+      "hero/WARRIOR",
+      "i/TengusMask",
+      "t/topic13-2"
+    ],
+    "icon": 0
+  },
+  {
+    "id": "sub/GLADIATOR",
+    "name": "角斗士",
+    "sub": "战士 · 专精",
+    "art": "HeroIcon_1",
+    "fallback": "WarriorArmor",
+    "desc": "每当角斗士以近战武器或投掷武器成功击中目标时，他都会积累一点连击。如果角斗士在5回合之内(击杀后15回合之内)未能成功命中目标，那么其连击会被重置。\n\n随着角斗士积累连击，他可以使用一系列必中的连击战技：\n2连击：击退敌人，保留连击\n4连击：造成基于护甲的伤害\n6连击：招架攻击，保留连击\n8连击：攻击目标与附近敌人\n10连击：每连击一次就攻击一次",
+    "group": "战士",
+    "src": "actors/hero/HeroSubClass.java#L36",
+    "tags": "GLADIATOR 子职业 转职 天狗 面具",
+    "sections": [
+      [
+        "选择专精",
+        "击败天狗后使用天狗的面具，从战士的两个专精中选择一个。三项专精天赋和两项职业三阶天赋共用三阶点数。"
+      ]
+    ],
+    "links": [
+      "talent/CLEAVE",
+      "talent/LETHAL_DEFENSE",
+      "talent/ENHANCED_COMBO",
+      "hero/WARRIOR",
+      "i/TengusMask",
+      "t/topic13-2"
+    ],
+    "icon": 1
+  },
+  {
+    "id": "sub/BATTLEMAGE",
+    "name": "战斗法师",
+    "sub": "法师 · 专精",
+    "art": "HeroIcon_2",
+    "fallback": "MageArmor",
+    "desc": "战斗法师使用魔杖近战时会附带类似附魔的额外效果，效果取决于魔杖所灌注的法杖种类，每种法杖各不相同。用魔杖近战打击还会为其恢复0.5点充能。",
+    "group": "法师",
+    "src": "actors/hero/HeroSubClass.java#L38",
+    "tags": "BATTLEMAGE 子职业 转职 天狗 面具",
+    "sections": [
+      [
+        "选择专精",
+        "击败天狗后使用天狗的面具，从法师的两个专精中选择一个。三项专精天赋和两项职业三阶天赋共用三阶点数。"
+      ],
+      [
+        "十三种灌注效果",
+        "【冲击波法杖】当战斗法师以冲击波魔杖近战攻击已经被麻痹的目标时，将消耗目标身上剩余的麻痹回合数造成大量魔法伤害。此效果对每个目标均有短暂的冷却。\n\n【酸蚀法杖】当战斗法师以酸蚀魔杖近战攻击目标时，有概率使其沾染腐蚀淤泥。\n\n【腐化法杖】当战斗法师以腐化魔杖近战攻击目标时，有概率使其陷入狂乱。\n\n【解离法杖】当战斗法师以解离魔杖作为近战武器时，魔杖会像索敌附魔一样获得额外的攻击距离。\n\n【焰浪法杖】当战斗法师以焰浪魔杖近战攻击目标时，有概率吸收所有邻近的火焰并制造出一场爆炸！与敌人相邻的火焰越多，触发该效果的概率越高。\n\n【冰霜法杖】当战斗法师以冰霜魔杖近战攻击目标时，有概率将其直接冻结。目标冻伤越严重，被冻结的概率就越高。\n\n【雷霆法杖】当战斗法师以雷霆魔杖近战攻击目标时，有概率获得10回合起电效果。起电状态下的战斗法师免疫雷电伤害，电弧的连锁范围也更广。\n\n【灵壤法杖】当战斗法师以灵壤魔杖近战攻击目标时，能将部分近战伤害转化为灵壤护甲。\n\n【魔弹法杖】当战斗法师以魔弹魔杖近战攻击目标时，魔杖外的所有的法杖都会恢复一定的充能。\n\n【棱光法杖】当战斗法师以棱光魔杖近战攻击目标时，能使目标陷入随魔杖等级提升而延长的残废效果。\n\n【再生法杖】当战斗法师以再生魔杖近战攻击目标时，如果一方站在草地上，则战斗法师能获取伤害的一定比例的草药疗养。\n\n【注魂法杖】当战斗法师以注魂魔杖近战攻击被魅惑的目标时，能获取一定的护盾且下次释放不消耗生命。\n\n【哨卫法杖】当战斗法师以哨卫魔杖近战攻击目标时，有概率为所有哨卫元素和哨卫结晶恢复一定生命值。"
+      ]
+    ],
+    "links": [
+      "talent/EMPOWERED_STRIKE",
+      "talent/MYSTICAL_CHARGE",
+      "talent/EXCESS_CHARGE",
+      "hero/MAGE",
+      "i/TengusMask",
+      "t/topic13-2",
+      "i/MagesStaff",
+      "t/topic8-4"
+    ],
+    "icon": 2
+  },
+  {
+    "id": "sub/WARLOCK",
+    "name": "术士",
+    "sub": "法师 · 专精",
+    "art": "HeroIcon_3",
+    "fallback": "MageArmor",
+    "desc": "术士在对角色使用法杖时有概率为其施加灵魂标记。施加灵魂标记的概率与标记的持续时间随法杖等级增加而上升。\n\n术士攻击被标记的敌人时，每造成5点伤害，就恢复2点生命值。此效果只对物理攻击有效，对法杖施法的伤害无效！",
+    "group": "法师",
+    "src": "actors/hero/HeroSubClass.java#L39",
+    "tags": "WARLOCK 子职业 转职 天狗 面具",
+    "sections": [
+      [
+        "选择专精",
+        "击败天狗后使用天狗的面具，从法师的两个专精中选择一个。三项专精天赋和两项职业三阶天赋共用三阶点数。"
+      ]
+    ],
+    "links": [
+      "talent/SOUL_EATER",
+      "talent/SOUL_SIPHON",
+      "talent/NECROMANCERS_MINIONS",
+      "hero/MAGE",
+      "i/TengusMask",
+      "t/topic13-2"
+    ],
+    "icon": 3
+  },
+  {
+    "id": "sub/ASSASSIN",
+    "name": "刺客",
+    "sub": "盗贼 · 专精",
+    "art": "HeroIcon_4",
+    "fallback": "RogueArmor",
+    "desc": "刺客会在隐形时准备强力的一击。他准备的时间越长，下次攻击就越致命。准备阶段最多累计9回合。\n\n准备充分后，刺客的下一次攻击会造成额外伤害，能闪现向目标，甚至还能直接斩杀足够虚弱的敌人。",
+    "group": "盗贼",
+    "src": "actors/hero/HeroSubClass.java#L41",
+    "tags": "ASSASSIN 子职业 转职 天狗 面具",
+    "sections": [
+      [
+        "选择专精",
+        "击败天狗后使用天狗的面具，从盗贼的两个专精中选择一个。三项专精天赋和两项职业三阶天赋共用三阶点数。"
+      ]
+    ],
+    "links": [
+      "talent/ENHANCED_LETHALITY",
+      "talent/ASSASSINS_REACH",
+      "talent/BOUNTY_HUNTER",
+      "hero/ROGUE",
+      "i/TengusMask",
+      "t/topic13-2"
+    ],
+    "icon": 4
+  },
+  {
+    "id": "sub/FREERUNNER",
+    "name": "疾行者",
+    "sub": "盗贼 · 专精",
+    "art": "HeroIcon_5",
+    "fallback": "RogueArmor",
+    "desc": "疾行者在奔跑时会累积动量。他每次移动获得1点动量，最多累积10点，在不移动时动量会迅速衰减。动量可用于开启逸动状态，每点动量获取2回合逸动。\n\n逸动状态下的疾行者以双倍速度跑动，并获得正比于自身等级的额外闪避。逸动状态结束后，疾行者需休息一会以重新积累动量。",
+    "group": "盗贼",
+    "src": "actors/hero/HeroSubClass.java#L42",
+    "tags": "FREERUNNER 子职业 转职 天狗 面具",
+    "sections": [
+      [
+        "选择专精",
+        "击败天狗后使用天狗的面具，从盗贼的两个专精中选择一个。三项专精天赋和两项职业三阶天赋共用三阶点数。"
+      ]
+    ],
+    "links": [
+      "talent/EVASIVE_ARMOR",
+      "talent/PROJECTILE_MOMENTUM",
+      "talent/SPEEDY_STEALTH",
+      "hero/ROGUE",
+      "i/TengusMask",
+      "t/topic13-2"
+    ],
+    "icon": 5
+  },
+  {
+    "id": "sub/SNIPER",
+    "name": "狙击手",
+    "sub": "女猎手 · 专精",
+    "art": "HeroIcon_6",
+    "fallback": "HuntressArmor",
+    "desc": "狙击手是远程战斗大师，她的远程攻击无视敌人护甲。使用投掷武器击中敌人后，女猎手能对目标施以狙击标记，以使用灵能弓对此敌人发射一次追击。追击的形式取决于弓的强化方式。\n\n未强化的弓会射出一支伤害稍低的速射箭矢，但射击不耗时。强化速度的弓会连射出三箭，每支箭的伤害较低但能触发附魔，射击耗时1回合。强化伤害的弓会射出一支必中的狙杀箭矢，造成基于距离的额外伤害，射击耗时2回合。",
+    "group": "女猎手",
+    "src": "actors/hero/HeroSubClass.java#L44",
+    "tags": "SNIPER 子职业 转职 天狗 面具",
+    "sections": [
+      [
+        "选择专精",
+        "击败天狗后使用天狗的面具，从女猎手的两个专精中选择一个。三项专精天赋和两项职业三阶天赋共用三阶点数。"
+      ]
+    ],
+    "links": [
+      "talent/FARSIGHT",
+      "talent/SHARED_ENCHANTMENT",
+      "talent/SHARED_UPGRADES",
+      "hero/HUNTRESS",
+      "i/TengusMask",
+      "t/topic13-2"
+    ],
+    "icon": 6
+  },
+  {
+    "id": "sub/WARDEN",
+    "name": "守望者",
+    "sub": "女猎手 · 专精",
+    "art": "HeroIcon_7",
+    "fallback": "HuntressArmor",
+    "desc": "守望者与自然之力有强大的联结，这赋予了她多项有关植物的能力。守望者具有穿透高草与枯草的视野。\n\n守望者种下的种子周围会生出草，在踩踏植物时会获得额外效果取代原本效果，使得所有植株对其完全无害。",
+    "group": "女猎手",
+    "src": "actors/hero/HeroSubClass.java#L45",
+    "tags": "WARDEN 子职业 转职 天狗 面具",
+    "sections": [
+      [
+        "选择专精",
+        "击败天狗后使用天狗的面具，从女猎手的两个专精中选择一个。三项专精天赋和两项职业三阶天赋共用三阶点数。"
+      ]
+    ],
+    "links": [
+      "talent/DURABLE_TIPS",
+      "talent/BARKSKIN",
+      "talent/SHIELDING_DEW",
+      "hero/HUNTRESS",
+      "i/TengusMask",
+      "t/topic13-2"
+    ],
+    "icon": 7
+  },
+  {
+    "id": "sub/CHAMPION",
+    "name": "勇士",
+    "sub": "决斗家 · 专精",
+    "art": "HeroIcon_8",
+    "fallback": "DuelistArmor",
+    "desc": "勇士善使近战武器，除了主武器，她还能再装备一件副武器。勇士用主武器进行普通攻击，但她可以不耗时地切换主、副武器，也能施放两武器各自的武技。\n\n她还额外有2点武技充能上限，且武技充能回复速率提升50%。",
+    "group": "决斗家",
+    "src": "actors/hero/HeroSubClass.java#L47",
+    "tags": "CHAMPION 子职业 转职 天狗 面具",
+    "sections": [
+      [
+        "选择专精",
+        "击败天狗后使用天狗的面具，从决斗家的两个专精中选择一个。三项专精天赋和两项职业三阶天赋共用三阶点数。"
+      ]
+    ],
+    "links": [
+      "talent/VARIED_CHARGE",
+      "talent/TWIN_UPGRADES",
+      "talent/COMBINED_LETHALITY",
+      "hero/DUELIST",
+      "i/TengusMask",
+      "t/topic13-2"
+    ],
+    "icon": 8
+  },
+  {
+    "id": "sub/MONK",
+    "name": "武僧",
+    "sub": "决斗家 · 专精",
+    "art": "HeroIcon_9",
+    "fallback": "DuelistArmor",
+    "desc": "武僧的武术造诣十分深厚。她在击败敌人时能够积蓄内力，并用于施放诸多防御性和功能性的能力。内力不会随时间流失，但具有基于武僧等级的存储上限。\n\n1点内力：疾速出拳，连续打击目标\n2点内力：聚精会神，闪避下次受击\n3点内力：瞬间位移，冲向附近位置\n4点内力：蓄力飞踢，击退附近敌人\n5点内力：清除状态，充能法杖神器",
+    "group": "决斗家",
+    "src": "actors/hero/HeroSubClass.java#L48",
+    "tags": "MONK 子职业 转职 天狗 面具",
+    "sections": [
+      [
+        "选择专精",
+        "击败天狗后使用天狗的面具，从决斗家的两个专精中选择一个。三项专精天赋和两项职业三阶天赋共用三阶点数。"
+      ]
+    ],
+    "links": [
+      "talent/UNENCUMBERED_SPIRIT",
+      "talent/MONASTIC_VIGOR",
+      "talent/COMBINED_ENERGY",
+      "hero/DUELIST",
+      "i/TengusMask",
+      "t/topic13-2"
+    ],
+    "icon": 9
+  },
+  {
+    "id": "sub/PRIEST",
+    "name": "祭司",
+    "sub": "牧师 · 专精",
+    "art": "HeroIcon_10",
+    "fallback": "ClericArmor",
+    "desc": "祭司获得一系列全新升级的法术，其主要强调远程攻击与魔法物品兼容。\n\n祭司每经50回合可以免费施放一次神导之光，可通过其任何直接作用于敌人的法术施加光耀，并可通过盟友、法杖和某些神器消耗光耀以造成等同于祭司等级+5的额外伤害。\n\n祭司还会获得法术破晓辐光，消耗2点充能以驱散黑暗，为视野内所有敌人触发并施加光耀，并将其短暂击晕。",
+    "group": "牧师",
+    "src": "actors/hero/HeroSubClass.java#L50",
+    "tags": "PRIEST 子职业 转职 天狗 面具",
+    "sections": [
+      [
+        "选择专精",
+        "击败天狗后使用天狗的面具，从牧师的两个专精中选择一个。三项专精天赋和两项职业三阶天赋共用三阶点数。"
+      ]
+    ],
+    "links": [
+      "talent/HOLY_LANCE",
+      "talent/HALLOWED_GROUND",
+      "talent/MNEMONIC_PRAYER",
+      "hero/CLERIC",
+      "i/TengusMask",
+      "t/topic13-2"
+    ],
+    "icon": 10
+  },
+  {
+    "id": "sub/PALADIN",
+    "name": "圣骑士",
+    "sub": "牧师 · 专精",
+    "art": "HeroIcon_11",
+    "fallback": "ClericArmor",
+    "desc": "圣骑士获得一系列全新升级的法术，其主要强调近战攻击与武器护甲兼容。\n\n圣骑士的法术神圣武器与神圣护甲的攻防加成获得大幅强化，其不再覆盖已有的附魔与刻印，并可通过施放其他法术延长其时效。\n\n圣骑士还会获得法术至圣斩击，进行一次带有额外伤害与附魔强度的必中近战攻击。",
+    "group": "牧师",
+    "src": "actors/hero/HeroSubClass.java#L51",
+    "tags": "PALADIN 子职业 转职 天狗 面具",
+    "sections": [
+      [
+        "选择专精",
+        "击败天狗后使用天狗的面具，从牧师的两个专精中选择一个。三项专精天赋和两项职业三阶天赋共用三阶点数。"
+      ]
+    ],
+    "links": [
+      "talent/LAY_ON_HANDS",
+      "talent/AURA_OF_PROTECTION",
+      "talent/WALL_OF_LIGHT",
+      "hero/CLERIC",
+      "i/TengusMask",
+      "t/topic13-2"
+    ],
+    "icon": 11
+  },
+  {
+    "id": "ability/HEROIC_LEAP",
+    "name": "英勇之跃",
+    "sub": "战士 · 护甲技能",
+    "art": "HeroIcon_16",
+    "fallback": "WarriorArmor",
+    "desc": "战士向指定地点跳跃，越过路径上的所有敌人与危险地形。不过战士无法越过墙壁或是其它实体地形。",
+    "group": "战士",
+    "src": "actors/hero/abilities/warrior/HeroicLeap.java#L45",
+    "tags": "HeroicLeap 皇冠 英雄护甲",
+    "sections": [
+      [
+        "获得方式",
+        "穿上护甲后使用矮人国王的皇冠，在本职业的三项护甲技能中选择英勇之跃。"
+      ],
+      [
+        "护甲充能",
+        "基础消耗 35 点。英勇能量每级的消耗倍率依次为 0.88、0.77、0.68、0.60。二段跳跃在连跳窗口内按投入点数再乘 0.84 的对应次方。"
+      ],
+      [
+        "充能回复",
+        "新制英雄护甲拥有 50 点充能，上限 100。自然恢复生效时每回合基础回复 0.2 点，受能量之戒影响。"
+      ]
+    ],
+    "links": [
+      "talent/BODY_SLAM",
+      "talent/IMPACT_WAVE",
+      "talent/DOUBLE_JUMP",
+      "talent/HEROIC_ENERGY",
+      "hero/WARRIOR",
+      "i/WarriorArmor",
+      "i/KingsCrown",
+      "i/RingOfEnergy"
+    ],
+    "icon": 16,
+    "cost": 35
+  },
+  {
+    "id": "ability/SHOCKWAVE",
+    "name": "震地冲击",
+    "sub": "战士 · 护甲技能",
+    "art": "HeroIcon_17",
+    "fallback": "WarriorArmor",
+    "desc": "战士大力锤击地面产生冲击波，震击前方60度扇形范围5格距离内的区域。\n\n被冲击波击中的敌人会陷入5回合残废并受到5~10点伤害。战士每点超过10的力量会使得该伤害增加1~2点。",
+    "group": "战士",
+    "src": "actors/hero/abilities/warrior/Shockwave.java#L50",
+    "tags": "Shockwave 皇冠 英雄护甲",
+    "sections": [
+      [
+        "获得方式",
+        "穿上护甲后使用矮人国王的皇冠，在本职业的三项护甲技能中选择震地冲击。"
+      ],
+      [
+        "护甲充能",
+        "基础消耗 35 点。英勇能量每级的消耗倍率依次为 0.88、0.77、0.68、0.60。"
+      ],
+      [
+        "充能回复",
+        "新制英雄护甲拥有 50 点充能，上限 100。自然恢复生效时每回合基础回复 0.2 点，受能量之戒影响。"
+      ]
+    ],
+    "links": [
+      "talent/EXPANDING_WAVE",
+      "talent/STRIKING_WAVE",
+      "talent/SHOCK_FORCE",
+      "talent/HEROIC_ENERGY",
+      "hero/WARRIOR",
+      "i/WarriorArmor",
+      "i/KingsCrown",
+      "i/RingOfEnergy"
+    ],
+    "icon": 17,
+    "cost": 35
+  },
+  {
+    "id": "ability/ENDURE",
+    "name": "苦痛坚忍",
+    "sub": "战士 · 护甲技能",
+    "art": "HeroIcon_18",
+    "fallback": "WarriorArmor",
+    "desc": "战士首先忍耐3回合，将任何受到的伤害减少一半。此减伤效果优先于其它减伤计算。\n\n在此之后，战士在10回合内的下一次攻击将造成额外伤害。额外伤害等同于在忍耐期间所有受到的原始伤害的一半。\n\n如果战士处于连击状态，此能力将补偿3回合连击时间。",
+    "group": "战士",
+    "src": "actors/hero/abilities/warrior/Endure.java#L45",
+    "tags": "Endure 皇冠 英雄护甲",
+    "sections": [
+      [
+        "获得方式",
+        "穿上护甲后使用矮人国王的皇冠，在本职业的三项护甲技能中选择苦痛坚忍。"
+      ],
+      [
+        "护甲充能",
+        "基础消耗 50 点。英勇能量每级的消耗倍率依次为 0.88、0.77、0.68、0.60。"
+      ],
+      [
+        "充能回复",
+        "新制英雄护甲拥有 50 点充能，上限 100。自然恢复生效时每回合基础回复 0.2 点，受能量之戒影响。"
+      ]
+    ],
+    "links": [
+      "talent/SUSTAINED_RETRIBUTION",
+      "talent/SHRUG_IT_OFF",
+      "talent/EVEN_THE_ODDS",
+      "talent/HEROIC_ENERGY",
+      "hero/WARRIOR",
+      "i/WarriorArmor",
+      "i/KingsCrown",
+      "i/RingOfEnergy"
+    ],
+    "icon": 18,
+    "cost": 50
+  },
+  {
+    "id": "ability/ELEMENTAL_BLAST",
+    "name": "元素风暴",
+    "sub": "法师 · 护甲技能",
+    "art": "HeroIcon_19",
+    "fallback": "MageArmor",
+    "desc": "法师释放出风暴般的魔力，席卷半径为4的圆形区域，对其中的目标造成15~25点伤害。元素风暴引发的特效随魔杖灌注的法杖而变。",
+    "group": "法师",
+    "src": "actors/hero/abilities/mage/ElementalBlast.java#L90",
+    "tags": "ElementalBlast 皇冠 英雄护甲",
+    "sections": [
+      [
+        "获得方式",
+        "穿上护甲后使用矮人国王的皇冠，在本职业的三项护甲技能中选择元素风暴。"
+      ],
+      [
+        "护甲充能",
+        "基础消耗 35 点。英勇能量每级的消耗倍率依次为 0.88、0.77、0.68、0.60。"
+      ],
+      [
+        "充能回复",
+        "新制英雄护甲拥有 50 点充能，上限 100。自然恢复生效时每回合基础回复 0.2 点，受能量之戒影响。"
+      ],
+      [
+        "十三种灌注效果",
+        "【冲击波法杖】冲击波魔杖的元素风暴造成67%伤害，并将所有目标弹出影响区域。\n\n【酸蚀法杖】酸蚀魔杖的元素风暴对所有目标造成起始伤害为6点的4回合酸蚀。\n\n【腐化法杖】腐化魔杖的元素风暴对所有目标造成5回合狂乱。\n\n【解离法杖】解离魔杖的元素风暴无视墙壁并对所有目标造成100%的伤害。\n\n【焰浪法杖】焰浪魔杖的元素风暴造成100%伤害，冲开范围内的门，并使目标与地形起火。\n\n【冰霜法杖】冰霜魔杖的元素风暴造成100%伤害，冻结敌人并熄灭火焰。\n\n【雷霆法杖】雷霆魔杖的元素风暴造成100%伤害，击晕目标5回合并使水带电。\n\n【灵壤法杖】灵壤魔杖的元素风暴造成50%伤害，每击中一个目标，治疗已激活的灵壤守卫一次。\n\n【魔弹法杖】魔弹魔杖的元素风暴造成50%伤害，并使法师获得15回合的法杖充能效果。\n\n【棱光法杖】棱光魔杖的元素风暴造成67%伤害，揭示区域内所有地形，致盲所有目标5回合。\n\n【再生法杖】再生魔杖的元素风暴使所有目标被缠绕，并令范围内随机长出高草。\n\n【注魂法杖】注魂魔杖的元素风暴会在范围内魅惑所有敌人、治疗所有友军，对敌对亡灵生物造成100%伤害。\n\n【哨卫法杖】哨卫魔杖的元素风暴会治疗范围内的所有哨卫元素和结晶。"
+      ]
+    ],
+    "links": [
+      "talent/BLAST_RADIUS",
+      "talent/ELEMENTAL_POWER",
+      "talent/REACTIVE_BARRIER",
+      "talent/HEROIC_ENERGY",
+      "i/MagesStaff",
+      "t/topic8-4",
+      "hero/MAGE",
+      "i/MageArmor",
+      "i/KingsCrown",
+      "i/RingOfEnergy"
+    ],
+    "icon": 19,
+    "cost": 35
+  },
+  {
+    "id": "ability/WILD_MAGIC",
+    "name": "狂野魔法",
+    "sub": "法师 · 护甲技能",
+    "art": "HeroIcon_20",
+    "fallback": "MageArmor",
+    "desc": "法师引导出法杖的魔力，在一回合内随机释放法杖至多4次。该能力不会释放法师魔杖。\n\n以这个能力使用法杖时，法杖视为上升2级，最高可至+3。用该能力释放法术只消耗一半的充能，每根法杖最多随机释放两次。",
+    "group": "法师",
+    "src": "actors/hero/abilities/mage/WildMagic.java#L49",
+    "tags": "WildMagic 皇冠 英雄护甲",
+    "sections": [
+      [
+        "获得方式",
+        "穿上护甲后使用矮人国王的皇冠，在本职业的三项护甲技能中选择狂野魔法。"
+      ],
+      [
+        "护甲充能",
+        "基础消耗 25 点。英勇能量每级的消耗倍率依次为 0.88、0.77、0.68、0.60。"
+      ],
+      [
+        "充能回复",
+        "新制英雄护甲拥有 50 点充能，上限 100。自然恢复生效时每回合基础回复 0.2 点，受能量之戒影响。"
+      ]
+    ],
+    "links": [
+      "talent/WILD_POWER",
+      "talent/FIRE_EVERYTHING",
+      "talent/CONSERVED_MAGIC",
+      "talent/HEROIC_ENERGY",
+      "hero/MAGE",
+      "i/MageArmor",
+      "i/KingsCrown",
+      "i/RingOfEnergy"
+    ],
+    "icon": 20,
+    "cost": 25
+  },
+  {
+    "id": "ability/WARP_BEACON",
+    "name": "空间信标",
+    "sub": "法师 · 护甲技能",
+    "art": "HeroIcon_21",
+    "fallback": "MageArmor",
+    "desc": "法师设置了一个可以随时返回的信标。信标设置需要1回合，但传送回不消耗时间。\n\n法师在初始条件下无法传送至别的楼层，不能将其放入不可达的区域如上锁的房间。法师返回时若是目标地点有敌人，则会将其弹开。",
+    "group": "法师",
+    "src": "actors/hero/abilities/mage/WarpBeacon.java#L57",
+    "tags": "WarpBeacon 皇冠 英雄护甲",
+    "sections": [
+      [
+        "获得方式",
+        "穿上护甲后使用矮人国王的皇冠，在本职业的三项护甲技能中选择空间信标。"
+      ],
+      [
+        "护甲充能",
+        "基础消耗 35 点。英勇能量每级的消耗倍率依次为 0.88、0.77、0.68、0.60。返回时扣除充能。跨层返回需投入长途传送天赋，消耗额外乘以（1.833 − 0.333 × 天赋点数）。"
+      ],
+      [
+        "充能回复",
+        "新制英雄护甲拥有 50 点充能，上限 100。自然恢复生效时每回合基础回复 0.2 点，受能量之戒影响。"
+      ]
+    ],
+    "links": [
+      "talent/TELEFRAG",
+      "talent/REMOTE_BEACON",
+      "talent/LONGRANGE_WARP",
+      "talent/HEROIC_ENERGY",
+      "hero/MAGE",
+      "i/MageArmor",
+      "i/KingsCrown",
+      "i/RingOfEnergy"
+    ],
+    "icon": 21,
+    "cost": 35
+  },
+  {
+    "id": "ability/SMOKE_BOMB",
+    "name": "烟幕爆炸",
+    "sub": "盗贼 · 护甲技能",
+    "art": "HeroIcon_22",
+    "fallback": "RogueArmor",
+    "desc": "盗贼在原地制造一场烟幕爆炸，并闪现最多6格的距离。闪现无视敌人与危险地形，但仍会被实体地形如墙壁阻挡。\n\n邻近盗贼原位置的敌人将失明5回合。",
+    "group": "盗贼",
+    "src": "actors/hero/abilities/rogue/SmokeBomb.java#L60",
+    "tags": "SmokeBomb 皇冠 英雄护甲",
+    "sections": [
+      [
+        "获得方式",
+        "穿上护甲后使用矮人国王的皇冠，在本职业的三项护甲技能中选择烟幕爆炸。"
+      ],
+      [
+        "护甲充能",
+        "基础消耗 50 点。英勇能量每级的消耗倍率依次为 0.88、0.77、0.68、0.60。隐形时，烟幕潜行按投入点数额外乘 0.84 的对应次方。此时跳过致盲和其他天赋效果。"
+      ],
+      [
+        "充能回复",
+        "新制英雄护甲拥有 50 点充能，上限 100。自然恢复生效时每回合基础回复 0.2 点，受能量之戒影响。"
+      ]
+    ],
+    "links": [
+      "talent/HASTY_RETREAT",
+      "talent/BODY_REPLACEMENT",
+      "talent/SHADOW_STEP",
+      "talent/HEROIC_ENERGY",
+      "hero/ROGUE",
+      "i/RogueArmor",
+      "i/KingsCrown",
+      "i/RingOfEnergy"
+    ],
+    "icon": 22,
+    "cost": 50
+  },
+  {
+    "id": "ability/DEATH_MARK",
+    "name": "夺命印记",
+    "sub": "盗贼 · 护甲技能",
+    "art": "HeroIcon_23",
+    "fallback": "RogueArmor",
+    "desc": "盗贼标记选中的敌人，使其受到额外25%的伤害。标记不耗费时间且持续5回合。\n\n被标记的敌人受到额外伤害，但并不会在标记期间死亡。当标记结束时，生命值为0的敌人会立即死亡。",
+    "group": "盗贼",
+    "src": "actors/hero/abilities/rogue/DeathMark.java#L49",
+    "tags": "DeathMark 皇冠 英雄护甲",
+    "sections": [
+      [
+        "获得方式",
+        "穿上护甲后使用矮人国王的皇冠，在本职业的三项护甲技能中选择夺命印记。"
+      ],
+      [
+        "护甲充能",
+        "基础消耗 25 点。英勇能量每级的消耗倍率依次为 0.88、0.77、0.68、0.60。触发双重印记时，额外乘以 0.707 的对应天赋点数次方。"
+      ],
+      [
+        "充能回复",
+        "新制英雄护甲拥有 50 点充能，上限 100。自然恢复生效时每回合基础回复 0.2 点，受能量之戒影响。"
+      ]
+    ],
+    "links": [
+      "talent/FEAR_THE_REAPER",
+      "talent/DEATHLY_DURABILITY",
+      "talent/DOUBLE_MARK",
+      "talent/HEROIC_ENERGY",
+      "hero/ROGUE",
+      "i/RogueArmor",
+      "i/KingsCrown",
+      "i/RingOfEnergy"
+    ],
+    "icon": 23,
+    "cost": 25
+  },
+  {
+    "id": "ability/SHADOW_CLONE",
+    "name": "暗影映像",
+    "sub": "盗贼 · 护甲技能",
+    "art": "HeroIcon_24",
+    "fallback": "RogueArmor",
+    "desc": "盗贼召唤一个暗影映像，并可以指使它作战。指使映像不会消耗充能。\n\n映像拥有80点生命与10~20点近战伤害，没有护甲。在激活天赋后这些属性可受到其主人武器与护甲的增益。",
+    "group": "盗贼",
+    "src": "actors/hero/abilities/rogue/ShadowClone.java#L58",
+    "tags": "ShadowClone 皇冠 英雄护甲",
+    "sections": [
+      [
+        "获得方式",
+        "穿上护甲后使用矮人国王的皇冠，在本职业的三项护甲技能中选择暗影映像。"
+      ],
+      [
+        "护甲充能",
+        "基础消耗 35 点。英勇能量每级的消耗倍率依次为 0.88、0.77、0.68、0.60。分身在场时，下达指令的充能消耗为 0。"
+      ],
+      [
+        "充能回复",
+        "新制英雄护甲拥有 50 点充能，上限 100。自然恢复生效时每回合基础回复 0.2 点，受能量之戒影响。"
+      ]
+    ],
+    "links": [
+      "talent/SHADOW_BLADE",
+      "talent/CLONED_ARMOR",
+      "talent/PERFECT_COPY",
+      "talent/HEROIC_ENERGY",
+      "hero/ROGUE",
+      "i/RogueArmor",
+      "i/KingsCrown",
+      "i/RingOfEnergy"
+    ],
+    "icon": 24,
+    "cost": 35
+  },
+  {
+    "id": "ability/SPECTRAL_BLADES",
+    "name": "灵魂飞刃",
+    "sub": "女猎手 · 护甲技能",
+    "art": "HeroIcon_25",
+    "fallback": "HuntressArmor",
+    "desc": "女猎手向一名敌人掷出灵魂飞刃，就像用近战武器进行远程攻击。该攻击保留包括附魔的所有近战攻击效果。",
+    "group": "女猎手",
+    "src": "actors/hero/abilities/huntress/SpectralBlades.java#L45",
+    "tags": "SpectralBlades 皇冠 英雄护甲",
+    "sections": [
+      [
+        "获得方式",
+        "穿上护甲后使用矮人国王的皇冠，在本职业的三项护甲技能中选择灵魂飞刃。"
+      ],
+      [
+        "护甲充能",
+        "基础消耗 25 点。英勇能量每级的消耗倍率依次为 0.88、0.77、0.68、0.60。"
+      ],
+      [
+        "充能回复",
+        "新制英雄护甲拥有 50 点充能，上限 100。自然恢复生效时每回合基础回复 0.2 点，受能量之戒影响。"
+      ]
+    ],
+    "links": [
+      "talent/FAN_OF_BLADES",
+      "talent/PROJECTING_BLADES",
+      "talent/SPIRIT_BLADES",
+      "talent/HEROIC_ENERGY",
+      "hero/HUNTRESS",
+      "i/HuntressArmor",
+      "i/KingsCrown",
+      "i/RingOfEnergy"
+    ],
+    "icon": 25,
+    "cost": 25
+  },
+  {
+    "id": "ability/NATURES_POWER",
+    "name": "自然之力",
+    "sub": "女猎手 · 护甲技能",
+    "art": "HeroIcon_26",
+    "fallback": "HuntressArmor",
+    "desc": "女猎手与她的弓注入了自然的力量！这种力量持续8回合。\n\n在自然之力的加持下，女猎手拥有双倍的移动速度与+33%的灵能弓射击速度。这种力量不影响狙击手专精的追加攻击。",
+    "group": "女猎手",
+    "src": "actors/hero/abilities/huntress/NaturesPower.java#L38",
+    "tags": "NaturesPower 皇冠 英雄护甲",
+    "sections": [
+      [
+        "获得方式",
+        "穿上护甲后使用矮人国王的皇冠，在本职业的三项护甲技能中选择自然之力。"
+      ],
+      [
+        "护甲充能",
+        "基础消耗 35 点。英勇能量每级的消耗倍率依次为 0.88、0.77、0.68、0.60。"
+      ],
+      [
+        "充能回复",
+        "新制英雄护甲拥有 50 点充能，上限 100。自然恢复生效时每回合基础回复 0.2 点，受能量之戒影响。"
+      ]
+    ],
+    "links": [
+      "talent/GROWING_POWER",
+      "talent/NATURES_WRATH",
+      "talent/WILD_MOMENTUM",
+      "talent/HEROIC_ENERGY",
+      "hero/HUNTRESS",
+      "i/HuntressArmor",
+      "i/KingsCrown",
+      "i/RingOfEnergy"
+    ],
+    "icon": 26,
+    "cost": 35
+  },
+  {
+    "id": "ability/SPIRIT_HAWK",
+    "name": "灵能飞鹰",
+    "sub": "女猎手 · 护甲技能",
+    "art": "HeroIcon_27",
+    "fallback": "HuntressArmor",
+    "desc": "女猎手召唤一只灵能飞鹰，飞鹰存在时使用此能力可指引其行动。飞鹰将存在100回合，指引飞鹰不消耗任何充能。\n\n灵能飞鹰脆弱且缺乏攻击力，但其迅捷的移动、灵敏的躲避与精准的攻击对这些缺点有所弥补。飞鹰与女猎手共享视野，免疫所有环境效果，例如火焰、毒气等。飞鹰只在女猎手指引下发起攻击。",
+    "group": "女猎手",
+    "src": "actors/hero/abilities/huntress/SpiritHawk.java#L56",
+    "tags": "SpiritHawk 皇冠 英雄护甲",
+    "sections": [
+      [
+        "获得方式",
+        "穿上护甲后使用矮人国王的皇冠，在本职业的三项护甲技能中选择灵能飞鹰。"
+      ],
+      [
+        "护甲充能",
+        "基础消耗 35 点。英勇能量每级的消耗倍率依次为 0.88、0.77、0.68、0.60。灵能飞鹰在场时，下达指令的充能消耗为 0。"
+      ],
+      [
+        "充能回复",
+        "新制英雄护甲拥有 50 点充能，上限 100。自然恢复生效时每回合基础回复 0.2 点，受能量之戒影响。"
+      ]
+    ],
+    "links": [
+      "talent/EAGLE_EYE",
+      "talent/GO_FOR_THE_EYES",
+      "talent/SWIFT_SPIRIT",
+      "talent/HEROIC_ENERGY",
+      "hero/HUNTRESS",
+      "i/HuntressArmor",
+      "i/KingsCrown",
+      "i/RingOfEnergy"
+    ],
+    "icon": 27,
+    "cost": 35
+  },
+  {
+    "id": "ability/CHALLENGE",
+    "name": "公平决斗",
+    "sub": "决斗家 · 护甲技能",
+    "art": "HeroIcon_28",
+    "fallback": "DuelistArmor",
+    "desc": "决斗家向一名附近的敌人发起决斗。被选中的敌人会被迫应战，而其它敌人暂时陷入时间冻结。\n\n决斗家只能向5格范围内且可接近的敌人发起决斗。如果出现以下情况的任意一种：决斗进行10回合、敌人死亡或决斗家与敌人的距离超过5格，决斗就会终止。\n\n时间被冻结的敌人处于无敌状态。决斗家的友方单位不会被此能力冻结，但同理，如果对一名头目使用此能力，它的随从亦不会被冻结。",
+    "group": "决斗家",
+    "src": "actors/hero/abilities/duelist/Challenge.java#L55",
+    "tags": "Challenge 皇冠 英雄护甲",
+    "sections": [
+      [
+        "获得方式",
+        "穿上护甲后使用矮人国王的皇冠，在本职业的三项护甲技能中选择公平决斗。"
+      ],
+      [
+        "护甲充能",
+        "基础消耗 50 点。英勇能量每级的消耗倍率依次为 0.88、0.77、0.68、0.60。连续淘汰在前一场决斗结束后的窗口内按投入点数再乘 0.84 的对应次方。"
+      ],
+      [
+        "充能回复",
+        "新制英雄护甲拥有 50 点充能，上限 100。自然恢复生效时每回合基础回复 0.2 点，受能量之戒影响。"
+      ]
+    ],
+    "links": [
+      "talent/CLOSE_THE_GAP",
+      "talent/INVIGORATING_VICTORY",
+      "talent/ELIMINATION_MATCH",
+      "talent/HEROIC_ENERGY",
+      "hero/DUELIST",
+      "i/DuelistArmor",
+      "i/KingsCrown",
+      "i/RingOfEnergy"
+    ],
+    "icon": 28,
+    "cost": 50
+  },
+  {
+    "id": "ability/ELEMENTAL_STRIKE",
+    "name": "元素打击",
+    "sub": "决斗家 · 护甲技能",
+    "art": "HeroIcon_29",
+    "fallback": "DuelistArmor",
+    "desc": "决斗家打击一名敌人或一个地点，进行一次必定命中的普通攻击，并在65度角4格半径的扇形范围内制造一次魔法效果。魔法的具体效果取决于决斗家主武器的附魔。",
+    "group": "决斗家",
+    "src": "actors/hero/abilities/duelist/ElementalStrike.java#L114",
+    "tags": "ElementalStrike 皇冠 英雄护甲",
+    "sections": [
+      [
+        "获得方式",
+        "穿上护甲后使用矮人国王的皇冠，在本职业的三项护甲技能中选择元素打击。"
+      ],
+      [
+        "护甲充能",
+        "基础消耗 25 点。英勇能量每级的消耗倍率依次为 0.88、0.77、0.68、0.60。"
+      ],
+      [
+        "充能回复",
+        "新制英雄护甲拥有 50 点充能，上限 100。自然恢复生效时每回合基础回复 0.2 点，受能量之戒影响。"
+      ],
+      [
+        "无附魔时",
+        "不带有附魔的元素打击将会造成一次小型的魔力爆发，对范围内的所有敌人造成6~12点伤害。"
+      ]
+    ],
+    "links": [
+      "talent/ELEMENTAL_REACH",
+      "talent/STRIKING_FORCE",
+      "talent/DIRECTED_POWER",
+      "talent/HEROIC_ENERGY",
+      "hero/DUELIST",
+      "i/DuelistArmor",
+      "i/KingsCrown",
+      "i/RingOfEnergy"
+    ],
+    "icon": 29,
+    "cost": 25
+  },
+  {
+    "id": "ability/FEINT",
+    "name": "虚晃一招",
+    "sub": "决斗家 · 护甲技能",
+    "art": "HeroIcon_30",
+    "fallback": "DuelistArmor",
+    "desc": "决斗家在假装进行攻击的同时冲向一个邻近位置，在原位留下一个残影。正在攻击决斗家的敌人会攻击到残影。\n\n攻击了残影的敌人会被迷惑，取消原本的下一个动作，并且可以被伏击。",
+    "group": "决斗家",
+    "src": "actors/hero/abilities/duelist/Feint.java#L56",
+    "tags": "Feint 皇冠 英雄护甲",
+    "sections": [
+      [
+        "获得方式",
+        "穿上护甲后使用矮人国王的皇冠，在本职业的三项护甲技能中选择虚晃一招。"
+      ],
+      [
+        "护甲充能",
+        "基础消耗 35 点。英勇能量每级的消耗倍率依次为 0.88、0.77、0.68、0.60。"
+      ],
+      [
+        "充能回复",
+        "新制英雄护甲拥有 50 点充能，上限 100。自然恢复生效时每回合基础回复 0.2 点，受能量之戒影响。"
+      ]
+    ],
+    "links": [
+      "talent/FEIGNED_RETREAT",
+      "talent/EXPOSE_WEAKNESS",
+      "talent/COUNTER_ABILITY",
+      "talent/HEROIC_ENERGY",
+      "hero/DUELIST",
+      "i/DuelistArmor",
+      "i/KingsCrown",
+      "i/RingOfEnergy"
+    ],
+    "icon": 30,
+    "cost": 35
+  },
+  {
+    "id": "ability/ASCENDED_FORM",
+    "name": "超凡升天",
+    "sub": "牧师 · 护甲技能",
+    "art": "HeroIcon_31",
+    "fallback": "ClericArmor",
+    "desc": "牧师释放神圣能量，进入持续10回合的神格。在此形态下，牧师可施放全新法术，增加2格攻击距离与30点护盾。且每消耗1点圣典充能进行施法都能使牧师获得10点护盾。\n\n通过超凡升天及其法术赋予的护盾不会自然衰减，但在超凡升天结束时这种护盾会立即消失。重新使用该技能可刷新超凡升天的持续时间。",
+    "group": "牧师",
+    "src": "actors/hero/abilities/cleric/AscendedForm.java#L43",
+    "tags": "AscendedForm 皇冠 英雄护甲",
+    "sections": [
+      [
+        "获得方式",
+        "穿上护甲后使用矮人国王的皇冠，在本职业的三项护甲技能中选择超凡升天。"
+      ],
+      [
+        "护甲充能",
+        "基础消耗 50 点。英勇能量每级的消耗倍率依次为 0.88、0.77、0.68、0.60。"
+      ],
+      [
+        "充能回复",
+        "新制英雄护甲拥有 50 点充能，上限 100。自然恢复生效时每回合基础回复 0.2 点，受能量之戒影响。"
+      ]
+    ],
+    "links": [
+      "talent/DIVINE_INTERVENTION",
+      "talent/JUDGEMENT",
+      "talent/FLASH",
+      "talent/HEROIC_ENERGY",
+      "hero/CLERIC",
+      "i/ClericArmor",
+      "i/KingsCrown",
+      "i/RingOfEnergy"
+    ],
+    "icon": 31,
+    "cost": 50
+  },
+  {
+    "id": "ability/TRINITY",
+    "name": "三位一体",
+    "sub": "牧师 · 护甲技能",
+    "art": "HeroIcon_32",
+    "fallback": "ClericArmor",
+    "desc": "牧师获得一套三位一体的护甲技能，通过使用三种全新法术选择并使用各式各样的物品效果。每种位格法术都专用于模拟牧师本局已鉴定的不同种类装备效果：体之位格(武器与护甲)、智之位格(法杖与投武)、魂之位格(戒指与神器)。\n\n每种位格法术同时只能模拟一种效果，而牧师使用三位一体时可以选择所使用的位格法术的种类。三位一体无法复制你已装备的装备效果。",
+    "group": "牧师",
+    "src": "actors/hero/abilities/cleric/Trinity.java#L80",
+    "tags": "Trinity 皇冠 英雄护甲",
+    "sections": [
+      [
+        "获得方式",
+        "穿上护甲后使用矮人国王的皇冠，在本职业的三项护甲技能中选择三位一体。"
+      ],
+      [
+        "护甲充能",
+        "基础消耗 25 点。英勇能量每级的消耗倍率依次为 0.88、0.77、0.68、0.60。实际消耗依模拟效果而变。基础值为 25。虚空锁链、先见护符、时光沙漏乘 1.4，稀有附魔与刻印、焰浪与再生法杖、干枯玫瑰、无序魔典、骷髅钥匙乘 2。位格法术另消耗法典充能。"
+      ],
+      [
+        "充能回复",
+        "新制英雄护甲拥有 50 点充能，上限 100。自然恢复生效时每回合基础回复 0.2 点，受能量之戒影响。"
+      ]
+    ],
+    "links": [
+      "talent/BODY_FORM",
+      "talent/MIND_FORM",
+      "talent/SPIRIT_FORM",
+      "talent/HEROIC_ENERGY",
+      "hero/CLERIC",
+      "i/ClericArmor",
+      "i/KingsCrown",
+      "i/RingOfEnergy"
+    ],
+    "icon": 32,
+    "cost": 25
+  },
+  {
+    "id": "ability/POWER_OF_MANY",
+    "name": "万物一心",
+    "sub": "牧师 · 护甲技能",
+    "art": "HeroIcon_33",
+    "fallback": "ClericArmor",
+    "desc": "牧师引导万物一心的力量，可强化一位已有盟友或召唤一位持续100回合的全新盟友。牧师对空格施放该护甲技能即可召唤一位名为圣天誓盟的全新盟友。\n\n被万物一心强化时，任何盟友都会获得25%伤害加成与25%伤害减免，并与牧师共享视野。使用护甲技能还会使盟友获得25点护盾。\n\n牧师还会获得三种仅能对强化盟友施放的全新法术。万物一心不会在上述法术之一的效果期间内结束。",
+    "group": "牧师",
+    "src": "actors/hero/abilities/cleric/PowerOfMany.java#L63",
+    "tags": "PowerOfMany 皇冠 英雄护甲",
+    "sections": [
+      [
+        "获得方式",
+        "穿上护甲后使用矮人国王的皇冠，在本职业的三项护甲技能中选择万物一心。"
+      ],
+      [
+        "护甲充能",
+        "基础消耗 35 点。英勇能量每级的消耗倍率依次为 0.88、0.77、0.68、0.60。圣天誓盟在场时，下达指令的充能消耗为 0。"
+      ],
+      [
+        "充能回复",
+        "新制英雄护甲拥有 50 点充能，上限 100。自然恢复生效时每回合基础回复 0.2 点，受能量之戒影响。"
+      ]
+    ],
+    "links": [
+      "talent/BEAMING_RAY",
+      "talent/LIFE_LINK",
+      "talent/STASIS",
+      "talent/HEROIC_ENERGY",
+      "hero/CLERIC",
+      "i/ClericArmor",
+      "i/KingsCrown",
+      "i/RingOfEnergy"
+    ],
+    "icon": 33,
+    "cost": 35
+  },
+  {
+    "id": "ability/RATMOGRIFY",
+    "name": "鼠化术",
+    "sub": "鼠王 · 护甲技能",
+    "art": "HeroIcon_34",
+    "fallback": "KingsCrown",
+    "desc": "你能将敌人变为老鼠6回合！不过你无法变形Boss，盟友或是老鼠本身。\n\n鼠化的敌人会继承原属性值，但失去所有特殊能力。",
+    "group": "通用",
+    "src": "actors/hero/abilities/Ratmogrify.java#L59",
+    "tags": "Ratmogrify 皇冠 英雄护甲",
+    "sections": [
+      [
+        "获得方式",
+        "穿上护甲，把矮人国王的皇冠交给鼠王，确认以鼠化术改造护甲。"
+      ],
+      [
+        "护甲充能",
+        "基础消耗 50 点。阴勇能量每级的消耗倍率依次为 0.88、0.77、0.68、0.60。"
+      ],
+      [
+        "充能回复",
+        "新制英雄护甲拥有 50 点充能，上限 100。自然恢复生效时每回合基础回复 0.2 点，受能量之戒影响。"
+      ]
+    ],
+    "links": [
+      "talent/RATSISTANCE",
+      "talent/RATLOMACY",
+      "talent/RATFORCEMENTS",
+      "talent/HEROIC_ENERGY",
+      "i/KingsCrown",
+      "i/RingOfEnergy"
+    ],
+    "icon": 34,
+    "cost": 50
+  },
+  {
+    "id": "talent/HEARTY_MEAL",
+    "name": "丰盛一餐",
+    "sub": "战士 · T1 · 上限 +2",
+    "art": "Talent_0",
+    "fallback": "WarriorArmor",
+    "desc": "常规点数来自 2–6 级。",
+    "group": "战士",
+    "src": "actors/hero/Talent.java#L109",
+    "tags": "HEARTY_MEAL Hearty Meal 战士",
+    "sections": [
+      [
+        "+1",
+        "战士在生命值不高于33%时进食将恢复4点生命。"
+      ],
+      [
+        "+2",
+        "战士在生命值不高于33%时进食将恢复6点生命。"
+      ]
+    ],
+    "links": [
+      "hero/WARRIOR",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 1,
+    "icon": 0,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/VETERANS_INTUITION",
+    "name": "老兵直觉",
+    "sub": "战士 · T1 · 上限 +2",
+    "art": "Talent_1",
+    "fallback": "WarriorArmor",
+    "desc": "常规点数来自 2–6 级。",
+    "group": "战士",
+    "src": "actors/hero/Talent.java#L109",
+    "tags": "VETERANS_INTUITION Veterans Intuition 战士",
+    "sections": [
+      [
+        "+1",
+        "战士鉴定武器的速度提升至原来的1.75倍，鉴定护甲的速度提升至原来的2.5倍。"
+      ],
+      [
+        "+2",
+        "战士鉴定武器的速度提升至原来的2.5倍，且能在装备护甲时将其直接鉴定。"
+      ]
+    ],
+    "links": [
+      "hero/WARRIOR",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 1,
+    "icon": 1,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/PROVOKED_ANGER",
+    "name": "受衅怒火",
+    "sub": "战士 · T1 · 上限 +2",
+    "art": "Talent_2",
+    "fallback": "WarriorArmor",
+    "desc": "常规点数来自 2–6 级。",
+    "group": "战士",
+    "src": "actors/hero/Talent.java#L109",
+    "tags": "PROVOKED_ANGER Provoked Anger 战士",
+    "sections": [
+      [
+        "+1",
+        "当战士所获的任何护盾效果被伤害击碎时，他的下一次物理攻击将造成3点额外伤害。"
+      ],
+      [
+        "+2",
+        "当战士所获的任何护盾效果被伤害击碎时，他的下一次物理攻击将造成5点额外伤害。"
+      ]
+    ],
+    "links": [
+      "hero/WARRIOR",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 1,
+    "icon": 2,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/IRON_WILL",
+    "name": "钢铁意志",
+    "sub": "战士 · T1 · 上限 +2",
+    "art": "Talent_3",
+    "fallback": "WarriorArmor",
+    "desc": "常规点数来自 2–6 级。",
+    "group": "战士",
+    "src": "actors/hero/Talent.java#L109",
+    "tags": "IRON_WILL Iron Will 战士",
+    "sections": [
+      [
+        "+1",
+        "战士的纹章所提供的护盾增加1点。"
+      ],
+      [
+        "+2",
+        "战士的纹章所提供的护盾增加2点。"
+      ],
+      [
+        "蜕变效果",
+        "如果这个天赋被其它英雄获得，那么它会提供1或2点最大护盾版本的战士的破损纹章效果。"
+      ]
+    ],
+    "links": [
+      "hero/WARRIOR",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 1,
+    "icon": 3,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/IRON_STOMACH",
+    "name": "钢铁之胃",
+    "sub": "战士 · T2 · 上限 +2",
+    "art": "Talent_4",
+    "fallback": "WarriorArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "战士",
+    "src": "actors/hero/Talent.java#L111",
+    "tags": "IRON_STOMACH Iron Stomach 战士",
+    "sections": [
+      [
+        "+1",
+        "战士进食只花费1回合，并在进食过程中获得75%的伤害抗性。"
+      ],
+      [
+        "+2",
+        "战士进食只花费1回合，并在进食过程中获得100%的伤害抗性。"
+      ]
+    ],
+    "links": [
+      "hero/WARRIOR",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 4,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/LIQUID_WILLPOWER",
+    "name": "液蕴意志",
+    "sub": "战士 · T2 · 上限 +2",
+    "art": "Talent_5",
+    "fallback": "WarriorArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "战士",
+    "src": "actors/hero/Talent.java#L111",
+    "tags": "LIQUID_WILLPOWER Liquid Willpower 战士",
+    "sections": [
+      [
+        "+1",
+        "当战士饮用或投掷一瓶药剂、魔药或秘药时，他会获得他最大生命值6.5%的护盾。"
+      ],
+      [
+        "+2",
+        "当战士饮用或投掷一瓶药剂、魔药或秘药时，他会获得他最大生命值10%的护盾。"
+      ],
+      [
+        "触发细节",
+        "如果使用的是力量药剂、经验药剂或须用前述药剂炼制的炼金物品，则获得的护盾量翻倍。\n\n对产量较高的炼金物品(如水爆魔药)，这项天赋会基于该物品的单次产出数量概率触发。"
+      ]
+    ],
+    "links": [
+      "hero/WARRIOR",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 5,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/RUNIC_TRANSFERENCE",
+    "name": "刻印转移",
+    "sub": "战士 · T2 · 上限 +2",
+    "art": "Talent_6",
+    "fallback": "WarriorArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "战士",
+    "src": "actors/hero/Talent.java#L111",
+    "tags": "RUNIC_TRANSFERENCE Runic Transference 战士",
+    "sections": [
+      [
+        "+1",
+        "战士的破损纹章可以像携带一层升级一样携带常见刻印。"
+      ],
+      [
+        "+2",
+        "战士的破损纹章可以像携带一层升级一样携带常见、强力或诅咒刻印。"
+      ],
+      [
+        "触发细节",
+        "破损纹章只能携带护甲贴附有纹章时刻在上面的刻印。"
+      ],
+      [
+        "蜕变效果",
+        "如果这个天赋被其它英雄获得，那么它会使护甲刻印必定不会被升级卷轴消除的上限等级提高。天赋+1时，护甲在+6开始有概率消除刻印(原来在+4)，天赋+2时则为+7(原来在+4)。+8时仍然必定消除。"
+      ]
+    ],
+    "links": [
+      "hero/WARRIOR",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 6,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/LETHAL_MOMENTUM",
+    "name": "手起刀落",
+    "sub": "战士 · T2 · 上限 +2",
+    "art": "Talent_7",
+    "fallback": "WarriorArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "战士",
+    "src": "actors/hero/Talent.java#L111",
+    "tags": "LETHAL_MOMENTUM Lethal Momentum 战士",
+    "sections": [
+      [
+        "+1",
+        "战士使用物理武器击杀敌人的一击有67%的概率不消耗回合数。"
+      ],
+      [
+        "+2",
+        "战士使用物理武器击杀敌人的一击有100%的概率不消耗回合数。"
+      ]
+    ],
+    "links": [
+      "hero/WARRIOR",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 7,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/IMPROVISED_PROJECTILES",
+    "name": "即兴投掷",
+    "sub": "战士 · T2 · 上限 +2",
+    "art": "Talent_8",
+    "fallback": "WarriorArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "战士",
+    "src": "actors/hero/Talent.java#L111",
+    "tags": "IMPROVISED_PROJECTILES Improvised Projectiles 战士",
+    "sections": [
+      [
+        "+1",
+        "战士向敌人扔出非投掷武器的物品时会对其造成2回合的致盲效果。这个天赋有50回合的冷却时间。"
+      ],
+      [
+        "+2",
+        "战士向敌人扔出非投掷武器的物品时会对其造成3回合的致盲效果。这个天赋有50回合的冷却时间。"
+      ]
+    ],
+    "links": [
+      "hero/WARRIOR",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 8,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/HOLD_FAST",
+    "name": "不动如山",
+    "sub": "战士 · T3 · 上限 +3",
+    "art": "Talent_9",
+    "fallback": "WarriorArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "战士",
+    "src": "actors/hero/Talent.java#L113",
+    "tags": "HOLD_FAST Hold Fast 战士",
+    "sections": [
+      [
+        "+1",
+        "当战士装备着其纹章等待时，他可获得1~2点护甲并将连击和护盾的衰减速度减缓50%，直至他移动为止。"
+      ],
+      [
+        "+2",
+        "当战士装备着其纹章等待时，他可获得2~4点护甲并将连击和护盾的衰减速度减缓75%，直至他移动为止。"
+      ],
+      [
+        "+3",
+        "当战士装备着其纹章等待时，他可获得3~6点护甲并将连击和护盾的衰减速度减缓100%，直至他移动为止。"
+      ],
+      [
+        "蜕变效果",
+        "如果这个天赋被其它英雄获得，那么它不再需要战士纹章，且最多只能为你提供不超过你已装备的护甲的阶级加等级点护甲。"
+      ]
+    ],
+    "links": [
+      "hero/WARRIOR",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 3,
+    "icon": 9,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/STRONGMAN",
+    "name": "力大无穷",
+    "sub": "战士 · T3 · 上限 +3",
+    "art": "Talent_10",
+    "fallback": "WarriorArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "战士",
+    "src": "actors/hero/Talent.java#L113",
+    "tags": "STRONGMAN Strongman 战士",
+    "sections": [
+      [
+        "+1",
+        "战士的力量提升8%，向下取整。"
+      ],
+      [
+        "+2",
+        "战士的力量提升13%，向下取整。"
+      ],
+      [
+        "+3",
+        "战士的力量提升18%，向下取整。"
+      ]
+    ],
+    "links": [
+      "hero/WARRIOR",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 3,
+    "icon": 10,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/ENDLESS_RAGE",
+    "name": "洪荒之怒",
+    "sub": "狂战士 · T3 · 上限 +3",
+    "art": "Talent_11",
+    "fallback": "WarriorArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "战士",
+    "src": "actors/hero/Talent.java#L115",
+    "tags": "ENDLESS_RAGE Endless Rage 狂战士",
+    "sections": [
+      [
+        "+1",
+        "狂战士的怒气上限提升至116%。"
+      ],
+      [
+        "+2",
+        "狂战士的怒气上限提升至133%。"
+      ],
+      [
+        "+3",
+        "狂战士的怒气上限提升至150%。"
+      ],
+      [
+        "触发细节",
+        "怒气值超过100%时，每1%额外怒气将会提升1%护盾，并降低1%的狂暴冷却，但伤害提升效果不会超过50%。"
+      ]
+    ],
+    "links": [
+      "sub/BERSERKER",
+      "hero/WARRIOR"
+    ],
+    "tier": 3,
+    "icon": 11,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/DEATHLESS_FURY",
+    "name": "不朽骤雨",
+    "sub": "狂战士 · T3 · 上限 +3",
+    "art": "Talent_12",
+    "fallback": "WarriorArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "战士",
+    "src": "actors/hero/Talent.java#L115",
+    "tags": "DEATHLESS_FURY Deathless Fury 狂战士",
+    "sections": [
+      [
+        "+1",
+        "当狂战士即将死亡，且怒气值至少达到100%时，将自动狂暴化。触发后该效果需要3个英雄等级来冷却。"
+      ],
+      [
+        "+2",
+        "当狂战士即将死亡，且怒气值至少达到100%时，将自动狂暴化。触发后该效果需要2个英雄等级来冷却。"
+      ],
+      [
+        "+3",
+        "当狂战士即将死亡，且怒气值至少达到100%时，将自动狂暴化。触发后该效果需要1个英雄等级来冷却。"
+      ],
+      [
+        "触发细节",
+        "注意，当狂暴结束时，若狂战士的生命为0，则仍会死亡。"
+      ]
+    ],
+    "links": [
+      "sub/BERSERKER",
+      "hero/WARRIOR"
+    ],
+    "tier": 3,
+    "icon": 12,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/ENRAGED_CATALYST",
+    "name": "怒气导魔",
+    "sub": "狂战士 · T3 · 上限 +3",
+    "art": "Talent_13",
+    "fallback": "WarriorArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "战士",
+    "src": "actors/hero/Talent.java#L115",
+    "tags": "ENRAGED_CATALYST Enraged Catalyst 狂战士",
+    "sections": [
+      [
+        "+1",
+        "狂战士拥有越多怒气，他武器上的附魔或诅咒触发的概率越高，在100%怒气达到最大效果，触发概率提升至1.15倍。"
+      ],
+      [
+        "+2",
+        "狂战士拥有越多怒气，他武器上的附魔或诅咒触发的概率越高，在100%怒气达到最大效果，触发概率提升至1.30倍。"
+      ],
+      [
+        "+3",
+        "狂战士拥有越多怒气，他武器上的附魔或诅咒触发的概率越高，在100%怒气达到最大效果，触发概率提升至1.45倍。"
+      ]
+    ],
+    "links": [
+      "sub/BERSERKER",
+      "hero/WARRIOR"
+    ],
+    "tier": 3,
+    "icon": 13,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/CLEAVE",
+    "name": "连战热忱",
+    "sub": "角斗士 · T3 · 上限 +3",
+    "art": "Talent_14",
+    "fallback": "WarriorArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "战士",
+    "src": "actors/hero/Talent.java#L117",
+    "tags": "CLEAVE Cleave 角斗士",
+    "sections": [
+      [
+        "+1",
+        "当角斗士击杀一名敌人时，30回合内再次攻击仍继承连击数。"
+      ],
+      [
+        "+2",
+        "当角斗士击杀一名敌人时，45回合内再次攻击仍继承连击数。"
+      ],
+      [
+        "+3",
+        "当角斗士击杀一名敌人时，60回合内再次攻击仍继承连击数。"
+      ]
+    ],
+    "links": [
+      "sub/GLADIATOR",
+      "hero/WARRIOR"
+    ],
+    "tier": 3,
+    "icon": 14,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/LETHAL_DEFENSE",
+    "name": "以战养战",
+    "sub": "角斗士 · T3 · 上限 +3",
+    "art": "Talent_15",
+    "fallback": "WarriorArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "战士",
+    "src": "actors/hero/Talent.java#L117",
+    "tags": "LETHAL_DEFENSE Lethal Defense 角斗士",
+    "sections": [
+      [
+        "+1",
+        "当角斗士使用连击战技击杀一名敌人时，破损纹章护盾的剩余冷却时间会减少50回合。"
+      ],
+      [
+        "+2",
+        "当角斗士使用连击战技击杀一名敌人时，破损纹章护盾的剩余冷却时间会减少100回合。"
+      ],
+      [
+        "+3",
+        "当角斗士使用连击战技击杀一名敌人时，破损纹章护盾的剩余冷却时间会减少150回合。"
+      ],
+      [
+        "触发细节",
+        "该天赋可将护盾剩余冷却时间减至最低-150回合，意味着护盾可在生效后立刻冷却完毕，以便再次激活护盾。"
+      ]
+    ],
+    "links": [
+      "sub/GLADIATOR",
+      "hero/WARRIOR"
+    ],
+    "tier": 3,
+    "icon": 15,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/ENHANCED_COMBO",
+    "name": "战技强化",
+    "sub": "角斗士 · T3 · 上限 +3",
+    "art": "Talent_16",
+    "fallback": "WarriorArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "战士",
+    "src": "actors/hero/Talent.java#L117",
+    "tags": "ENHANCED_COMBO Enhanced Combo 角斗士",
+    "sections": [
+      [
+        "+1",
+        "当角斗士的连击数达到7或以上时，冲击的击退距离提升至3且附带眩晕，并可将敌人击落深渊。"
+      ],
+      [
+        "+2",
+        "除+1的增益外，当角斗士的连击数达到9或以上时，招架反击对一回合内的多次攻击有效。"
+      ],
+      [
+        "+3",
+        "除+1和+2的增益外，角斗士在使用撞击，横扫和暴雨时可跃过 连击数/3 格的地格来接近敌人。"
+      ]
+    ],
+    "links": [
+      "sub/GLADIATOR",
+      "hero/WARRIOR"
+    ],
+    "tier": 3,
+    "icon": 16,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/BODY_SLAM",
+    "name": "肉弹冲击",
+    "sub": "英勇之跃 · T4 · 上限 +4",
+    "art": "Talent_17",
+    "fallback": "WarriorArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "战士",
+    "src": "actors/hero/Talent.java#L119",
+    "tags": "BODY_SLAM Body Slam 英勇之跃",
+    "sections": [
+      [
+        "+1",
+        "战士英勇之跃落地时，对所有相邻敌人造成1~4+25%护甲的伤害。"
+      ],
+      [
+        "+2",
+        "战士英勇之跃落地时，对所有相邻敌人造成2~8+50%护甲的伤害。"
+      ],
+      [
+        "+3",
+        "战士英勇之跃落地时，对所有相邻敌人造成3~12+75%护甲的伤害。"
+      ],
+      [
+        "+4",
+        "战士英勇之跃落地时，对所有相邻敌人造成4~16+100%护甲的伤害。"
+      ]
+    ],
+    "links": [
+      "ability/HEROIC_LEAP",
+      "hero/WARRIOR"
+    ],
+    "tier": 4,
+    "icon": 17,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/IMPACT_WAVE",
+    "name": "堕天一击",
+    "sub": "英勇之跃 · T4 · 上限 +4",
+    "art": "Talent_18",
+    "fallback": "WarriorArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "战士",
+    "src": "actors/hero/Talent.java#L119",
+    "tags": "IMPACT_WAVE Impact Wave 英勇之跃",
+    "sections": [
+      [
+        "+1",
+        "战士英勇之跃落地时，击退所有相邻敌人2格，有25%概率使其获得5回合易伤。"
+      ],
+      [
+        "+2",
+        "战士英勇之跃落地时，击退所有相邻敌人3格，有50%概率使其获得5回合易伤。"
+      ],
+      [
+        "+3",
+        "战士英勇之跃落地时，击退所有相邻敌人4格，有75%概率使其获得5回合易伤。"
+      ],
+      [
+        "+4",
+        "战士英勇之跃落地时，击退所有相邻敌人5格，有100%概率使其获得5回合易伤。"
+      ]
+    ],
+    "links": [
+      "ability/HEROIC_LEAP",
+      "hero/WARRIOR"
+    ],
+    "tier": 4,
+    "icon": 18,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/DOUBLE_JUMP",
+    "name": "二段跳跃",
+    "sub": "英勇之跃 · T4 · 上限 +4",
+    "art": "Talent_19",
+    "fallback": "WarriorArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "战士",
+    "src": "actors/hero/Talent.java#L119",
+    "tags": "DOUBLE_JUMP Double Jump 英勇之跃",
+    "sections": [
+      [
+        "+1",
+        "战士使用英勇跳跃后，3回合内下一次使用充能消耗减少16%。"
+      ],
+      [
+        "+2",
+        "战士使用英勇跳跃后，3回合内下一次使用充能消耗减少30%。"
+      ],
+      [
+        "+3",
+        "战士使用英勇跳跃后，3回合内下一次使用充能消耗减少40%。"
+      ],
+      [
+        "+4",
+        "战士使用英勇跳跃后，3回合内下一次使用充能消耗减少50%。"
+      ],
+      [
+        "计算细节",
+        "原版中文说明将 +3 的减耗写作 40%。触发后每点天赋将消耗乘以 0.84，所以 +3 实际减耗约 40.73%。"
+      ]
+    ],
+    "links": [
+      "ability/HEROIC_LEAP",
+      "hero/WARRIOR"
+    ],
+    "tier": 4,
+    "icon": 19,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/EXPANDING_WAVE",
+    "name": "广域冲击",
+    "sub": "震地冲击 · T4 · 上限 +4",
+    "art": "Talent_20",
+    "fallback": "WarriorArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "战士",
+    "src": "actors/hero/Talent.java#L121",
+    "tags": "EXPANDING_WAVE Expanding Wave 震地冲击",
+    "sections": [
+      [
+        "+1",
+        "震地冲击的射程由5格扩大至6格，角度由60度展宽至75度。"
+      ],
+      [
+        "+2",
+        "震地冲击的射程由5格扩大至7格，角度由60度展宽至90度。"
+      ],
+      [
+        "+3",
+        "震地冲击的射程由5格扩大至8格，角度由60度展宽至105度。"
+      ],
+      [
+        "+4",
+        "震地冲击的射程由5格扩大至9格，角度由60度展宽至120度。"
+      ]
+    ],
+    "links": [
+      "ability/SHOCKWAVE",
+      "hero/WARRIOR"
+    ],
+    "tier": 4,
+    "icon": 20,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/STRIKING_WAVE",
+    "name": "复合震波",
+    "sub": "震地冲击 · T4 · 上限 +4",
+    "art": "Talent_21",
+    "fallback": "WarriorArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "战士",
+    "src": "actors/hero/Talent.java#L121",
+    "tags": "STRIKING_WAVE Striking Wave 震地冲击",
+    "sections": [
+      [
+        "+1",
+        "使用震地冲击时，有30%概率使用附魔与连击等攻击效果。"
+      ],
+      [
+        "+2",
+        "使用震地冲击时，有60%概率使用附魔与连击等攻击效果。"
+      ],
+      [
+        "+3",
+        "使用震地冲击时，有90%概率使用附魔与连击等攻击效果。"
+      ],
+      [
+        "+4",
+        "使用震地冲击时，有100%概率使用附魔与连击等攻击效果，且获得20%的附魔强化。"
+      ]
+    ],
+    "links": [
+      "ability/SHOCKWAVE",
+      "hero/WARRIOR"
+    ],
+    "tier": 4,
+    "icon": 21,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/SHOCK_FORCE",
+    "name": "强力冲击",
+    "sub": "震地冲击 · T4 · 上限 +4",
+    "art": "Talent_22",
+    "fallback": "WarriorArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "战士",
+    "src": "actors/hero/Talent.java#L121",
+    "tags": "SHOCK_FORCE Shock Force 震地冲击",
+    "sections": [
+      [
+        "+1",
+        "震地冲击伤害增加20%，有25%概率将目标击晕而非残废。"
+      ],
+      [
+        "+2",
+        "震地冲击伤害增加40%，有50%概率将目标击晕而非残废。"
+      ],
+      [
+        "+3",
+        "震地冲击伤害增加60%，有75%概率将目标击晕而非残废。"
+      ],
+      [
+        "+4",
+        "震地冲击伤害增加80%，有100%概率将目标击晕而非残废。"
+      ]
+    ],
+    "links": [
+      "ability/SHOCKWAVE",
+      "hero/WARRIOR"
+    ],
+    "tier": 4,
+    "icon": 22,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/SUSTAINED_RETRIBUTION",
+    "name": "持续反击",
+    "sub": "苦痛坚忍 · T4 · 上限 +4",
+    "art": "Talent_23",
+    "fallback": "WarriorArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "战士",
+    "src": "actors/hero/Talent.java#L123",
+    "tags": "SUSTAINED_RETRIBUTION Sustained Retribution 苦痛坚忍",
+    "sections": [
+      [
+        "+1",
+        "反击由一次额外伤害100%的攻击变为2次额外伤害115%的攻击。"
+      ],
+      [
+        "+2",
+        "反击由一次额外伤害100%的攻击变为3次额外伤害130%的攻击。"
+      ],
+      [
+        "+3",
+        "反击由一次额外伤害100%的攻击变为4次额外伤害145%的攻击。"
+      ],
+      [
+        "+4",
+        "反击由一次额外伤害100%的攻击变为5次额外伤害160%的攻击。"
+      ]
+    ],
+    "links": [
+      "ability/ENDURE",
+      "hero/WARRIOR"
+    ],
+    "tier": 4,
+    "icon": 23,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/SHRUG_IT_OFF",
+    "name": "痛觉阈值",
+    "sub": "苦痛坚忍 · T4 · 上限 +4",
+    "art": "Talent_24",
+    "fallback": "WarriorArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "战士",
+    "src": "actors/hero/Talent.java#L123",
+    "tags": "SHRUG_IT_OFF Shrug It Off 苦痛坚忍",
+    "sections": [
+      [
+        "+1",
+        "战士在苦痛坚忍中的减伤由50%提升至60%。"
+      ],
+      [
+        "+2",
+        "战士在苦痛坚忍中的减伤由50%提升至68%。"
+      ],
+      [
+        "+3",
+        "战士在苦痛坚忍中的减伤由50%提升至74%。"
+      ],
+      [
+        "+4",
+        "战士在苦痛坚忍中的减伤由50%提升至80%。"
+      ]
+    ],
+    "links": [
+      "ability/ENDURE",
+      "hero/WARRIOR"
+    ],
+    "tier": 4,
+    "icon": 24,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/EVEN_THE_ODDS",
+    "name": "情势反转",
+    "sub": "苦痛坚忍 · T4 · 上限 +4",
+    "art": "Talent_25",
+    "fallback": "WarriorArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "战士",
+    "src": "actors/hero/Talent.java#L123",
+    "tags": "EVEN_THE_ODDS Even The Odds 苦痛坚忍",
+    "sections": [
+      [
+        "+1",
+        "战士在苦痛坚忍结束时，周围两格每有一名敌人，增加5%额外伤害。"
+      ],
+      [
+        "+2",
+        "战士在苦痛坚忍结束时，周围两格每有一名敌人，增加10%额外伤害。"
+      ],
+      [
+        "+3",
+        "战士在苦痛坚忍结束时，周围两格每有一名敌人，增加15%额外伤害。"
+      ],
+      [
+        "+4",
+        "战士在苦痛坚忍结束时，周围两格每有一名敌人，增加20%额外伤害。"
+      ]
+    ],
+    "links": [
+      "ability/ENDURE",
+      "hero/WARRIOR"
+    ],
+    "tier": 4,
+    "icon": 25,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/EMPOWERING_MEAL",
+    "name": "盈能一餐",
+    "sub": "法师 · T1 · 上限 +2",
+    "art": "Talent_32",
+    "fallback": "MageArmor",
+    "desc": "常规点数来自 2–6 级。",
+    "group": "法师",
+    "src": "actors/hero/Talent.java#L126",
+    "tags": "EMPOWERING_MEAL Empowering Meal 法师",
+    "sections": [
+      [
+        "+1",
+        "进食会为法师接下来3次法杖造成的伤害增加2点额外伤害。"
+      ],
+      [
+        "+2",
+        "进食会为法师接下来3次法杖造成的伤害增加3点额外伤害。"
+      ]
+    ],
+    "links": [
+      "hero/MAGE",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 1,
+    "icon": 32,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/SCHOLARS_INTUITION",
+    "name": "学者直觉",
+    "sub": "法师 · T1 · 上限 +2",
+    "art": "Talent_33",
+    "fallback": "MageArmor",
+    "desc": "常规点数来自 2–6 级。",
+    "group": "法师",
+    "src": "actors/hero/Talent.java#L126",
+    "tags": "SCHOLARS_INTUITION Scholars Intuition 法师",
+    "sections": [
+      [
+        "+1",
+        "法师鉴定法杖的速度提升至原来的3倍。"
+      ],
+      [
+        "+2",
+        "法师能在使用法杖时将其直接鉴定。"
+      ]
+    ],
+    "links": [
+      "hero/MAGE",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 1,
+    "icon": 33,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/LINGERING_MAGIC",
+    "name": "波涌余威",
+    "sub": "法师 · T1 · 上限 +2",
+    "art": "Talent_34",
+    "fallback": "MageArmor",
+    "desc": "常规点数来自 2–6 级。",
+    "group": "法师",
+    "src": "actors/hero/Talent.java#L126",
+    "tags": "LINGERING_MAGIC Lingering Magic 法师",
+    "sections": [
+      [
+        "+1",
+        "当法师用魔杖或法杖施法后，他的下一次物理攻击将造成1~2点额外伤害。"
+      ],
+      [
+        "+2",
+        "当法师用魔杖或法杖施法后，他的下一次物理攻击将造成2点额外伤害。"
+      ]
+    ],
+    "links": [
+      "hero/MAGE",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 1,
+    "icon": 34,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/BACKUP_BARRIER",
+    "name": "备用屏障",
+    "sub": "法师 · T1 · 上限 +2",
+    "art": "Talent_35",
+    "fallback": "MageArmor",
+    "desc": "常规点数来自 2–6 级。",
+    "group": "法师",
+    "src": "actors/hero/Talent.java#L126",
+    "tags": "BACKUP_BARRIER Backup Barrier 法师",
+    "sections": [
+      [
+        "+1",
+        "每当法师释放魔杖最后一点充能，他获得3点护盾。"
+      ],
+      [
+        "+2",
+        "每当法师释放魔杖最后一点充能，他获得5点护盾。"
+      ],
+      [
+        "蜕变效果",
+        "如果这个天赋被其它英雄获得，那么它会由持有的等级最高的法杖触发。"
+      ]
+    ],
+    "links": [
+      "hero/MAGE",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 1,
+    "icon": 35,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/ENERGIZING_MEAL",
+    "name": "充能一餐",
+    "sub": "法师 · T2 · 上限 +2",
+    "art": "Talent_36",
+    "fallback": "MageArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "法师",
+    "src": "actors/hero/Talent.java#L128",
+    "tags": "ENERGIZING_MEAL Energizing Meal 法师",
+    "sections": [
+      [
+        "+1",
+        "法师进食只花费1回合，并获得5回合的法杖充能。"
+      ],
+      [
+        "+2",
+        "法师进食只花费1回合，并获得8回合的法杖充能。"
+      ]
+    ],
+    "links": [
+      "hero/MAGE",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 36,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/INSCRIBED_POWER",
+    "name": "卷藏秘能",
+    "sub": "法师 · T2 · 上限 +2",
+    "art": "Talent_37",
+    "fallback": "MageArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "法师",
+    "src": "actors/hero/Talent.java#L128",
+    "tags": "INSCRIBED_POWER Inscribed Power 法师",
+    "sections": [
+      [
+        "+1",
+        "当法师阅读卷轴或使用法术结晶后，他接下来的2次法杖施法提升2级。"
+      ],
+      [
+        "+2",
+        "当法师阅读卷轴或使用法术结晶后，他接下来的3次法杖施法提升2级。"
+      ],
+      [
+        "触发细节",
+        "如果使用的是升级卷轴、嬗变卷轴或须用前述卷轴炼制的炼金物品，则法杖的强化施法次数翻倍。\n\n对产量较高的炼金物品(如大多数结晶)，这项天赋会基于该物品的单次产出数量概率触发。"
+      ]
+    ],
+    "links": [
+      "hero/MAGE",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 37,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/WAND_PRESERVATION",
+    "name": "法杖回收",
+    "sub": "法师 · T2 · 上限 +2",
+    "art": "Talent_38",
+    "fallback": "MageArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "法师",
+    "src": "actors/hero/Talent.java#L128",
+    "tags": "WAND_PRESERVATION Wand Preservation 法师",
+    "sections": [
+      [
+        "+1",
+        "当法师将新的法杖注入魔杖时，旧法杖会被回收为0级法杖，但仅能执行一次法杖回收。"
+      ],
+      [
+        "+2",
+        "当法师将新的法杖注入魔杖时，旧法杖会被回收为0级法杖，英雄每升一级就能执行一次法杖回收。"
+      ],
+      [
+        "蜕变效果",
+        "如果这个天赋被其它英雄获得，那么它会增加法杖于炼金釜中转化为奥术树脂的数量。+1时法杖转化的树脂数量增加1，+2时则增加2。"
+      ]
+    ],
+    "links": [
+      "hero/MAGE",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 38,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/ARCANE_VISION",
+    "name": "奥术感知",
+    "sub": "法师 · T2 · 上限 +2",
+    "art": "Talent_39",
+    "fallback": "MageArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "法师",
+    "src": "actors/hero/Talent.java#L128",
+    "tags": "ARCANE_VISION Arcane Vision 法师",
+    "sections": [
+      [
+        "+1",
+        "当法师对敌人施法时，获得对它们的灵视感知，持续10回合。"
+      ],
+      [
+        "+2",
+        "当法师对敌人施法时，获得对它们的灵视感知，持续15回合。"
+      ]
+    ],
+    "links": [
+      "hero/MAGE",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 39,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/SHIELD_BATTERY",
+    "name": "储能护盾",
+    "sub": "法师 · T2 · 上限 +2",
+    "art": "Talent_40",
+    "fallback": "MageArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "法师",
+    "src": "actors/hero/Talent.java#L128",
+    "tags": "SHIELD_BATTERY Shield Battery 法师",
+    "sections": [
+      [
+        "+1",
+        "法师能以自身为目标施法，将法杖的每点充能转化为4%最大生命值的护盾。"
+      ],
+      [
+        "+2",
+        "法师能以自身为目标施法，将法杖的每点充能转化为6%最大生命值的护盾。"
+      ]
+    ],
+    "links": [
+      "hero/MAGE",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 40,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/DESPERATE_POWER",
+    "name": "绝境迫能",
+    "sub": "法师 · T3 · 上限 +3",
+    "art": "Talent_41",
+    "fallback": "MageArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "法师",
+    "src": "actors/hero/Talent.java#L130",
+    "tags": "DESPERATE_POWER Desperate Power 法师",
+    "sections": [
+      [
+        "+1",
+        "法师的法杖和魔杖使用最后一点充能的施法效果获得1级额外等级。"
+      ],
+      [
+        "+2",
+        "法师的法杖和魔杖使用最后一点充能的施法效果获得2级额外等级。"
+      ],
+      [
+        "+3",
+        "法师的法杖和魔杖使用最后一点充能的施法效果获得3级额外等级。"
+      ]
+    ],
+    "links": [
+      "hero/MAGE",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 3,
+    "icon": 41,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/ALLY_WARP",
+    "name": "移形换位",
+    "sub": "法师 · T3 · 上限 +3",
+    "art": "Talent_42",
+    "fallback": "MageArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "法师",
+    "src": "actors/hero/Talent.java#L130",
+    "tags": "ALLY_WARP Ally Warp 法师",
+    "sections": [
+      [
+        "+1",
+        "法师可以选取一名2格范围内的友方单位，与其瞬间交换位置。"
+      ],
+      [
+        "+2",
+        "法师可以选取一名4格范围内的友方单位，与其瞬间交换位置。"
+      ],
+      [
+        "+3",
+        "法师可以选取一名6格范围内的友方单位，与其瞬间交换位置。"
+      ],
+      [
+        "触发细节",
+        "法师不能与无法移动的友方单位交换位置。"
+      ]
+    ],
+    "links": [
+      "hero/MAGE",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 3,
+    "icon": 42,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/EMPOWERED_STRIKE",
+    "name": "蓄能打击",
+    "sub": "战斗法师 · T3 · 上限 +3",
+    "art": "Talent_43",
+    "fallback": "MageArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "法师",
+    "src": "actors/hero/Talent.java#L132",
+    "tags": "EMPOWERED_STRIKE Empowered Strike 战斗法师",
+    "sections": [
+      [
+        "+1",
+        "战斗法师使用魔杖施法后，魔杖的首次近战攻击将造成16%额外伤害，且额外效果具有50%强度提升。"
+      ],
+      [
+        "+2",
+        "战斗法师使用魔杖施法后，魔杖的首次近战攻击将造成33%额外伤害，且额外效果具有100%强度提升。"
+      ],
+      [
+        "+3",
+        "战斗法师使用魔杖施法后，魔杖的首次近战攻击将造成50%额外伤害，且额外效果具有150%强度提升。"
+      ]
+    ],
+    "links": [
+      "sub/BATTLEMAGE",
+      "hero/MAGE"
+    ],
+    "tier": 3,
+    "icon": 43,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/MYSTICAL_CHARGE",
+    "name": "充能秘术",
+    "sub": "战斗法师 · T3 · 上限 +3",
+    "art": "Talent_44",
+    "fallback": "MageArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "法师",
+    "src": "actors/hero/Talent.java#L132",
+    "tags": "MYSTICAL_CHARGE Mystical Charge 战斗法师",
+    "sections": [
+      [
+        "+1",
+        "当战斗法师用魔杖近战击中敌人时，会获得相当于0.5回合的神器充能效果。"
+      ],
+      [
+        "+2",
+        "当战斗法师用魔杖近战击中敌人时，会获得相当于1回合的神器充能效果。"
+      ],
+      [
+        "+3",
+        "当战斗法师用魔杖近战击中敌人时，会获得相当于1.5回合的神器充能效果。"
+      ]
+    ],
+    "links": [
+      "sub/BATTLEMAGE",
+      "hero/MAGE"
+    ],
+    "tier": 3,
+    "icon": 44,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/EXCESS_CHARGE",
+    "name": "盈能屏障",
+    "sub": "战斗法师 · T3 · 上限 +3",
+    "art": "Talent_45",
+    "fallback": "MageArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "法师",
+    "src": "actors/hero/Talent.java#L132",
+    "tags": "EXCESS_CHARGE Excess Charge 战斗法师",
+    "sections": [
+      [
+        "+1",
+        "战斗法师的魔杖满充能时，其上的每级升级都会在他下一次使用魔杖施法时使自身获得0.67点护盾。"
+      ],
+      [
+        "+2",
+        "战斗法师的魔杖满充能时，其上的每级升级都会在他下一次使用魔杖施法时使自身获得1.33点护盾。"
+      ],
+      [
+        "+3",
+        "战斗法师的魔杖满充能时，其上的每级升级都会在他下一次使用魔杖施法时使自身获得2点护盾。"
+      ]
+    ],
+    "links": [
+      "sub/BATTLEMAGE",
+      "hero/MAGE"
+    ],
+    "tier": 3,
+    "icon": 45,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/SOUL_EATER",
+    "name": "噬魂秘法",
+    "sub": "术士 · T3 · 上限 +3",
+    "art": "Talent_46",
+    "fallback": "MageArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "法师",
+    "src": "actors/hero/Talent.java#L134",
+    "tags": "SOUL_EATER Soul Eater 术士",
+    "sections": [
+      [
+        "+1",
+        "灵魂标记单位受到的每点物理伤害都会提供0.33回合饥饿值；被灵魂标记的敌人死亡时，术士有10%概率触发进食特效。"
+      ],
+      [
+        "+2",
+        "灵魂标记单位受到的每点物理伤害都会提供0.67回合饥饿值；被灵魂标记的敌人死亡时，术士有20%概率触发进食特效。"
+      ],
+      [
+        "+3",
+        "灵魂标记单位受到的每点物理伤害都会提供1回合饥饿值；被灵魂标记的敌人死亡时，术士有30%概率触发进食特效。"
+      ]
+    ],
+    "links": [
+      "sub/WARLOCK",
+      "hero/MAGE"
+    ],
+    "tier": 3,
+    "icon": 46,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/SOUL_SIPHON",
+    "name": "灵魂分食",
+    "sub": "术士 · T3 · 上限 +3",
+    "art": "Talent_47",
+    "fallback": "MageArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "法师",
+    "src": "actors/hero/Talent.java#L134",
+    "tags": "SOUL_SIPHON Soul Siphon 术士",
+    "sections": [
+      [
+        "+1",
+        "其他单位造成的物理伤害会以13%效率触发术士的灵魂标记。"
+      ],
+      [
+        "+2",
+        "其他单位造成的物理伤害会以27%效率触发术士的灵魂标记。"
+      ],
+      [
+        "+3",
+        "其他单位造成的物理伤害会以40%效率触发术士的灵魂标记。"
+      ]
+    ],
+    "links": [
+      "sub/WARLOCK",
+      "hero/MAGE"
+    ],
+    "tier": 3,
+    "icon": 47,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/NECROMANCERS_MINIONS",
+    "name": "怨灵爪牙",
+    "sub": "术士 · T3 · 上限 +3",
+    "art": "Talent_48",
+    "fallback": "MageArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "法师",
+    "src": "actors/hero/Talent.java#L134",
+    "tags": "NECROMANCERS_MINIONS Necromancers Minions 术士",
+    "sections": [
+      [
+        "+1",
+        "被灵魂标记的敌人死亡时，术士有13%概率将其唤起成为腐化的怨灵。"
+      ],
+      [
+        "+2",
+        "被灵魂标记的敌人死亡时，术士有27%概率将其唤起成为腐化的怨灵。"
+      ],
+      [
+        "+3",
+        "被灵魂标记的敌人死亡时，术士有40%概率将其唤起成为腐化的怨灵。"
+      ]
+    ],
+    "links": [
+      "sub/WARLOCK",
+      "hero/MAGE"
+    ],
+    "tier": 3,
+    "icon": 48,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/BLAST_RADIUS",
+    "name": "广域打击",
+    "sub": "元素风暴 · T4 · 上限 +4",
+    "art": "Talent_49",
+    "fallback": "MageArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "法师",
+    "src": "actors/hero/Talent.java#L136",
+    "tags": "BLAST_RADIUS Blast Radius 元素风暴",
+    "sections": [
+      [
+        "+1",
+        "元素风暴的半径由4格扩大至5格。"
+      ],
+      [
+        "+2",
+        "元素风暴的半径由4格扩大至6格。"
+      ],
+      [
+        "+3",
+        "元素风暴的半径由4格扩大至7格。"
+      ],
+      [
+        "+4",
+        "元素风暴的半径由4格扩大至8格。"
+      ]
+    ],
+    "links": [
+      "ability/ELEMENTAL_BLAST",
+      "hero/MAGE"
+    ],
+    "tier": 4,
+    "icon": 49,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/ELEMENTAL_POWER",
+    "name": "元素之力",
+    "sub": "元素风暴 · T4 · 上限 +4",
+    "art": "Talent_50",
+    "fallback": "MageArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "法师",
+    "src": "actors/hero/Talent.java#L136",
+    "tags": "ELEMENTAL_POWER Elemental Power 元素风暴",
+    "sections": [
+      [
+        "+1",
+        "元素风暴的威力提升25%。"
+      ],
+      [
+        "+2",
+        "元素风暴的威力提升50%。"
+      ],
+      [
+        "+3",
+        "元素风暴的威力提升75%。"
+      ],
+      [
+        "+4",
+        "元素风暴的威力提升100%。"
+      ]
+    ],
+    "links": [
+      "ability/ELEMENTAL_BLAST",
+      "hero/MAGE"
+    ],
+    "tier": 4,
+    "icon": 50,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/REACTIVE_BARRIER",
+    "name": "反应屏障",
+    "sub": "元素风暴 · T4 · 上限 +4",
+    "art": "Talent_51",
+    "fallback": "MageArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "法师",
+    "src": "actors/hero/Talent.java#L136",
+    "tags": "REACTIVE_BARRIER Reactive Barrier 元素风暴",
+    "sections": [
+      [
+        "+1",
+        "每有一个角色受元素风暴影响，法师获得2.5点护盾，最多计算5个角色。"
+      ],
+      [
+        "+2",
+        "每有一个角色受元素风暴影响，法师获得5点护盾，最多计算6个角色。"
+      ],
+      [
+        "+3",
+        "每有一个角色受元素风暴影响，法师获得7.5点护盾，最多计算7个角色。"
+      ],
+      [
+        "+4",
+        "每有一个角色受元素风暴影响，法师获得10点护盾，最多计算8个角色。"
+      ]
+    ],
+    "links": [
+      "ability/ELEMENTAL_BLAST",
+      "hero/MAGE"
+    ],
+    "tier": 4,
+    "icon": 51,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/WILD_POWER",
+    "name": "狂野魔力",
+    "sub": "狂野魔法 · T4 · 上限 +4",
+    "art": "Talent_52",
+    "fallback": "MageArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "法师",
+    "src": "actors/hero/Talent.java#L138",
+    "tags": "WILD_POWER Wild Power 狂野魔法",
+    "sections": [
+      [
+        "+1",
+        "释放狂野魔法时，法杖会被视为具有额外2或3级，最多可提升至+4。"
+      ],
+      [
+        "+2",
+        "释放狂野魔法时，法杖会被视为具有额外3级，最多可提升至+5。"
+      ],
+      [
+        "+3",
+        "释放狂野魔法时，法杖会被视为具有额外3或4级，最多可提升至+6。"
+      ],
+      [
+        "+4",
+        "释放狂野魔法时，法杖会被视为具有额外4级，最多可提升至+7。"
+      ]
+    ],
+    "links": [
+      "ability/WILD_MAGIC",
+      "hero/MAGE"
+    ],
+    "tier": 4,
+    "icon": 52,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/FIRE_EVERYTHING",
+    "name": "法力倾泻",
+    "sub": "狂野魔法 · T4 · 上限 +4",
+    "art": "Talent_53",
+    "fallback": "MageArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "法师",
+    "src": "actors/hero/Talent.java#L138",
+    "tags": "FIRE_EVERYTHING Fire Everything 狂野魔法",
+    "sections": [
+      [
+        "+1",
+        "狂野魔法将释放法杖由4次提升至5次，并且每一根法杖有25%的概率可被释放3次。"
+      ],
+      [
+        "+2",
+        "狂野魔法将释放法杖由4次提升至6次，并且每一根法杖有50%的概率可被释放3次。"
+      ],
+      [
+        "+3",
+        "狂野魔法将释放法杖由4次提升至7次，并且每一根法杖有75%的概率可被释放3次。"
+      ],
+      [
+        "+4",
+        "狂野魔法将释放法杖由4次提升至8次，并且每一根法杖有100%的概率可被释放3次。"
+      ]
+    ],
+    "links": [
+      "ability/WILD_MAGIC",
+      "hero/MAGE"
+    ],
+    "tier": 4,
+    "icon": 53,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/CONSERVED_MAGIC",
+    "name": "节能施法",
+    "sub": "狂野魔法 · T4 · 上限 +4",
+    "art": "Talent_54",
+    "fallback": "MageArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "法师",
+    "src": "actors/hero/Talent.java#L138",
+    "tags": "CONSERVED_MAGIC Conserved Magic 狂野魔法",
+    "sections": [
+      [
+        "+1",
+        "狂野魔法每次释放法杖消耗的充能由0.5点下降至0.33点，并且狂野魔法有25%概率不花费时间。"
+      ],
+      [
+        "+2",
+        "狂野魔法每次释放法杖消耗的充能由0.5点下降至0.225点，并且狂野魔法有50%概率不花费时间。"
+      ],
+      [
+        "+3",
+        "狂野魔法每次释放法杖消耗的充能由0.5点下降至0.15点，并且狂野魔法有75%概率不花费时间。"
+      ],
+      [
+        "+4",
+        "狂野魔法每次释放法杖消耗的充能由0.5点下降至0.1点，并且狂野魔法有100%概率不花费时间。"
+      ]
+    ],
+    "links": [
+      "ability/WILD_MAGIC",
+      "hero/MAGE"
+    ],
+    "tier": 4,
+    "icon": 54,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/TELEFRAG",
+    "name": "传送挤压",
+    "sub": "空间信标 · T4 · 上限 +4",
+    "art": "Talent_55",
+    "fallback": "MageArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "法师",
+    "src": "actors/hero/Talent.java#L140",
+    "tags": "TELEFRAG Telefrag 空间信标",
+    "sections": [
+      [
+        "+1",
+        "当法师传送回信标与另一角色发生碰撞时，法师对其造成10~15点伤害，但自己会受到5点伤害。"
+      ],
+      [
+        "+2",
+        "当法师传送回信标与另一角色发生碰撞时，法师对其造成20~30点伤害，但自己会受到10点伤害。"
+      ],
+      [
+        "+3",
+        "当法师传送回信标与另一角色发生碰撞时，法师对其造成30~45点伤害，但自己会受到15点伤害。"
+      ],
+      [
+        "+4",
+        "当法师传送回信标与另一角色发生碰撞时，法师对其造成40~60点伤害，但自己会受到20点伤害。"
+      ],
+      [
+        "触发细节",
+        "玩家不会死于自伤，且该伤害可由魔法抵抗效果减免。"
+      ]
+    ],
+    "links": [
+      "ability/WARP_BEACON",
+      "hero/MAGE"
+    ],
+    "tier": 4,
+    "icon": 55,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/REMOTE_BEACON",
+    "name": "彼方信标",
+    "sub": "空间信标 · T4 · 上限 +4",
+    "art": "Talent_56",
+    "fallback": "MageArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "法师",
+    "src": "actors/hero/Talent.java#L140",
+    "tags": "REMOTE_BEACON Remote Beacon 空间信标",
+    "sections": [
+      [
+        "+1",
+        "法师可以在4格内的任意一处放置一个信标。"
+      ],
+      [
+        "+2",
+        "法师可以在8格内的任意一处放置一个信标。"
+      ],
+      [
+        "+3",
+        "法师可以在12格内的任意一处放置一个信标。"
+      ],
+      [
+        "+4",
+        "法师可以在16格内的任意一处放置一个信标。"
+      ],
+      [
+        "触发细节",
+        "法师无法在其不可抵达的位置放置信标。"
+      ]
+    ],
+    "links": [
+      "ability/WARP_BEACON",
+      "hero/MAGE"
+    ],
+    "tier": 4,
+    "icon": 56,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/LONGRANGE_WARP",
+    "name": "长途传送",
+    "sub": "空间信标 · T4 · 上限 +4",
+    "art": "Talent_57",
+    "fallback": "MageArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "法师",
+    "src": "actors/hero/Talent.java#L140",
+    "tags": "LONGRANGE_WARP Longrange Warp 空间信标",
+    "sections": [
+      [
+        "+1",
+        "法师能够跨层传送，但消耗150%的充能。"
+      ],
+      [
+        "+2",
+        "法师能够跨层传送，但消耗117%的充能。"
+      ],
+      [
+        "+3",
+        "法师能够跨层传送，且仅消耗83%的充能。"
+      ],
+      [
+        "+4",
+        "法师能够跨层传送，且仅消耗50%的充能。"
+      ],
+      [
+        "触发细节",
+        "法师不能借助此能力离开封锁的楼层。"
+      ]
+    ],
+    "links": [
+      "ability/WARP_BEACON",
+      "hero/MAGE"
+    ],
+    "tier": 4,
+    "icon": 57,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/CACHED_RATIONS",
+    "name": "备用口粮",
+    "sub": "盗贼 · T1 · 上限 +2",
+    "art": "Talent_64",
+    "fallback": "RogueArmor",
+    "desc": "常规点数来自 2–6 级。",
+    "group": "盗贼",
+    "src": "actors/hero/Talent.java#L143",
+    "tags": "CACHED_RATIONS Cached Rations 盗贼",
+    "sections": [
+      [
+        "+1",
+        "盗贼在探索后续几层地牢时，可以于箱子中找出2包备用口粮。"
+      ],
+      [
+        "+2",
+        "盗贼在探索后续几层地牢时，可以于箱子中找出3包备用口粮。"
+      ],
+      [
+        "触发细节",
+        "备用口粮可快速食用，能回复中等饱食度、恢复5点生命值，并为暗影斗篷回复1点充能。"
+      ]
+    ],
+    "links": [
+      "hero/ROGUE",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 1,
+    "icon": 64,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/THIEFS_INTUITION",
+    "name": "窃贼直觉",
+    "sub": "盗贼 · T1 · 上限 +2",
+    "art": "Talent_65",
+    "fallback": "RogueArmor",
+    "desc": "常规点数来自 2–6 级。",
+    "group": "盗贼",
+    "src": "actors/hero/Talent.java#L143",
+    "tags": "THIEFS_INTUITION Thiefs Intuition 盗贼",
+    "sections": [
+      [
+        "+1",
+        "盗贼鉴定戒指的速度提升至原来的2倍，且能在装备戒指时鉴定其种类。"
+      ],
+      [
+        "+2",
+        "盗贼能在装备戒指时将其直接鉴定，且能在拾取戒指时鉴定其种类。"
+      ]
+    ],
+    "links": [
+      "hero/ROGUE",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 1,
+    "icon": 65,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/SUCKER_PUNCH",
+    "name": "阴险打击",
+    "sub": "盗贼 · T1 · 上限 +2",
+    "art": "Talent_66",
+    "fallback": "RogueArmor",
+    "desc": "常规点数来自 2–6 级。",
+    "group": "盗贼",
+    "src": "actors/hero/Talent.java#L143",
+    "tags": "SUCKER_PUNCH Sucker Punch 盗贼",
+    "sections": [
+      [
+        "+1",
+        "初次伏击一名敌人时盗贼将造成1~2点额外伤害。"
+      ],
+      [
+        "+2",
+        "初次伏击一名敌人时盗贼将造成2点额外伤害。"
+      ]
+    ],
+    "links": [
+      "hero/ROGUE",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 1,
+    "icon": 66,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/PROTECTIVE_SHADOWS",
+    "name": "暗影庇护",
+    "sub": "盗贼 · T1 · 上限 +2",
+    "art": "Talent_67",
+    "fallback": "RogueArmor",
+    "desc": "常规点数来自 2–6 级。",
+    "group": "盗贼",
+    "src": "actors/hero/Talent.java#L143",
+    "tags": "PROTECTIVE_SHADOWS Protective Shadows 盗贼",
+    "sections": [
+      [
+        "+1",
+        "盗贼在隐形时，每2回合获得一点护盾，最多积累3点。"
+      ],
+      [
+        "+2",
+        "盗贼在隐形时，每1回合获得一点护盾，最多积累5点。"
+      ]
+    ],
+    "links": [
+      "hero/ROGUE",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 1,
+    "icon": 67,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/MYSTICAL_MEAL",
+    "name": "秘术祭食",
+    "sub": "盗贼 · T2 · 上限 +2",
+    "art": "Talent_68",
+    "fallback": "RogueArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "盗贼",
+    "src": "actors/hero/Talent.java#L145",
+    "tags": "MYSTICAL_MEAL Mystical Meal 盗贼",
+    "sections": [
+      [
+        "+1",
+        "盗贼进食只花费1回合(食用备用口粮不花费回合)，并获得3回合的神器充能。"
+      ],
+      [
+        "+2",
+        "盗贼进食只花费1回合(食用备用口粮不花费回合)，并获得5回合的神器充能。"
+      ],
+      [
+        "触发细节",
+        "这项天赋不能使丰饶之角对其本身充能。"
+      ]
+    ],
+    "links": [
+      "hero/ROGUE",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 68,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/INSCRIBED_STEALTH",
+    "name": "卷藏匿影",
+    "sub": "盗贼 · T2 · 上限 +2",
+    "art": "Talent_69",
+    "fallback": "RogueArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "盗贼",
+    "src": "actors/hero/Talent.java#L145",
+    "tags": "INSCRIBED_STEALTH Inscribed Stealth 盗贼",
+    "sections": [
+      [
+        "+1",
+        "盗贼阅读卷轴或使用法术结晶后会获得3回合的隐形。"
+      ],
+      [
+        "+2",
+        "盗贼阅读卷轴或使用法术结晶后会获得5回合的隐形。"
+      ],
+      [
+        "触发细节",
+        "如果使用的是升级卷轴、嬗变卷轴或须用前述卷轴炼制的炼金物品，则获得的隐形效果时长翻倍。\n\n对产量较高的炼金物品(如大多数结晶)，这项天赋会基于该物品的单次产出数量概率触发。"
+      ]
+    ],
+    "links": [
+      "hero/ROGUE",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 69,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/WIDE_SEARCH",
+    "name": "广域搜索",
+    "sub": "盗贼 · T2 · 上限 +2",
+    "art": "Talent_70",
+    "fallback": "RogueArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "盗贼",
+    "src": "actors/hero/Talent.java#L145",
+    "tags": "WIDE_SEARCH Wide Search 盗贼",
+    "sections": [
+      [
+        "+1",
+        "盗贼的搜索范围由方形5x5增幅至圆形7x7。"
+      ],
+      [
+        "+2",
+        "盗贼的搜索范围由方形5x5增幅至方形7x7。"
+      ],
+      [
+        "蜕变效果",
+        "如果这个天赋被其它英雄获得，那么它会在+1时增幅搜索范围至5x5的圆形，+2时增幅至5x5的方形。"
+      ]
+    ],
+    "links": [
+      "hero/ROGUE",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 70,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/SILENT_STEPS",
+    "name": "无声步伐",
+    "sub": "盗贼 · T2 · 上限 +2",
+    "art": "Talent_71",
+    "fallback": "RogueArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "盗贼",
+    "src": "actors/hero/Talent.java#L145",
+    "tags": "SILENT_STEPS Silent Steps 盗贼",
+    "sections": [
+      [
+        "+1",
+        "盗贼不会惊醒距其3格或更远的敌人。"
+      ],
+      [
+        "+2",
+        "盗贼不会惊醒未与其相邻的敌人。"
+      ]
+    ],
+    "links": [
+      "hero/ROGUE",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 71,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/ROGUES_FORESIGHT",
+    "name": "盗贼直觉",
+    "sub": "盗贼 · T2 · 上限 +2",
+    "art": "Talent_72",
+    "fallback": "RogueArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "盗贼",
+    "src": "actors/hero/Talent.java#L145",
+    "tags": "ROGUES_FORESIGHT Rogues Foresight 盗贼",
+    "sections": [
+      [
+        "+1",
+        "当盗贼进入有隐藏房间的新楼层时，有75%的概率察觉该层有隐藏房间。"
+      ],
+      [
+        "+2",
+        "当盗贼进入有隐藏房间的新楼层时，有100%的概率察觉该层有隐藏房间。"
+      ]
+    ],
+    "links": [
+      "hero/ROGUE",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 72,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/ENHANCED_RINGS",
+    "name": "戒指强化",
+    "sub": "盗贼 · T3 · 上限 +3",
+    "art": "Talent_73",
+    "fallback": "RogueArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "盗贼",
+    "src": "actors/hero/Talent.java#L147",
+    "tags": "ENHANCED_RINGS Enhanced Rings 盗贼",
+    "sections": [
+      [
+        "+1",
+        "使用神器后的3回合内，盗贼的所有戒指都会提升1级。"
+      ],
+      [
+        "+2",
+        "使用神器后的6回合内，盗贼的所有戒指都会提升1级。"
+      ],
+      [
+        "+3",
+        "使用神器后的9回合内，盗贼的所有戒指都会提升1级。"
+      ]
+    ],
+    "links": [
+      "hero/ROGUE",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 3,
+    "icon": 73,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/LIGHT_CLOAK",
+    "name": "轻便斗篷",
+    "sub": "盗贼 · T3 · 上限 +3",
+    "art": "Talent_74",
+    "fallback": "RogueArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "盗贼",
+    "src": "actors/hero/Talent.java#L147",
+    "tags": "LIGHT_CLOAK Light Cloak 盗贼",
+    "sections": [
+      [
+        "+1",
+        "盗贼不装备暗影斗篷也能使用其功能，但未装备时斗篷的充能速率会降至25%。"
+      ],
+      [
+        "+2",
+        "盗贼不装备暗影斗篷也能使用其功能，但未装备时斗篷的充能速率会降至50%。"
+      ],
+      [
+        "+3",
+        "盗贼不装备暗影斗篷也能使用其功能，但未装备时斗篷的充能速率会降至75%。"
+      ],
+      [
+        "蜕变效果",
+        "如果这个天赋被其它英雄获得，那么它会在+1/+2/+3等级时提高7/13/20%的所有神器充能速度。"
+      ]
+    ],
+    "links": [
+      "hero/ROGUE",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 3,
+    "icon": 74,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/ENHANCED_LETHALITY",
+    "name": "直击要害",
+    "sub": "刺客 · T3 · 上限 +3",
+    "art": "Talent_75",
+    "fallback": "RogueArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "盗贼",
+    "src": "actors/hero/Talent.java#L149",
+    "tags": "ENHANCED_LETHALITY Enhanced Lethality 刺客",
+    "sections": [
+      [
+        "+1",
+        "刺客每级阶段准备可以直接斩杀敌人的生命值阈值由3/10/20/50%提升至4/13/27/67%。"
+      ],
+      [
+        "+2",
+        "刺客每级阶段准备可以直接斩杀敌人的生命值阈值由3/10/20/50%提升至5/17/33/83%。"
+      ],
+      [
+        "+3",
+        "刺客每级阶段准备可以直接斩杀敌人的生命值阈值由3/10/20/50%提升至6/20/40/100%。"
+      ]
+    ],
+    "links": [
+      "sub/ASSASSIN",
+      "hero/ROGUE"
+    ],
+    "tier": 3,
+    "icon": 75,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/ASSASSINS_REACH",
+    "name": "超距索命",
+    "sub": "刺客 · T3 · 上限 +3",
+    "art": "Talent_76",
+    "fallback": "RogueArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "盗贼",
+    "src": "actors/hero/Talent.java#L149",
+    "tags": "ASSASSINS_REACH Assassins Reach 刺客",
+    "sections": [
+      [
+        "+1",
+        "刺客每级阶段准备的闪现距离由1/2/3/4格延长至1/3/4/6格。"
+      ],
+      [
+        "+2",
+        "刺客每级阶段准备的闪现距离由1/2/3/4格延长至2/4/6/8格。"
+      ],
+      [
+        "+3",
+        "刺客每级阶段准备的闪现距离由1/2/3/4格延长至2/5/7/10格。"
+      ],
+      [
+        "触发细节",
+        "这种闪现可以越过危险地形或敌人，但不能穿透墙壁等坚固地形。"
+      ]
+    ],
+    "links": [
+      "sub/ASSASSIN",
+      "hero/ROGUE"
+    ],
+    "tier": 3,
+    "icon": 76,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/BOUNTY_HUNTER",
+    "name": "赏金猎手",
+    "sub": "刺客 · T3 · 上限 +3",
+    "art": "Talent_77",
+    "fallback": "RogueArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "盗贼",
+    "src": "actors/hero/Talent.java#L149",
+    "tags": "BOUNTY_HUNTER Bounty Hunter 刺客",
+    "sections": [
+      [
+        "+1",
+        "被刺客用技能斩杀的敌人，依据准备阶段的等级，其战利品掉落概率提升2/4/8/16%。"
+      ],
+      [
+        "+2",
+        "被刺客用技能斩杀的敌人，依据准备阶段的等级，其战利品掉落概率提升4/8/16/32%。"
+      ],
+      [
+        "+3",
+        "被刺客用技能斩杀的敌人，依据准备阶段的等级，其战利品掉落概率提升6/12/24/48%。"
+      ]
+    ],
+    "links": [
+      "sub/ASSASSIN",
+      "hero/ROGUE"
+    ],
+    "tier": 3,
+    "icon": 77,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/EVASIVE_ARMOR",
+    "name": "灵猴之护",
+    "sub": "疾行者 · T3 · 上限 +3",
+    "art": "Talent_78",
+    "fallback": "RogueArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "盗贼",
+    "src": "actors/hero/Talent.java#L151",
+    "tags": "EVASIVE_ARMOR Evasive Armor 疾行者",
+    "sections": [
+      [
+        "+1",
+        "处于逸动状态时，每点超出护甲需求的力量使疾行者额外获得1点闪避。"
+      ],
+      [
+        "+2",
+        "处于逸动状态时，每点超出护甲需求的力量使疾行者额外获得2点闪避。"
+      ],
+      [
+        "+3",
+        "处于逸动状态时，每点超出护甲需求的力量使疾行者额外获得3点闪避。"
+      ]
+    ],
+    "links": [
+      "sub/FREERUNNER",
+      "hero/ROGUE"
+    ],
+    "tier": 3,
+    "icon": 78,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/PROJECTILE_MOMENTUM",
+    "name": "飞速投掷",
+    "sub": "疾行者 · T3 · 上限 +3",
+    "art": "Talent_79",
+    "fallback": "RogueArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "盗贼",
+    "src": "actors/hero/Talent.java#L151",
+    "tags": "PROJECTILE_MOMENTUM Projectile Momentum 疾行者",
+    "sections": [
+      [
+        "+1",
+        "处于逸动状态时，疾行者的投掷武器具有额外的50%精准与15%伤害。"
+      ],
+      [
+        "+2",
+        "处于逸动状态时，疾行者的投掷武器具有额外的100%精准与30%伤害。"
+      ],
+      [
+        "+3",
+        "处于逸动状态时，疾行者的投掷武器具有额外的150%精准与45%伤害。"
+      ]
+    ],
+    "links": [
+      "sub/FREERUNNER",
+      "hero/ROGUE"
+    ],
+    "tier": 3,
+    "icon": 79,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/SPEEDY_STEALTH",
+    "name": "无人之境",
+    "sub": "疾行者 · T3 · 上限 +3",
+    "art": "Talent_80",
+    "fallback": "RogueArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "盗贼",
+    "src": "actors/hero/Talent.java#L151",
+    "tags": "SPEEDY_STEALTH Speedy Stealth 疾行者",
+    "sections": [
+      [
+        "+1",
+        "疾行者在隐形时，每回合获得2层动量。"
+      ],
+      [
+        "+2",
+        "除获得+1的增益外，当疾行者隐形时，逸动效果持续的回合数不会下降。"
+      ],
+      [
+        "+3",
+        "除获得+1，+2的增益外，当疾行者隐形时，不论其是否处于逸动状态，他的移动速度都会翻倍。"
+      ]
+    ],
+    "links": [
+      "sub/FREERUNNER",
+      "hero/ROGUE"
+    ],
+    "tier": 3,
+    "icon": 80,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/HASTY_RETREAT",
+    "name": "猜我在哪",
+    "sub": "烟幕爆炸 · T4 · 上限 +4",
+    "art": "Talent_81",
+    "fallback": "RogueArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "盗贼",
+    "src": "actors/hero/Talent.java#L153",
+    "tags": "HASTY_RETREAT Hasty Retreat 烟幕爆炸",
+    "sections": [
+      [
+        "+1",
+        "盗贼在闪现后获得1回合的极速与隐形。"
+      ],
+      [
+        "+2",
+        "盗贼在闪现后获得2回合的极速与隐形。"
+      ],
+      [
+        "+3",
+        "盗贼在闪现后获得3回合的极速与隐形。"
+      ],
+      [
+        "+4",
+        "盗贼在闪现后获得4回合的极速与隐形。"
+      ]
+    ],
+    "links": [
+      "ability/SMOKE_BOMB",
+      "hero/ROGUE"
+    ],
+    "tier": 4,
+    "icon": 81,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/BODY_REPLACEMENT",
+    "name": "替身掩护",
+    "sub": "烟幕爆炸 · T4 · 上限 +4",
+    "art": "Talent_82",
+    "fallback": "RogueArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "盗贼",
+    "src": "actors/hero/Talent.java#L153",
+    "tags": "BODY_REPLACEMENT Body Replacement 烟幕爆炸",
+    "sections": [
+      [
+        "+1",
+        "闪现时，盗贼会留下一个有20点生命与1~3点护甲的替身木桩。"
+      ],
+      [
+        "+2",
+        "闪现时，盗贼会留下一个有40点生命与2~6点护甲的替身木桩。"
+      ],
+      [
+        "+3",
+        "闪现时，盗贼会留下一个有60点生命与3~9点护甲的替身木桩。"
+      ],
+      [
+        "+4",
+        "闪现时，盗贼会留下一个有80点生命与4~12点护甲的替身木桩。"
+      ],
+      [
+        "触发细节",
+        "同一时间只可存在一个替身木桩。"
+      ]
+    ],
+    "links": [
+      "ability/SMOKE_BOMB",
+      "hero/ROGUE"
+    ],
+    "tier": 4,
+    "icon": 82,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/SHADOW_STEP",
+    "name": "烟幕潜行",
+    "sub": "烟幕爆炸 · T4 · 上限 +4",
+    "art": "Talent_83",
+    "fallback": "RogueArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "盗贼",
+    "src": "actors/hero/Talent.java#L153",
+    "tags": "SHADOW_STEP Shadow Step 烟幕爆炸",
+    "sections": [
+      [
+        "+1",
+        "盗贼隐形时，烟幕爆炸可以瞬间发动，并且充能花费会降低16%。隐形时的烟幕爆炸不会致盲敌人，也不会触发其他天赋。"
+      ],
+      [
+        "+2",
+        "盗贼隐形时，烟幕爆炸可以瞬间发动，并且充能花费会降低30%。隐形时的烟幕爆炸不会致盲敌人，也不会触发其他天赋。"
+      ],
+      [
+        "+3",
+        "盗贼隐形时，烟幕爆炸可以瞬间发动，并且充能花费会降低41%。隐形时的烟幕爆炸不会致盲敌人，也不会触发其他天赋。"
+      ],
+      [
+        "+4",
+        "盗贼隐形时，烟幕爆炸可以瞬间发动，并且充能花费会降低50%。隐形时的烟幕爆炸不会致盲敌人，也不会触发其他天赋。"
+      ]
+    ],
+    "links": [
+      "ability/SMOKE_BOMB",
+      "hero/ROGUE"
+    ],
+    "tier": 4,
+    "icon": 83,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/FEAR_THE_REAPER",
+    "name": "恐惧蔓延",
+    "sub": "夺命印记 · T4 · 上限 +4",
+    "art": "Talent_84",
+    "fallback": "RogueArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "盗贼",
+    "src": "actors/hero/Talent.java#L155",
+    "tags": "FEAR_THE_REAPER Fear The Reaper 夺命印记",
+    "sections": [
+      [
+        "+1",
+        "具有夺命印记的敌人在生命值降为0时会获得残废效果。"
+      ],
+      [
+        "+2",
+        "具有夺命印记的敌人在生命值降为0时会获得残废与恐惧效果。"
+      ],
+      [
+        "+3",
+        "具有夺命印记的敌人在生命值降为0时会获得残废与恐惧效果，并且3格距离内的其他敌人也会获得残废效果。"
+      ],
+      [
+        "+4",
+        "具有夺命印记的敌人在生命值降为0时会获得残废与恐惧效果，并且3格距离内的其他敌人也会获得残废与恐惧效果。"
+      ]
+    ],
+    "links": [
+      "ability/DEATH_MARK",
+      "hero/ROGUE"
+    ],
+    "tier": 4,
+    "icon": 84,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/DEATHLY_DURABILITY",
+    "name": "死神外衣",
+    "sub": "夺命印记 · T4 · 上限 +4",
+    "art": "Talent_85",
+    "fallback": "RogueArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "盗贼",
+    "src": "actors/hero/Talent.java#L155",
+    "tags": "DEATHLY_DURABILITY Deathly Durability 夺命印记",
+    "sections": [
+      [
+        "+1",
+        "死于夺命印记的敌人会赋予盗贼其被印记时生命值13%的护盾。"
+      ],
+      [
+        "+2",
+        "死于夺命印记的敌人会赋予盗贼其被印记时生命值25%的护盾。"
+      ],
+      [
+        "+3",
+        "死于夺命印记的敌人会赋予盗贼其被印记时生命值38%的护盾。"
+      ],
+      [
+        "+4",
+        "死于夺命印记的敌人会赋予盗贼其被印记时生命值50%的护盾。"
+      ]
+    ],
+    "links": [
+      "ability/DEATH_MARK",
+      "hero/ROGUE"
+    ],
+    "tier": 4,
+    "icon": 85,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/DOUBLE_MARK",
+    "name": "双重印记",
+    "sub": "夺命印记 · T4 · 上限 +4",
+    "art": "Talent_86",
+    "fallback": "RogueArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "盗贼",
+    "src": "actors/hero/Talent.java#L155",
+    "tags": "DOUBLE_MARK Double Mark 夺命印记",
+    "sections": [
+      [
+        "+1",
+        "标记一个目标后立即标记另一目标时，标记的充能消耗降低30%。"
+      ],
+      [
+        "+2",
+        "标记一个目标后立即标记另一目标时，标记的充能消耗降低50%。"
+      ],
+      [
+        "+3",
+        "标记一个目标后立即标记另一目标时，标记的充能消耗降低65%。"
+      ],
+      [
+        "+4",
+        "标记一个目标后立即标记另一目标时，标记的充能消耗降低75%。"
+      ]
+    ],
+    "links": [
+      "ability/DEATH_MARK",
+      "hero/ROGUE"
+    ],
+    "tier": 4,
+    "icon": 86,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/SHADOW_BLADE",
+    "name": "影铸之刃",
+    "sub": "暗影映像 · T4 · 上限 +4",
+    "art": "Talent_87",
+    "fallback": "RogueArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "盗贼",
+    "src": "actors/hero/Talent.java#L157",
+    "tags": "SHADOW_BLADE Shadow Blade 暗影映像",
+    "sections": [
+      [
+        "+1",
+        "暗影映像获得其主人每回合伤害的8%，有25%概率使用主人武器的附魔。"
+      ],
+      [
+        "+2",
+        "暗影映像获得其主人每回合伤害的16%，有50%概率使用主人武器的附魔。"
+      ],
+      [
+        "+3",
+        "暗影映像获得其主人每回合伤害的24%，有75%概率使用主人武器的附魔。"
+      ],
+      [
+        "+4",
+        "暗影映像获得其主人每回合伤害的32%，有100%概率使用主人武器的附魔。"
+      ]
+    ],
+    "links": [
+      "ability/SHADOW_CLONE",
+      "hero/ROGUE"
+    ],
+    "tier": 4,
+    "icon": 87,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/CLONED_ARMOR",
+    "name": "影塑之甲",
+    "sub": "暗影映像 · T4 · 上限 +4",
+    "art": "Talent_88",
+    "fallback": "RogueArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "盗贼",
+    "src": "actors/hero/Talent.java#L157",
+    "tags": "CLONED_ARMOR Cloned Armor 暗影映像",
+    "sections": [
+      [
+        "+1",
+        "暗影映像获得其主人护甲值的12%，有25%概率使用主人护甲的刻印。"
+      ],
+      [
+        "+2",
+        "暗影映像获得其主人护甲值的24%，有50%概率使用主人护甲的刻印。"
+      ],
+      [
+        "+3",
+        "暗影映像获得其主人护甲值的36%，有75%概率使用主人护甲的刻印。"
+      ],
+      [
+        "+4",
+        "暗影映像获得其主人护甲值的48%，有100%概率使用主人护甲的刻印。"
+      ]
+    ],
+    "links": [
+      "ability/SHADOW_CLONE",
+      "hero/ROGUE"
+    ],
+    "tier": 4,
+    "icon": 88,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/PERFECT_COPY",
+    "name": "完美克隆",
+    "sub": "暗影映像 · T4 · 上限 +4",
+    "art": "Talent_89",
+    "fallback": "RogueArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "盗贼",
+    "src": "actors/hero/Talent.java#L157",
+    "tags": "PERFECT_COPY Perfect Copy 暗影映像",
+    "sections": [
+      [
+        "+1",
+        "暗影映像额外获得其主人10%的最大生命值。并且盗贼可以瞬间与1格距离以内的映像交换位置。"
+      ],
+      [
+        "+2",
+        "暗影映像额外获得其主人20%的最大生命值，并且盗贼可以瞬间与2格距离以内的映像交换位置。"
+      ],
+      [
+        "+3",
+        "暗影映像额外获得其主人30%的最大生命值，并且盗贼可以瞬间与3格距离以内的映像交换位置。"
+      ],
+      [
+        "+4",
+        "暗影映像额外获得其主人40%的最大生命值，并且盗贼可以瞬间与4格距离以内的映像交换位置。"
+      ]
+    ],
+    "links": [
+      "ability/SHADOW_CLONE",
+      "hero/ROGUE"
+    ],
+    "tier": 4,
+    "icon": 89,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/NATURES_BOUNTY",
+    "name": "自然馈赠",
+    "sub": "女猎手 · T1 · 上限 +2",
+    "art": "Talent_96",
+    "fallback": "HuntressArmor",
+    "desc": "常规点数来自 2–6 级。",
+    "group": "女猎手",
+    "src": "actors/hero/Talent.java#L160",
+    "tags": "NATURES_BOUNTY Natures Bounty 女猎手",
+    "sections": [
+      [
+        "+1",
+        "女猎手在探索后续几层地牢时，可以于高草丛中找出隐藏的4颗浆果。"
+      ],
+      [
+        "+2",
+        "女猎手在探索后续几层地牢时，可以于高草丛中找出隐藏的6颗浆果。"
+      ],
+      [
+        "触发细节",
+        "浆果可快速食用，能回复少量饱食度，还可能吃出一粒实用的种子。"
+      ]
+    ],
+    "links": [
+      "hero/HUNTRESS",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 1,
+    "icon": 96,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/SURVIVALISTS_INTUITION",
+    "name": "生存直觉",
+    "sub": "女猎手 · T1 · 上限 +2",
+    "art": "Talent_97",
+    "fallback": "HuntressArmor",
+    "desc": "常规点数来自 2–6 级。",
+    "group": "女猎手",
+    "src": "actors/hero/Talent.java#L160",
+    "tags": "SURVIVALISTS_INTUITION Survivalists Intuition 女猎手",
+    "sections": [
+      [
+        "+1",
+        "女猎手鉴定投掷武器的速度提升至原来的3倍。"
+      ],
+      [
+        "+2",
+        "女猎手能在使用投掷武器击中敌人时将其直接鉴定。"
+      ]
+    ],
+    "links": [
+      "hero/HUNTRESS",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 1,
+    "icon": 97,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/FOLLOWUP_STRIKE",
+    "name": "追加打击",
+    "sub": "女猎手 · T1 · 上限 +2",
+    "art": "Talent_98",
+    "fallback": "HuntressArmor",
+    "desc": "常规点数来自 2–6 级。",
+    "group": "女猎手",
+    "src": "actors/hero/Talent.java#L160",
+    "tags": "FOLLOWUP_STRIKE Followup Strike 女猎手",
+    "sections": [
+      [
+        "+1",
+        "当女猎手用她的弓或其它投掷武器击中敌人时，她对该敌人的下一次近战攻击将造成2点额外伤害。"
+      ],
+      [
+        "+2",
+        "当女猎手用她的弓或其他投掷武器击中敌人时，她对该敌人的下一次近战攻击将造成3点额外伤害。"
+      ]
+    ],
+    "links": [
+      "hero/HUNTRESS",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 1,
+    "icon": 98,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/NATURES_AID",
+    "name": "自然助力",
+    "sub": "女猎手 · T1 · 上限 +2",
+    "art": "Talent_99",
+    "fallback": "HuntressArmor",
+    "desc": "常规点数来自 2–6 级。",
+    "group": "女猎手",
+    "src": "actors/hero/Talent.java#L160",
+    "tags": "NATURES_AID Natures Aid 女猎手",
+    "sections": [
+      [
+        "+1",
+        "视野内的植物的效果触发时，女猎手会获得每3回合衰减一次的0~2点树肤。"
+      ],
+      [
+        "+2",
+        "视野内的植物的效果触发时，女猎手会获得每5回合衰减一次的0~2点树肤。"
+      ]
+    ],
+    "links": [
+      "hero/HUNTRESS",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 1,
+    "icon": 99,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/INVIGORATING_MEAL",
+    "name": "活力一餐",
+    "sub": "女猎手 · T2 · 上限 +2",
+    "art": "Talent_100",
+    "fallback": "HuntressArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "女猎手",
+    "src": "actors/hero/Talent.java#L162",
+    "tags": "INVIGORATING_MEAL Invigorating Meal 女猎手",
+    "sections": [
+      [
+        "+1",
+        "女猎手进食只花费1回合(食用浆果不花费回合)，并获得1回合的极速。"
+      ],
+      [
+        "+2",
+        "女猎手进食只花费1回合(食用浆果不花费回合)，并获得2回合的极速。"
+      ]
+    ],
+    "links": [
+      "hero/HUNTRESS",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 100,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/LIQUID_NATURE",
+    "name": "液蕴自然",
+    "sub": "女猎手 · T2 · 上限 +2",
+    "art": "Talent_101",
+    "fallback": "HuntressArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "女猎手",
+    "src": "actors/hero/Talent.java#L162",
+    "tags": "LIQUID_NATURE Liquid Nature 女猎手",
+    "sections": [
+      [
+        "+1",
+        "当女猎手饮用或投掷一瓶药剂、魔药或秘药时，周围会生出最多4格高草丛，且周围的敌人会被缠绕1回合。"
+      ],
+      [
+        "+2",
+        "当女猎手饮用或投掷一瓶药剂、魔药或秘药时，周围会生出最多6格高草丛，且周围的敌人会被缠绕2回合。"
+      ],
+      [
+        "触发细节",
+        "如果使用的是力量药剂、经验药剂或须用前述药剂炼制的炼金物品，则高草丛的生长量和缠绕的时长均翻倍。\n\n对产量较高的炼金物品(如水爆魔药)，这项天赋会基于制成该物品的多少而有概率触发。"
+      ]
+    ],
+    "links": [
+      "hero/HUNTRESS",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 101,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/REJUVENATING_STEPS",
+    "name": "复春步伐",
+    "sub": "女猎手 · T2 · 上限 +2",
+    "art": "Talent_102",
+    "fallback": "HuntressArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "女猎手",
+    "src": "actors/hero/Talent.java#L162",
+    "tags": "REJUVENATING_STEPS Rejuvenating Steps 女猎手",
+    "sections": [
+      [
+        "+1",
+        "当女猎手踏上矮草或余烬时，它们会复生为高草，并立即被女猎手踩踏。这个天赋有10回合的冷却时间。"
+      ],
+      [
+        "+2",
+        "当女猎手踏上矮草或余烬时，它们会复生为高草，并立即被女猎手踩踏。这个天赋有5回合的冷却时间。"
+      ],
+      [
+        "触发细节",
+        "若被动恢复效果被禁用或者英雄长时间内没有获得经验，此天赋只会生出枯草。"
+      ]
+    ],
+    "links": [
+      "hero/HUNTRESS",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 102,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/HEIGHTENED_SENSES",
+    "name": "敏锐感知",
+    "sub": "女猎手 · T2 · 上限 +2",
+    "art": "Talent_103",
+    "fallback": "HuntressArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "女猎手",
+    "src": "actors/hero/Talent.java#L162",
+    "tags": "HEIGHTENED_SENSES Heightened Senses 女猎手",
+    "sections": [
+      [
+        "+1",
+        "女猎手能获得对她周围2格范围内所有单位的灵视感知。"
+      ],
+      [
+        "+2",
+        "女猎手能获得对她周围3格范围内所有单位的灵视感知。"
+      ]
+    ],
+    "links": [
+      "hero/HUNTRESS",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 103,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/DURABLE_PROJECTILES",
+    "name": "矢石保养",
+    "sub": "女猎手 · T2 · 上限 +2",
+    "art": "Talent_104",
+    "fallback": "HuntressArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "女猎手",
+    "src": "actors/hero/Talent.java#L162",
+    "tags": "DURABLE_PROJECTILES Durable Projectiles 女猎手",
+    "sections": [
+      [
+        "+1",
+        "女猎手手中的投掷武器获得50%额外耐久。"
+      ],
+      [
+        "+2",
+        "女猎手手中的投掷武器获得75%额外耐久。"
+      ]
+    ],
+    "links": [
+      "hero/HUNTRESS",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 104,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/POINT_BLANK",
+    "name": "抵近射击",
+    "sub": "女猎手 · T3 · 上限 +3",
+    "art": "Talent_105",
+    "fallback": "HuntressArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "女猎手",
+    "src": "actors/hero/Talent.java#L164",
+    "tags": "POINT_BLANK Point Blank 女猎手",
+    "sections": [
+      [
+        "+1",
+        "当女猎手在近战距离使用投掷武器或灵能弓时，精准修正从-50%提升至-25%。"
+      ],
+      [
+        "+2",
+        "当女猎手在近战距离使用投掷武器或灵能弓时，精准修正从-50%提升至正常精准。"
+      ],
+      [
+        "+3",
+        "当女猎手在近战距离使用投掷武器或灵能弓时，精准修正从-50%提升至+25%。"
+      ],
+      [
+        "触发细节",
+        "注意，非近战距离使用投掷武器或灵能弓时，总是获得+50%的精准修正。"
+      ]
+    ],
+    "links": [
+      "hero/HUNTRESS",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 3,
+    "icon": 105,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/SEER_SHOT",
+    "name": "探地之矢",
+    "sub": "女猎手 · T3 · 上限 +3",
+    "art": "Talent_106",
+    "fallback": "HuntressArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "女猎手",
+    "src": "actors/hero/Talent.java#L164",
+    "tags": "SEER_SHOT Seer Shot 女猎手",
+    "sections": [
+      [
+        "+1",
+        "当女猎手射箭击中地面时，会提供落点周围3x3的视野，持续5回合。这个天赋有20回合的冷却时间。"
+      ],
+      [
+        "+2",
+        "当女猎手射箭击中地面时，会提供落点周围3x3的视野，持续10回合。这个天赋有20回合的冷却时间。"
+      ],
+      [
+        "+3",
+        "当女猎手射箭击中地面时，会提供落点周围3x3的视野，持续15回合。这个天赋有20回合的冷却时间。"
+      ],
+      [
+        "蜕变效果",
+        "如果这个天赋被其它英雄获得，那么它可被任何投掷武器触发。"
+      ]
+    ],
+    "links": [
+      "hero/HUNTRESS",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 3,
+    "icon": 106,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/FARSIGHT",
+    "name": "鹰眼远视",
+    "sub": "狙击手 · T3 · 上限 +3",
+    "art": "Talent_107",
+    "fallback": "HuntressArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "女猎手",
+    "src": "actors/hero/Talent.java#L166",
+    "tags": "FARSIGHT Farsight 狙击手",
+    "sections": [
+      [
+        "+1",
+        "狙击手的视野范围扩大25%。"
+      ],
+      [
+        "+2",
+        "狙击手的视野范围扩大50%。"
+      ],
+      [
+        "+3",
+        "狙击手的视野范围扩大75%。"
+      ]
+    ],
+    "links": [
+      "sub/SNIPER",
+      "hero/HUNTRESS"
+    ],
+    "tier": 3,
+    "icon": 107,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/SHARED_ENCHANTMENT",
+    "name": "联动附魔",
+    "sub": "狙击手 · T3 · 上限 +3",
+    "art": "Talent_108",
+    "fallback": "HuntressArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "女猎手",
+    "src": "actors/hero/Talent.java#L166",
+    "tags": "SHARED_ENCHANTMENT Shared Enchantment 狙击手",
+    "sections": [
+      [
+        "+1",
+        "投掷武器有33%概率附带狙击手灵能弓上的附魔。"
+      ],
+      [
+        "+2",
+        "投掷武器有67%概率附带狙击手灵能弓上的附魔。"
+      ],
+      [
+        "+3",
+        "投掷武器有100%概率附带狙击手灵能弓上的附魔。"
+      ],
+      [
+        "触发细节",
+        "无论投掷武器附有哪种附魔，均能正常触发灵能弓的附魔。"
+      ]
+    ],
+    "links": [
+      "sub/SNIPER",
+      "hero/HUNTRESS"
+    ],
+    "tier": 3,
+    "icon": 108,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/SHARED_UPGRADES",
+    "name": "联动升级",
+    "sub": "狙击手 · T3 · 上限 +3",
+    "art": "Talent_109",
+    "fallback": "HuntressArmor",
+    "desc": "当狙击手以一件已升级的投掷武器攻击时，其每级升级都会延长1回合狙击标记持续时间并增加16%特殊攻击伤害。",
+    "group": "女猎手",
+    "src": "actors/hero/Talent.java#L166",
+    "tags": "SHARED_UPGRADES Shared Upgrades 狙击手",
+    "sections": [
+      [
+        "+1",
+        "狙击手的投掷武器被限制为最多提供2级加成，以延长2回合狙击标记持续时间并增加33%特殊攻击伤害。"
+      ],
+      [
+        "+2",
+        "狙击手的投掷武器被限制为最多提供4级加成，以延长4回合狙击标记持续时间并增加67%特殊攻击伤害。"
+      ],
+      [
+        "+3",
+        "狙击手的投掷武器被限制为最多提供6级加成，以延长6回合狙击标记持续时间并增加100%特殊攻击伤害。"
+      ]
+    ],
+    "links": [
+      "sub/SNIPER",
+      "hero/HUNTRESS"
+    ],
+    "tier": 3,
+    "icon": 109,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/DURABLE_TIPS",
+    "name": "持久药液",
+    "sub": "守望者 · T3 · 上限 +3",
+    "art": "Talent_110",
+    "fallback": "HuntressArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "女猎手",
+    "src": "actors/hero/Talent.java#L168",
+    "tags": "DURABLE_TIPS Durable Tips 守望者",
+    "sections": [
+      [
+        "+1",
+        "守望者的涂药飞镖拥有2倍耐久。"
+      ],
+      [
+        "+2",
+        "守望者的涂药飞镖拥有3倍耐久。"
+      ],
+      [
+        "+3",
+        "守望者的涂药飞镖拥有4倍耐久。"
+      ]
+    ],
+    "links": [
+      "sub/WARDEN",
+      "hero/HUNTRESS"
+    ],
+    "tier": 3,
+    "icon": 110,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/BARKSKIN",
+    "name": "树肤韧甲",
+    "sub": "守望者 · T3 · 上限 +3",
+    "art": "Talent_111",
+    "fallback": "HuntressArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "女猎手",
+    "src": "actors/hero/Talent.java#L168",
+    "tags": "BARKSKIN Barkskin 守望者",
+    "sections": [
+      [
+        "+1",
+        "踏上未枯萎的高草或植物时，守望者获得她等级0~33%点，每回合衰减的树肤护甲。"
+      ],
+      [
+        "+2",
+        "踏上未枯萎的高草或植物时，守望者获得她等级0~67%点，每回合衰减的树肤护甲。"
+      ],
+      [
+        "+3",
+        "踏上未枯萎的高草或植物时，守望者获得她等级0~100%点，每回合衰减的树肤护甲。"
+      ]
+    ],
+    "links": [
+      "sub/WARDEN",
+      "hero/HUNTRESS"
+    ],
+    "tier": 3,
+    "icon": 111,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/SHIELDING_DEW",
+    "name": "露水护体",
+    "sub": "守望者 · T3 · 上限 +3",
+    "art": "Talent_112",
+    "fallback": "HuntressArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "女猎手",
+    "src": "actors/hero/Talent.java#L168",
+    "tags": "SHIELDING_DEW Shielding Dew 守望者",
+    "sections": [
+      [
+        "+1",
+        "当守望者生命值满时，拾取露珠可以为守望者提供护盾，上限为守望者20%的最大生命值。"
+      ],
+      [
+        "+2",
+        "当守望者生命值满时，拾取露珠可以为守望者提供护盾，上限为守望者40%的最大生命值。"
+      ],
+      [
+        "+3",
+        "当守望者生命值满时，拾取露珠可以为守望者提供护盾，上限为守望者60%的最大生命值。"
+      ]
+    ],
+    "links": [
+      "sub/WARDEN",
+      "hero/HUNTRESS"
+    ],
+    "tier": 3,
+    "icon": 112,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/FAN_OF_BLADES",
+    "name": "千叶刀扇",
+    "sub": "灵魂飞刃 · T4 · 上限 +4",
+    "art": "Talent_113",
+    "fallback": "HuntressArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "女猎手",
+    "src": "actors/hero/Talent.java#L170",
+    "tags": "FAN_OF_BLADES Fan Of Blades 灵魂飞刃",
+    "sections": [
+      [
+        "+1",
+        "灵魂飞刃最多能命中1个额外目标，造成50%的伤害。目标须在视野内且与原目标同处于30度扇形内。"
+      ],
+      [
+        "+2",
+        "灵魂飞刃最多能命中2个额外目标，造成50%的伤害。目标须在视野内且与原目标同处于60度扇形内。"
+      ],
+      [
+        "+3",
+        "灵魂飞刃最多能命中3个额外目标，造成50%的伤害。目标须在视野内且与原目标同处于90度扇形内。"
+      ],
+      [
+        "+4",
+        "灵魂飞刃最多能命中4个额外目标，造成50%的伤害。目标须在视野内且与原目标同处于120度扇形内。"
+      ]
+    ],
+    "links": [
+      "ability/SPECTRAL_BLADES",
+      "hero/HUNTRESS"
+    ],
+    "tier": 4,
+    "icon": 113,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/PROJECTING_BLADES",
+    "name": "索敌飞刃",
+    "sub": "灵魂飞刃 · T4 · 上限 +4",
+    "art": "Talent_114",
+    "fallback": "HuntressArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "女猎手",
+    "src": "actors/hero/Talent.java#L170",
+    "tags": "PROJECTING_BLADES Projecting Blades 灵魂飞刃",
+    "sections": [
+      [
+        "+1",
+        "灵魂飞刃精准提升25%，最多能穿透2格坚实地形。"
+      ],
+      [
+        "+2",
+        "灵魂飞刃精准提升50%，最多能穿透4格坚实地形。"
+      ],
+      [
+        "+3",
+        "灵魂飞刃精准提升75%，最多能穿透6格坚实地形。"
+      ],
+      [
+        "+4",
+        "灵魂飞刃精准提升100%，最多能穿透8格坚实地形。"
+      ]
+    ],
+    "links": [
+      "ability/SPECTRAL_BLADES",
+      "hero/HUNTRESS"
+    ],
+    "tier": 4,
+    "icon": 114,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/SPIRIT_BLADES",
+    "name": "灵能飞刃",
+    "sub": "灵魂飞刃 · T4 · 上限 +4",
+    "art": "Talent_115",
+    "fallback": "HuntressArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "女猎手",
+    "src": "actors/hero/Talent.java#L170",
+    "tags": "SPIRIT_BLADES Spirit Blades 灵魂飞刃",
+    "sections": [
+      [
+        "+1",
+        "灵魂飞刃有30%的概率额外使用灵能弓的附魔。"
+      ],
+      [
+        "+2",
+        "灵魂飞刃有60%的概率额外使用灵能弓的附魔。"
+      ],
+      [
+        "+3",
+        "灵魂飞刃有90%的概率额外使用灵能弓的附魔。"
+      ],
+      [
+        "+4",
+        "灵魂飞刃有100%的概率额外使用灵能弓的附魔，且每种附魔都获得10%的附魔强化。"
+      ]
+    ],
+    "links": [
+      "ability/SPECTRAL_BLADES",
+      "hero/HUNTRESS"
+    ],
+    "tier": 4,
+    "icon": 115,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/GROWING_POWER",
+    "name": "茁壮之力",
+    "sub": "自然之力 · T4 · 上限 +4",
+    "art": "Talent_116",
+    "fallback": "HuntressArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "女猎手",
+    "src": "actors/hero/Talent.java#L172",
+    "tags": "GROWING_POWER Growing Power 自然之力",
+    "sections": [
+      [
+        "+1",
+        "自然之力对射击速度与移动速度的加成由33%与100%提升至38%与125%。"
+      ],
+      [
+        "+2",
+        "自然之力对射击速度与移动速度的加成由33%与100%提升至42%与150%。"
+      ],
+      [
+        "+3",
+        "自然之力对射击速度与移动速度的加成由33%与100%提升至46%与175%。"
+      ],
+      [
+        "+4",
+        "自然之力对射击速度与移动速度的加成由33%与100%提升至50%与200%。"
+      ]
+    ],
+    "links": [
+      "ability/NATURES_POWER",
+      "hero/HUNTRESS"
+    ],
+    "tier": 4,
+    "icon": 116,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/NATURES_WRATH",
+    "name": "自然之怒",
+    "sub": "自然之力 · T4 · 上限 +4",
+    "art": "Talent_117",
+    "fallback": "HuntressArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "女猎手",
+    "src": "actors/hero/Talent.java#L172",
+    "tags": "NATURES_WRATH Natures Wrath 自然之力",
+    "sections": [
+      [
+        "+1",
+        "在自然之力的加持下，灵能弓的射击有8%的概率触发一个随机的有害植物效果。"
+      ],
+      [
+        "+2",
+        "在自然之力的加持下，灵能弓的射击有17%的概率触发一个随机的有害植物效果。"
+      ],
+      [
+        "+3",
+        "在自然之力的加持下，灵能弓的射击有25%的概率触发一个随机的有害植物效果。"
+      ],
+      [
+        "+4",
+        "在自然之力的加持下，灵能弓的射击有33%的概率触发一个随机的有害植物效果。"
+      ],
+      [
+        "触发细节",
+        "可能触发的植物有：致盲草、烈焰花、冰冠花、断肠苔、风暴藤。"
+      ]
+    ],
+    "links": [
+      "ability/NATURES_POWER",
+      "hero/HUNTRESS"
+    ],
+    "tier": 4,
+    "icon": 117,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/WILD_MOMENTUM",
+    "name": "自然飞矢",
+    "sub": "自然之力 · T4 · 上限 +4",
+    "art": "Talent_118",
+    "fallback": "HuntressArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "女猎手",
+    "src": "actors/hero/Talent.java#L172",
+    "tags": "WILD_MOMENTUM Wild Momentum 自然之力",
+    "sections": [
+      [
+        "+1",
+        "使用灵能弓射杀一名敌人时，延长1回合自然之力，最多延长2回合。"
+      ],
+      [
+        "+2",
+        "使用灵能弓射杀一名敌人时，延长2回合自然之力，最多延长4回合。"
+      ],
+      [
+        "+3",
+        "使用灵能弓射杀一名敌人时，延长3回合自然之力，最多延长6回合。"
+      ],
+      [
+        "+4",
+        "使用灵能弓射杀一名敌人时，延长4回合自然之力，最多延长8回合。"
+      ]
+    ],
+    "links": [
+      "ability/NATURES_POWER",
+      "hero/HUNTRESS"
+    ],
+    "tier": 4,
+    "icon": 118,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/EAGLE_EYE",
+    "name": "鹰之瞭望",
+    "sub": "灵能飞鹰 · T4 · 上限 +4",
+    "art": "Talent_119",
+    "fallback": "HuntressArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "女猎手",
+    "src": "actors/hero/Talent.java#L174",
+    "tags": "EAGLE_EYE Eagle Eye 灵能飞鹰",
+    "sections": [
+      [
+        "+1",
+        "飞鹰的视野范围由6格提升至7格。"
+      ],
+      [
+        "+2",
+        "飞鹰的视野范围由6格提升至8格。"
+      ],
+      [
+        "+3",
+        "飞鹰的视野范围由6格提升至9格，并获得2格的灵视感知。"
+      ],
+      [
+        "+4",
+        "飞鹰的视野范围由6格提升至10格，并获得3格的灵视感知。"
+      ]
+    ],
+    "links": [
+      "ability/SPIRIT_HAWK",
+      "hero/HUNTRESS"
+    ],
+    "tier": 4,
+    "icon": 119,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/GO_FOR_THE_EYES",
+    "name": "夺目利爪",
+    "sub": "灵能飞鹰 · T4 · 上限 +4",
+    "art": "Talent_120",
+    "fallback": "HuntressArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "女猎手",
+    "src": "actors/hero/Talent.java#L174",
+    "tags": "GO_FOR_THE_EYES Go For The Eyes 灵能飞鹰",
+    "sections": [
+      [
+        "+1",
+        "飞鹰在攻击时会扑抓敌人的眼睛并令其致盲2回合。"
+      ],
+      [
+        "+2",
+        "飞鹰在攻击时会扑抓敌人的眼睛并令其致盲5回合。"
+      ],
+      [
+        "+3",
+        "飞鹰在攻击时会扑抓敌人的眼睛并令其致盲5回合，并附加2回合的残废。"
+      ],
+      [
+        "+4",
+        "飞鹰在攻击时会扑抓敌人的眼睛并令其致盲5回合，并附加5回合的残废。"
+      ]
+    ],
+    "links": [
+      "ability/SPIRIT_HAWK",
+      "hero/HUNTRESS"
+    ],
+    "tier": 4,
+    "icon": 120,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/SWIFT_SPIRIT",
+    "name": "疾风之魄",
+    "sub": "灵能飞鹰 · T4 · 上限 +4",
+    "art": "Talent_121",
+    "fallback": "HuntressArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "女猎手",
+    "src": "actors/hero/Talent.java#L174",
+    "tags": "SWIFT_SPIRIT Swift Spirit 灵能飞鹰",
+    "sections": [
+      [
+        "+1",
+        "飞鹰的移动速度由每回合2格提升至2.5格，必定闪避其遭到的前2次攻击。"
+      ],
+      [
+        "+2",
+        "飞鹰的移动速度由每回合2格提升至3格，必定闪避其遭到的前4次攻击。"
+      ],
+      [
+        "+3",
+        "飞鹰的移动速度由每回合2格提升至3.5格，必定闪避其遭到的前6次攻击。"
+      ],
+      [
+        "+4",
+        "飞鹰的移动速度由每回合2格提升至4格，必定闪避其遭到的前8次攻击。"
+      ]
+    ],
+    "links": [
+      "ability/SPIRIT_HAWK",
+      "hero/HUNTRESS"
+    ],
+    "tier": 4,
+    "icon": 121,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/STRENGTHENING_MEAL",
+    "name": "强健一餐",
+    "sub": "决斗家 · T1 · 上限 +2",
+    "art": "Talent_128",
+    "fallback": "DuelistArmor",
+    "desc": "常规点数来自 2–6 级。",
+    "group": "决斗家",
+    "src": "actors/hero/Talent.java#L177",
+    "tags": "STRENGTHENING_MEAL Strengthening Meal 决斗家",
+    "sections": [
+      [
+        "+1",
+        "进食会使决斗家接下来对敌人造成的2次物理攻击增加3点额外伤害。"
+      ],
+      [
+        "+2",
+        "进食会使决斗家接下来对敌人造成的3次物理攻击增加3点额外伤害。"
+      ]
+    ],
+    "links": [
+      "hero/DUELIST",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 1,
+    "icon": 128,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/ADVENTURERS_INTUITION",
+    "name": "探险直觉",
+    "sub": "决斗家 · T1 · 上限 +2",
+    "art": "Talent_129",
+    "fallback": "DuelistArmor",
+    "desc": "常规点数来自 2–6 级。",
+    "group": "决斗家",
+    "src": "actors/hero/Talent.java#L177",
+    "tags": "ADVENTURERS_INTUITION Adventurers Intuition 决斗家",
+    "sections": [
+      [
+        "+1",
+        "决斗家鉴定武器的速度提升至原来的2.5倍，鉴定护甲的速度提升至原来的1.75倍。"
+      ],
+      [
+        "+2",
+        "决斗家能在装备武器时将其直接鉴定，且鉴定护甲的速度提升至原来的2.5倍。"
+      ]
+    ],
+    "links": [
+      "hero/DUELIST",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 1,
+    "icon": 129,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/PATIENT_STRIKE",
+    "name": "沉稳一击",
+    "sub": "决斗家 · T1 · 上限 +2",
+    "art": "Talent_130",
+    "fallback": "DuelistArmor",
+    "desc": "常规点数来自 2–6 级。",
+    "group": "决斗家",
+    "src": "actors/hero/Talent.java#L177",
+    "tags": "PATIENT_STRIKE Patient Strike 决斗家",
+    "sections": [
+      [
+        "+1",
+        "如果决斗家在进行一次近战攻击前进行等待，该次攻击将会造成1~2点额外伤害。"
+      ],
+      [
+        "+2",
+        "如果决斗家在进行一次近战攻击前进行等待，该次攻击将会造成2点额外伤害。"
+      ]
+    ],
+    "links": [
+      "hero/DUELIST",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 1,
+    "icon": 130,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/AGGRESSIVE_BARRIER",
+    "name": "烈气护盾",
+    "sub": "决斗家 · T1 · 上限 +2",
+    "art": "Talent_131",
+    "fallback": "DuelistArmor",
+    "desc": "常规点数来自 2–6 级。",
+    "group": "决斗家",
+    "src": "actors/hero/Talent.java#L177",
+    "tags": "AGGRESSIVE_BARRIER Aggressive Barrier 决斗家",
+    "sections": [
+      [
+        "+1",
+        "决斗家在生命值不高于50%最大生命值时，使用武技会获得3点护盾。"
+      ],
+      [
+        "+2",
+        "决斗家在生命值不高于50%最大生命值时，使用武技会获得5点护盾。"
+      ],
+      [
+        "蜕变效果",
+        "如果这个天赋被其它英雄获得，那么此天赋变为在低生命值时使用近战攻击获得此护盾。此时这个天赋有50回合的冷却时间。"
+      ]
+    ],
+    "links": [
+      "hero/DUELIST",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 1,
+    "icon": 131,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/FOCUSED_MEAL",
+    "name": "专注一餐",
+    "sub": "决斗家 · T2 · 上限 +2",
+    "art": "Talent_132",
+    "fallback": "DuelistArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "决斗家",
+    "src": "actors/hero/Talent.java#L179",
+    "tags": "FOCUSED_MEAL Focused Meal 决斗家",
+    "sections": [
+      [
+        "+1",
+        "决斗家进食只花费1回合，并获得0.67点武技充能。"
+      ],
+      [
+        "+2",
+        "决斗家进食只花费1回合，并获得1点武技充能。"
+      ],
+      [
+        "蜕变效果",
+        "如果这个天赋被其它英雄获得，那么它会在+1等级时使英雄的下一次物理攻击额外造成英雄等级/3点伤害，+2等级时额外造成英雄等级/2点伤害。"
+      ]
+    ],
+    "links": [
+      "hero/DUELIST",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 132,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/LIQUID_AGILITY",
+    "name": "液蕴机敏",
+    "sub": "决斗家 · T2 · 上限 +2",
+    "art": "Talent_133",
+    "fallback": "DuelistArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "决斗家",
+    "src": "actors/hero/Talent.java#L179",
+    "tags": "LIQUID_AGILITY Liquid Agility 决斗家",
+    "sections": [
+      [
+        "+1",
+        "决斗家在饮用或投掷一瓶药剂、魔药或秘药的期间拥有4倍闪避，并且她在5回合内的下一次近战攻击拥有3倍精准。"
+      ],
+      [
+        "+2",
+        "决斗家在饮用或投掷一瓶药剂、魔药或秘药的期间拥有无限闪避，并且她在5回合内的下一次近战攻击拥有无限精准。"
+      ],
+      [
+        "触发细节",
+        "如果使用的是力量药剂、经验药剂或须用前述药剂炼制的炼金物品，则闪避加成会额外持续一回合，精准加成会额外持续一次攻击。\n\n对产量较高的炼金物品(如水爆魔药)，这项天赋会基于该物品的单次产出数量概率触发。"
+      ]
+    ],
+    "links": [
+      "hero/DUELIST",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 133,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/WEAPON_RECHARGING",
+    "name": "武器充能",
+    "sub": "决斗家 · T2 · 上限 +2",
+    "art": "Talent_134",
+    "fallback": "DuelistArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "决斗家",
+    "src": "actors/hero/Talent.java#L179",
+    "tags": "WEAPON_RECHARGING Weapon Recharging 决斗家",
+    "sections": [
+      [
+        "+1",
+        "决斗家在处于法杖或神器充能状态时，每15回合恢复1点武技充能。"
+      ],
+      [
+        "+2",
+        "决斗家在处于法杖或神器充能状态时，每10回合恢复1点武技充能。"
+      ],
+      [
+        "蜕变效果",
+        "如果这个天赋被其它英雄获得，那么处于任一充能状态的情况下，+1时造成额外5%近战伤害，+2时造成额外7.5%近战伤害。"
+      ]
+    ],
+    "links": [
+      "hero/DUELIST",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 134,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/LETHAL_HASTE",
+    "name": "夺命余势",
+    "sub": "决斗家 · T2 · 上限 +2",
+    "art": "Talent_135",
+    "fallback": "DuelistArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "决斗家",
+    "src": "actors/hero/Talent.java#L179",
+    "tags": "LETHAL_HASTE Lethal Haste 决斗家",
+    "sections": [
+      [
+        "+1",
+        "决斗家用武技击杀一名敌人后，获得3回合瞬间移动效果。"
+      ],
+      [
+        "+2",
+        "决斗家用武技击杀一名敌人后，获得5回合瞬间移动效果。"
+      ],
+      [
+        "蜕变效果",
+        "如果这个天赋被其它英雄获得，那么此天赋可以由常规的武器攻击触发，但会有100回合的冷却时间。"
+      ]
+    ],
+    "links": [
+      "hero/DUELIST",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 135,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/SWIFT_EQUIP",
+    "name": "迅疾配装",
+    "sub": "决斗家 · T2 · 上限 +2",
+    "art": "Talent_136",
+    "fallback": "DuelistArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "决斗家",
+    "src": "actors/hero/Talent.java#L179",
+    "tags": "SWIFT_EQUIP Swift Equip 决斗家",
+    "sections": [
+      [
+        "+1",
+        "决斗家每20回合可以瞬时更换一次装备的武器。"
+      ],
+      [
+        "+2",
+        "决斗家每20回合可以瞬时更换两次装备的武器。"
+      ],
+      [
+        "触发细节",
+        "当决斗家获得此天赋，且其不处于冷却时间时，点击快捷栏中的未装备武器时会瞬时装备。"
+      ]
+    ],
+    "links": [
+      "hero/DUELIST",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 136,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/PRECISE_ASSAULT",
+    "name": "精准打击",
+    "sub": "决斗家 · T3 · 上限 +3",
+    "art": "Talent_137",
+    "fallback": "DuelistArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "决斗家",
+    "src": "actors/hero/Talent.java#L181",
+    "tags": "PRECISE_ASSAULT Precise Assault 决斗家",
+    "sections": [
+      [
+        "+1",
+        "当决斗家使用了一个武技，她在5回合内的下一次近战攻击将具有2倍精准。"
+      ],
+      [
+        "+2",
+        "当决斗家使用了一个武技，她在5回合内的下一次近战攻击将具有5倍精准。"
+      ],
+      [
+        "+3",
+        "当决斗家使用了一个武技，她在5回合内的下一次近战攻击将具有无限精准。"
+      ],
+      [
+        "蜕变效果",
+        "如果这个天赋被其它英雄获得，那么它会在+1/+2/+3等级时提升10/20/30%的近战精准。"
+      ]
+    ],
+    "links": [
+      "hero/DUELIST",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 3,
+    "icon": 137,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/DEADLY_FOLLOWUP",
+    "name": "夺命追击",
+    "sub": "决斗家 · T3 · 上限 +3",
+    "art": "Talent_138",
+    "fallback": "DuelistArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "决斗家",
+    "src": "actors/hero/Talent.java#L181",
+    "tags": "DEADLY_FOLLOWUP Deadly Followup 决斗家",
+    "sections": [
+      [
+        "+1",
+        "当决斗家使用投掷武器命中敌人，她在随后5回合对其造成的近战伤害增加10%。"
+      ],
+      [
+        "+2",
+        "当决斗家使用投掷武器命中敌人，她在随后5回合对其造成的近战伤害增加20%。"
+      ],
+      [
+        "+3",
+        "当决斗家使用投掷武器命中敌人，她在随后5回合对其造成的近战伤害增加30%。"
+      ]
+    ],
+    "links": [
+      "hero/DUELIST",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 3,
+    "icon": 138,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/VARIED_CHARGE",
+    "name": "异技充能",
+    "sub": "勇士 · T3 · 上限 +3",
+    "art": "Talent_139",
+    "fallback": "DuelistArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "决斗家",
+    "src": "actors/hero/Talent.java#L183",
+    "tags": "VARIED_CHARGE Varied Charge 勇士",
+    "sections": [
+      [
+        "+1",
+        "当勇士分别使用了两种不同的武技时，她将立即获得0.17点武技充能。使用两种武技间隔的回合数没有限制。"
+      ],
+      [
+        "+2",
+        "当勇士分别使用了两种不同的武技时，她将立即获得0.33点武技充能。使用两种武技间隔的回合数没有限制。"
+      ],
+      [
+        "+3",
+        "当勇士分别使用了两种不同的武技时，她将立即获得0.5点武技充能。使用两种武技间隔的回合数没有限制。"
+      ]
+    ],
+    "links": [
+      "sub/CHAMPION",
+      "hero/DUELIST"
+    ],
+    "tier": 3,
+    "icon": 139,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/TWIN_UPGRADES",
+    "name": "伴生强化",
+    "sub": "勇士 · T3 · 上限 +3",
+    "art": "Talent_140",
+    "fallback": "DuelistArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "决斗家",
+    "src": "actors/hero/Talent.java#L183",
+    "tags": "TWIN_UPGRADES Twin Upgrades 勇士",
+    "sections": [
+      [
+        "+1",
+        "如果勇士所双持的武器，其中一把等级较低且阶数比另一把低出至少2阶，则将其等级加强至与另一把相同。"
+      ],
+      [
+        "+2",
+        "如果勇士所双持的武器，其中一把等级较低且阶数比另一把低出至少1阶，则将其等级加强至与另一把相同。"
+      ],
+      [
+        "+3",
+        "如果勇士所双持的武器，其中一把等级较低且阶数不高于另一把，则将其等级加强至与另一把相同。"
+      ]
+    ],
+    "links": [
+      "sub/CHAMPION",
+      "hero/DUELIST"
+    ],
+    "tier": 3,
+    "icon": 140,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/COMBINED_LETHALITY",
+    "name": "复合损伤",
+    "sub": "勇士 · T3 · 上限 +3",
+    "art": "Talent_141",
+    "fallback": "DuelistArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "决斗家",
+    "src": "actors/hero/Talent.java#L183",
+    "tags": "COMBINED_LETHALITY Combined Lethality 勇士",
+    "sections": [
+      [
+        "+1",
+        "如果勇士在使用一把武器的武技后立刻使用不同的近战武器进行攻击，则此次攻击将处决生命值低于13%的非Boss敌人。"
+      ],
+      [
+        "+2",
+        "如果勇士在使用一把武器的武技后立刻用不同的近战武器进行攻击，则此次攻击将处决生命值低于27%的非Boss敌人"
+      ],
+      [
+        "+3",
+        "如果勇士在使用一把武器的武技后立刻用不同的近战武器进行攻击，则此次攻击将处决生命值低于40%的非Boss敌人。"
+      ],
+      [
+        "触发细节",
+        "此次攻击可以是一次普通的近战武器攻击，也可以是武技中的一部分。"
+      ]
+    ],
+    "links": [
+      "sub/CHAMPION",
+      "hero/DUELIST"
+    ],
+    "tier": 3,
+    "icon": 141,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/UNENCUMBERED_SPIRIT",
+    "name": "无羁之魂",
+    "sub": "武僧 · T3 · 上限 +3",
+    "art": "Talent_142",
+    "fallback": "DuelistArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "决斗家",
+    "src": "actors/hero/Talent.java#L185",
+    "tags": "UNENCUMBERED_SPIRIT Unencumbered Spirit 武僧",
+    "sections": [
+      [
+        "+1",
+        "每使用一件3阶及以下的装备，武僧获取的内力就会+50%。"
+      ],
+      [
+        "+2",
+        "每使用一件2阶及以下的装备，武僧获取的内力就会+75%。3阶装备收益不变。"
+      ],
+      [
+        "+3",
+        "每使用一件1阶的装备，武僧获取的内力就会+100%。2，3阶装备收益不变。她还会免费获得一件布甲与一副镶钉手套。"
+      ],
+      [
+        "触发细节",
+        "注意，使用赤手空拳或武力之戒攻击时该天赋无收益。"
+      ]
+    ],
+    "links": [
+      "sub/MONK",
+      "hero/DUELIST"
+    ],
+    "tier": 3,
+    "icon": 142,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/MONASTIC_VIGOR",
+    "name": "道心盎然",
+    "sub": "武僧 · T3 · 上限 +3",
+    "art": "Talent_143",
+    "fallback": "DuelistArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "决斗家",
+    "src": "actors/hero/Talent.java#L185",
+    "tags": "MONASTIC_VIGOR Monastic Vigor 武僧",
+    "sections": [
+      [
+        "+1",
+        "如果武僧拥有100%的内力，则各门武功会得到突破。"
+      ],
+      [
+        "+2",
+        "如果武僧拥有80%的内力，则各门武功会得到突破。"
+      ],
+      [
+        "+3",
+        "如果武僧拥有60%的内力，则各门武功会得到突破。"
+      ],
+      [
+        "触发细节",
+        "当处于突破状态：\n-空振使用你的武器附魔。\n-凝神不消耗回合。\n-登云的冲刺距离+4。\n-盘龙造成的伤害+50%，可击退并击晕所有邻近的敌人。\n-冥思可缓慢回复20%的已损生命值并提供80%的伤害抗性。"
+      ]
+    ],
+    "links": [
+      "sub/MONK",
+      "hero/DUELIST"
+    ],
+    "tier": 3,
+    "icon": 143,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/COMBINED_ENERGY",
+    "name": "阴阳调和",
+    "sub": "武僧 · T3 · 上限 +3",
+    "art": "Talent_144",
+    "fallback": "DuelistArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "决斗家",
+    "src": "actors/hero/Talent.java#L185",
+    "tags": "COMBINED_ENERGY Combined Energy 武僧",
+    "sections": [
+      [
+        "+1",
+        "如果武僧在5回合内使用了一次武技与一门4+内力消耗的武功，她就会回复1点内力。"
+      ],
+      [
+        "+2",
+        "如果武僧在5回合内使用了一次武技与一门3+内力消耗的武功，她就会回复1点内力。"
+      ],
+      [
+        "+3",
+        "如果武僧在5回合内使用了一次武技与一门2+内力消耗的武功，她就会回复1点内力。"
+      ]
+    ],
+    "links": [
+      "sub/MONK",
+      "hero/DUELIST"
+    ],
+    "tier": 3,
+    "icon": 144,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/CLOSE_THE_GAP",
+    "name": "跨越彼端",
+    "sub": "公平决斗 · T4 · 上限 +4",
+    "art": "Talent_145",
+    "fallback": "DuelistArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "决斗家",
+    "src": "actors/hero/Talent.java#L187",
+    "tags": "CLOSE_THE_GAP Close The Gap 公平决斗",
+    "sections": [
+      [
+        "+1",
+        "发起决斗时，决斗家会向她的目标闪现至多2格距离。"
+      ],
+      [
+        "+2",
+        "发起决斗时，决斗家会向她的目标闪现至多3格距离。"
+      ],
+      [
+        "+3",
+        "发起决斗时，决斗家会向她的目标闪现至多4格距离。"
+      ],
+      [
+        "+4",
+        "发起决斗时，决斗家会向她的目标闪现至多5格距离。"
+      ],
+      [
+        "触发细节",
+        "这种闪现可以越过危险地形或敌人，但不能穿透墙壁等坚固地形。闪现距离也会纳入决斗发起距离的判定。"
+      ]
+    ],
+    "links": [
+      "ability/CHALLENGE",
+      "hero/DUELIST"
+    ],
+    "tier": 4,
+    "icon": 145,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/INVIGORATING_VICTORY",
+    "name": "凯旋复苏",
+    "sub": "公平决斗 · T4 · 上限 +4",
+    "art": "Talent_146",
+    "fallback": "DuelistArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "决斗家",
+    "src": "actors/hero/Talent.java#L187",
+    "tags": "INVIGORATING_VICTORY Invigorating Victory 公平决斗",
+    "sections": [
+      [
+        "+1",
+        "如果决斗家在决斗结束前击败了目标，则恢复5+30%决斗中承伤的生命值。"
+      ],
+      [
+        "+2",
+        "如果决斗家在决斗结束前击败了目标，则恢复10+50%决斗中承伤的生命值。"
+      ],
+      [
+        "+3",
+        "如果决斗家在决斗结束前击败了目标，则恢复15+65%决斗中承伤的生命值。"
+      ],
+      [
+        "+4",
+        "如果决斗家在决斗结束前击败了目标，则恢复20+75%决斗中承伤的生命值。"
+      ]
+    ],
+    "links": [
+      "ability/CHALLENGE",
+      "hero/DUELIST"
+    ],
+    "tier": 4,
+    "icon": 146,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/ELIMINATION_MATCH",
+    "name": "连续淘汰",
+    "sub": "公平决斗 · T4 · 上限 +4",
+    "art": "Talent_147",
+    "fallback": "DuelistArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "决斗家",
+    "src": "actors/hero/Talent.java#L187",
+    "tags": "ELIMINATION_MATCH Elimination Match 公平决斗",
+    "sections": [
+      [
+        "+1",
+        "如果决斗家在决斗结束之后的3回合内再次发起决斗，那么该次决斗消耗的充能减少16%。"
+      ],
+      [
+        "+2",
+        "如果决斗家在决斗结束之后的3回合内再次发起决斗，那么该次决斗消耗的充能减少30%。"
+      ],
+      [
+        "+3",
+        "如果决斗家在决斗结束之后的3回合内再次发起决斗，那么该次决斗消耗的充能减少40%。"
+      ],
+      [
+        "+4",
+        "如果决斗家在决斗结束之后的3回合内再次发起决斗，那么该次决斗消耗的充能减少50%。"
+      ],
+      [
+        "计算细节",
+        "原版中文说明将 +3 的减耗写作 40%。触发后每点天赋将消耗乘以 0.84，所以 +3 实际减耗约 40.73%。"
+      ]
+    ],
+    "links": [
+      "ability/CHALLENGE",
+      "hero/DUELIST"
+    ],
+    "tier": 4,
+    "icon": 147,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/ELEMENTAL_REACH",
+    "name": "元素延展",
+    "sub": "元素打击 · T4 · 上限 +4",
+    "art": "Talent_148",
+    "fallback": "DuelistArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "决斗家",
+    "src": "actors/hero/Talent.java#L189",
+    "tags": "ELEMENTAL_REACH Elemental Reach 元素打击",
+    "sections": [
+      [
+        "+1",
+        "元素打击的效果范围由4格扩大至5格，扩散角度由65度展宽至75度。"
+      ],
+      [
+        "+2",
+        "元素打击的效果范围由4格扩大至6格，扩散角度由65度展宽至85度。"
+      ],
+      [
+        "+3",
+        "元素打击的效果范围由4格扩大至7格，扩散角度由65度展宽至95度。"
+      ],
+      [
+        "+4",
+        "元素打击的效果范围由4格扩大至8格，扩散角度由65度展宽至105度。"
+      ]
+    ],
+    "links": [
+      "ability/ELEMENTAL_STRIKE",
+      "hero/DUELIST"
+    ],
+    "tier": 4,
+    "icon": 148,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/STRIKING_FORCE",
+    "name": "强力打击",
+    "sub": "元素打击 · T4 · 上限 +4",
+    "art": "Talent_149",
+    "fallback": "DuelistArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "决斗家",
+    "src": "actors/hero/Talent.java#L189",
+    "tags": "STRIKING_FORCE Striking Force 元素打击",
+    "sections": [
+      [
+        "+1",
+        "元素打击的效果强度提升30%。"
+      ],
+      [
+        "+2",
+        "元素打击的效果强度提升60%。"
+      ],
+      [
+        "+3",
+        "元素打击的效果强度提升90%。"
+      ],
+      [
+        "+4",
+        "元素打击的效果强度提升120%。"
+      ]
+    ],
+    "links": [
+      "ability/ELEMENTAL_STRIKE",
+      "hero/DUELIST"
+    ],
+    "tier": 4,
+    "icon": 149,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/DIRECTED_POWER",
+    "name": "能量导引",
+    "sub": "元素打击 · T4 · 上限 +4",
+    "art": "Talent_150",
+    "fallback": "DuelistArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "决斗家",
+    "src": "actors/hero/Talent.java#L189",
+    "tags": "DIRECTED_POWER Directed Power 元素打击",
+    "sections": [
+      [
+        "+1",
+        "元素打击效果范围内每有一个敌人，对主要目标的直接攻击就会获得+30%附魔强度。"
+      ],
+      [
+        "+2",
+        "元素打击效果范围内每有一个敌人，对主要目标的直接攻击就会获得+60%附魔强度。"
+      ],
+      [
+        "+3",
+        "元素打击效果范围内每有一个敌人，对主要目标的直接攻击就会获得+90%附魔强度。"
+      ],
+      [
+        "+4",
+        "元素打击效果范围内每有一个敌人，对主要目标的直接攻击就会获得+120%附魔强度。"
+      ]
+    ],
+    "links": [
+      "ability/ELEMENTAL_STRIKE",
+      "hero/DUELIST"
+    ],
+    "tier": 4,
+    "icon": 150,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/FEIGNED_RETREAT",
+    "name": "佯装撤退",
+    "sub": "虚晃一招 · T4 · 上限 +4",
+    "art": "Talent_151",
+    "fallback": "DuelistArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "决斗家",
+    "src": "actors/hero/Talent.java#L191",
+    "tags": "FEIGNED_RETREAT Feigned Retreat 虚晃一招",
+    "sections": [
+      [
+        "+1",
+        "如果一个敌人攻击了决斗家的残影，那么决斗家会获得2回合极速。"
+      ],
+      [
+        "+2",
+        "如果一个敌人攻击了决斗家的残影，那么决斗家会获得4回合极速。"
+      ],
+      [
+        "+3",
+        "如果一个敌人攻击了决斗家的残影，那么决斗家会获得6回合极速。"
+      ],
+      [
+        "+4",
+        "如果一个敌人攻击了决斗家的残影，那么决斗家会获得8回合极速。"
+      ]
+    ],
+    "links": [
+      "ability/FEINT",
+      "hero/DUELIST"
+    ],
+    "tier": 4,
+    "icon": 151,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/EXPOSE_WEAKNESS",
+    "name": "弱点看破",
+    "sub": "虚晃一招 · T4 · 上限 +4",
+    "art": "Talent_152",
+    "fallback": "DuelistArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "决斗家",
+    "src": "actors/hero/Talent.java#L191",
+    "tags": "EXPOSE_WEAKNESS Expose Weakness 虚晃一招",
+    "sections": [
+      [
+        "+1",
+        "攻击了决斗家残影的敌人会获得2回合虚弱和易伤。"
+      ],
+      [
+        "+2",
+        "攻击了决斗家残影的敌人会获得4回合虚弱和易伤。"
+      ],
+      [
+        "+3",
+        "攻击了决斗家残影的敌人会获得6回合虚弱和易伤。"
+      ],
+      [
+        "+4",
+        "攻击了决斗家残影的敌人会获得8回合虚弱和易伤。"
+      ]
+    ],
+    "links": [
+      "ability/FEINT",
+      "hero/DUELIST"
+    ],
+    "tier": 4,
+    "icon": 152,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/COUNTER_ABILITY",
+    "name": "武技反击",
+    "sub": "虚晃一招 · T4 · 上限 +4",
+    "art": "Talent_153",
+    "fallback": "DuelistArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "决斗家",
+    "src": "actors/hero/Talent.java#L191",
+    "tags": "COUNTER_ABILITY Counter Ability 虚晃一招",
+    "sections": [
+      [
+        "+1",
+        "如果决斗家在残影受到攻击后的3回合内使用了一次武技，那么她将立即回复0.38点武技充能。"
+      ],
+      [
+        "+2",
+        "如果决斗家在残影受到攻击后的3回合内使用了一次武技，那么她将立刻回复0.77点武技充能。"
+      ],
+      [
+        "+3",
+        "如果决斗家在残影受到攻击后的3回合内使用了一次武技，那么她将立刻回复1.13点武技充能。"
+      ],
+      [
+        "+4",
+        "如果决斗家在残影受到攻击后的3回合内使用了一次武技，那么她将立刻回复1.5点武技充能。"
+      ]
+    ],
+    "links": [
+      "ability/FEINT",
+      "hero/DUELIST"
+    ],
+    "tier": 4,
+    "icon": 153,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/SATIATED_SPELLS",
+    "name": "圣餐礼文",
+    "sub": "牧师 · T1 · 上限 +2",
+    "art": "Talent_160",
+    "fallback": "ClericArmor",
+    "desc": "常规点数来自 2–6 级。",
+    "group": "牧师",
+    "src": "actors/hero/Talent.java#L194",
+    "tags": "SATIATED_SPELLS Satiated Spells 牧师",
+    "sections": [
+      [
+        "+1",
+        "进食会使牧师在下一次施法时为其提供3点护盾。"
+      ],
+      [
+        "+2",
+        "进食会使牧师在下一次施法时为其提供5点护盾。"
+      ],
+      [
+        "蜕变效果",
+        "如果这个天赋被其它英雄获得，那么它会立即给予将在10回合后开始正常衰减的护盾。"
+      ]
+    ],
+    "links": [
+      "hero/CLERIC",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 1,
+    "icon": 160,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/HOLY_INTUITION",
+    "name": "神圣预知",
+    "sub": "牧师 · T1 · 上限 +2",
+    "art": "Talent_161",
+    "fallback": "ClericArmor",
+    "desc": "常规点数来自 2–6 级。",
+    "group": "牧师",
+    "src": "actors/hero/Talent.java#L194",
+    "tags": "HOLY_INTUITION Holy Intuition 牧师",
+    "sections": [
+      [
+        "+1",
+        "牧师可以施放法术神圣预知，消耗3点充能以揭示物品有无诅咒。"
+      ],
+      [
+        "+2",
+        "牧师可以施放法术神圣预知，消耗2点充能以揭示物品有无诅咒。"
+      ],
+      [
+        "蜕变效果",
+        "如果这个天赋被其它英雄获得，那么它会在+1/+2等级时使英雄有15%/25%的概率在装备诅咒装备之前将其鉴定。"
+      ]
+    ],
+    "links": [
+      "hero/CLERIC",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 1,
+    "icon": 161,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/SEARING_LIGHT",
+    "name": "灼热之光",
+    "sub": "牧师 · T1 · 上限 +2",
+    "art": "Talent_162",
+    "fallback": "ClericArmor",
+    "desc": "常规点数来自 2–6 级。",
+    "group": "牧师",
+    "src": "actors/hero/Talent.java#L194",
+    "tags": "SEARING_LIGHT Searing Light 牧师",
+    "sections": [
+      [
+        "+1",
+        "牧师对被神导之光施加光耀的敌人的物理攻击造成3点额外伤害。"
+      ],
+      [
+        "+2",
+        "牧师对被神导之光施加光耀的敌人的物理攻击造成5点额外伤害。"
+      ],
+      [
+        "蜕变效果",
+        "如果这个天赋被其它英雄获得，那么它会使攻击在对敌人使用法杖或神器后造成额外伤害，带有20回合的冷却时间。"
+      ]
+    ],
+    "links": [
+      "hero/CLERIC",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 1,
+    "icon": 162,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/SHIELD_OF_LIGHT",
+    "name": "神圣护盾",
+    "sub": "牧师 · T1 · 上限 +2",
+    "art": "Talent_163",
+    "fallback": "ClericArmor",
+    "desc": "常规点数来自 2–6 级。",
+    "group": "牧师",
+    "src": "actors/hero/Talent.java#L194",
+    "tags": "SHIELD_OF_LIGHT Shield Of Light 牧师",
+    "sections": [
+      [
+        "+1",
+        "牧师可以施放法术神圣护盾，消耗1点充能以立即获得在5回合内仅对指定目标有效的2~4点护甲。"
+      ],
+      [
+        "+2",
+        "牧师可以施放法术神圣护盾，消耗1点充能以立即获得在5回合内仅对指定目标有效的3~6点护甲。"
+      ],
+      [
+        "蜕变效果",
+        "如果这个天赋被其它英雄获得，那么它会在+1/+2等级时有33/50%的概率减少作为你的攻击目标的敌人所造成的1点物理伤害。"
+      ]
+    ],
+    "links": [
+      "hero/CLERIC",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 1,
+    "icon": 163,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/ENLIGHTENING_MEAL",
+    "name": "启蒙圣餐",
+    "sub": "牧师 · T2 · 上限 +2",
+    "art": "Talent_164",
+    "fallback": "ClericArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "牧师",
+    "src": "actors/hero/Talent.java#L196",
+    "tags": "ENLIGHTENING_MEAL Enlightening Meal 牧师",
+    "sections": [
+      [
+        "+1",
+        "牧师进食只花费1回合，并获得0.67点圣典充能。"
+      ],
+      [
+        "+2",
+        "牧师进食只花费1回合，并获得1点圣典充能。"
+      ],
+      [
+        "蜕变效果",
+        "如果这个天赋被其它英雄获得，那么它会在+1/+2等级时使英雄获得2/3回合的法杖充能和神器充能效果。这项天赋不能使丰饶之角对其本身充能。"
+      ]
+    ],
+    "links": [
+      "hero/CLERIC",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 164,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/RECALL_INSCRIPTION",
+    "name": "卷藏咒言",
+    "sub": "牧师 · T2 · 上限 +2",
+    "art": "Talent_165",
+    "fallback": "ClericArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "牧师",
+    "src": "actors/hero/Talent.java#L196",
+    "tags": "RECALL_INSCRIPTION Recall Inscription 牧师",
+    "sections": [
+      [
+        "+1",
+        "牧师可以施放法术卷藏咒言，以再次触发10回合内最近一次使用的符石或卷轴效果。"
+      ],
+      [
+        "+2",
+        "牧师可以施放法术卷藏咒言，以再次触发300回合内最近一次使用的符石或卷轴效果。"
+      ],
+      [
+        "触发细节",
+        "卷藏咒言不能复制升级卷轴，充能消耗根据最近一次使用的物品变化而变化：符石2点充能、卷轴3点充能、秘卷4点充能。复制嬗变卷轴或嬗变/升级卷轴的符石/秘卷时，充能消耗还会翻倍。"
+      ],
+      [
+        "蜕变效果",
+        "如果这个天赋被其它英雄获得，那么它会在+1/+2等级时有10%/15%的概率返还升级卷轴除外的任何卷轴或符石。"
+      ]
+    ],
+    "links": [
+      "hero/CLERIC",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 165,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/SUNRAY",
+    "name": "阳炎射线",
+    "sub": "牧师 · T2 · 上限 +2",
+    "art": "Talent_166",
+    "fallback": "ClericArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "牧师",
+    "src": "actors/hero/Talent.java#L196",
+    "tags": "SUNRAY Sunray 牧师",
+    "sections": [
+      [
+        "+1",
+        "牧师可以施放法术阳炎射线，消耗1点充能造成4~8点伤害并使目标失明4回合。"
+      ],
+      [
+        "+2",
+        "牧师可以施放法术阳炎射线，消耗1点充能造成6~12点伤害并使目标失明6回合。"
+      ],
+      [
+        "触发细节",
+        "阳炎射线只能致盲目标一次，但若目标已被阳炎射线致盲则会以麻痹代之。阳炎射线必定对恶魔和亡灵敌人造成最大伤害。"
+      ],
+      [
+        "蜕变效果",
+        "如果这个天赋被其它英雄获得，那么它会在+1/+2等级时使法杖或神器有15%/25%的概率致盲敌人4回合。"
+      ]
+    ],
+    "links": [
+      "hero/CLERIC",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 166,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/DIVINE_SENSE",
+    "name": "神圣感知",
+    "sub": "牧师 · T2 · 上限 +2",
+    "art": "Talent_167",
+    "fallback": "ClericArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "牧师",
+    "src": "actors/hero/Talent.java#L196",
+    "tags": "DIVINE_SENSE Divine Sense 牧师",
+    "sections": [
+      [
+        "+1",
+        "牧师可以施放法术神圣感知，消耗2点充能以不耗时获得持续50回合，8格范围的灵视感知。"
+      ],
+      [
+        "+2",
+        "牧师可以施放法术神圣感知，消耗2点充能以不耗时获得持续50回合，12格范围的灵视感知。"
+      ],
+      [
+        "蜕变效果",
+        "如果这个天赋被其它英雄获得，那么它会在+1/+2等级时使英雄在使用法杖或神器后暂时获得3/5格内的灵视感知。"
+      ]
+    ],
+    "links": [
+      "hero/CLERIC",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 167,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/BLESS",
+    "name": "神圣祝福",
+    "sub": "牧师 · T2 · 上限 +2",
+    "art": "Talent_168",
+    "fallback": "ClericArmor",
+    "desc": "常规点数来自 7–12 级。",
+    "group": "牧师",
+    "src": "actors/hero/Talent.java#L196",
+    "tags": "BLESS Bless 牧师",
+    "sections": [
+      [
+        "+1",
+        "牧师可以施放法术神圣祝福，消耗1点充能以使自身获得6回合赐福与10点护盾或使其他单位获得10回合赐福与10点治疗。"
+      ],
+      [
+        "+2",
+        "牧师可以施放法术神圣祝福，消耗1点充能以使自身获得10回合赐福与15点护盾或使其他单位获得15回合赐福与15点治疗。"
+      ],
+      [
+        "触发细节",
+        "该法术的溢出治疗将被转化为护盾。"
+      ],
+      [
+        "蜕变效果",
+        "如果这个天赋被其它英雄获得，那么它会在+1/+2等级时提升英雄和所有盟友3%/5%的精准和闪避。"
+      ]
+    ],
+    "links": [
+      "hero/CLERIC",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 2,
+    "icon": 168,
+    "maxPoints": 2
+  },
+  {
+    "id": "talent/CLEANSE",
+    "name": "神圣净化",
+    "sub": "牧师 · T3 · 上限 +3",
+    "art": "Talent_169",
+    "fallback": "ClericArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "牧师",
+    "src": "actors/hero/Talent.java#L198",
+    "tags": "CLEANSE Cleanse 牧师",
+    "sections": [
+      [
+        "+1",
+        "牧师可以施放法术神圣净化，消耗2点充能以使自身和附近任何盟友清除负面状态效果并获得10点护盾。"
+      ],
+      [
+        "+2",
+        "牧师可以施放法术神圣净化，消耗2点充能以使自身和附近任何盟友获得3回合全面净化与20点护盾。"
+      ],
+      [
+        "+3",
+        "牧师可以施放法术神圣净化，消耗2点充能以使自身和附近任何盟友获得5回合全面净化与30点护盾。"
+      ],
+      [
+        "蜕变效果",
+        "如果这个天赋被其它英雄获得，那么它会在+1/+2/+3等级时使英雄在使用法杖或神器后有10/20/30%的概率净化负面状态效果。"
+      ]
+    ],
+    "links": [
+      "hero/CLERIC",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 3,
+    "icon": 169,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/LIGHT_READING",
+    "name": "轻量阅读",
+    "sub": "牧师 · T3 · 上限 +3",
+    "art": "Talent_170",
+    "fallback": "ClericArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "牧师",
+    "src": "actors/hero/Talent.java#L198",
+    "tags": "LIGHT_READING Light Reading 牧师",
+    "sections": [
+      [
+        "+1",
+        "牧师不装备圣典也能使用其功能，但未装备时圣典的充能速率会降至25%。"
+      ],
+      [
+        "+2",
+        "牧师不装备圣典也能使用其功能，但未装备时圣典的充能速率会降至50%。"
+      ],
+      [
+        "+3",
+        "牧师不装备圣典也能使用其功能，但未装备时圣典的充能速率会降至75%。"
+      ],
+      [
+        "蜕变效果",
+        "如果这个天赋被其它英雄获得，那么它会在+1/+2/+3等级时提升7/13/20%的所有法杖充能速度。"
+      ]
+    ],
+    "links": [
+      "hero/CLERIC",
+      "i/ScrollOfMetamorphosis"
+    ],
+    "tier": 3,
+    "icon": 170,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/HOLY_LANCE",
+    "name": "神圣标枪",
+    "sub": "祭司 · T3 · 上限 +3",
+    "art": "Talent_171",
+    "fallback": "ClericArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "牧师",
+    "src": "actors/hero/Talent.java#L200",
+    "tags": "HOLY_LANCE Holy Lance 祭司",
+    "sections": [
+      [
+        "+1",
+        "祭司可以施放法术神圣标枪，消耗3点充能以造成致命的30~55点伤害。"
+      ],
+      [
+        "+2",
+        "祭司可以施放法术神圣标枪，消耗3点充能以造成致命的45~83点伤害。"
+      ],
+      [
+        "+3",
+        "祭司可以施放法术神圣标枪，消耗3点充能以造成致命的60~110点伤害。"
+      ],
+      [
+        "触发细节",
+        "圣枪必定对恶魔和亡灵敌人造成最大伤害。圣枪有30回合的冷却，之后才能再次施放。"
+      ]
+    ],
+    "links": [
+      "sub/PRIEST",
+      "hero/CLERIC"
+    ],
+    "tier": 3,
+    "icon": 171,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/HALLOWED_GROUND",
+    "name": "神圣领域",
+    "sub": "祭司 · T3 · 上限 +3",
+    "art": "Talent_172",
+    "fallback": "ClericArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "牧师",
+    "src": "actors/hero/Talent.java#L200",
+    "tags": "HALLOWED_GROUND Hallowed Ground 祭司",
+    "sections": [
+      [
+        "+1",
+        "祭司可以施放法术神圣领域，消耗2点充能以创造3x3范围，持续20回合的神圣领域。"
+      ],
+      [
+        "+2",
+        "祭司可以施放法术神圣领域，消耗2点充能以创造5x5范围，持续20回合的神圣领域。"
+      ],
+      [
+        "+3",
+        "祭司可以施放法术神圣领域，消耗2点充能以创造7x7范围，持续20回合的神圣领域。"
+      ],
+      [
+        "触发细节",
+        "施放时，法术会立即治疗盟友15点生命值，短暂缠绕敌人并扩散矮草。之后，神圣领域会缓慢治疗盟友、残疾敌人并随机催生高草。神圣领域会为祭司提供护盾而非治疗，并且神圣领域会被火焰摧毁。"
+      ]
+    ],
+    "links": [
+      "sub/PRIEST",
+      "hero/CLERIC"
+    ],
+    "tier": 3,
+    "icon": 172,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/MNEMONIC_PRAYER",
+    "name": "祈愿诗篇",
+    "sub": "祭司 · T3 · 上限 +3",
+    "art": "Talent_173",
+    "fallback": "ClericArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "牧师",
+    "src": "actors/hero/Talent.java#L200",
+    "tags": "MNEMONIC_PRAYER Mnemonic Prayer 祭司",
+    "sections": [
+      [
+        "+1",
+        "祭司可以施放法术祈愿诗篇，消耗1点充能以延长3回合盟友/敌人的增益/减益效果。"
+      ],
+      [
+        "+2",
+        "祭司可以施放法术祈愿诗篇，消耗1点充能以延长4回合盟友/敌人的增益/减益效果。"
+      ],
+      [
+        "+3",
+        "祭司可以施放法术祈愿诗篇，消耗1点充能以延长5回合盟友/敌人的增益/减益效果。"
+      ],
+      [
+        "触发细节",
+        "祈愿诗篇施法不耗时。祈愿诗篇只能延长一次特定目标的增益或减益效果，并且不能延长来自护甲技能的增益效果。"
+      ]
+    ],
+    "links": [
+      "sub/PRIEST",
+      "hero/CLERIC"
+    ],
+    "tier": 3,
+    "icon": 173,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/LAY_ON_HANDS",
+    "name": "圣疗之触",
+    "sub": "圣骑士 · T3 · 上限 +3",
+    "art": "Talent_174",
+    "fallback": "ClericArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "牧师",
+    "src": "actors/hero/Talent.java#L202",
+    "tags": "LAY_ON_HANDS Lay On Hands 圣骑士",
+    "sections": [
+      [
+        "+1",
+        "圣骑士可以施放法术圣疗之触，消耗1点充能以立即治疗附近一个单位15点生命值，或使圣骑士获得15点护盾。"
+      ],
+      [
+        "+2",
+        "圣骑士可以施放法术圣疗之触，消耗1点充能以立即治疗附近一个单位20点生命值，或使圣骑士获得20点护盾。"
+      ],
+      [
+        "+3",
+        "圣骑士可以施放法术圣疗之触，消耗1点充能以立即治疗附近一个单位25点生命值，或使圣骑士获得25点护盾。"
+      ],
+      [
+        "触发细节",
+        "该法术的溢出治疗将被转化为护盾。圣疗可被重复施放，但无法立即施加超过三次施法数值的护盾。"
+      ]
+    ],
+    "links": [
+      "sub/PALADIN",
+      "hero/CLERIC"
+    ],
+    "tier": 3,
+    "icon": 174,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/AURA_OF_PROTECTION",
+    "name": "守御灵光",
+    "sub": "圣骑士 · T3 · 上限 +3",
+    "art": "Talent_175",
+    "fallback": "ClericArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "牧师",
+    "src": "actors/hero/Talent.java#L202",
+    "tags": "AURA_OF_PROTECTION Aura Of Protection 圣骑士",
+    "sections": [
+      [
+        "+1",
+        "圣骑士可以施放法术守御灵光，消耗2点充能以使圣骑士与2格范围内的所有盟友获得20%伤害减免与圣骑士护甲50%刻印强化。"
+      ],
+      [
+        "+2",
+        "圣骑士可以施放法术守御灵光，消耗2点充能以使圣骑士与2格范围内的所有盟友获得30%伤害减免与圣骑士护甲75%刻印强化。"
+      ],
+      [
+        "+3",
+        "圣骑士可以施放法术守御灵光，消耗2点充能以使圣骑士与2格范围内的所有盟友获得40%伤害减免与圣骑士护甲100%刻印强化。"
+      ]
+    ],
+    "links": [
+      "sub/PALADIN",
+      "hero/CLERIC"
+    ],
+    "tier": 3,
+    "icon": 175,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/WALL_OF_LIGHT",
+    "name": "神圣屏障",
+    "sub": "圣骑士 · T3 · 上限 +3",
+    "art": "Talent_176",
+    "fallback": "ClericArmor",
+    "desc": "选定专精后可分配 13–20 级的三阶点数。",
+    "group": "牧师",
+    "src": "actors/hero/Talent.java#L202",
+    "tags": "WALL_OF_LIGHT Wall Of Light 圣骑士",
+    "sections": [
+      [
+        "+1",
+        "圣骑士可以施放法术神圣屏障，消耗3点充能以在圣骑士面前创造一面持续20回合，3格宽，可击退敌人的坚固墙壁。"
+      ],
+      [
+        "+2",
+        "圣骑士可以施放法术神圣屏障，消耗3点充能以在圣骑士面前创造一面持续20回合，5格宽，可击退敌人的坚固墙壁。"
+      ],
+      [
+        "+3",
+        "圣骑士可以施放法术神圣屏障，消耗3点充能以在圣骑士面前创造一面持续20回合，7格宽，可击退敌人的坚固墙壁。"
+      ],
+      [
+        "触发细节",
+        "神圣屏障可被正向或斜向施放，同时只能存在一面屏障。"
+      ]
+    ],
+    "links": [
+      "sub/PALADIN",
+      "hero/CLERIC"
+    ],
+    "tier": 3,
+    "icon": 176,
+    "maxPoints": 3
+  },
+  {
+    "id": "talent/DIVINE_INTERVENTION",
+    "name": "神圣干预",
+    "sub": "超凡升天 · T4 · 上限 +4",
+    "art": "Talent_177",
+    "fallback": "ClericArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "牧师",
+    "src": "actors/hero/Talent.java#L204",
+    "tags": "DIVINE_INTERVENTION Divine Intervention 超凡升天",
+    "sections": [
+      [
+        "+1",
+        "开启超凡升天时，牧师可以施放法术神圣干预，以强化牧师与所有盟友的护盾至150点并延长超凡升天3回合。"
+      ],
+      [
+        "+2",
+        "开启超凡升天时，牧师可以施放法术神圣干预，以强化牧师与所有盟友的护盾至200点并延长超凡升天4回合。"
+      ],
+      [
+        "+3",
+        "开启超凡升天时，牧师可以施放法术神圣干预，以强化牧师与所有盟友的护盾至250点并延长超凡升天5回合。"
+      ],
+      [
+        "+4",
+        "开启超凡升天时，牧师可以施放法术神圣干预，以强化牧师与所有盟友的护盾至300点并延长超凡升天6回合。"
+      ],
+      [
+        "触发细节",
+        "神圣干预消耗高达5点圣典充能，并且在同次超凡升天中只能施放一次神圣干预。"
+      ]
+    ],
+    "links": [
+      "ability/ASCENDED_FORM",
+      "hero/CLERIC"
+    ],
+    "tier": 4,
+    "icon": 177,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/JUDGEMENT",
+    "name": "终末天启",
+    "sub": "超凡升天 · T4 · 上限 +4",
+    "art": "Talent_178",
+    "fallback": "ClericArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "牧师",
+    "src": "actors/hero/Talent.java#L204",
+    "tags": "JUDGEMENT Judgement 超凡升天",
+    "sections": [
+      [
+        "+1",
+        "开启超凡升天时，牧师可以施放法术终末天启，以对视野内所有敌人造成10~20点伤害。"
+      ],
+      [
+        "+2",
+        "开启超凡升天时，牧师可以施放法术终末天启，以对视野内所有敌人造成15~30点伤害。"
+      ],
+      [
+        "+3",
+        "开启超凡升天时，牧师可以施放法术终末天启，以对视野内所有敌人造成20~40点伤害。"
+      ],
+      [
+        "+4",
+        "开启超凡升天时，牧师可以施放法术终末天启，以对视野内所有敌人造成25~50点伤害。"
+      ],
+      [
+        "触发细节",
+        "终末天启消耗3点圣典充能。牧师自进入超凡升天以来或自上次施放终末天启以来的每次施法都会额外造成33%伤害。"
+      ]
+    ],
+    "links": [
+      "ability/ASCENDED_FORM",
+      "hero/CLERIC"
+    ],
+    "tier": 4,
+    "icon": 178,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/FLASH",
+    "name": "天堂阶梯",
+    "sub": "超凡升天 · T4 · 上限 +4",
+    "art": "Talent_179",
+    "fallback": "ClericArmor",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "牧师",
+    "src": "actors/hero/Talent.java#L204",
+    "tags": "FLASH Flash 超凡升天",
+    "sections": [
+      [
+        "+1",
+        "开启超凡升天时，牧师可以施放法术天堂阶梯，以传送至最多3格外。"
+      ],
+      [
+        "+2",
+        "开启超凡升天时，牧师可以施放法术天堂阶梯，以传送至最多4格外。"
+      ],
+      [
+        "+3",
+        "开启超凡升天时，牧师可以施放法术天堂阶梯，以传送至最多5格外。"
+      ],
+      [
+        "+4",
+        "开启超凡升天时，牧师可以施放法术天堂阶梯，以传送至最多6格外。"
+      ],
+      [
+        "触发细节",
+        "天堂阶梯初始消耗2点圣典充能，并且在同次开启超凡升天时每次施放都会+1充能消耗。"
+      ]
+    ],
+    "links": [
+      "ability/ASCENDED_FORM",
+      "hero/CLERIC"
+    ],
+    "tier": 4,
+    "icon": 179,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/BODY_FORM",
+    "name": "体之位格",
+    "sub": "三位一体 · T4 · 上限 +4",
+    "art": "Talent_180",
+    "fallback": "ClericArmor",
+    "desc": "牧师可以施放法术体之位格，消耗2点充能以使三位一体模拟牧师本局已鉴定的附魔或刻印。",
+    "group": "牧师",
+    "src": "actors/hero/Talent.java#L206",
+    "tags": "BODY_FORM Body Form 三位一体",
+    "sections": [
+      [
+        "+1",
+        "使用三位一体时，牧师会获得所选附魔或刻印的效果20回合。"
+      ],
+      [
+        "+2",
+        "使用三位一体时，牧师会获得所选附魔或刻印的效果27回合。"
+      ],
+      [
+        "+3",
+        "使用三位一体时，牧师会获得所选附魔或刻印的效果33回合。"
+      ],
+      [
+        "+4",
+        "使用三位一体时，牧师会获得所选附魔或刻印效果40回合。"
+      ],
+      [
+        "触发细节",
+        "三位一体同时只能模拟一种体之位格效果。选择罕见而强力的刻印时，三位一体的护甲充能消耗更高。"
+      ]
+    ],
+    "links": [
+      "ability/TRINITY",
+      "hero/CLERIC"
+    ],
+    "tier": 4,
+    "icon": 180,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/MIND_FORM",
+    "name": "智之位格",
+    "sub": "三位一体 · T4 · 上限 +4",
+    "art": "Talent_181",
+    "fallback": "ClericArmor",
+    "desc": "牧师可以施放法术智之位格，消耗3点充能以使三位一体模拟牧师本局已使用的法杖或投武。",
+    "group": "牧师",
+    "src": "actors/hero/Talent.java#L206",
+    "tags": "MIND_FORM Mind Form 三位一体",
+    "sections": [
+      [
+        "+1",
+        "使用三位一体时，牧师会使用所选法杖或投武的3级效果。"
+      ],
+      [
+        "+2",
+        "使用三位一体时，牧师会使用所选法杖或投武的4级效果。"
+      ],
+      [
+        "+3",
+        "使用三位一体时，牧师会使用所选法杖或投武的5级效果。"
+      ],
+      [
+        "+4",
+        "使用三位一体时，牧师会使用所选法杖或投武的6级效果。"
+      ],
+      [
+        "触发细节",
+        "三位一体同时只能模拟一种智之位格效果。"
+      ]
+    ],
+    "links": [
+      "ability/TRINITY",
+      "hero/CLERIC"
+    ],
+    "tier": 4,
+    "icon": 181,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/SPIRIT_FORM",
+    "name": "魂之位格",
+    "sub": "三位一体 · T4 · 上限 +4",
+    "art": "Talent_182",
+    "fallback": "ClericArmor",
+    "desc": "牧师可以施放法术魂之位格，消耗4点充能以使三位一体模拟牧师本局已鉴定的戒指或神器(神圣法典除外)。",
+    "group": "牧师",
+    "src": "actors/hero/Talent.java#L206",
+    "tags": "SPIRIT_FORM Spirit Form 三位一体",
+    "sections": [
+      [
+        "+1",
+        "使用三位一体时，牧师会获得所选戒指的1级效果20回合或使用所选神器的4级效果。"
+      ],
+      [
+        "+2",
+        "使用三位一体时，牧师会获得所选戒指的2级效果20回合或使用所选神器的6级效果。"
+      ],
+      [
+        "+3",
+        "使用三位一体时，牧师会获得所选戒指的3级效果20回合或使用所选神器的8级效果。"
+      ],
+      [
+        "+4",
+        "使用三位一体时，牧师会获得所选戒指的4级效果20回合或使用所选神器的10级效果。"
+      ],
+      [
+        "触发细节",
+        "三位一体同时只能模拟一种魂之位格效果。通过三位一体使用神器时效果与护甲充能消耗因神器而异。"
+      ]
+    ],
+    "links": [
+      "ability/TRINITY",
+      "hero/CLERIC"
+    ],
+    "tier": 4,
+    "icon": 182,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/BEAMING_RAY",
+    "name": "光灵召唤",
+    "sub": "万物一心 · T4 · 上限 +4",
+    "art": "Talent_183",
+    "fallback": "ClericArmor",
+    "desc": "牧师可以施放法术光灵召唤，消耗1点充能以使强化盟友释放传送光束。光束可穿透墙壁并传送盟友至指定位置。若该位置有敌人，盟友会出现在敌人附近并将其作为攻击目标。该法术还可传送通常情况下无法移动的盟友，但若如此做则传送光束范围减半。",
+    "group": "牧师",
+    "src": "actors/hero/Talent.java#L208",
+    "tags": "BEAMING_RAY Beaming Ray 万物一心",
+    "sections": [
+      [
+        "+1",
+        "传送光束的最大范围为4格，并使万物一心对最近敌人的伤害加成提升至35%，持续10回合。"
+      ],
+      [
+        "+2",
+        "传送光束的最大范围为8格，并使万物一心对最近敌人的伤害加成提升至40%，持续10回合。"
+      ],
+      [
+        "+3",
+        "传送光束的最大范围为12格，并使万物一心对最近敌人的伤害加成提升至45%，持续10回合。"
+      ],
+      [
+        "+4",
+        "传送光束的最大范围为16格，并使万物一心对最近敌人的伤害加成提升至50%，持续10回合。"
+      ]
+    ],
+    "links": [
+      "ability/POWER_OF_MANY",
+      "hero/CLERIC"
+    ],
+    "tier": 4,
+    "icon": 183,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/LIFE_LINK",
+    "name": "血色羁绊",
+    "sub": "万物一心 · T4 · 上限 +4",
+    "art": "Talent_184",
+    "fallback": "ClericArmor",
+    "desc": "牧师可以施放法术血色羁绊，消耗2点充能以使牧师自身与强化盟友之间建立生命联结。该法术会使牧师与其盟友共享所受伤害，并使3阶及以下的增益型牧师法术对任何一方施放时对双方均生效。",
+    "group": "牧师",
+    "src": "actors/hero/Talent.java#L208",
+    "tags": "LIFE_LINK Life Link 万物一心",
+    "sections": [
+      [
+        "+1",
+        "生命联结持续10回合并使万物一心的伤害减免提升至35%。"
+      ],
+      [
+        "+2",
+        "生命联结持续13回合并使万物一心的伤害减免提升至40%。"
+      ],
+      [
+        "+3",
+        "生命联结持续17回合并使万物一心的伤害减免提升至45%。"
+      ],
+      [
+        "+4",
+        "生命联结持续20回合并使万物一心的伤害减免提升至50%。"
+      ]
+    ],
+    "links": [
+      "ability/POWER_OF_MANY",
+      "hero/CLERIC"
+    ],
+    "tier": 4,
+    "icon": 184,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/STASIS",
+    "name": "星界投射",
+    "sub": "万物一心 · T4 · 上限 +4",
+    "art": "Talent_185",
+    "fallback": "ClericArmor",
+    "desc": "牧师可以施放法术星界投射，消耗2点充能以凝滞强化盟友。该法术会将盟友临时移出地牢，并保留其包括万物一心在内的所有增益效果的剩余时间。当法术效果结束时盟友会在你附近再次出现。该法术可被无消耗地立即再次施放，以提前结束法术效果。该法术对无法移动的盟友也会生效，但无法将其跨层移动。",
+    "group": "牧师",
+    "src": "actors/hero/Talent.java#L208",
+    "tags": "STASIS Stasis 万物一心",
+    "sections": [
+      [
+        "+1",
+        "凝滞状态最多持续60回合。"
+      ],
+      [
+        "+2",
+        "凝滞状态最多持续90回合。"
+      ],
+      [
+        "+3",
+        "凝滞状态最多持续120回合。"
+      ],
+      [
+        "+4",
+        "凝滞状态最多持续150回合。"
+      ],
+      [
+        "触发细节",
+        "当有盟友处于凝滞状态时，牧师还可施放光灵召唤以再次召唤盟友，或施放血色羁绊以使盟友提前获得法术效果。然而，凝滞状态下的盟友无法从血色羁绊的法术效果中获得效益。"
+      ]
+    ],
+    "links": [
+      "ability/POWER_OF_MANY",
+      "hero/CLERIC"
+    ],
+    "tier": 4,
+    "icon": 185,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/HEROIC_ENERGY",
+    "name": "英勇能量",
+    "sub": "护甲通用 · T4 · 上限 +4",
+    "art": "Talent_26",
+    "fallback": "KingsCrown",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "通用",
+    "src": "actors/hero/Talent.java#L211",
+    "tags": "HEROIC_ENERGY Heroic Energy 护甲通用 阴勇能量",
+    "sections": [
+      [
+        "+1",
+        "发动英雄护甲能力的充能消耗减少12%。"
+      ],
+      [
+        "+2",
+        "发动英雄护甲能力的充能消耗减少23%。"
+      ],
+      [
+        "+3",
+        "发动英雄护甲能力的充能消耗减少32%。"
+      ],
+      [
+        "+4",
+        "发动英雄护甲能力的充能消耗减少40%。"
+      ],
+      [
+        "鼠王分支",
+        "选择鼠化术后，游戏将这个天赋显示为“阴勇能量”，充能减免比例相同。"
+      ]
+    ],
+    "links": [
+      "ability/HEROIC_LEAP",
+      "ability/SHOCKWAVE",
+      "ability/ENDURE",
+      "ability/ELEMENTAL_BLAST",
+      "ability/WILD_MAGIC",
+      "ability/WARP_BEACON",
+      "ability/SMOKE_BOMB",
+      "ability/DEATH_MARK",
+      "ability/SHADOW_CLONE",
+      "ability/SPECTRAL_BLADES",
+      "ability/NATURES_POWER",
+      "ability/SPIRIT_HAWK",
+      "ability/CHALLENGE",
+      "ability/ELEMENTAL_STRIKE",
+      "ability/FEINT",
+      "ability/ASCENDED_FORM",
+      "ability/TRINITY",
+      "ability/POWER_OF_MANY",
+      "ability/RATMOGRIFY"
+    ],
+    "tier": 4,
+    "icon": 26,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/RATSISTANCE",
+    "name": "鼠手鼠脚",
+    "sub": "鼠化术 · T4 · 上限 +4",
+    "art": "Talent_215",
+    "fallback": "KingsCrown",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "通用",
+    "src": "actors/hero/Talent.java#L213",
+    "tags": "RATSISTANCE Ratsistance 鼠化术",
+    "sections": [
+      [
+        "+1",
+        "被鼠化的敌人造成的伤害会降低10%。"
+      ],
+      [
+        "+2",
+        "被鼠化的敌人造成的伤害会降低19%。"
+      ],
+      [
+        "+3",
+        "被鼠化的敌人造成的伤害会降低27%。"
+      ],
+      [
+        "+4",
+        "被鼠化的敌人造成的伤害会降低35%。"
+      ]
+    ],
+    "links": [
+      "ability/RATMOGRIFY"
+    ],
+    "tier": 4,
+    "icon": 215,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/RATLOMACY",
+    "name": "外交鼠段",
+    "sub": "鼠化术 · T4 · 上限 +4",
+    "art": "Talent_216",
+    "fallback": "KingsCrown",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "通用",
+    "src": "actors/hero/Talent.java#L213",
+    "tags": "RATLOMACY Ratlomacy 鼠化术",
+    "sections": [
+      [
+        "+1",
+        "对被鼠化的敌人再次使用鼠化术会固化老鼠形态并将其永久转化为友军。"
+      ],
+      [
+        "+2",
+        "对被鼠化的敌人再次使用鼠化术会固化老鼠形态并将其永久转化为友军，并赋予其2回合的激素涌动。"
+      ],
+      [
+        "+3",
+        "对被鼠化的敌人再次使用鼠化术会固化老鼠形态并将其永久转化为友军，并赋予其4回合的激素涌动。"
+      ],
+      [
+        "+4",
+        "对被鼠化的敌人再次使用鼠化术会固化老鼠形态并将其永久转化为友军，并赋予其6回合的激素涌动。"
+      ]
+    ],
+    "links": [
+      "ability/RATMOGRIFY"
+    ],
+    "tier": 4,
+    "icon": 216,
+    "maxPoints": 4
+  },
+  {
+    "id": "talent/RATFORCEMENTS",
+    "name": "吱援部队",
+    "sub": "鼠化术 · T4 · 上限 +4",
+    "art": "Talent_217",
+    "fallback": "KingsCrown",
+    "desc": "选定护甲技能后可分配 21–30 级的四阶点数。",
+    "group": "通用",
+    "src": "actors/hero/Talent.java#L213",
+    "tags": "RATFORCEMENTS Ratforcements 鼠化术",
+    "sections": [
+      [
+        "+1",
+        "以自身为目标使用鼠化术会在身边召唤1只友军啮齿小鼠。"
+      ],
+      [
+        "+2",
+        "以自身为目标使用鼠化术会在身边召唤2只友军啮齿小鼠。"
+      ],
+      [
+        "+3",
+        "以自身为目标使用鼠化术会在身边召唤3只友军啮齿小鼠。"
+      ],
+      [
+        "+4",
+        "以自身为目标使用鼠化术会在身边召唤4只友军啮齿小鼠。"
+      ]
+    ],
+    "links": [
+      "ability/RATMOGRIFY"
+    ],
+    "tier": 4,
+    "icon": 217,
+    "maxPoints": 4
+  }
+]

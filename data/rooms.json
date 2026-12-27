@@ -1,0 +1,5400 @@
+[
+  {
+    "id": "room/Room",
+    "name": "房间连接与布局",
+    "sub": "生成规则 · 布局规则",
+    "art": "terrain/DOOR",
+    "desc": "地图先安排矩形房间的邻接关系，再为相连的房间选门。房间的边界、门内落点与后续地形绘制共同决定可以通行的路线。",
+    "sections": [
+      [
+        "直接派生房型",
+        "连接房抽取、特殊房轮换、普通房间抽取"
+      ]
+    ],
+    "links": [
+      "terrain/DOOR",
+      "terrain/WALL",
+      "room/StandardRoom",
+      "room/SpecialRoom",
+      "room/SecretRoom",
+      "room/ConnectionRoom"
+    ],
+    "src": "levels/rooms/Room.java#L37",
+    "group": "生成规则",
+    "tags": "房间 生成规则 Room Rect"
+  },
+  {
+    "id": "room/StandardRoom",
+    "name": "普通房间抽取",
+    "sub": "普通房间 · 布局规则",
+    "art": "terrain/EMPTY",
+    "desc": "常规、大型、巨型三个尺寸档的边长范围分别为4～10、10～14、14～18，默认占用1、2、3份房间预算。常规生成时，连接权重取房间份数的平方，入口的刷怪权重固定为1。",
+    "sections": [
+      [
+        "继承布局",
+        "房间连接与布局 · Room"
+      ],
+      [
+        "直接派生房型",
+        "铁匠铺、元素召唤仪式、宝库房间轮换、粘咕巢穴规则、水族池、裂隙石桥、牢房区、环形深坑、圆形岩壁、空房、裂缝、草地墓群、铺毯长厅、书架长廊、环形书库、雷区、斑块布局规则、柱廊、植物园、深渊平台、回廊、分隔书库、分隔大厅、下水道水渠、骷髅雕像厅、架桥布局规则、雕像长列、雕像大厅、条纹草地、藏书室、可疑宝箱、楼层入口、楼层出口"
+      ]
+    ],
+    "links": [
+      "terrain/EMPTY",
+      "room/EntranceRoom",
+      "room/ExitRoom",
+      "room/Room",
+      "room/BlacksmithRoom",
+      "room/RitualSiteRoom",
+      "room/VaultRoom",
+      "room/GooBossRoom",
+      "room/AquariumRoom",
+      "room/CavesFissureRoom",
+      "room/CellBlockRoom",
+      "room/CirclePitRoom",
+      "room/CircleWallRoom",
+      "room/EmptyRoom",
+      "room/FissureRoom",
+      "room/GrassyGraveRoom",
+      "room/HallwayRoom",
+      "room/LibraryHallRoom",
+      "room/LibraryRingRoom",
+      "room/MinefieldRoom",
+      "room/PatchRoom",
+      "room/PillarsRoom",
+      "room/PlantsRoom",
+      "room/PlatformRoom",
+      "room/RingRoom",
+      "room/SegmentedLibraryRoom",
+      "room/SegmentedRoom",
+      "room/SewerPipeRoom",
+      "room/SkullsRoom",
+      "room/StandardBridgeRoom",
+      "room/StatueLineRoom",
+      "room/StatuesRoom",
+      "room/StripedRoom",
+      "room/StudyRoom",
+      "room/SuspiciousChestRoom"
+    ],
+    "src": "levels/rooms/standard/StandardRoom.java#L34",
+    "group": "普通房间",
+    "tags": "房间 普通房间 StandardRoom Room"
+  },
+  {
+    "id": "room/PatchRoom",
+    "name": "斑块布局规则",
+    "sub": "普通房间 · 布局规则",
+    "art": "terrain/WALL",
+    "desc": "先生成一块不规则的地形分布，再让具体房型选择覆盖材质。对比洞窟、裂谷与装饰斑块，可以看到相同的分布方式如何改变通行路线。",
+    "sections": [
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ],
+      [
+        "直接派生房型",
+        "焦土地带、洞窟、深渊斑块、环形水池、装饰斑块、祭坛遗迹、断壁废墟"
+      ]
+    ],
+    "links": [
+      "terrain/WALL",
+      "room/CaveRoom",
+      "room/ChasmRoom",
+      "room/RegionDecoPatchRoom",
+      "room/StandardRoom",
+      "room/BurnedRoom",
+      "room/CircleBasinRoom",
+      "room/RitualRoom",
+      "room/RuinsRoom"
+    ],
+    "src": "levels/rooms/standard/PatchRoom.java#L31",
+    "group": "普通房间",
+    "tags": "房间 普通房间 PatchRoom StandardRoom"
+  },
+  {
+    "id": "room/StandardBridgeRoom",
+    "name": "架桥布局规则",
+    "sub": "普通房间 · 布局规则",
+    "art": "terrain/EMPTY_SP",
+    "desc": "根据门的位置决定桥面走向。特殊地板连接出入口，桥外铺设的水、深渊或装饰决定了离开桥面的代价。",
+    "sections": [
+      [
+        "布局涉及地形",
+        "特殊地板"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ],
+      [
+        "直接派生房型",
+        "深渊桥、区域装饰桥、水上桥"
+      ]
+    ],
+    "links": [
+      "terrain/EMPTY_SP",
+      "room/WaterBridgeRoom",
+      "room/ChasmBridgeRoom",
+      "room/RegionDecoBridgeRoom",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/standard/StandardBridgeRoom.java#L36",
+    "group": "普通房间",
+    "tags": "房间 普通房间 StandardBridgeRoom StandardRoom"
+  },
+  {
+    "id": "room/EntranceRoom",
+    "name": "楼层入口",
+    "sub": "楼层入口",
+    "art": "terrain/ENTRANCE",
+    "desc": "布置通往上层的楼梯，并登记楼层过渡点。各区入口变体有独立权重表，楼梯还需满足所在房型的落点条件。",
+    "sections": [
+      [
+        "布局涉及地形",
+        "楼层入口、区域装饰"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ]
+    ],
+    "links": [
+      "terrain/ENTRANCE",
+      "room/ExitRoom",
+      "terrain/REGION_DECO",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/standard/entrance/EntranceRoom.java#L42",
+    "group": "楼层入口",
+    "tags": "房间 楼层入口 EntranceRoom StandardRoom"
+  },
+  {
+    "id": "room/ExitRoom",
+    "name": "楼层出口",
+    "sub": "楼层出口",
+    "art": "terrain/EXIT",
+    "desc": "布置下行楼梯，并登记楼层过渡点。规划返程时可以把出口周围的桥面、书架或柱列作为定位标志。",
+    "sections": [
+      [
+        "布局涉及地形",
+        "楼层出口"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ]
+    ],
+    "links": [
+      "terrain/EXIT",
+      "room/EntranceRoom",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/standard/exit/ExitRoom.java#L37",
+    "group": "楼层出口",
+    "tags": "房间 楼层出口 ExitRoom StandardRoom"
+  },
+  {
+    "id": "room/AquariumRoom",
+    "name": "水族池",
+    "sub": "普通房间",
+    "art": "encounter/Piranha",
+    "desc": "水池中生成食人鱼。数量按房间短边减4后除以3取整，通常为1～3条。先留在岸上观察鱼的位置，再决定是否下水。",
+    "sections": [
+      [
+        "生成表",
+        "第2层表  1/50\n第6层表  1/50\n第11层表  1/50\n第16层表  1/50\n第21层表  1/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "水潭、特殊地板"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ]
+    ],
+    "links": [
+      "encounter/Piranha",
+      "terrain/WATER",
+      "terrain/EMPTY_SP",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/standard/AquariumRoom.java#L30",
+    "group": "普通房间",
+    "tags": "房间 普通房间 AquariumRoom StandardRoom"
+  },
+  {
+    "id": "room/BurnedRoom",
+    "name": "焦土地带",
+    "sub": "普通房间",
+    "art": "trap/BurningTrap",
+    "desc": "余烬之间混有明示、隐藏和已经失效的燃烧陷阱。确认脚下状态再走，避免在门口引燃周围植被。",
+    "sections": [
+      [
+        "生成表",
+        "第2层表  1/50\n第6层表  1/50\n第11层表  1/50\n第16层表  1/50\n第21层表  1/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "余烬、已发现的陷阱格、隐藏陷阱格、已触发的陷阱"
+      ],
+      [
+        "继承布局",
+        "斑块布局规则 · PatchRoom"
+      ]
+    ],
+    "links": [
+      "trap/BurningTrap",
+      "terrain/EMBERS",
+      "terrain/SECRET_TRAP",
+      "terrain/TRAP",
+      "terrain/INACTIVE_TRAP",
+      "room/PatchRoom"
+    ],
+    "src": "levels/rooms/standard/BurnedRoom.java#L33",
+    "group": "普通房间",
+    "tags": "房间 普通房间 BurnedRoom PatchRoom"
+  },
+  {
+    "id": "room/CaveRoom",
+    "name": "洞窟",
+    "sub": "普通房间",
+    "art": "terrain/WALL",
+    "desc": "不规则岩壁将开阔地切成多条小径。拐角能隔断视线，沿外缘移动时留意只容一人通过的缺口。",
+    "sections": [
+      [
+        "生成表",
+        "第11层表  16/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "继承布局",
+        "斑块布局规则 · PatchRoom"
+      ]
+    ],
+    "links": [
+      "terrain/WALL",
+      "room/PatchRoom"
+    ],
+    "src": "levels/rooms/standard/CaveRoom.java#L28",
+    "group": "普通房间",
+    "tags": "房间 普通房间 CaveRoom PatchRoom"
+  },
+  {
+    "id": "room/CavesFissureRoom",
+    "name": "裂隙石桥",
+    "sub": "普通房间",
+    "art": "terrain/CHASM",
+    "desc": "斜向裂隙割开洞窟，桥面跨过深渊。敌人占住桥头时先确认另一侧是否有可退的空格。",
+    "sections": [
+      [
+        "生成表",
+        "第11层表  8/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "深渊、特殊地板"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ]
+    ],
+    "links": [
+      "terrain/CHASM",
+      "terrain/EMPTY_SP",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/standard/CavesFissureRoom.java#L35",
+    "group": "普通房间",
+    "tags": "房间 普通房间 CavesFissureRoom StandardRoom"
+  },
+  {
+    "id": "room/CellBlockRoom",
+    "name": "牢房区",
+    "sub": "普通房间",
+    "art": "terrain/DOOR",
+    "desc": "小隔间排列成牢房，两侧出口与内部房门改变视线。逐扇开门比站在中央同时迎敌更稳妥。",
+    "sections": [
+      [
+        "生成表",
+        "第6层表  5/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "区域装饰、特殊地板、关着的门"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ]
+    ],
+    "links": [
+      "terrain/DOOR",
+      "terrain/REGION_DECO",
+      "terrain/EMPTY_SP",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/standard/CellBlockRoom.java#L30",
+    "group": "普通房间",
+    "tags": "房间 普通房间 CellBlockRoom StandardRoom"
+  },
+  {
+    "id": "room/ChasmBridgeRoom",
+    "name": "深渊桥",
+    "sub": "普通房间",
+    "art": "terrain/CHASM",
+    "desc": "桥面外是深渊。靠近桥边时先看击退方向，浮空可以跨越桥外的缺口。",
+    "sections": [
+      [
+        "生成表",
+        "第6层表  5/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "深渊"
+      ],
+      [
+        "继承布局",
+        "架桥布局规则 · StandardBridgeRoom"
+      ]
+    ],
+    "links": [
+      "terrain/CHASM",
+      "i/PotionOfLevitation",
+      "room/StandardBridgeRoom"
+    ],
+    "src": "levels/rooms/standard/ChasmBridgeRoom.java#L26",
+    "group": "普通房间",
+    "tags": "房间 普通房间 ChasmBridgeRoom StandardBridgeRoom"
+  },
+  {
+    "id": "room/ChasmRoom",
+    "name": "深渊斑块",
+    "sub": "普通房间",
+    "art": "terrain/CHASM",
+    "desc": "房内分布不规则深坑，狭窄地面将多个门连在一起。确认浮空剩余时间后再走捷径。",
+    "sections": [
+      [
+        "生成表",
+        "第21层表  10/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "深渊"
+      ],
+      [
+        "继承布局",
+        "斑块布局规则 · PatchRoom"
+      ]
+    ],
+    "links": [
+      "terrain/CHASM",
+      "i/ElixirOfFeatherFall",
+      "room/PatchRoom"
+    ],
+    "src": "levels/rooms/standard/ChasmRoom.java#L30",
+    "group": "普通房间",
+    "tags": "房间 普通房间 ChasmRoom PatchRoom"
+  },
+  {
+    "id": "room/CircleBasinRoom",
+    "name": "环形水池",
+    "sub": "普通房间",
+    "art": "terrain/WATER",
+    "desc": "圆形地貌围出水面和深渊，门内铺有通路。沿弧线移动可避开直线攻击，但要留意内侧的落差。",
+    "sections": [
+      [
+        "生成表",
+        "第1层表  4/45\n第2层表  4/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "深渊、特殊地板、水潭、装饰墙壁"
+      ],
+      [
+        "继承布局",
+        "斑块布局规则 · PatchRoom"
+      ]
+    ],
+    "links": [
+      "terrain/WATER",
+      "terrain/CHASM",
+      "terrain/EMPTY_SP",
+      "terrain/WALL_DECO",
+      "room/PatchRoom"
+    ],
+    "src": "levels/rooms/standard/CircleBasinRoom.java#L30",
+    "group": "普通房间",
+    "tags": "房间 普通房间 CircleBasinRoom PatchRoom"
+  },
+  {
+    "id": "room/CirclePitRoom",
+    "name": "环形深坑",
+    "sub": "普通房间",
+    "art": "terrain/CHASM",
+    "desc": "中心布置深坑，外围形成环路。较大房型还会改变中央布局，面对追兵可沿外圈折返。",
+    "sections": [
+      [
+        "生成表",
+        "第11层表  4/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "深渊、区域装饰变体、特殊地板"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ]
+    ],
+    "links": [
+      "terrain/CHASM",
+      "terrain/EMPTY_SP",
+      "terrain/REGION_DECO_ALT",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/standard/CirclePitRoom.java#L30",
+    "group": "普通房间",
+    "tags": "房间 普通房间 CirclePitRoom StandardRoom"
+  },
+  {
+    "id": "room/CircleWallRoom",
+    "name": "圆形岩壁",
+    "sub": "普通房间",
+    "art": "terrain/WALL",
+    "desc": "圆形轮廓改变从房门向内的视线。贴壁绕行时可以借弧线甩开远程敌人的射界。",
+    "sections": [
+      [
+        "生成表",
+        "第11层表  4/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ]
+    ],
+    "links": [
+      "terrain/WALL",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/standard/CircleWallRoom.java#L28",
+    "group": "普通房间",
+    "tags": "房间 普通房间 CircleWallRoom StandardRoom"
+  },
+  {
+    "id": "room/EmptyRoom",
+    "name": "空房",
+    "sub": "普通房间",
+    "art": "terrain/EMPTY",
+    "desc": "基础墙面围住普通地板，门按常规方式连接。其他房型也会复用这一步再绘制内部机关或战利品。",
+    "sections": [
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ]
+    ],
+    "links": [
+      "terrain/EMPTY",
+      "terrain/DOOR",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/standard/EmptyRoom.java#L28",
+    "group": "普通房间",
+    "tags": "房间 普通房间 EmptyRoom StandardRoom"
+  },
+  {
+    "id": "room/FissureRoom",
+    "name": "裂缝",
+    "sub": "普通房间",
+    "art": "terrain/CHASM",
+    "desc": "深渊边缘留出不规则的可通行地带。贴近狭口前先确定下一步能站稳的位置。",
+    "sections": [
+      [
+        "生成表",
+        "第1层表  1/45\n第2层表  1/50\n第6层表  1/50\n第11层表  1/50\n第16层表  1/50\n第21层表  1/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "深渊"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ]
+    ],
+    "links": [
+      "terrain/CHASM",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/standard/FissureRoom.java#L30",
+    "group": "普通房间",
+    "tags": "房间 普通房间 FissureRoom StandardRoom"
+  },
+  {
+    "id": "room/GrassyGraveRoom",
+    "name": "草地墓群",
+    "sub": "普通房间",
+    "art": "terrain/GRASS",
+    "desc": "草地中的墓碑排成一列，随机选中一座放普通生成物品，其余放金币。调查前给可能出现的怨灵留出处理空间。",
+    "sections": [
+      [
+        "生成表",
+        "第2层表  1/50\n第6层表  1/50\n第11层表  1/50\n第16层表  1/50\n第21层表  1/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "草"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ]
+    ],
+    "links": [
+      "terrain/GRASS",
+      "i/Gold",
+      "encounter/Wraith",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/standard/GrassyGraveRoom.java#L34",
+    "group": "普通房间",
+    "tags": "房间 普通房间 GrassyGraveRoom StandardRoom"
+  },
+  {
+    "id": "room/HallwayRoom",
+    "name": "铺毯长厅",
+    "sub": "普通房间",
+    "art": "terrain/EMPTY_SP",
+    "desc": "长厅以特殊地板和装饰引导路线。尽头的门与雕像可以作为定位参照，穿行前先确认直线射界。",
+    "sections": [
+      [
+        "生成表",
+        "第16层表  10/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "特殊地板、特殊楼层入口、楼层出口、特殊雕像、区域装饰变体"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ]
+    ],
+    "links": [
+      "terrain/EMPTY_SP",
+      "terrain/STATUE_SP",
+      "terrain/ENTRANCE_SP",
+      "terrain/EXIT",
+      "terrain/REGION_DECO_ALT",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/standard/HallwayRoom.java#L35",
+    "group": "普通房间",
+    "tags": "房间 普通房间 HallwayRoom StandardRoom"
+  },
+  {
+    "id": "room/ImpShopRoom",
+    "name": "小恶魔商店",
+    "sub": "普通房间",
+    "art": "encounter/Imp",
+    "desc": "小恶魔商人使用专门的商店房型。基座与商店货品同时出现，采购时记下靠近楼梯的返回路线。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽9格 · 高9格（含边界）"
+      ],
+      [
+        "布局涉及地形",
+        "基座"
+      ],
+      [
+        "继承布局",
+        "商店 · ShopRoom"
+      ]
+    ],
+    "links": [
+      "encounter/Imp",
+      "room/AmbitiousImpRoom",
+      "room/ShopRoom",
+      "terrain/PEDESTAL"
+    ],
+    "src": "levels/rooms/standard/ImpShopRoom.java#L42",
+    "group": "普通房间",
+    "tags": "房间 普通房间 ImpShopRoom ShopRoom"
+  },
+  {
+    "id": "room/LibraryHallRoom",
+    "name": "书架长廊",
+    "sub": "普通房间",
+    "art": "terrain/BOOKSHELF",
+    "desc": "成排书架隔开长廊，书架既能阻挡视线也会燃烧。点火前确认是否会打开敌人的射界。",
+    "sections": [
+      [
+        "生成表",
+        "第16层表  10/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "书架、区域装饰"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ]
+    ],
+    "links": [
+      "terrain/BOOKSHELF",
+      "i/PotionOfLiquidFlame",
+      "terrain/REGION_DECO",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/standard/LibraryHallRoom.java#L30",
+    "group": "普通房间",
+    "tags": "房间 普通房间 LibraryHallRoom StandardRoom"
+  },
+  {
+    "id": "room/LibraryRingRoom",
+    "name": "环形书库",
+    "sub": "普通房间",
+    "art": "terrain/BOOKSHELF",
+    "desc": "环状书架把通道分成内外圈。绕过架角可以暂时脱离敌人视线，火灾会改变原有的掩体分布。",
+    "sections": [
+      [
+        "生成表",
+        "第16层表  10/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "书架"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ]
+    ],
+    "links": [
+      "terrain/BOOKSHELF",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/standard/LibraryRingRoom.java#L31",
+    "group": "普通房间",
+    "tags": "房间 普通房间 LibraryRingRoom StandardRoom"
+  },
+  {
+    "id": "room/MinefieldRoom",
+    "name": "雷区",
+    "sub": "普通房间",
+    "art": "trap/ExplosiveTrap",
+    "desc": "余烬和爆炸陷阱交错，有些机关仍藏在地板下。搜索后再跨入，投物试探时避开爆炸半径。",
+    "sections": [
+      [
+        "生成表",
+        "第2层表  1/50\n第6层表  1/50\n第11层表  1/50\n第16层表  1/50\n第21层表  1/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "余烬、已发现的陷阱格、隐藏陷阱格"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ]
+    ],
+    "links": [
+      "trap/ExplosiveTrap",
+      "terrain/SECRET_TRAP",
+      "terrain/EMBERS",
+      "terrain/TRAP",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/standard/MinefieldRoom.java#L34",
+    "group": "普通房间",
+    "tags": "房间 普通房间 MinefieldRoom StandardRoom"
+  },
+  {
+    "id": "room/PillarsRoom",
+    "name": "柱廊",
+    "sub": "普通房间",
+    "art": "terrain/WALL",
+    "desc": "柱列的疏密随房间尺寸调整。横向挪到柱后可阻断射线，再借柱间缺口观察追兵。",
+    "sections": [
+      [
+        "生成表",
+        "第6层表  10/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ]
+    ],
+    "links": [
+      "terrain/WALL",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/standard/PillarsRoom.java#L29",
+    "group": "普通房间",
+    "tags": "房间 普通房间 PillarsRoom StandardRoom"
+  },
+  {
+    "id": "room/PlantsRoom",
+    "name": "植物园",
+    "sub": "普通房间",
+    "art": "terrain/HIGH_GRASS",
+    "desc": "草带中播下随机种子。进入之前先辨认植物，避免踩踏时把有用的效果留给错误目标。",
+    "sections": [
+      [
+        "生成表",
+        "第1层表  1/45\n第2层表  1/50\n第6层表  1/50\n第11层表  1/50\n第16层表  1/50\n第21层表  1/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "草、高草"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ]
+    ],
+    "links": [
+      "terrain/HIGH_GRASS",
+      "terrain/GRASS",
+      "i/SandalsOfNature",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/standard/PlantsRoom.java#L35",
+    "group": "普通房间",
+    "tags": "房间 普通房间 PlantsRoom StandardRoom"
+  },
+  {
+    "id": "room/PlatformRoom",
+    "name": "深渊平台",
+    "sub": "普通房间",
+    "art": "terrain/CHASM",
+    "desc": "深渊上有多块相连的平台。通过连接处时要当心击退，敌人分散时可逐个引到窄口。",
+    "sections": [
+      [
+        "生成表",
+        "第1层表  1/45\n第2层表  1/50\n第6层表  1/50\n第11层表  1/50\n第16层表  1/50\n第21层表  1/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "深渊、特殊地板"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ]
+    ],
+    "links": [
+      "terrain/CHASM",
+      "terrain/EMPTY_SP",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/standard/PlatformRoom.java#L33",
+    "group": "普通房间",
+    "tags": "房间 普通房间 PlatformRoom StandardRoom"
+  },
+  {
+    "id": "room/RegionDecoBridgeRoom",
+    "name": "区域装饰桥",
+    "sub": "普通房间",
+    "art": "terrain/REGION_DECO_ALT",
+    "desc": "特殊地板组成桥面，区域装饰限制桥外移动。对付射手时要区分阻挡行走的装饰和遮挡视线的墙壁。",
+    "sections": [
+      [
+        "生成表",
+        "第11层表  8/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "区域装饰变体、特殊地板"
+      ],
+      [
+        "继承布局",
+        "架桥布局规则 · StandardBridgeRoom"
+      ]
+    ],
+    "links": [
+      "terrain/REGION_DECO_ALT",
+      "terrain/EMPTY_SP",
+      "room/StandardBridgeRoom"
+    ],
+    "src": "levels/rooms/standard/RegionDecoBridgeRoom.java#L27",
+    "group": "普通房间",
+    "tags": "房间 普通房间 RegionDecoBridgeRoom StandardBridgeRoom"
+  },
+  {
+    "id": "room/RegionDecoLineRoom",
+    "name": "装饰列阵",
+    "sub": "普通房间",
+    "art": "terrain/REGION_DECO",
+    "desc": "区域装饰排列成线。它们限制通行，视线仍可穿过，适合与近战追兵隔开距离。",
+    "sections": [
+      [
+        "生成表",
+        "第6层表  10/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "区域装饰"
+      ],
+      [
+        "继承布局",
+        "雕像长列 · StatueLineRoom"
+      ]
+    ],
+    "links": [
+      "terrain/REGION_DECO",
+      "room/StatueLineRoom"
+    ],
+    "src": "levels/rooms/standard/RegionDecoLineRoom.java#L26",
+    "group": "普通房间",
+    "tags": "房间 普通房间 RegionDecoLineRoom StatueLineRoom"
+  },
+  {
+    "id": "room/RegionDecoPatchRoom",
+    "name": "装饰斑块",
+    "sub": "普通房间",
+    "art": "terrain/REGION_DECO",
+    "desc": "成片装饰形成不规则障碍。遇到远程敌人时先找真正能挡视线的墙角。",
+    "sections": [
+      [
+        "生成表",
+        "第1层表  4/45\n第2层表  4/50\n第5层表  4/36\n第21层表  10/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "区域装饰"
+      ],
+      [
+        "继承布局",
+        "斑块布局规则 · PatchRoom"
+      ]
+    ],
+    "links": [
+      "terrain/REGION_DECO",
+      "room/PatchRoom"
+    ],
+    "src": "levels/rooms/standard/RegionDecoPatchRoom.java#L29",
+    "group": "普通房间",
+    "tags": "房间 普通房间 RegionDecoPatchRoom PatchRoom"
+  },
+  {
+    "id": "room/RingRoom",
+    "name": "回廊",
+    "sub": "普通房间",
+    "art": "terrain/DOOR",
+    "desc": "中心区域外围留有一圈通道。内侧可能布置门或物品，沿环路拉开距离后再检查中央。",
+    "sections": [
+      [
+        "生成表",
+        "第1层表  8/45\n第2层表  8/50\n第5层表  8/36\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "特殊地板、关着的门、区域装饰变体"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ]
+    ],
+    "links": [
+      "terrain/DOOR",
+      "terrain/EMPTY_SP",
+      "terrain/REGION_DECO_ALT",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/standard/RingRoom.java#L30",
+    "group": "普通房间",
+    "tags": "房间 普通房间 RingRoom StandardRoom"
+  },
+  {
+    "id": "room/RitualRoom",
+    "name": "祭坛遗迹",
+    "sub": "普通房间",
+    "art": "terrain/PEDESTAL",
+    "desc": "雕像、余烬和基座构成祭坛，可能出现药剂或卷轴。老法杖匠的蜡烛仪式另有专用房间。",
+    "sections": [
+      [
+        "生成表",
+        "第21层表  5/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "区域装饰、雕像、余烬、基座"
+      ],
+      [
+        "继承布局",
+        "斑块布局规则 · PatchRoom"
+      ]
+    ],
+    "links": [
+      "terrain/PEDESTAL",
+      "terrain/EMBERS",
+      "room/RitualSiteRoom",
+      "terrain/REGION_DECO",
+      "terrain/STATUE",
+      "room/PatchRoom"
+    ],
+    "src": "levels/rooms/standard/RitualRoom.java#L32",
+    "group": "普通房间",
+    "tags": "房间 普通房间 RitualRoom PatchRoom"
+  },
+  {
+    "id": "room/RuinsRoom",
+    "name": "断壁废墟",
+    "sub": "普通房间",
+    "art": "terrain/WALL",
+    "desc": "残墙和装饰散落在房内。墙体的间隙会突然打开视野，靠近缺口时注意对面的远程单位。",
+    "sections": [
+      [
+        "生成表",
+        "第21层表  10/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "区域装饰"
+      ],
+      [
+        "继承布局",
+        "斑块布局规则 · PatchRoom"
+      ]
+    ],
+    "links": [
+      "terrain/WALL",
+      "terrain/REGION_DECO",
+      "room/PatchRoom"
+    ],
+    "src": "levels/rooms/standard/RuinsRoom.java#L31",
+    "group": "普通房间",
+    "tags": "房间 普通房间 RuinsRoom PatchRoom"
+  },
+  {
+    "id": "room/SegmentedLibraryRoom",
+    "name": "分隔书库",
+    "sub": "普通房间",
+    "art": "terrain/BOOKSHELF",
+    "desc": "书架隔出较小的阅览空间，切开横向路线。烧掉局部书架可以缩短路程，也会让追兵改道。",
+    "sections": [
+      [
+        "生成表",
+        "第16层表  5/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "书架、特殊地板"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ]
+    ],
+    "links": [
+      "terrain/BOOKSHELF",
+      "room/SegmentedRoom",
+      "terrain/EMPTY_SP",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/standard/SegmentedLibraryRoom.java#L33",
+    "group": "普通房间",
+    "tags": "房间 普通房间 SegmentedLibraryRoom StandardRoom"
+  },
+  {
+    "id": "room/SegmentedRoom",
+    "name": "分隔大厅",
+    "sub": "普通房间",
+    "art": "terrain/WALL",
+    "desc": "将大房间递归切成小块，并留出通路。检查分隔墙背面，地图上很近的两格有时需要绕行。",
+    "sections": [
+      [
+        "生成表",
+        "第6层表  10/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ]
+    ],
+    "links": [
+      "terrain/WALL",
+      "terrain/DOOR",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/standard/SegmentedRoom.java#L31",
+    "group": "普通房间",
+    "tags": "房间 普通房间 SegmentedRoom StandardRoom"
+  },
+  {
+    "id": "room/SewerPipeRoom",
+    "name": "下水道水渠",
+    "sub": "普通房间",
+    "art": "terrain/WATER",
+    "desc": "水渠朝房门延伸，部分连接处直接铺水。沿水路可以处理燃烧，遭遇电击时要避开连通的水面。",
+    "sections": [
+      [
+        "生成表",
+        "第1层表  16/45\n第2层表  16/50\n第5层表  16/36\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "水潭"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ]
+    ],
+    "links": [
+      "terrain/WATER",
+      "terrain/DOOR",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/standard/SewerPipeRoom.java#L37",
+    "group": "普通房间",
+    "tags": "房间 普通房间 SewerPipeRoom StandardRoom"
+  },
+  {
+    "id": "room/SkullsRoom",
+    "name": "骷髅雕像厅",
+    "sub": "普通房间",
+    "art": "terrain/STATUE",
+    "desc": "雕像与墙壁围出特殊轮廓。雕像会限制移动，适合引导近战敌人绕行。",
+    "sections": [
+      [
+        "生成表",
+        "第21层表  5/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "雕像"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ]
+    ],
+    "links": [
+      "terrain/STATUE",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/standard/SkullsRoom.java#L28",
+    "group": "普通房间",
+    "tags": "房间 普通房间 SkullsRoom StandardRoom"
+  },
+  {
+    "id": "room/StatueLineRoom",
+    "name": "雕像长列",
+    "sub": "普通房间",
+    "art": "terrain/STATUE",
+    "desc": "成排雕像在房内留出直线走廊。穿行前先确认出口，普通雕像保留视线。",
+    "sections": [
+      [
+        "布局涉及地形",
+        "雕像"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ]
+    ],
+    "links": [
+      "terrain/STATUE",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/standard/StatueLineRoom.java#L31",
+    "group": "普通房间",
+    "tags": "房间 普通房间 StatueLineRoom StandardRoom"
+  },
+  {
+    "id": "room/StatuesRoom",
+    "name": "雕像大厅",
+    "sub": "普通房间",
+    "art": "terrain/STATUE",
+    "desc": "成组雕像和装饰围出通道。可以隔着雕像观察敌人，再选择合适的缺口接战。",
+    "sections": [
+      [
+        "生成表",
+        "第16层表  5/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "自定义装饰地板、雕像、楼层入口、楼层出口、区域装饰"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ]
+    ],
+    "links": [
+      "terrain/STATUE",
+      "terrain/REGION_DECO",
+      "terrain/CUSTOM_DECO_EMPTY",
+      "terrain/ENTRANCE",
+      "terrain/EXIT",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/standard/StatuesRoom.java#L30",
+    "group": "普通房间",
+    "tags": "房间 普通房间 StatuesRoom StandardRoom"
+  },
+  {
+    "id": "room/StripedRoom",
+    "name": "条纹草地",
+    "sub": "普通房间",
+    "art": "terrain/HIGH_GRASS",
+    "desc": "高草与地板交替成带。横穿多条草带会连续改变视线，保留一条完整草带可作撤退掩护。",
+    "sections": [
+      [
+        "生成表",
+        "第1层表  1/45\n第2层表  1/50\n第6层表  1/50\n第11层表  1/50\n第16层表  1/50\n第21层表  1/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "特殊地板、高草"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ]
+    ],
+    "links": [
+      "terrain/HIGH_GRASS",
+      "terrain/EMPTY_SP",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/standard/StripedRoom.java#L31",
+    "group": "普通房间",
+    "tags": "房间 普通房间 StripedRoom StandardRoom"
+  },
+  {
+    "id": "room/StudyRoom",
+    "name": "藏书室",
+    "sub": "普通房间",
+    "art": "terrain/BOOKSHELF",
+    "desc": "书架围着中央基座。基座优先尝试抽取楼层奖品，缺省时改放药剂或卷轴。使用火焰前先看物品位置。",
+    "sections": [
+      [
+        "生成表",
+        "第1层表  1/45\n第2层表  1/50\n第6层表  1/50\n第11层表  1/50\n第16层表  1/50\n第21层表  1/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "书架、特殊地板、基座"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ]
+    ],
+    "links": [
+      "terrain/BOOKSHELF",
+      "terrain/PEDESTAL",
+      "terrain/EMPTY_SP",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/standard/StudyRoom.java#L32",
+    "group": "普通房间",
+    "tags": "房间 普通房间 StudyRoom StandardRoom"
+  },
+  {
+    "id": "room/SuspiciousChestRoom",
+    "name": "可疑宝箱",
+    "sub": "普通房间",
+    "art": "encounter/Mimic",
+    "desc": "中央基座以1/3基础概率出现宝箱怪，再乘拟箱利齿的倍率。先调查再靠近，给交战和撤退留出余地。",
+    "sections": [
+      [
+        "生成表",
+        "第2层表  1/50\n第6层表  1/50\n第11层表  1/50\n第16层表  1/50\n第21层表  1/50\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "基座"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ]
+    ],
+    "links": [
+      "encounter/Mimic",
+      "i/Gold",
+      "terrain/PEDESTAL",
+      "i/MimicTooth",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/standard/SuspiciousChestRoom.java#L34",
+    "group": "普通房间",
+    "tags": "房间 普通房间 SuspiciousChestRoom StandardRoom"
+  },
+  {
+    "id": "room/WaterBridgeRoom",
+    "name": "水上桥",
+    "sub": "普通房间",
+    "art": "terrain/WATER",
+    "desc": "桥面之外铺着水。可离桥入水处理燃烧，但冻结和电击会改变水面的安全性。",
+    "sections": [
+      [
+        "生成表",
+        "第1层表  8/45\n第2层表  8/50\n第5层表  8/36\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "水潭"
+      ],
+      [
+        "继承布局",
+        "架桥布局规则 · StandardBridgeRoom"
+      ]
+    ],
+    "links": [
+      "terrain/WATER",
+      "terrain/EMPTY_SP",
+      "room/StandardBridgeRoom"
+    ],
+    "src": "levels/rooms/standard/WaterBridgeRoom.java#L27",
+    "group": "普通房间",
+    "tags": "房间 普通房间 WaterBridgeRoom StandardBridgeRoom"
+  },
+  {
+    "id": "room/ConnectionRoom",
+    "name": "连接房抽取",
+    "sub": "连接通道 · 布局规则",
+    "art": "terrain/DOOR",
+    "desc": "连接房承担相邻房间之间的过渡。各区域使用独立的通道权重，桥面、外圈和窄隧道的比例随深度变化。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽3～10格 · 高3～10格（含边界）"
+      ],
+      [
+        "继承布局",
+        "房间连接与布局 · Room"
+      ],
+      [
+        "直接派生房型",
+        "迷宫通道、沿边通道、隧道"
+      ]
+    ],
+    "links": [
+      "terrain/DOOR",
+      "room/TunnelRoom",
+      "room/PerimeterRoom",
+      "room/Room",
+      "room/MazeConnectionRoom"
+    ],
+    "src": "levels/rooms/connection/ConnectionRoom.java#L31",
+    "group": "连接通道",
+    "tags": "房间 连接通道 ConnectionRoom Room"
+  },
+  {
+    "id": "room/TunnelRoom",
+    "name": "隧道",
+    "sub": "连接通道",
+    "art": "terrain/EMPTY",
+    "desc": "按照连接点方向向内部汇合，狭窄通路利于逐个应对近战敌人。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽3～10格 · 高3～10格（含边界）"
+      ],
+      [
+        "生成表",
+        "第1层表  20/26\n第5层表  20/20\n第11层表  12/25\n第22层表  15/26\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "继承布局",
+        "连接房抽取 · ConnectionRoom"
+      ]
+    ],
+    "links": [
+      "terrain/EMPTY",
+      "room/ConnectionRoom"
+    ],
+    "src": "levels/rooms/connection/TunnelRoom.java#L34",
+    "group": "连接通道",
+    "tags": "房间 连接通道 TunnelRoom ConnectionRoom"
+  },
+  {
+    "id": "room/BridgeRoom",
+    "name": "悬空通道",
+    "sub": "连接通道",
+    "art": "terrain/CHASM",
+    "desc": "在深渊上绘制隧道式路线。桥段合并时检查深渊材质，遭遇击退攻击前要退回实地。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽3～10格 · 高3～10格（含边界）"
+      ],
+      [
+        "生成表",
+        "第1层表  1/26\n第22层表  4/26\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "深渊"
+      ],
+      [
+        "继承布局",
+        "隧道 · TunnelRoom"
+      ]
+    ],
+    "links": [
+      "terrain/CHASM",
+      "room/TunnelRoom"
+    ],
+    "src": "levels/rooms/connection/BridgeRoom.java#L31",
+    "group": "连接通道",
+    "tags": "房间 连接通道 BridgeRoom TunnelRoom"
+  },
+  {
+    "id": "room/MazeConnectionRoom",
+    "name": "迷宫通道",
+    "sub": "连接通道 · 隐藏门",
+    "art": "terrain/WALL",
+    "desc": "以迷宫连接两端，岔路和死角延长实际步行距离。先标记原路方向，避免追敌时回到死路。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽3～10格 · 高3～10格（含边界）"
+      ],
+      [
+        "继承布局",
+        "连接房抽取 · ConnectionRoom"
+      ]
+    ],
+    "links": [
+      "terrain/WALL",
+      "room/SecretMazeRoom",
+      "room/ConnectionRoom"
+    ],
+    "src": "levels/rooms/connection/MazeConnectionRoom.java#L29",
+    "group": "连接通道",
+    "tags": "房间 连接通道 MazeConnectionRoom ConnectionRoom"
+  },
+  {
+    "id": "room/PerimeterRoom",
+    "name": "沿边通道",
+    "sub": "连接通道",
+    "art": "terrain/EMPTY",
+    "desc": "通道沿房间边缘展开，经过多个转角。追兵距离很近时可利用转角切断视线。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽3～10格 · 高3～10格（含边界）"
+      ],
+      [
+        "生成表",
+        "第6层表  22/25\n第16层表  18/25\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "继承布局",
+        "连接房抽取 · ConnectionRoom"
+      ]
+    ],
+    "links": [
+      "terrain/EMPTY",
+      "room/ConnectionRoom"
+    ],
+    "src": "levels/rooms/connection/PerimeterRoom.java#L32",
+    "group": "连接通道",
+    "tags": "房间 连接通道 PerimeterRoom ConnectionRoom"
+  },
+  {
+    "id": "room/RingBridgeRoom",
+    "name": "环形悬桥",
+    "sub": "连接通道",
+    "art": "terrain/CHASM",
+    "desc": "环形路线架在深渊上。可以从另一侧绕行，注意两边狭窄路段的击退风险。",
+    "sections": [
+      [
+        "生成表",
+        "第1层表  1/26\n第11层表  3/25\n第16层表  1/25\n第22层表  2/26\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "深渊"
+      ],
+      [
+        "继承布局",
+        "环形隧道 · RingTunnelRoom"
+      ]
+    ],
+    "links": [
+      "terrain/CHASM",
+      "room/RingTunnelRoom"
+    ],
+    "src": "levels/rooms/connection/RingBridgeRoom.java#L31",
+    "group": "连接通道",
+    "tags": "房间 连接通道 RingBridgeRoom RingTunnelRoom"
+  },
+  {
+    "id": "room/RingTunnelRoom",
+    "name": "环形隧道",
+    "sub": "连接通道",
+    "art": "terrain/EMPTY",
+    "desc": "中央留出固定连接区域，外围组织成环状通路。可根据敌人来向选择另一侧绕行。",
+    "sections": [
+      [
+        "生成表",
+        "第1层表  2/26\n第11层表  5/25\n第16层表  3/25\n第22层表  3/26\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "继承布局",
+        "隧道 · TunnelRoom"
+      ]
+    ],
+    "links": [
+      "terrain/EMPTY",
+      "room/TunnelRoom"
+    ],
+    "src": "levels/rooms/connection/RingTunnelRoom.java#L31",
+    "group": "连接通道",
+    "tags": "房间 连接通道 RingTunnelRoom TunnelRoom"
+  },
+  {
+    "id": "room/WalkwayRoom",
+    "name": "临渊栈道",
+    "sub": "连接通道",
+    "art": "terrain/CHASM",
+    "desc": "沿深渊边缘铺设栈道，转弯较多。先确认转角后的地面，再使用移动或击退技能。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽3～10格 · 高3～10格（含边界）"
+      ],
+      [
+        "生成表",
+        "第1层表  2/26\n第6层表  3/25\n第11层表  5/25\n第16层表  3/25\n第22层表  2/26\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "深渊"
+      ],
+      [
+        "继承布局",
+        "沿边通道 · PerimeterRoom"
+      ]
+    ],
+    "links": [
+      "terrain/CHASM",
+      "room/PerimeterRoom"
+    ],
+    "src": "levels/rooms/connection/WalkwayRoom.java#L31",
+    "group": "连接通道",
+    "tags": "房间 连接通道 WalkwayRoom PerimeterRoom"
+  },
+  {
+    "id": "room/SpecialRoom",
+    "name": "特殊房轮换",
+    "sub": "特殊房间 · 布局规则",
+    "art": "IronKey",
+    "desc": "9种偏装备房和10种偏消耗品房各自洗牌，消耗品先出，再交错排列。常规选择按6、3、1权重抽队首三项，抽中后移到队尾。坠落房和炼金房有独立优先级。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽5～10格 · 高5～10格（含边界）"
+      ],
+      [
+        "继承布局",
+        "房间连接与布局 · Room"
+      ],
+      [
+        "直接派生房型",
+        "小恶魔的宝库入口、集体墓穴、腐莓花园、宝库终室、隐藏房轮换、军械库、石棺墓室、水晶门二选一、水晶岔路、水晶双宝箱、恶魔血巢、上锁花园、炼金实验室、上锁图书馆、魔法泉水、永恒火墙、坠落密室、食人鱼池、符石秘藏、献祭祭坛、哨卫长廊、商店、活化石像室、路障仓库、毒气金库、陷阱宝库、上锁金库、脆弱地板"
+      ]
+    ],
+    "links": [
+      "i/IronKey",
+      "room/PitRoom",
+      "room/LaboratoryRoom",
+      "room/Room",
+      "room/AmbitiousImpRoom",
+      "room/MassGraveRoom",
+      "room/RotGardenRoom",
+      "room/VaultFinalRoom",
+      "room/SecretRoom",
+      "room/ArmoryRoom",
+      "room/CryptRoom",
+      "room/CrystalChoiceRoom",
+      "room/CrystalPathRoom",
+      "room/CrystalVaultRoom",
+      "room/DemonSpawnerRoom",
+      "room/GardenRoom",
+      "room/LibraryRoom",
+      "room/MagicWellRoom",
+      "room/MagicalFireRoom",
+      "room/PoolRoom",
+      "room/RunestoneRoom",
+      "room/SacrificeRoom",
+      "room/SentryRoom",
+      "room/ShopRoom",
+      "room/StatueRoom",
+      "room/StorageRoom",
+      "room/ToxicGasRoom",
+      "room/TrapsRoom",
+      "room/TreasuryRoom",
+      "room/WeakFloorRoom"
+    ],
+    "src": "levels/rooms/special/SpecialRoom.java#L34",
+    "group": "特殊房间",
+    "tags": "房间 特殊房间 SpecialRoom Room"
+  },
+  {
+    "id": "room/ArmoryRoom",
+    "name": "军械库",
+    "sub": "特殊房间 · 装备池 · 铁门",
+    "art": "IronKey",
+    "desc": "铁钥匙开门。雕像附近散放装备类奖励，也可能抽到炸弹或安排魔能触媒。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽5～10格 · 高5～10格（含边界）"
+      ],
+      [
+        "本层配套物品",
+        "铁钥匙 ×1。计入楼层待放置列表，可能在房外找到。"
+      ],
+      [
+        "布局涉及地形",
+        "雕像"
+      ],
+      [
+        "继承布局",
+        "特殊房轮换 · SpecialRoom"
+      ]
+    ],
+    "links": [
+      "i/IronKey",
+      "i/Bomb",
+      "terrain/STATUE",
+      "room/SpecialRoom"
+    ],
+    "src": "levels/rooms/special/ArmoryRoom.java#L36",
+    "group": "特殊房间",
+    "tags": "房间 特殊房间 ArmoryRoom SpecialRoom"
+  },
+  {
+    "id": "room/CryptRoom",
+    "name": "石棺墓室",
+    "sub": "特殊房间 · 装备池 · 铁门",
+    "art": "IronKey",
+    "desc": "铁钥匙开门，主奖品藏在墓中。先观察周围空格，再打开墓碑处理守卫。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽5～10格 · 高5～10格（含边界）"
+      ],
+      [
+        "本层配套物品",
+        "铁钥匙 ×1。计入楼层待放置列表，可能在房外找到。"
+      ],
+      [
+        "布局涉及地形",
+        "雕像"
+      ],
+      [
+        "继承布局",
+        "特殊房轮换 · SpecialRoom"
+      ]
+    ],
+    "links": [
+      "i/IronKey",
+      "encounter/Wraith",
+      "terrain/STATUE",
+      "room/SpecialRoom"
+    ],
+    "src": "levels/rooms/special/CryptRoom.java#L37",
+    "group": "特殊房间",
+    "tags": "房间 特殊房间 CryptRoom SpecialRoom"
+  },
+  {
+    "id": "room/CrystalChoiceRoom",
+    "name": "水晶门二选一",
+    "sub": "特殊房间 · 装备池 · 水晶钥匙组 · 铁门",
+    "art": "CrystalKey",
+    "desc": "铁门后分成两间水晶门小室。一侧有3～4件药剂或卷轴，另一侧的宝箱藏着法杖、戒指或神器。本房只安排一把水晶钥匙。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽7～10格 · 高7～10格（含边界）"
+      ],
+      [
+        "同层限制",
+        "水晶钥匙组内每层只选一种。"
+      ],
+      [
+        "本层配套物品",
+        "水晶钥匙 ×1、铁钥匙 ×1。计入楼层待放置列表，可能在房外找到。"
+      ],
+      [
+        "布局涉及地形",
+        "水晶之门、特殊地板"
+      ],
+      [
+        "继承布局",
+        "特殊房轮换 · SpecialRoom"
+      ]
+    ],
+    "links": [
+      "i/CrystalKey",
+      "terrain/CRYSTAL_DOOR",
+      "i/IronKey",
+      "terrain/EMPTY_SP",
+      "room/SpecialRoom"
+    ],
+    "src": "levels/rooms/special/CrystalChoiceRoom.java#L38",
+    "group": "特殊房间",
+    "tags": "房间 特殊房间 CrystalChoiceRoom SpecialRoom"
+  },
+  {
+    "id": "room/CrystalPathRoom",
+    "name": "水晶岔路",
+    "sub": "特殊房间 · 消耗品池 · 水晶钥匙组",
+    "art": "CrystalKey",
+    "desc": "两条分支分别陈列药剂与卷轴，共安排3把水晶钥匙。深入其中一边能看到后续奖品，开门前先确定需要哪类资源。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽7～10格 · 高7～10格（含边界）"
+      ],
+      [
+        "同层限制",
+        "水晶钥匙组内每层只选一种。"
+      ],
+      [
+        "本层配套物品",
+        "水晶钥匙 ×3。计入楼层待放置列表，可能在房外找到。"
+      ],
+      [
+        "布局涉及地形",
+        "水晶之门、特殊地板、基座"
+      ],
+      [
+        "继承布局",
+        "特殊房轮换 · SpecialRoom"
+      ]
+    ],
+    "links": [
+      "i/CrystalKey",
+      "terrain/CRYSTAL_DOOR",
+      "terrain/EMPTY_SP",
+      "terrain/PEDESTAL",
+      "room/SpecialRoom"
+    ],
+    "src": "levels/rooms/special/CrystalPathRoom.java#L46",
+    "group": "特殊房间",
+    "tags": "房间 特殊房间 CrystalPathRoom SpecialRoom"
+  },
+  {
+    "id": "room/CrystalVaultRoom",
+    "name": "水晶双宝箱",
+    "sub": "特殊房间 · 装备池 · 水晶钥匙组 · 铁门",
+    "art": "CrystalKey",
+    "desc": "铁门后是两个水晶宝箱位置和一把水晶钥匙。奖励来自法杖、戒指或神器，留意其中一个位置可能潜伏水晶宝箱怪。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽7格 · 高7格（含边界）"
+      ],
+      [
+        "同层限制",
+        "水晶钥匙组内每层只选一种。"
+      ],
+      [
+        "本层配套物品",
+        "水晶钥匙 ×1、铁钥匙 ×1。计入楼层待放置列表，可能在房外找到。"
+      ],
+      [
+        "布局涉及地形",
+        "特殊地板、基座"
+      ],
+      [
+        "继承布局",
+        "特殊房轮换 · SpecialRoom"
+      ]
+    ],
+    "links": [
+      "i/CrystalKey",
+      "encounter/CrystalMimic",
+      "i/IronKey",
+      "terrain/EMPTY_SP",
+      "terrain/PEDESTAL",
+      "room/SpecialRoom"
+    ],
+    "src": "levels/rooms/special/CrystalVaultRoom.java#L44",
+    "group": "特殊房间",
+    "tags": "房间 特殊房间 CrystalVaultRoom SpecialRoom"
+  },
+  {
+    "id": "room/DemonSpawnerRoom",
+    "name": "恶魔血巢",
+    "sub": "特殊房间",
+    "art": "encounter/DemonSpawner",
+    "desc": "房门被明确设为可见。尽早找到并摧毁血巢，减少之后面对的恶魔威胁。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽5～10格 · 高5～10格（含边界）"
+      ],
+      [
+        "布局涉及地形",
+        "装饰地板"
+      ],
+      [
+        "继承布局",
+        "特殊房轮换 · SpecialRoom"
+      ]
+    ],
+    "links": [
+      "encounter/DemonSpawner",
+      "encounter/RipperDemon",
+      "terrain/EMPTY_DECO",
+      "room/SpecialRoom"
+    ],
+    "src": "levels/rooms/special/DemonSpawnerRoom.java#L36",
+    "group": "特殊房间",
+    "tags": "房间 特殊房间 DemonSpawnerRoom SpecialRoom"
+  },
+  {
+    "id": "room/GardenRoom",
+    "name": "上锁花园",
+    "sub": "特殊房间 · 消耗品池 · 铁门",
+    "art": "terrain/HIGH_GRASS",
+    "desc": "铁门后铺有草地与高草。先查看植被，再决定踩踏搜集掉落还是保留遮挡。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽5～10格 · 高5～10格（含边界）"
+      ],
+      [
+        "本层配套物品",
+        "铁钥匙 ×1。计入楼层待放置列表，可能在房外找到。"
+      ],
+      [
+        "布局涉及地形",
+        "高草、草"
+      ],
+      [
+        "继承布局",
+        "特殊房轮换 · SpecialRoom"
+      ]
+    ],
+    "links": [
+      "terrain/HIGH_GRASS",
+      "i/IronKey",
+      "terrain/GRASS",
+      "room/SpecialRoom"
+    ],
+    "src": "levels/rooms/special/GardenRoom.java#L34",
+    "group": "特殊房间",
+    "tags": "房间 特殊房间 GardenRoom SpecialRoom"
+  },
+  {
+    "id": "room/LaboratoryRoom",
+    "name": "炼金实验室",
+    "sub": "特殊房间 · 铁门",
+    "art": "terrain/ALCHEMY",
+    "desc": "锁门内有炼金釜、5枚能量水晶及其他炼金资源。每章按炼金房需求插入特殊房队列。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽5～10格 · 高5～10格（含边界）"
+      ],
+      [
+        "本层配套物品",
+        "铁钥匙 ×1。计入楼层待放置列表，可能在房外找到。"
+      ],
+      [
+        "布局涉及地形",
+        "特殊地板、炼金釜"
+      ],
+      [
+        "继承布局",
+        "特殊房轮换 · SpecialRoom"
+      ]
+    ],
+    "links": [
+      "terrain/ALCHEMY",
+      "i/EnergyCrystal",
+      "i/IronKey",
+      "terrain/EMPTY_SP",
+      "room/SpecialRoom"
+    ],
+    "src": "levels/rooms/special/LaboratoryRoom.java#L44",
+    "group": "特殊房间",
+    "tags": "房间 特殊房间 LaboratoryRoom SpecialRoom"
+  },
+  {
+    "id": "room/LibraryRoom",
+    "name": "上锁图书馆",
+    "sub": "特殊房间 · 消耗品池 · 铁门",
+    "art": "terrain/BOOKSHELF",
+    "desc": "铁门后的书架旁放有卷轴，鉴定与祛邪是重点候选。先拾取卷轴再处理可燃书架。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽5～10格 · 高5～10格（含边界）"
+      ],
+      [
+        "本层配套物品",
+        "铁钥匙 ×1。计入楼层待放置列表，可能在房外找到。"
+      ],
+      [
+        "布局涉及地形",
+        "特殊地板、书架"
+      ],
+      [
+        "继承布局",
+        "特殊房轮换 · SpecialRoom"
+      ]
+    ],
+    "links": [
+      "terrain/BOOKSHELF",
+      "i/IronKey",
+      "i/ScrollOfIdentify",
+      "i/ScrollOfRemoveCurse",
+      "terrain/EMPTY_SP",
+      "room/SpecialRoom"
+    ],
+    "src": "levels/rooms/special/LibraryRoom.java#L37",
+    "group": "特殊房间",
+    "tags": "房间 特殊房间 LibraryRoom SpecialRoom"
+  },
+  {
+    "id": "room/MagicWellRoom",
+    "name": "魔法泉水",
+    "sub": "特殊房间 · 消耗品池 · 铁门",
+    "art": "terrain/WELL",
+    "desc": "铁门后可能是生命之泉或觉察之泉。调查泉眼，再决定自己踏入还是投入物品。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽5～10格 · 高5～10格（含边界）"
+      ],
+      [
+        "本层配套物品",
+        "铁钥匙 ×1。计入楼层待放置列表，可能在房外找到。"
+      ],
+      [
+        "布局涉及地形",
+        "井"
+      ],
+      [
+        "继承布局",
+        "特殊房轮换 · SpecialRoom"
+      ]
+    ],
+    "links": [
+      "terrain/WELL",
+      "i/IronKey",
+      "room/SpecialRoom"
+    ],
+    "src": "levels/rooms/special/MagicWellRoom.java#L35",
+    "group": "特殊房间",
+    "tags": "房间 特殊房间 MagicWellRoom SpecialRoom"
+  },
+  {
+    "id": "room/MagicalFireRoom",
+    "name": "永恒火墙",
+    "sub": "特殊房间 · 消耗品池 · 补给药剂组",
+    "art": "PotionOfFrost",
+    "desc": "火焰阻挡通路，楼层安排冰霜药剂。瞄准火墙释放寒气，确认熄灭后再靠近奖品。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽7～10格 · 高7～10格（含边界）"
+      ],
+      [
+        "同层限制",
+        "补给药剂组内每层只选一种。"
+      ],
+      [
+        "本层配套物品",
+        "冰霜药剂 ×1。计入楼层待放置列表，可能在房外找到。"
+      ],
+      [
+        "布局涉及地形",
+        "特殊地板、水潭"
+      ],
+      [
+        "继承布局",
+        "特殊房轮换 · SpecialRoom"
+      ]
+    ],
+    "links": [
+      "i/PotionOfFrost",
+      "terrain/WATER",
+      "terrain/EMPTY_SP",
+      "room/SpecialRoom"
+    ],
+    "src": "levels/rooms/special/MagicalFireRoom.java#L50",
+    "group": "特殊房间",
+    "tags": "房间 特殊房间 MagicalFireRoom SpecialRoom"
+  },
+  {
+    "id": "room/PitRoom",
+    "name": "坠落密室",
+    "sub": "特殊房间 · 水晶钥匙组 · 水晶门",
+    "art": "CrystalKey",
+    "desc": "从上层脆弱地板坠下进入。干井旁有遗骸和战利品，搜寻水晶钥匙后从内侧离开。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽6～9格 · 高6～9格（含边界）"
+      ],
+      [
+        "同层限制",
+        "水晶钥匙组内每层只选一种。"
+      ],
+      [
+        "布局涉及地形",
+        "干涸的井"
+      ],
+      [
+        "继承布局",
+        "特殊房轮换 · SpecialRoom"
+      ]
+    ],
+    "links": [
+      "i/CrystalKey",
+      "room/WeakFloorRoom",
+      "terrain/EMPTY_WELL",
+      "room/SpecialRoom"
+    ],
+    "src": "levels/rooms/special/PitRoom.java#L36",
+    "group": "特殊房间",
+    "tags": "房间 特殊房间 PitRoom SpecialRoom"
+  },
+  {
+    "id": "room/PoolRoom",
+    "name": "食人鱼池",
+    "sub": "特殊房间 · 装备池 · 补给药剂组",
+    "art": "encounter/Piranha",
+    "desc": "宝箱隔着鱼池。楼层安排隐形药剂，也可在岸上处理食人鱼后再涉水。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽6～10格 · 高6～10格（含边界）"
+      ],
+      [
+        "同层限制",
+        "补给药剂组内每层只选一种。"
+      ],
+      [
+        "本层配套物品",
+        "隐形药剂 ×1。计入楼层待放置列表，可能在房外找到。"
+      ],
+      [
+        "布局涉及地形",
+        "水潭、特殊地板、基座"
+      ],
+      [
+        "继承布局",
+        "特殊房轮换 · SpecialRoom"
+      ]
+    ],
+    "links": [
+      "encounter/Piranha",
+      "i/PotionOfInvisibility",
+      "terrain/WATER",
+      "terrain/EMPTY_SP",
+      "terrain/PEDESTAL",
+      "room/SpecialRoom"
+    ],
+    "src": "levels/rooms/special/PoolRoom.java#L37",
+    "group": "特殊房间",
+    "tags": "房间 特殊房间 PoolRoom SpecialRoom"
+  },
+  {
+    "id": "room/RunestoneRoom",
+    "name": "符石秘藏",
+    "sub": "特殊房间 · 消耗品池 · 铁门",
+    "art": "IronKey",
+    "desc": "铁门内是深渊与特殊地板，沿可落脚处收集符石。留意浮空结束的位置。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽6～10格 · 高6～10格（含边界）"
+      ],
+      [
+        "本层配套物品",
+        "铁钥匙 ×1。计入楼层待放置列表，可能在房外找到。"
+      ],
+      [
+        "布局涉及地形",
+        "深渊、特殊地板"
+      ],
+      [
+        "继承布局",
+        "特殊房轮换 · SpecialRoom"
+      ]
+    ],
+    "links": [
+      "i/IronKey",
+      "terrain/CHASM",
+      "terrain/EMPTY_SP",
+      "room/SpecialRoom"
+    ],
+    "src": "levels/rooms/special/RunestoneRoom.java#L35",
+    "group": "特殊房间",
+    "tags": "房间 特殊房间 RunestoneRoom SpecialRoom"
+  },
+  {
+    "id": "room/SacrificeRoom",
+    "name": "献祭祭坛",
+    "sub": "特殊房间 · 装备池",
+    "art": "terrain/PEDESTAL",
+    "desc": "祭坛上燃着献祭之火。将敌人引到火焰附近再击杀，观察献祭进度和奖励。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽7～10格 · 高7～10格（含边界）"
+      ],
+      [
+        "布局涉及地形",
+        "深渊、特殊地板、雕像、余烬、基座"
+      ],
+      [
+        "继承布局",
+        "特殊房轮换 · SpecialRoom"
+      ]
+    ],
+    "links": [
+      "terrain/PEDESTAL",
+      "terrain/EMBERS",
+      "terrain/CHASM",
+      "terrain/EMPTY_SP",
+      "terrain/STATUE",
+      "room/SpecialRoom"
+    ],
+    "src": "levels/rooms/special/SacrificeRoom.java#L38",
+    "group": "特殊房间",
+    "tags": "房间 特殊房间 SacrificeRoom SpecialRoom"
+  },
+  {
+    "id": "room/SentryRoom",
+    "name": "哨卫长廊",
+    "sub": "特殊房间 · 装备池 · 补给药剂组",
+    "art": "encounter/Sentry",
+    "desc": "红色哨卫看守远端宝箱。楼层安排极速药剂，规划好往返路线后再进入射界。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽7～10格 · 高7～10格（含边界）"
+      ],
+      [
+        "同层限制",
+        "补给药剂组内每层只选一种。"
+      ],
+      [
+        "本层配套物品",
+        "极速药剂 ×1。计入楼层待放置列表，可能在房外找到。"
+      ],
+      [
+        "布局涉及地形",
+        "特殊地板、特殊雕像、雕像、基座"
+      ],
+      [
+        "继承布局",
+        "特殊房轮换 · SpecialRoom"
+      ]
+    ],
+    "links": [
+      "encounter/Sentry",
+      "i/PotionOfHaste",
+      "terrain/EMPTY_SP",
+      "terrain/STATUE_SP",
+      "terrain/STATUE",
+      "terrain/PEDESTAL",
+      "room/SpecialRoom"
+    ],
+    "src": "levels/rooms/special/SentryRoom.java#L50",
+    "group": "特殊房间",
+    "tags": "房间 特殊房间 SentryRoom SpecialRoom"
+  },
+  {
+    "id": "room/ShopRoom",
+    "name": "商店",
+    "sub": "特殊房间",
+    "art": "encounter/Shopkeeper",
+    "desc": "商品沿墙陈列，包含装备、补给、背包扩容和消耗品。检查缺少的容器与祛邪需求后再分配金币。",
+    "sections": [
+      [
+        "布局涉及地形",
+        "特殊地板、高草、草"
+      ],
+      [
+        "继承布局",
+        "特殊房轮换 · SpecialRoom"
+      ]
+    ],
+    "links": [
+      "encounter/Shopkeeper",
+      "i/Gold",
+      "i/Ankh",
+      "terrain/EMPTY_SP",
+      "terrain/HIGH_GRASS",
+      "terrain/GRASS",
+      "room/SpecialRoom"
+    ],
+    "src": "levels/rooms/special/ShopRoom.java#L67",
+    "group": "特殊房间",
+    "tags": "房间 特殊房间 ShopRoom SpecialRoom"
+  },
+  {
+    "id": "room/StatueRoom",
+    "name": "活化石像室",
+    "sub": "特殊房间 · 装备池 · 铁门",
+    "art": "encounter/Statue",
+    "desc": "铁门后有携带装备的石像。先调查武器与护甲，选好退路后再激活战斗。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽5～10格 · 高5～10格（含边界）"
+      ],
+      [
+        "本层配套物品",
+        "铁钥匙 ×1。计入楼层待放置列表，可能在房外找到。"
+      ],
+      [
+        "布局涉及地形",
+        "雕像"
+      ],
+      [
+        "继承布局",
+        "特殊房轮换 · SpecialRoom"
+      ]
+    ],
+    "links": [
+      "encounter/Statue",
+      "encounter/ArmoredStatue",
+      "i/IronKey",
+      "terrain/STATUE",
+      "room/SpecialRoom"
+    ],
+    "src": "levels/rooms/special/StatueRoom.java#L32",
+    "group": "特殊房间",
+    "tags": "房间 特殊房间 StatueRoom SpecialRoom"
+  },
+  {
+    "id": "room/StorageRoom",
+    "name": "路障仓库",
+    "sub": "特殊房间 · 消耗品池 · 补给药剂组 · 路障",
+    "art": "terrain/BARRICADE",
+    "desc": "楼层安排液火药剂。烧掉木路障后等火势消退，再收取仓库里的补给。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽5～10格 · 高5～10格（含边界）"
+      ],
+      [
+        "同层限制",
+        "补给药剂组内每层只选一种。"
+      ],
+      [
+        "本层配套物品",
+        "液火药剂 ×1。计入楼层待放置列表，可能在房外找到。"
+      ],
+      [
+        "布局涉及地形",
+        "特殊地板"
+      ],
+      [
+        "继承布局",
+        "特殊房轮换 · SpecialRoom"
+      ]
+    ],
+    "links": [
+      "terrain/BARRICADE",
+      "i/PotionOfLiquidFlame",
+      "terrain/EMPTY_SP",
+      "room/SpecialRoom"
+    ],
+    "src": "levels/rooms/special/StorageRoom.java#L33",
+    "group": "特殊房间",
+    "tags": "房间 特殊房间 StorageRoom SpecialRoom"
+  },
+  {
+    "id": "room/ToxicGasRoom",
+    "name": "毒气金库",
+    "sub": "特殊房间 · 消耗品池 · 补给药剂组",
+    "art": "PotionOfPurity",
+    "desc": "喷口不断制造毒气，遗骸与宝箱中藏有金币。楼层安排净化药剂，尽量缩短停留时间。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽7～10格 · 高7～10格（含边界）"
+      ],
+      [
+        "同层限制",
+        "补给药剂组内每层只选一种。"
+      ],
+      [
+        "本层配套物品",
+        "净化药剂 ×1。计入楼层待放置列表，可能在房外找到。"
+      ],
+      [
+        "布局涉及地形",
+        "雕像、已触发的陷阱"
+      ],
+      [
+        "继承布局",
+        "特殊房轮换 · SpecialRoom"
+      ]
+    ],
+    "links": [
+      "i/PotionOfPurity",
+      "terrain/INACTIVE_TRAP",
+      "terrain/STATUE",
+      "room/SpecialRoom"
+    ],
+    "src": "levels/rooms/special/ToxicGasRoom.java#L42",
+    "group": "特殊房间",
+    "tags": "房间 特殊房间 ToxicGasRoom SpecialRoom"
+  },
+  {
+    "id": "room/TrapsRoom",
+    "name": "陷阱宝库",
+    "sub": "特殊房间 · 消耗品池 · 补给药剂组",
+    "art": "PotionOfLevitation",
+    "desc": "陷阱或深渊隔开宝箱。楼层安排浮空药剂，启程前将开箱、拾取和返程都算入持续时间。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽6～8格 · 高6～8格（含边界）"
+      ],
+      [
+        "同层限制",
+        "补给药剂组内每层只选一种。"
+      ],
+      [
+        "本层配套物品",
+        "浮空药剂 ×1。计入楼层待放置列表，可能在房外找到。"
+      ],
+      [
+        "布局涉及地形",
+        "深渊、已发现的陷阱格、基座"
+      ],
+      [
+        "继承布局",
+        "特殊房轮换 · SpecialRoom"
+      ]
+    ],
+    "links": [
+      "i/PotionOfLevitation",
+      "terrain/TRAP",
+      "terrain/CHASM",
+      "terrain/PEDESTAL",
+      "room/SpecialRoom",
+      "trap/GrippingTrap",
+      "trap/TeleportationTrap",
+      "trap/FlockTrap",
+      "trap/PoisonDartTrap",
+      "trap/ExplosiveTrap",
+      "trap/FlashingTrap",
+      "trap/WarpingTrap",
+      "trap/DisintegrationTrap",
+      "trap/GrimTrap"
+    ],
+    "src": "levels/rooms/special/TrapsRoom.java#L48",
+    "group": "特殊房间",
+    "tags": "房间 特殊房间 TrapsRoom SpecialRoom"
+  },
+  {
+    "id": "room/TreasuryRoom",
+    "name": "上锁金库",
+    "sub": "特殊房间 · 消耗品池 · 铁门",
+    "art": "Gold",
+    "desc": "铁门内的金币可能散落在地，也可能集中在宝箱中。开箱前先排查宝箱怪。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽5～10格 · 高5～10格（含边界）"
+      ],
+      [
+        "本层配套物品",
+        "铁钥匙 ×1。计入楼层待放置列表，可能在房外找到。"
+      ],
+      [
+        "布局涉及地形",
+        "雕像"
+      ],
+      [
+        "继承布局",
+        "特殊房轮换 · SpecialRoom"
+      ]
+    ],
+    "links": [
+      "i/Gold",
+      "i/IronKey",
+      "encounter/Mimic",
+      "terrain/STATUE",
+      "room/SpecialRoom"
+    ],
+    "src": "levels/rooms/special/TreasuryRoom.java#L37",
+    "group": "特殊房间",
+    "tags": "房间 特殊房间 TreasuryRoom SpecialRoom"
+  },
+  {
+    "id": "room/WeakFloorRoom",
+    "name": "脆弱地板",
+    "sub": "特殊房间 · 装备池",
+    "art": "terrain/CHASM",
+    "desc": "有远处井口的深渊提示下一层的坠落密室。首领层之前排除此房，跳下前先评估落地伤害。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽5～10格 · 高5～10格（含边界）"
+      ],
+      [
+        "布局涉及地形",
+        "深渊、特殊地板"
+      ],
+      [
+        "继承布局",
+        "特殊房轮换 · SpecialRoom"
+      ]
+    ],
+    "links": [
+      "terrain/CHASM",
+      "room/PitRoom",
+      "i/ElixirOfFeatherFall",
+      "terrain/EMPTY_SP",
+      "room/SpecialRoom"
+    ],
+    "src": "levels/rooms/special/WeakFloorRoom.java#L37",
+    "group": "特殊房间",
+    "tags": "房间 特殊房间 WeakFloorRoom SpecialRoom"
+  },
+  {
+    "id": "room/SecretRoom",
+    "name": "隐藏房轮换",
+    "sub": "隐藏房间 · 布局规则",
+    "art": "terrain/SECRET_DOOR",
+    "desc": "12种隐藏房洗牌后按6、3、1权重抽队首三项，抽中后移到队尾。五个区域的基础配额依次为2、2.25、2.5、2.75、3，小数部分作为追加一间的概率。首层跳过常规分配。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽5～10格 · 高5～10格（含边界）"
+      ],
+      [
+        "继承布局",
+        "特殊房轮换 · SpecialRoom"
+      ],
+      [
+        "直接派生房型",
+        "矿井隐藏金箱、鼠王寝宫、隐藏军火库、悬空锁箱、隐藏花园、陷阱藏金室、蜜蜂密室、隐藏实验室、隐藏食品库、隐藏藏书室、迷宫宝箱、书架后的符石、召唤遗骸、深渊泉水"
+      ]
+    ],
+    "links": [
+      "terrain/SECRET_DOOR",
+      "i/ScrollOfMagicMapping",
+      "room/SpecialRoom",
+      "room/MineSecretRoom",
+      "room/RatKingRoom",
+      "room/SecretArtilleryRoom",
+      "room/SecretChestChasmRoom",
+      "room/SecretGardenRoom",
+      "room/SecretHoardRoom",
+      "room/SecretHoneypotRoom",
+      "room/SecretLaboratoryRoom",
+      "room/SecretLarderRoom",
+      "room/SecretLibraryRoom",
+      "room/SecretMazeRoom",
+      "room/SecretRunestoneRoom",
+      "room/SecretSummoningRoom",
+      "room/SecretWellRoom"
+    ],
+    "src": "levels/rooms/secret/SecretRoom.java#L34",
+    "group": "隐藏房间",
+    "tags": "房间 隐藏房间 SecretRoom SpecialRoom"
+  },
+  {
+    "id": "room/RatKingRoom",
+    "name": "鼠王寝宫",
+    "sub": "隐藏房间 · 隐藏门",
+    "art": "encounter/RatKing",
+    "desc": "下水道首领层的隐藏门通往鼠王与金币。取得王冠后还可以折返与鼠王互动。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽7格 · 高7格（含边界）"
+      ],
+      [
+        "布局涉及地形",
+        "特殊地板、自定义实体装饰"
+      ],
+      [
+        "继承布局",
+        "隐藏房轮换 · SecretRoom"
+      ]
+    ],
+    "links": [
+      "encounter/RatKing",
+      "i/KingsCrown",
+      "terrain/EMPTY_SP",
+      "terrain/CUSTOM_DECO",
+      "room/SecretRoom"
+    ],
+    "src": "levels/rooms/secret/RatKingRoom.java#L41",
+    "group": "隐藏房间",
+    "tags": "房间 隐藏房间 RatKingRoom SecretRoom"
+  },
+  {
+    "id": "room/SecretArtilleryRoom",
+    "name": "隐藏军火库",
+    "sub": "隐藏房间 · 隐藏门",
+    "art": "Bomb",
+    "desc": "雕像间布置三处战利品，包括双份炸弹和投掷武器。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽5～10格 · 高5～10格（含边界）"
+      ],
+      [
+        "布局涉及地形",
+        "特殊地板、特殊雕像"
+      ],
+      [
+        "继承布局",
+        "隐藏房轮换 · SecretRoom"
+      ]
+    ],
+    "links": [
+      "i/Bomb",
+      "terrain/EMPTY_SP",
+      "terrain/STATUE_SP",
+      "room/SecretRoom"
+    ],
+    "src": "levels/rooms/secret/SecretArtilleryRoom.java#L30",
+    "group": "隐藏房间",
+    "tags": "房间 隐藏房间 SecretArtilleryRoom SecretRoom"
+  },
+  {
+    "id": "room/SecretChestChasmRoom",
+    "name": "悬空锁箱",
+    "sub": "隐藏房间 · 隐藏门",
+    "art": "GoldenKey",
+    "desc": "深渊中有四处锁箱和对应金钥匙。先规划收集顺序，开箱也需要行动时间。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽8～9格 · 高8～9格（含边界）"
+      ],
+      [
+        "本层配套物品",
+        "浮空药剂 ×1。计入楼层待放置列表，可能在房外找到。"
+      ],
+      [
+        "布局涉及地形",
+        "深渊、特殊地板"
+      ],
+      [
+        "继承布局",
+        "隐藏房轮换 · SecretRoom"
+      ]
+    ],
+    "links": [
+      "i/GoldenKey",
+      "i/PotionOfLevitation",
+      "terrain/CHASM",
+      "terrain/EMPTY_SP",
+      "room/SecretRoom"
+    ],
+    "src": "levels/rooms/secret/SecretChestChasmRoom.java#L34",
+    "group": "隐藏房间",
+    "tags": "房间 隐藏房间 SecretChestChasmRoom SecretRoom"
+  },
+  {
+    "id": "room/SecretGardenRoom",
+    "name": "隐藏花园",
+    "sub": "隐藏房间 · 隐藏门",
+    "art": "terrain/HIGH_GRASS",
+    "desc": "隐藏门后是成片植被。探索前先判断是否需要保留草丛遮挡和休整空间。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽5～10格 · 高5～10格（含边界）"
+      ],
+      [
+        "布局涉及地形",
+        "草、高草"
+      ],
+      [
+        "继承布局",
+        "隐藏房轮换 · SecretRoom"
+      ]
+    ],
+    "links": [
+      "terrain/HIGH_GRASS",
+      "terrain/GRASS",
+      "room/SecretRoom"
+    ],
+    "src": "levels/rooms/secret/SecretGardenRoom.java#L33",
+    "group": "隐藏房间",
+    "tags": "房间 隐藏房间 SecretGardenRoom SecretRoom"
+  },
+  {
+    "id": "room/SecretHoardRoom",
+    "name": "陷阱藏金室",
+    "sub": "隐藏房间 · 隐藏门",
+    "art": "Gold",
+    "desc": "金币之间散布危险机关。识别陷阱后再取钱，尤其留意覆盖整间房的落石。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽5～10格 · 高5～10格（含边界）"
+      ],
+      [
+        "布局涉及地形",
+        "已发现的陷阱格"
+      ],
+      [
+        "继承布局",
+        "隐藏房轮换 · SecretRoom"
+      ]
+    ],
+    "links": [
+      "i/Gold",
+      "trap/RockfallTrap",
+      "trap/DisintegrationTrap",
+      "trap/PoisonDartTrap",
+      "terrain/TRAP",
+      "room/SecretRoom"
+    ],
+    "src": "levels/rooms/secret/SecretHoardRoom.java#L38",
+    "group": "隐藏房间",
+    "tags": "房间 隐藏房间 SecretHoardRoom SecretRoom"
+  },
+  {
+    "id": "room/SecretHoneypotRoom",
+    "name": "蜜蜂密室",
+    "sub": "隐藏房间 · 隐藏门",
+    "art": "Honeypot",
+    "desc": "破碎蜂蜜罐附近已有蜜蜂活动。观察它守卫的位置，再决定从哪一边拾取物品。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽5～10格 · 高5～10格（含边界）"
+      ],
+      [
+        "继承布局",
+        "隐藏房轮换 · SecretRoom"
+      ]
+    ],
+    "links": [
+      "i/Honeypot",
+      "encounter/Bee",
+      "i/Bomb",
+      "room/SecretRoom"
+    ],
+    "src": "levels/rooms/secret/SecretHoneypotRoom.java#L34",
+    "group": "隐藏房间",
+    "tags": "房间 隐藏房间 SecretHoneypotRoom SecretRoom"
+  },
+  {
+    "id": "room/SecretLaboratoryRoom",
+    "name": "隐藏实验室",
+    "sub": "隐藏房间 · 隐藏门",
+    "art": "terrain/ALCHEMY",
+    "desc": "炼金釜旁分两堆放置能量水晶，每堆3～5枚，另有随机药剂。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽5～10格 · 高5～10格（含边界）"
+      ],
+      [
+        "布局涉及地形",
+        "特殊地板、炼金釜"
+      ],
+      [
+        "继承布局",
+        "隐藏房轮换 · SecretRoom"
+      ]
+    ],
+    "links": [
+      "terrain/ALCHEMY",
+      "i/EnergyCrystal",
+      "terrain/EMPTY_SP",
+      "room/SecretRoom"
+    ],
+    "src": "levels/rooms/secret/SecretLaboratoryRoom.java#L50",
+    "group": "隐藏房间",
+    "tags": "房间 隐藏房间 SecretLaboratoryRoom SecretRoom"
+  },
+  {
+    "id": "room/SecretLarderRoom",
+    "name": "隐藏食品库",
+    "sub": "隐藏房间 · 隐藏门",
+    "art": "Pasty",
+    "desc": "水边草地上散落食物。清点馅饼与烤肉，决定直接补充饱食还是用于烹饪。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽6～10格 · 高6～10格（含边界）"
+      ],
+      [
+        "布局涉及地形",
+        "特殊地板、水潭、草"
+      ],
+      [
+        "继承布局",
+        "隐藏房轮换 · SecretRoom"
+      ]
+    ],
+    "links": [
+      "i/Pasty",
+      "i/ChargrilledMeat",
+      "terrain/EMPTY_SP",
+      "terrain/WATER",
+      "terrain/GRASS",
+      "room/SecretRoom"
+    ],
+    "src": "levels/rooms/secret/SecretLarderRoom.java#L35",
+    "group": "隐藏房间",
+    "tags": "房间 隐藏房间 SecretLarderRoom SecretRoom"
+  },
+  {
+    "id": "room/SecretLibraryRoom",
+    "name": "隐藏藏书室",
+    "sub": "隐藏房间 · 隐藏门",
+    "art": "terrain/BOOKSHELF",
+    "desc": "书架围出藏书空间，卷轴从独立候选表抽取。收集卷轴前避免点燃书架。",
+    "sections": [
+      [
+        "布局涉及地形",
+        "书架、特殊地板"
+      ],
+      [
+        "继承布局",
+        "隐藏房轮换 · SecretRoom"
+      ]
+    ],
+    "links": [
+      "terrain/BOOKSHELF",
+      "terrain/EMPTY_SP",
+      "room/SecretRoom"
+    ],
+    "src": "levels/rooms/secret/SecretLibraryRoom.java#L46",
+    "group": "隐藏房间",
+    "tags": "房间 隐藏房间 SecretLibraryRoom SecretRoom"
+  },
+  {
+    "id": "room/SecretMazeRoom",
+    "name": "迷宫宝箱",
+    "sub": "隐藏房间 · 隐藏门",
+    "art": "terrain/WALL",
+    "desc": "宝箱放在迷宫内按路径距离筛选的远端。沿岔路搜索，别只按直线距离判断。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽14～18格 · 高14～18格（含边界）"
+      ],
+      [
+        "继承布局",
+        "隐藏房轮换 · SecretRoom"
+      ]
+    ],
+    "links": [
+      "terrain/WALL",
+      "room/SecretRoom"
+    ],
+    "src": "levels/rooms/secret/SecretMazeRoom.java#L39",
+    "group": "隐藏房间",
+    "tags": "房间 隐藏房间 SecretMazeRoom SecretRoom"
+  },
+  {
+    "id": "room/SecretRunestoneRoom",
+    "name": "书架后的符石",
+    "sub": "隐藏房间 · 隐藏门",
+    "art": "StoneOfEnchantment",
+    "desc": "书架挡住符石，楼层另安排液火药剂。里面有两份随机符石和附魔符石。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽5～10格 · 高5～10格（含边界）"
+      ],
+      [
+        "本层配套物品",
+        "液火药剂 ×1。计入楼层待放置列表，可能在房外找到。"
+      ],
+      [
+        "布局涉及地形",
+        "书架、特殊地板"
+      ],
+      [
+        "继承布局",
+        "隐藏房轮换 · SecretRoom"
+      ]
+    ],
+    "links": [
+      "i/StoneOfEnchantment",
+      "i/PotionOfLiquidFlame",
+      "terrain/BOOKSHELF",
+      "terrain/EMPTY_SP",
+      "room/SecretRoom"
+    ],
+    "src": "levels/rooms/secret/SecretRunestoneRoom.java#L32",
+    "group": "隐藏房间",
+    "tags": "房间 隐藏房间 SecretRunestoneRoom SecretRoom"
+  },
+  {
+    "id": "room/SecretSummoningRoom",
+    "name": "召唤遗骸",
+    "sub": "隐藏房间 · 隐藏门",
+    "art": "trap/SummoningTrap",
+    "desc": "遗骸周围布有召唤陷阱，部分机关隐藏。先搜索再进场，预留返回门口的路线。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽5～8格 · 高5～8格（含边界）"
+      ],
+      [
+        "布局涉及地形",
+        "隐藏陷阱格、已发现的陷阱格"
+      ],
+      [
+        "继承布局",
+        "隐藏房轮换 · SecretRoom"
+      ]
+    ],
+    "links": [
+      "trap/SummoningTrap",
+      "terrain/SECRET_TRAP",
+      "terrain/TRAP",
+      "room/SecretRoom"
+    ],
+    "src": "levels/rooms/secret/SecretSummoningRoom.java#L33",
+    "group": "隐藏房间",
+    "tags": "房间 隐藏房间 SecretSummoningRoom SecretRoom"
+  },
+  {
+    "id": "room/SecretWellRoom",
+    "name": "深渊泉水",
+    "sub": "隐藏房间 · 隐藏门",
+    "art": "terrain/WELL",
+    "desc": "泉眼与入口之间隔着深渊。先调查泉水类型和通行路线，再安排跨越手段。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽5～10格 · 高5～10格（含边界）"
+      ],
+      [
+        "布局涉及地形",
+        "深渊、井"
+      ],
+      [
+        "继承布局",
+        "隐藏房轮换 · SecretRoom"
+      ]
+    ],
+    "links": [
+      "terrain/WELL",
+      "terrain/CHASM",
+      "room/SecretRoom"
+    ],
+    "src": "levels/rooms/secret/SecretWellRoom.java#L33",
+    "group": "隐藏房间",
+    "tags": "房间 隐藏房间 SecretWellRoom SecretRoom"
+  },
+  {
+    "id": "room/GooBossRoom",
+    "name": "粘咕巢穴规则",
+    "sub": "粘咕首领战 · 布局规则",
+    "art": "GooBlob",
+    "desc": "下水道首领战从菱形、隔墙、细柱和粗柱四套布局中等概率选择，每种占25%。让粘咕离开水面，自己保留去水里清洗淤泥的路线。",
+    "sections": [
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ],
+      [
+        "直接派生房型",
+        "菱形巢穴、粗柱巢穴、细柱巢穴、隔墙巢穴"
+      ]
+    ],
+    "links": [
+      "i/GooBlob",
+      "terrain/WATER",
+      "room/StandardRoom",
+      "room/DiamondGooRoom",
+      "room/ThickPillarsGooRoom",
+      "room/ThinPillarsGooRoom",
+      "room/WalledGooRoom"
+    ],
+    "src": "levels/rooms/sewerboss/GooBossRoom.java#L34",
+    "group": "粘咕首领战",
+    "tags": "房间 粘咕首领战 GooBossRoom StandardRoom"
+  },
+  {
+    "id": "room/DiamondGooRoom",
+    "name": "菱形巢穴",
+    "sub": "粘咕首领战",
+    "art": "GooBlob",
+    "desc": "菱形地面与水潭围住巢穴。沿斜边移动，把粘咕从水中引上干地。",
+    "sections": [
+      [
+        "布局涉及地形",
+        "特殊地板、水潭"
+      ],
+      [
+        "继承布局",
+        "粘咕巢穴规则 · GooBossRoom"
+      ]
+    ],
+    "links": [
+      "i/GooBlob",
+      "terrain/WATER",
+      "terrain/EMPTY_SP",
+      "room/GooBossRoom"
+    ],
+    "src": "levels/rooms/sewerboss/DiamondGooRoom.java#L30",
+    "group": "粘咕首领战",
+    "tags": "房间 粘咕首领战 DiamondGooRoom GooBossRoom"
+  },
+  {
+    "id": "room/WalledGooRoom",
+    "name": "隔墙巢穴",
+    "sub": "粘咕首领战",
+    "art": "GooBlob",
+    "desc": "巢穴附近有墙体隔断。利用墙角拉开距离，避开蓄力攻击的范围。",
+    "sections": [
+      [
+        "布局涉及地形",
+        "特殊地板、水潭"
+      ],
+      [
+        "继承布局",
+        "粘咕巢穴规则 · GooBossRoom"
+      ]
+    ],
+    "links": [
+      "i/GooBlob",
+      "terrain/WATER",
+      "terrain/EMPTY_SP",
+      "room/GooBossRoom"
+    ],
+    "src": "levels/rooms/sewerboss/WalledGooRoom.java#L30",
+    "group": "粘咕首领战",
+    "tags": "房间 粘咕首领战 WalledGooRoom GooBossRoom"
+  },
+  {
+    "id": "room/ThinPillarsGooRoom",
+    "name": "细柱巢穴",
+    "sub": "粘咕首领战",
+    "art": "GooBlob",
+    "desc": "细柱间有多条绕行路线。提前找好能绕到下一根柱后的站位。",
+    "sections": [
+      [
+        "布局涉及地形",
+        "水潭、特殊地板"
+      ],
+      [
+        "继承布局",
+        "粘咕巢穴规则 · GooBossRoom"
+      ]
+    ],
+    "links": [
+      "i/GooBlob",
+      "terrain/WATER",
+      "terrain/EMPTY_SP",
+      "room/GooBossRoom"
+    ],
+    "src": "levels/rooms/sewerboss/ThinPillarsGooRoom.java#L30",
+    "group": "粘咕首领战",
+    "tags": "房间 粘咕首领战 ThinPillarsGooRoom GooBossRoom"
+  },
+  {
+    "id": "room/ThickPillarsGooRoom",
+    "name": "粗柱巢穴",
+    "sub": "粘咕首领战",
+    "art": "GooBlob",
+    "desc": "大块柱体压缩了可移动空间。粘咕蓄力前先找好能离开攻击范围的拐角。",
+    "sections": [
+      [
+        "布局涉及地形",
+        "水潭、特殊地板"
+      ],
+      [
+        "继承布局",
+        "粘咕巢穴规则 · GooBossRoom"
+      ]
+    ],
+    "links": [
+      "i/GooBlob",
+      "terrain/WATER",
+      "terrain/EMPTY_SP",
+      "room/GooBossRoom"
+    ],
+    "src": "levels/rooms/sewerboss/ThickPillarsGooRoom.java#L30",
+    "group": "粘咕首领战",
+    "tags": "房间 粘咕首领战 ThickPillarsGooRoom GooBossRoom"
+  },
+  {
+    "id": "room/SewerBossEntranceRoom",
+    "name": "下水道首领层入口",
+    "sub": "粘咕首领战",
+    "art": "terrain/ENTRANCE",
+    "desc": "入口附近铺有水面和装饰墙。进入巢穴前先记住入口和水潭的相对位置。",
+    "sections": [
+      [
+        "布局涉及地形",
+        "装饰墙壁、水潭、楼层入口"
+      ],
+      [
+        "继承布局",
+        "楼层入口 · EntranceRoom"
+      ]
+    ],
+    "links": [
+      "terrain/ENTRANCE",
+      "room/GooBossRoom",
+      "terrain/WALL_DECO",
+      "terrain/WATER",
+      "room/EntranceRoom"
+    ],
+    "src": "levels/rooms/sewerboss/SewerBossEntranceRoom.java#L31",
+    "group": "粘咕首领战",
+    "tags": "房间 粘咕首领战 SewerBossEntranceRoom EntranceRoom"
+  },
+  {
+    "id": "room/SewerBossExitRoom",
+    "name": "下水道首领层出口",
+    "sub": "粘咕首领战",
+    "art": "terrain/LOCKED_EXIT",
+    "desc": "铁栏封锁下行出口。处理首领后回到这座特殊楼梯检查通路。",
+    "sections": [
+      [
+        "布局涉及地形",
+        "特殊地板、锁着的楼层出口"
+      ],
+      [
+        "继承布局",
+        "楼层出口 · ExitRoom"
+      ]
+    ],
+    "links": [
+      "terrain/LOCKED_EXIT",
+      "room/GooBossRoom",
+      "terrain/EMPTY_SP",
+      "room/ExitRoom"
+    ],
+    "src": "levels/rooms/sewerboss/SewerBossExitRoom.java#L36",
+    "group": "粘咕首领战",
+    "tags": "房间 粘咕首领战 SewerBossExitRoom ExitRoom"
+  },
+  {
+    "id": "room/AmbitiousImpRoom",
+    "name": "小恶魔的宝库入口",
+    "sub": "任务房间",
+    "art": "encounter/Imp",
+    "desc": "小恶魔守着通向宝库的支线入口，地毯、旗帜和屏障标记入口区域。先完成对话确认任务目标。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽9格 · 高9格（含边界）"
+      ],
+      [
+        "布局涉及地形",
+        "装饰墙壁、区域装饰、自定义装饰地板、楼层出口、基座"
+      ],
+      [
+        "继承布局",
+        "特殊房轮换 · SpecialRoom"
+      ]
+    ],
+    "links": [
+      "encounter/Imp",
+      "room/VaultEntranceRoom",
+      "terrain/WALL_DECO",
+      "terrain/REGION_DECO",
+      "terrain/CUSTOM_DECO_EMPTY",
+      "terrain/EXIT",
+      "terrain/PEDESTAL",
+      "room/SpecialRoom"
+    ],
+    "src": "levels/rooms/quest/AmbitiousImpRoom.java#L42",
+    "group": "任务房间",
+    "tags": "房间 任务房间 AmbitiousImpRoom SpecialRoom"
+  },
+  {
+    "id": "room/BlacksmithRoom",
+    "name": "铁匠铺",
+    "sub": "任务房间",
+    "art": "encounter/Blacksmith",
+    "desc": "铁匠和熔炉标记矿井支线入口。出发前确认矿井任务及可用的装备奖励。",
+    "sections": [
+      [
+        "布局涉及地形",
+        "特殊地板、区域装饰变体、水面自定义装饰、自定义实体装饰、基座、楼层出口"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ]
+    ],
+    "links": [
+      "encounter/Blacksmith",
+      "room/MineEntrance",
+      "terrain/EMPTY_SP",
+      "terrain/REGION_DECO_ALT",
+      "terrain/CUSTOM_DECO_WTR",
+      "terrain/CUSTOM_DECO",
+      "terrain/PEDESTAL",
+      "terrain/EXIT",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/quest/BlacksmithRoom.java#L42",
+    "group": "任务房间",
+    "tags": "房间 任务房间 BlacksmithRoom StandardRoom"
+  },
+  {
+    "id": "room/MassGraveRoom",
+    "name": "集体墓穴",
+    "sub": "任务房间 · 路障",
+    "art": "CorpseDust",
+    "desc": "液火药剂可以打开路障。遗骸中藏有尸骨灰烬，取走任务物品后尽快返回老法杖匠处。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽11格 · 高10格（含边界）"
+      ],
+      [
+        "本层配套物品",
+        "液火药剂 ×1。计入楼层待放置列表，可能在房外找到。"
+      ],
+      [
+        "布局涉及地形",
+        "自定义装饰地板、装饰墙壁、雕像"
+      ],
+      [
+        "继承布局",
+        "特殊房轮换 · SpecialRoom"
+      ]
+    ],
+    "links": [
+      "i/CorpseDust",
+      "encounter/Wandmaker",
+      "encounter/DustWraith",
+      "i/PotionOfLiquidFlame",
+      "terrain/CUSTOM_DECO_EMPTY",
+      "terrain/WALL_DECO",
+      "terrain/STATUE",
+      "room/SpecialRoom"
+    ],
+    "src": "levels/rooms/quest/MassGraveRoom.java#L47",
+    "group": "任务房间",
+    "tags": "房间 任务房间 MassGraveRoom SpecialRoom"
+  },
+  {
+    "id": "room/MineEntrance",
+    "name": "矿井出入口",
+    "sub": "任务房间",
+    "art": "Pickaxe",
+    "desc": "特殊楼梯连接铁匠铺和矿井。记住入口方向，深入矿井后可沿挖开的路线返回。",
+    "sections": [
+      [
+        "布局涉及地形",
+        "特殊楼层入口、特殊地板、水晶尖刺、岩砾、装饰地板"
+      ],
+      [
+        "继承布局",
+        "洞窟 · CaveRoom"
+      ]
+    ],
+    "links": [
+      "i/Pickaxe",
+      "room/BlacksmithRoom",
+      "terrain/ENTRANCE_SP",
+      "terrain/EMPTY_SP",
+      "terrain/MINE_CRYSTAL",
+      "terrain/MINE_BOULDER",
+      "terrain/EMPTY_DECO",
+      "room/CaveRoom"
+    ],
+    "src": "levels/rooms/quest/MineEntrance.java#L45",
+    "group": "任务房间",
+    "tags": "房间 任务房间 MineEntrance CaveRoom"
+  },
+  {
+    "id": "room/MineGiantRoom",
+    "name": "矿井核心区",
+    "sub": "任务房间",
+    "art": "encounter/GnollGeomancer",
+    "desc": "大型任务目标所在区域。水晶矿井布置水晶尖塔，豺狼矿井布置地卜师，矿井类型还会改变周边障碍。",
+    "sections": [
+      [
+        "布局涉及地形",
+        "水晶尖刺、岩砾、装饰地板、高草、草"
+      ],
+      [
+        "继承布局",
+        "洞窟 · CaveRoom"
+      ]
+    ],
+    "links": [
+      "encounter/GnollGeomancer",
+      "encounter/CrystalSpire",
+      "terrain/MINE_CRYSTAL",
+      "terrain/MINE_BOULDER",
+      "terrain/EMPTY_DECO",
+      "terrain/HIGH_GRASS",
+      "terrain/GRASS",
+      "room/CaveRoom"
+    ],
+    "src": "levels/rooms/quest/MineGiantRoom.java#L42",
+    "group": "任务房间",
+    "tags": "房间 任务房间 MineGiantRoom CaveRoom"
+  },
+  {
+    "id": "room/MineLargeRoom",
+    "name": "矿井警戒区",
+    "sub": "任务房间",
+    "art": "encounter/GnollGuard",
+    "desc": "按任务类型配置水晶守卫或豺狼小队。遇到豺狼时先看支架与落石覆盖范围。",
+    "sections": [
+      [
+        "布局涉及地形",
+        "水晶尖刺、路障、已发现的陷阱格、岩砾、装饰地板、高草、草"
+      ],
+      [
+        "继承布局",
+        "洞窟 · CaveRoom"
+      ]
+    ],
+    "links": [
+      "encounter/GnollGuard",
+      "encounter/GnollSapper",
+      "encounter/CrystalGuardian",
+      "trap/GnollRockfallTrap",
+      "terrain/MINE_CRYSTAL",
+      "terrain/BARRICADE",
+      "terrain/TRAP",
+      "terrain/MINE_BOULDER",
+      "terrain/EMPTY_DECO",
+      "terrain/HIGH_GRASS",
+      "terrain/GRASS",
+      "room/CaveRoom"
+    ],
+    "src": "levels/rooms/quest/MineLargeRoom.java#L43",
+    "group": "任务房间",
+    "tags": "房间 任务房间 MineLargeRoom CaveRoom"
+  },
+  {
+    "id": "room/MineSecretRoom",
+    "name": "矿井隐藏金箱",
+    "sub": "任务房间 · 隐藏门",
+    "art": "DarkGold",
+    "desc": "隐藏入口通向中央宝箱，内有4～5份暗金。缺少矿石时可以留意岩壁后的独立小室。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽5～7格 · 高5～7格（含边界）"
+      ],
+      [
+        "布局涉及地形",
+        "水晶尖刺、特殊地板、高草、装饰墙壁"
+      ],
+      [
+        "继承布局",
+        "隐藏房轮换 · SecretRoom"
+      ]
+    ],
+    "links": [
+      "i/DarkGold",
+      "terrain/SECRET_DOOR",
+      "terrain/MINE_CRYSTAL",
+      "terrain/EMPTY_SP",
+      "terrain/HIGH_GRASS",
+      "terrain/WALL_DECO",
+      "room/SecretRoom"
+    ],
+    "src": "levels/rooms/quest/MineSecretRoom.java#L33",
+    "group": "任务房间",
+    "tags": "房间 任务房间 MineSecretRoom SecretRoom"
+  },
+  {
+    "id": "room/MineSmallRoom",
+    "name": "小型矿洞",
+    "sub": "任务房间",
+    "art": "Pickaxe",
+    "desc": "小片矿洞之间可能需要挖开岩层。先辨别水晶和岩砾，再选靠近目标的开挖方向。",
+    "sections": [
+      [
+        "布局涉及地形",
+        "水晶尖刺、岩砾、装饰地板"
+      ],
+      [
+        "继承布局",
+        "洞窟 · CaveRoom"
+      ]
+    ],
+    "links": [
+      "i/Pickaxe",
+      "terrain/MINE_CRYSTAL",
+      "terrain/MINE_BOULDER",
+      "terrain/EMPTY_DECO",
+      "room/CaveRoom"
+    ],
+    "src": "levels/rooms/quest/MineSmallRoom.java#L37",
+    "group": "任务房间",
+    "tags": "房间 任务房间 MineSmallRoom CaveRoom"
+  },
+  {
+    "id": "room/RitualSiteRoom",
+    "name": "元素召唤仪式",
+    "sub": "任务房间",
+    "art": "CeremonialCandle",
+    "desc": "楼层安排4支仪式蜡烛。找到仪式标记后按位置摆好蜡烛，事先留出与火元素交战的空间。",
+    "sections": [
+      [
+        "本层配套物品",
+        "仪式蜡烛 ×4。计入楼层待放置列表，可能在房外找到。"
+      ],
+      [
+        "布局涉及地形",
+        "区域装饰、自定义实体装饰、自定义装饰地板"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ]
+    ],
+    "links": [
+      "i/CeremonialCandle",
+      "encounter/Wandmaker",
+      "encounter/NewbornFireElemental",
+      "terrain/REGION_DECO",
+      "terrain/CUSTOM_DECO",
+      "terrain/CUSTOM_DECO_EMPTY",
+      "room/StandardRoom"
+    ],
+    "src": "levels/rooms/quest/RitualSiteRoom.java#L40",
+    "group": "任务房间",
+    "tags": "房间 任务房间 RitualSiteRoom StandardRoom"
+  },
+  {
+    "id": "room/RotGardenRoom",
+    "name": "腐莓花园",
+    "sub": "任务房间 · 铁门",
+    "art": "encounter/RotHeart",
+    "desc": "铁门后的高草中生长着腐烂之心和藤蔓。确认核心位置，留意植被中的攻击范围与火焰。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽10格 · 高10格（含边界）"
+      ],
+      [
+        "本层配套物品",
+        "铁钥匙 ×1。计入楼层待放置列表，可能在房外找到。"
+      ],
+      [
+        "布局涉及地形",
+        "锁着的门、高草、草"
+      ],
+      [
+        "继承布局",
+        "特殊房轮换 · SpecialRoom"
+      ]
+    ],
+    "links": [
+      "encounter/RotHeart",
+      "encounter/RotLasher",
+      "i/Rotberry.Seed",
+      "i/IronKey",
+      "terrain/LOCKED_DOOR",
+      "terrain/HIGH_GRASS",
+      "terrain/GRASS",
+      "room/SpecialRoom"
+    ],
+    "src": "levels/rooms/quest/RotGardenRoom.java#L40",
+    "group": "任务房间",
+    "tags": "房间 任务房间 RotGardenRoom SpecialRoom"
+  },
+  {
+    "id": "room/VaultRoom",
+    "name": "宝库房间轮换",
+    "sub": "宝库关卡 · 布局规则",
+    "art": "VaultBeacon",
+    "desc": "常规宝库房型默认边长11格，10种候选共15份初始权重。每次选中相应房型后扣减1份，后续布局随之变化。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽11格 · 高11格（含边界）"
+      ],
+      [
+        "继承布局",
+        "普通房间抽取 · StandardRoom"
+      ],
+      [
+        "直接派生房型",
+        "交替火阵、环形扫描室、十字哨卫室、中央守卫室、宝库内部入口、宝库激光阵、宝库长室、四象限宝库、宝库单环道、宝库多环道、宝库守卫宝箱、宝库藏宝室轮换"
+      ]
+    ],
+    "links": [
+      "i/VaultBeacon",
+      "room/VaultEntranceRoom",
+      "room/VaultTreasureRoom",
+      "room/StandardRoom",
+      "room/VaultAlternatingFireRoom",
+      "room/VaultCircleRoom",
+      "room/VaultCrossRoom",
+      "room/VaultEnemyCenterRoom",
+      "room/VaultLasersRoom",
+      "room/VaultLongRoom",
+      "room/VaultQuadrantsRoom",
+      "room/VaultRingRoom",
+      "room/VaultRingsRoom",
+      "room/VaultSimpleEnemyTreasureRoom"
+    ],
+    "src": "levels/rooms/quest/vault/VaultRoom.java#L33",
+    "group": "宝库关卡",
+    "tags": "房间 宝库关卡 VaultRoom StandardRoom"
+  },
+  {
+    "id": "room/VaultLongRoom",
+    "name": "宝库长室",
+    "sub": "宝库关卡 · 布局规则",
+    "art": "VaultBeacon",
+    "desc": "长21格、宽11格，横竖朝向随机的宝库房型，长廊与连环通道共用该尺寸规则。应对追兵时利用不同出口缩短绕行。",
+    "sections": [
+      [
+        "继承布局",
+        "宝库房间轮换 · VaultRoom"
+      ],
+      [
+        "直接派生房型",
+        "宝库长廊、连环长室、代币与镜像室"
+      ]
+    ],
+    "links": [
+      "i/VaultBeacon",
+      "room/VaultHallwayRoom",
+      "room/VaultLongRingsRoom",
+      "room/VaultRoom",
+      "room/VaultTokensRoom"
+    ],
+    "src": "levels/rooms/quest/vault/VaultLongRoom.java#L36",
+    "group": "宝库关卡",
+    "tags": "房间 宝库关卡 VaultLongRoom VaultRoom"
+  },
+  {
+    "id": "room/VaultEntranceRoom",
+    "name": "宝库内部入口",
+    "sub": "宝库关卡",
+    "art": "VaultBeacon",
+    "desc": "地毯和基座标记入口，室内配置宝库信标与火把。深入前先确认返回支线入口的方式。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽11格 · 高11格（含边界）"
+      ],
+      [
+        "布局涉及地形",
+        "区域装饰、自定义装饰地板、基座"
+      ],
+      [
+        "继承布局",
+        "宝库房间轮换 · VaultRoom"
+      ]
+    ],
+    "links": [
+      "i/VaultBeacon",
+      "room/AmbitiousImpRoom",
+      "terrain/REGION_DECO",
+      "terrain/CUSTOM_DECO_EMPTY",
+      "terrain/PEDESTAL",
+      "room/VaultRoom"
+    ],
+    "src": "levels/rooms/quest/vault/VaultEntranceRoom.java#L44",
+    "group": "宝库关卡",
+    "tags": "房间 宝库关卡 VaultEntranceRoom VaultRoom"
+  },
+  {
+    "id": "room/VaultAlternatingFireRoom",
+    "name": "交替火阵",
+    "sub": "宝库关卡",
+    "art": "terrain/PEDESTAL",
+    "desc": "火焰机关交替覆盖行走路线。踏入前观察触发节奏，选好下一处停留格。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽11格 · 高11格（含边界）"
+      ],
+      [
+        "生成表",
+        "宝库初始权重  1/15"
+      ],
+      [
+        "布局涉及地形",
+        "基座"
+      ],
+      [
+        "继承布局",
+        "宝库房间轮换 · VaultRoom"
+      ]
+    ],
+    "links": [
+      "terrain/PEDESTAL",
+      "room/VaultFlamePathRoom",
+      "room/VaultRoom"
+    ],
+    "src": "levels/rooms/quest/vault/VaultAlternatingFireRoom.java#L32",
+    "group": "宝库关卡",
+    "tags": "房间 宝库关卡 VaultAlternatingFireRoom VaultRoom"
+  },
+  {
+    "id": "room/VaultCircleRoom",
+    "name": "环形扫描室",
+    "sub": "宝库关卡",
+    "art": "encounter/VaultSentry",
+    "desc": "哨卫沿环形布局监视通道。穿越前先判断哪一段即将进入扫描范围。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽11格 · 高11格（含边界）"
+      ],
+      [
+        "生成表",
+        "宝库初始权重  1/15"
+      ],
+      [
+        "布局涉及地形",
+        "基座"
+      ],
+      [
+        "继承布局",
+        "宝库房间轮换 · VaultRoom"
+      ]
+    ],
+    "links": [
+      "encounter/VaultSentry",
+      "terrain/PEDESTAL",
+      "room/VaultRoom"
+    ],
+    "src": "levels/rooms/quest/vault/VaultCircleRoom.java#L31",
+    "group": "宝库关卡",
+    "tags": "房间 宝库关卡 VaultCircleRoom VaultRoom"
+  },
+  {
+    "id": "room/VaultCrossRoom",
+    "name": "十字哨卫室",
+    "sub": "宝库关卡",
+    "art": "encounter/VaultSentry",
+    "desc": "多条路线在中央相交。通过交叉口前先检查两侧哨卫，避免停在交叠射界。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽11格 · 高11格（含边界）"
+      ],
+      [
+        "生成表",
+        "宝库初始权重  2/15"
+      ],
+      [
+        "布局涉及地形",
+        "基座"
+      ],
+      [
+        "继承布局",
+        "宝库房间轮换 · VaultRoom"
+      ]
+    ],
+    "links": [
+      "encounter/VaultSentry",
+      "terrain/PEDESTAL",
+      "room/VaultRoom"
+    ],
+    "src": "levels/rooms/quest/vault/VaultCrossRoom.java#L30",
+    "group": "宝库关卡",
+    "tags": "房间 宝库关卡 VaultCrossRoom VaultRoom"
+  },
+  {
+    "id": "room/VaultEnemyCenterRoom",
+    "name": "中央守卫室",
+    "sub": "宝库关卡",
+    "art": "VaultBeacon",
+    "desc": "敌人和宝箱集中在房间中心。先利用门口分散守卫，再靠近战利品。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽11格 · 高11格（含边界）"
+      ],
+      [
+        "生成表",
+        "宝库初始权重  2/15"
+      ],
+      [
+        "继承布局",
+        "宝库房间轮换 · VaultRoom"
+      ]
+    ],
+    "links": [
+      "i/VaultBeacon",
+      "room/VaultRoom"
+    ],
+    "src": "levels/rooms/quest/vault/VaultEnemyCenterRoom.java#L40",
+    "group": "宝库关卡",
+    "tags": "房间 宝库关卡 VaultEnemyCenterRoom VaultRoom"
+  },
+  {
+    "id": "room/VaultFinalRoom",
+    "name": "宝库终室",
+    "sub": "宝库关卡",
+    "art": "encounter/VaultBossElemental",
+    "desc": "专用大门隔开最终战和藏宝区。七处奖励位中央摆放小恶魔雕像，处理首领后记得取回任务物品。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽21格 · 高21格（含边界）"
+      ],
+      [
+        "布局涉及地形",
+        "特殊地板、关着的门、锁着的门、自定义装饰地板、区域装饰、基座、开着的门、余烬、装饰墙壁"
+      ],
+      [
+        "继承布局",
+        "特殊房轮换 · SpecialRoom"
+      ]
+    ],
+    "links": [
+      "encounter/VaultBossElemental",
+      "i/ImpStatue",
+      "encounter/Imp",
+      "terrain/EMPTY_SP",
+      "terrain/DOOR",
+      "terrain/LOCKED_DOOR",
+      "terrain/CUSTOM_DECO_EMPTY",
+      "terrain/REGION_DECO",
+      "terrain/PEDESTAL",
+      "terrain/OPEN_DOOR",
+      "terrain/EMBERS",
+      "terrain/WALL_DECO",
+      "room/SpecialRoom"
+    ],
+    "src": "levels/rooms/quest/vault/VaultFinalRoom.java#L66",
+    "group": "宝库关卡",
+    "tags": "房间 宝库关卡 VaultFinalRoom SpecialRoom"
+  },
+  {
+    "id": "room/VaultHallwayRoom",
+    "name": "宝库长廊",
+    "sub": "宝库关卡",
+    "art": "VaultBeacon",
+    "desc": "狭长通道连接多个方向，沿途可见装备。拾取前确认远端敌人的位置。",
+    "sections": [
+      [
+        "生成表",
+        "宝库初始权重  1/15"
+      ],
+      [
+        "继承布局",
+        "宝库长室 · VaultLongRoom"
+      ]
+    ],
+    "links": [
+      "i/VaultBeacon",
+      "room/VaultLongRoom"
+    ],
+    "src": "levels/rooms/quest/vault/VaultHallwayRoom.java#L39",
+    "group": "宝库关卡",
+    "tags": "房间 宝库关卡 VaultHallwayRoom VaultLongRoom"
+  },
+  {
+    "id": "room/VaultLasersRoom",
+    "name": "宝库激光阵",
+    "sub": "宝库关卡",
+    "art": "encounter/VaultLaser",
+    "desc": "激光器沿墙瞄准对面。发射后冷却取7～9，初始冷却各自随机，逐条判断射线时机。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽11格 · 高11格（含边界）"
+      ],
+      [
+        "生成表",
+        "宝库初始权重  1/15"
+      ],
+      [
+        "布局涉及地形",
+        "基座"
+      ],
+      [
+        "继承布局",
+        "宝库房间轮换 · VaultRoom"
+      ]
+    ],
+    "links": [
+      "encounter/VaultLaser",
+      "terrain/PEDESTAL",
+      "room/VaultRoom"
+    ],
+    "src": "levels/rooms/quest/vault/VaultLasersRoom.java#L32",
+    "group": "宝库关卡",
+    "tags": "房间 宝库关卡 VaultLasersRoom VaultRoom"
+  },
+  {
+    "id": "room/VaultLongRingsRoom",
+    "name": "连环长室",
+    "sub": "宝库关卡",
+    "art": "VaultBeacon",
+    "desc": "相连的环形路线延伸至长室两端。利用内外两条路径绕过巡逻敌人，注意岔路上的装备。",
+    "sections": [
+      [
+        "生成表",
+        "宝库初始权重  1/15"
+      ],
+      [
+        "布局涉及地形",
+        "装饰墙壁"
+      ],
+      [
+        "继承布局",
+        "宝库长室 · VaultLongRoom"
+      ]
+    ],
+    "links": [
+      "i/VaultBeacon",
+      "terrain/WALL_DECO",
+      "room/VaultLongRoom"
+    ],
+    "src": "levels/rooms/quest/vault/VaultLongRingsRoom.java#L33",
+    "group": "宝库关卡",
+    "tags": "房间 宝库关卡 VaultLongRingsRoom VaultLongRoom"
+  },
+  {
+    "id": "room/VaultQuadrantsRoom",
+    "name": "四象限宝库",
+    "sub": "宝库关卡",
+    "art": "terrain/STATUE",
+    "desc": "雕像和隔墙分出四片区域。转角可能藏有宝箱，按顺序检查各个象限。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽11格 · 高11格（含边界）"
+      ],
+      [
+        "生成表",
+        "宝库初始权重  2/15"
+      ],
+      [
+        "布局涉及地形",
+        "雕像"
+      ],
+      [
+        "继承布局",
+        "宝库房间轮换 · VaultRoom"
+      ]
+    ],
+    "links": [
+      "terrain/STATUE",
+      "room/VaultRoom"
+    ],
+    "src": "levels/rooms/quest/vault/VaultQuadrantsRoom.java#L40",
+    "group": "宝库关卡",
+    "tags": "房间 宝库关卡 VaultQuadrantsRoom VaultRoom"
+  },
+  {
+    "id": "room/VaultRingRoom",
+    "name": "宝库单环道",
+    "sub": "宝库关卡",
+    "art": "terrain/WALL",
+    "desc": "中央障碍围出环道。两条路线都可用于绕行，先观察追兵从哪一侧接近。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽11格 · 高11格（含边界）"
+      ],
+      [
+        "生成表",
+        "宝库初始权重  2/15"
+      ],
+      [
+        "继承布局",
+        "宝库房间轮换 · VaultRoom"
+      ]
+    ],
+    "links": [
+      "terrain/WALL",
+      "room/VaultRoom"
+    ],
+    "src": "levels/rooms/quest/vault/VaultRingRoom.java#L37",
+    "group": "宝库关卡",
+    "tags": "房间 宝库关卡 VaultRingRoom VaultRoom"
+  },
+  {
+    "id": "room/VaultRingsRoom",
+    "name": "宝库多环道",
+    "sub": "宝库关卡",
+    "art": "terrain/WALL",
+    "desc": "多段环路形成连续转角。绕路前确认目标出口，以免在相似的通道间重复行走。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽11格 · 高11格（含边界）"
+      ],
+      [
+        "生成表",
+        "宝库初始权重  2/15"
+      ],
+      [
+        "继承布局",
+        "宝库房间轮换 · VaultRoom"
+      ]
+    ],
+    "links": [
+      "terrain/WALL",
+      "room/VaultRoom"
+    ],
+    "src": "levels/rooms/quest/vault/VaultRingsRoom.java#L38",
+    "group": "宝库关卡",
+    "tags": "房间 宝库关卡 VaultRingsRoom VaultRoom"
+  },
+  {
+    "id": "room/VaultSimpleEnemyTreasureRoom",
+    "name": "宝库守卫宝箱",
+    "sub": "宝库关卡",
+    "art": "VaultBeacon",
+    "desc": "特殊地板与宝箱标记守卫区。先检查进门后的站位，再处理守卫和箱中物品。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽11格 · 高11格（含边界）"
+      ],
+      [
+        "布局涉及地形",
+        "特殊地板"
+      ],
+      [
+        "继承布局",
+        "宝库房间轮换 · VaultRoom"
+      ]
+    ],
+    "links": [
+      "i/VaultBeacon",
+      "terrain/EMPTY_SP",
+      "room/VaultRoom"
+    ],
+    "src": "levels/rooms/quest/vault/VaultSimpleEnemyTreasureRoom.java#L37",
+    "group": "宝库关卡",
+    "tags": "房间 宝库关卡 VaultSimpleEnemyTreasureRoom VaultRoom"
+  },
+  {
+    "id": "room/VaultTokensRoom",
+    "name": "代币与镜像室",
+    "sub": "宝库关卡",
+    "art": "DwarfToken",
+    "desc": "代币门后设有镜像机关，房间两侧分别安排装备和消耗品。留意守卫与镜像的位置。",
+    "sections": [
+      [
+        "布局涉及地形",
+        "特殊地板、区域装饰变体、锁着的门、关着的门"
+      ],
+      [
+        "继承布局",
+        "宝库长室 · VaultLongRoom"
+      ]
+    ],
+    "links": [
+      "i/DwarfToken",
+      "terrain/EMPTY_SP",
+      "terrain/REGION_DECO_ALT",
+      "terrain/LOCKED_DOOR",
+      "terrain/DOOR",
+      "room/VaultLongRoom"
+    ],
+    "src": "levels/rooms/quest/vault/VaultTokensRoom.java#L43",
+    "group": "宝库关卡",
+    "tags": "房间 宝库关卡 VaultTokensRoom VaultLongRoom"
+  },
+  {
+    "id": "room/VaultTreasureRoom",
+    "name": "宝库藏宝室轮换",
+    "sub": "宝库藏宝室 · 布局规则",
+    "art": "DwarfToken",
+    "desc": "九种藏宝室分三档，每档三种分别洗牌，再按档位推进。藏宝室只允许一个连接口，战利品与守卫由专门布局安排。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽11格 · 高11格（含边界）"
+      ],
+      [
+        "继承布局",
+        "宝库房间轮换 · VaultRoom"
+      ],
+      [
+        "直接派生房型",
+        "书架藏宝室、环扫藏宝室、火径藏宝室、火阵藏宝室、密集激光藏宝室、激光藏宝室、多重扫描藏宝室、食尸鬼藏宝室、单卫藏宝室"
+      ]
+    ],
+    "links": [
+      "i/DwarfToken",
+      "room/VaultRoom",
+      "room/VaultBookcaseTreasureRoom",
+      "room/VaultCircleScanTreasureRoom",
+      "room/VaultFlamePathRoom",
+      "room/VaultFlamesTreasureRoom",
+      "room/VaultHardLaserTreasureRoom",
+      "room/VaultLaserTreasureRoom",
+      "room/VaultManyScansRoom",
+      "room/VaultMultipleEnemyTreasureRoom",
+      "room/VaultSingleEnemyTreasureRoom"
+    ],
+    "src": "levels/rooms/quest/vault/treasure/VaultTreasureRoom.java#L34",
+    "group": "宝库藏宝室",
+    "tags": "房间 宝库藏宝室 VaultTreasureRoom VaultRoom"
+  },
+  {
+    "id": "room/VaultBookcaseTreasureRoom",
+    "name": "书架藏宝室",
+    "sub": "宝库藏宝室",
+    "art": "terrain/BOOKSHELF",
+    "desc": "用液火药剂烧穿书架，等火势退去后再取宝箱旁的奖励。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽11格 · 高11格（含边界）"
+      ],
+      [
+        "生成表",
+        "藏宝室第2档 · 同档三种房型独立洗牌"
+      ],
+      [
+        "本层配套物品",
+        "液火药剂 ×1。计入楼层待放置列表，可能在房外找到。"
+      ],
+      [
+        "布局涉及地形",
+        "书架、特殊地板、基座"
+      ],
+      [
+        "继承布局",
+        "宝库藏宝室轮换 · VaultTreasureRoom"
+      ]
+    ],
+    "links": [
+      "terrain/BOOKSHELF",
+      "i/PotionOfLiquidFlame",
+      "terrain/EMPTY_SP",
+      "terrain/PEDESTAL",
+      "room/VaultTreasureRoom"
+    ],
+    "src": "levels/rooms/quest/vault/treasure/VaultBookcaseTreasureRoom.java#L36",
+    "group": "宝库藏宝室",
+    "tags": "房间 宝库藏宝室 VaultBookcaseTreasureRoom VaultTreasureRoom"
+  },
+  {
+    "id": "room/VaultCircleScanTreasureRoom",
+    "name": "环扫藏宝室",
+    "sub": "宝库藏宝室",
+    "art": "encounter/VaultSentry",
+    "desc": "哨卫监视基座周围，利用雕像确定扫描位置再靠近宝箱。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽11格 · 高11格（含边界）"
+      ],
+      [
+        "生成表",
+        "藏宝室第1档 · 同档三种房型独立洗牌"
+      ],
+      [
+        "布局涉及地形",
+        "基座、雕像、特殊地板"
+      ],
+      [
+        "继承布局",
+        "宝库藏宝室轮换 · VaultTreasureRoom"
+      ]
+    ],
+    "links": [
+      "encounter/VaultSentry",
+      "terrain/PEDESTAL",
+      "terrain/STATUE",
+      "terrain/EMPTY_SP",
+      "room/VaultTreasureRoom"
+    ],
+    "src": "levels/rooms/quest/vault/treasure/VaultCircleScanTreasureRoom.java#L36",
+    "group": "宝库藏宝室",
+    "tags": "房间 宝库藏宝室 VaultCircleScanTreasureRoom VaultTreasureRoom"
+  },
+  {
+    "id": "room/VaultFlamePathRoom",
+    "name": "火径藏宝室",
+    "sub": "宝库藏宝室",
+    "art": "terrain/EMBERS",
+    "desc": "成组火焰机关覆盖通向宝箱的路径。先看清触发顺序，再穿越安全间隙。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽11格 · 高11格（含边界）"
+      ],
+      [
+        "生成表",
+        "藏宝室第1档 · 同档三种房型独立洗牌"
+      ],
+      [
+        "布局涉及地形",
+        "特殊地板"
+      ],
+      [
+        "继承布局",
+        "宝库藏宝室轮换 · VaultTreasureRoom"
+      ]
+    ],
+    "links": [
+      "terrain/EMBERS",
+      "terrain/EMPTY_SP",
+      "room/VaultTreasureRoom"
+    ],
+    "src": "levels/rooms/quest/vault/treasure/VaultFlamePathRoom.java#L37",
+    "group": "宝库藏宝室",
+    "tags": "房间 宝库藏宝室 VaultFlamePathRoom VaultTreasureRoom"
+  },
+  {
+    "id": "room/VaultFlamesTreasureRoom",
+    "name": "火阵藏宝室",
+    "sub": "宝库藏宝室",
+    "art": "PotionOfPurity",
+    "desc": "宝箱位于三座基座的中央。房内布设火焰机关，楼层另安排净化药剂。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽11格 · 高11格（含边界）"
+      ],
+      [
+        "生成表",
+        "藏宝室第2档 · 同档三种房型独立洗牌"
+      ],
+      [
+        "本层配套物品",
+        "净化药剂 ×1。计入楼层待放置列表，可能在房外找到。"
+      ],
+      [
+        "布局涉及地形",
+        "基座"
+      ],
+      [
+        "继承布局",
+        "宝库藏宝室轮换 · VaultTreasureRoom"
+      ]
+    ],
+    "links": [
+      "i/PotionOfPurity",
+      "terrain/PEDESTAL",
+      "room/VaultTreasureRoom"
+    ],
+    "src": "levels/rooms/quest/vault/treasure/VaultFlamesTreasureRoom.java#L35",
+    "group": "宝库藏宝室",
+    "tags": "房间 宝库藏宝室 VaultFlamesTreasureRoom VaultTreasureRoom"
+  },
+  {
+    "id": "room/VaultHardLaserTreasureRoom",
+    "name": "密集激光藏宝室",
+    "sub": "宝库藏宝室",
+    "art": "encounter/VaultLaser",
+    "desc": "密集射线隔开宝箱，楼层安排闪现符石。先确认安全落点，再决定何时跳过射线。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽11格 · 高11格（含边界）"
+      ],
+      [
+        "生成表",
+        "藏宝室第3档 · 同档三种房型独立洗牌"
+      ],
+      [
+        "本层配套物品",
+        "闪现符石 ×1。计入楼层待放置列表，可能在房外找到。"
+      ],
+      [
+        "布局涉及地形",
+        "特殊地板、基座"
+      ],
+      [
+        "继承布局",
+        "宝库藏宝室轮换 · VaultTreasureRoom"
+      ]
+    ],
+    "links": [
+      "encounter/VaultLaser",
+      "i/StoneOfBlink",
+      "terrain/EMPTY_SP",
+      "terrain/PEDESTAL",
+      "room/VaultTreasureRoom"
+    ],
+    "src": "levels/rooms/quest/vault/treasure/VaultHardLaserTreasureRoom.java#L37",
+    "group": "宝库藏宝室",
+    "tags": "房间 宝库藏宝室 VaultHardLaserTreasureRoom VaultTreasureRoom"
+  },
+  {
+    "id": "room/VaultLaserTreasureRoom",
+    "name": "激光藏宝室",
+    "sub": "宝库藏宝室",
+    "art": "encounter/VaultLaser",
+    "desc": "激光器守卫特殊地板上的宝箱。穿过射线时为取物与返程额外留出时间。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽11格 · 高11格（含边界）"
+      ],
+      [
+        "生成表",
+        "藏宝室第1档 · 同档三种房型独立洗牌"
+      ],
+      [
+        "布局涉及地形",
+        "基座、特殊地板"
+      ],
+      [
+        "继承布局",
+        "宝库藏宝室轮换 · VaultTreasureRoom"
+      ]
+    ],
+    "links": [
+      "encounter/VaultLaser",
+      "terrain/PEDESTAL",
+      "terrain/EMPTY_SP",
+      "room/VaultTreasureRoom"
+    ],
+    "src": "levels/rooms/quest/vault/treasure/VaultLaserTreasureRoom.java#L36",
+    "group": "宝库藏宝室",
+    "tags": "房间 宝库藏宝室 VaultLaserTreasureRoom VaultTreasureRoom"
+  },
+  {
+    "id": "room/VaultManyScansRoom",
+    "name": "多重扫描藏宝室",
+    "sub": "宝库藏宝室",
+    "art": "encounter/VaultSentry",
+    "desc": "多台哨卫交叉扫描宝箱周围，楼层安排隐形药剂。先规划好进入和离开的路线。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽11格 · 高11格（含边界）"
+      ],
+      [
+        "生成表",
+        "藏宝室第3档 · 同档三种房型独立洗牌"
+      ],
+      [
+        "本层配套物品",
+        "隐形药剂 ×1。计入楼层待放置列表，可能在房外找到。"
+      ],
+      [
+        "布局涉及地形",
+        "特殊地板、基座"
+      ],
+      [
+        "继承布局",
+        "宝库藏宝室轮换 · VaultTreasureRoom"
+      ]
+    ],
+    "links": [
+      "encounter/VaultSentry",
+      "i/PotionOfInvisibility",
+      "terrain/EMPTY_SP",
+      "terrain/PEDESTAL",
+      "room/VaultTreasureRoom"
+    ],
+    "src": "levels/rooms/quest/vault/treasure/VaultManyScansRoom.java#L39",
+    "group": "宝库藏宝室",
+    "tags": "房间 宝库藏宝室 VaultManyScansRoom VaultTreasureRoom"
+  },
+  {
+    "id": "room/VaultMultipleEnemyTreasureRoom",
+    "name": "食尸鬼藏宝室",
+    "sub": "宝库藏宝室",
+    "art": "encounter/VaultGhoul",
+    "desc": "多名食尸鬼守卫宝箱。处理倒地的敌人时同时检查附近仍站立的同伴。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽11格 · 高11格（含边界）"
+      ],
+      [
+        "生成表",
+        "藏宝室第3档 · 同档三种房型独立洗牌"
+      ],
+      [
+        "布局涉及地形",
+        "特殊地板、基座"
+      ],
+      [
+        "继承布局",
+        "宝库藏宝室轮换 · VaultTreasureRoom"
+      ]
+    ],
+    "links": [
+      "encounter/VaultGhoul",
+      "terrain/EMPTY_SP",
+      "terrain/PEDESTAL",
+      "room/VaultTreasureRoom"
+    ],
+    "src": "levels/rooms/quest/vault/treasure/VaultMultipleEnemyTreasureRoom.java#L36",
+    "group": "宝库藏宝室",
+    "tags": "房间 宝库藏宝室 VaultMultipleEnemyTreasureRoom VaultTreasureRoom"
+  },
+  {
+    "id": "room/VaultSingleEnemyTreasureRoom",
+    "name": "单卫藏宝室",
+    "sub": "宝库藏宝室",
+    "art": "VaultBeacon",
+    "desc": "从宝库第二档敌人中随机抽取一名守卫，看守门内的宝箱和旁边的额外物品，交战前先记住门的位置。",
+    "sections": [
+      [
+        "生成尺寸",
+        "宽11格 · 高11格（含边界）"
+      ],
+      [
+        "生成表",
+        "藏宝室第2档 · 同档三种房型独立洗牌"
+      ],
+      [
+        "继承布局",
+        "宝库藏宝室轮换 · VaultTreasureRoom"
+      ]
+    ],
+    "links": [
+      "i/VaultBeacon",
+      "room/VaultTreasureRoom"
+    ],
+    "src": "levels/rooms/quest/vault/treasure/VaultSingleEnemyTreasureRoom.java#L36",
+    "group": "宝库藏宝室",
+    "tags": "房间 宝库藏宝室 VaultSingleEnemyTreasureRoom VaultTreasureRoom"
+  },
+  {
+    "id": "room/CaveEntranceRoom",
+    "name": "洞窟 · 入口",
+    "sub": "楼层入口",
+    "art": "terrain/ENTRANCE",
+    "desc": "不规则岩壁将开阔地切成多条小径。拐角能隔断视线，沿外缘移动时留意只容一人通过的缺口。",
+    "sections": [
+      [
+        "生成表",
+        "第11层表  4/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "楼层入口"
+      ],
+      [
+        "继承布局",
+        "洞窟 · CaveRoom"
+      ]
+    ],
+    "links": [
+      "terrain/ENTRANCE",
+      "room/EntranceRoom",
+      "terrain/WALL",
+      "room/CaveRoom"
+    ],
+    "src": "levels/rooms/standard/entrance/CaveEntranceRoom.java#L31",
+    "group": "楼层入口",
+    "tags": "房间 楼层入口 CaveEntranceRoom CaveRoom"
+  },
+  {
+    "id": "room/CavesFissureEntranceRoom",
+    "name": "裂隙石桥 · 入口",
+    "sub": "楼层入口",
+    "art": "terrain/ENTRANCE",
+    "desc": "斜向裂隙割开洞窟，桥面跨过深渊。敌人占住桥头时先确认另一侧是否有可退的空格。",
+    "sections": [
+      [
+        "生成表",
+        "第11层表  2/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "深渊、特殊地板、楼层入口"
+      ],
+      [
+        "继承布局",
+        "裂隙石桥 · CavesFissureRoom"
+      ]
+    ],
+    "links": [
+      "terrain/ENTRANCE",
+      "room/EntranceRoom",
+      "terrain/CHASM",
+      "terrain/EMPTY_SP",
+      "room/CavesFissureRoom"
+    ],
+    "src": "levels/rooms/standard/entrance/CavesFissureEntranceRoom.java#L31",
+    "group": "楼层入口",
+    "tags": "房间 楼层入口 CavesFissureEntranceRoom CavesFissureRoom"
+  },
+  {
+    "id": "room/CellBlockEntranceRoom",
+    "name": "牢房区 · 入口",
+    "sub": "楼层入口",
+    "art": "terrain/ENTRANCE",
+    "desc": "小隔间排列成牢房，两侧出口与内部房门改变视线。逐扇开门比站在中央同时迎敌更稳妥。",
+    "sections": [
+      [
+        "生成表",
+        "第6层表  1/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "特殊地板、关着的门、特殊楼层入口"
+      ],
+      [
+        "继承布局",
+        "牢房区 · CellBlockRoom"
+      ]
+    ],
+    "links": [
+      "terrain/ENTRANCE",
+      "room/EntranceRoom",
+      "terrain/DOOR",
+      "terrain/REGION_DECO",
+      "terrain/EMPTY_SP",
+      "terrain/ENTRANCE_SP",
+      "room/CellBlockRoom"
+    ],
+    "src": "levels/rooms/standard/entrance/CellBlockEntranceRoom.java#L32",
+    "group": "楼层入口",
+    "tags": "房间 楼层入口 CellBlockEntranceRoom CellBlockRoom"
+  },
+  {
+    "id": "room/ChasmBridgeEntranceRoom",
+    "name": "深渊桥 · 入口",
+    "sub": "楼层入口",
+    "art": "terrain/ENTRANCE",
+    "desc": "桥面外是深渊。靠近桥边时先看击退方向，浮空可以跨越桥外的缺口。",
+    "sections": [
+      [
+        "生成表",
+        "第6层表  3/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "楼层入口"
+      ],
+      [
+        "继承布局",
+        "深渊桥 · ChasmBridgeRoom"
+      ]
+    ],
+    "links": [
+      "terrain/ENTRANCE",
+      "room/EntranceRoom",
+      "terrain/CHASM",
+      "i/PotionOfLevitation",
+      "room/ChasmBridgeRoom"
+    ],
+    "src": "levels/rooms/standard/entrance/ChasmBridgeEntranceRoom.java#L31",
+    "group": "楼层入口",
+    "tags": "房间 楼层入口 ChasmBridgeEntranceRoom ChasmBridgeRoom"
+  },
+  {
+    "id": "room/ChasmEntranceRoom",
+    "name": "深渊斑块 · 入口",
+    "sub": "楼层入口",
+    "art": "terrain/ENTRANCE",
+    "desc": "房内分布不规则深坑，狭窄地面将多个门连在一起。确认浮空剩余时间后再走捷径。",
+    "sections": [
+      [
+        "生成表",
+        "第21层表  2/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "深渊、楼层入口"
+      ],
+      [
+        "继承布局",
+        "深渊斑块 · ChasmRoom"
+      ]
+    ],
+    "links": [
+      "terrain/ENTRANCE",
+      "room/EntranceRoom",
+      "terrain/CHASM",
+      "i/ElixirOfFeatherFall",
+      "room/ChasmRoom"
+    ],
+    "src": "levels/rooms/standard/entrance/ChasmEntranceRoom.java#L31",
+    "group": "楼层入口",
+    "tags": "房间 楼层入口 ChasmEntranceRoom ChasmRoom"
+  },
+  {
+    "id": "room/CircleBasinEntranceRoom",
+    "name": "环形水池 · 入口",
+    "sub": "楼层入口",
+    "art": "terrain/ENTRANCE",
+    "desc": "圆形地貌围出水面和深渊，门内铺有通路。沿弧线移动可避开直线攻击，但要留意内侧的落差。",
+    "sections": [
+      [
+        "生成表",
+        "第3层表  1/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "特殊楼层入口"
+      ],
+      [
+        "继承布局",
+        "环形水池 · CircleBasinRoom"
+      ]
+    ],
+    "links": [
+      "terrain/ENTRANCE",
+      "room/EntranceRoom",
+      "terrain/WATER",
+      "terrain/CHASM",
+      "terrain/ENTRANCE_SP",
+      "room/CircleBasinRoom"
+    ],
+    "src": "levels/rooms/standard/entrance/CircleBasinEntranceRoom.java#L30",
+    "group": "楼层入口",
+    "tags": "房间 楼层入口 CircleBasinEntranceRoom CircleBasinRoom"
+  },
+  {
+    "id": "room/HallwayEntranceRoom",
+    "name": "铺毯长厅 · 入口",
+    "sub": "楼层入口",
+    "art": "terrain/ENTRANCE",
+    "desc": "长厅以特殊地板和装饰引导路线。尽头的门与雕像可以作为定位参照，穿行前先确认直线射界。",
+    "sections": [
+      [
+        "生成表",
+        "第16层表  4/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "特殊楼层入口"
+      ],
+      [
+        "继承布局",
+        "铺毯长厅 · HallwayRoom"
+      ]
+    ],
+    "links": [
+      "terrain/ENTRANCE",
+      "room/EntranceRoom",
+      "terrain/EMPTY_SP",
+      "terrain/STATUE_SP",
+      "terrain/ENTRANCE_SP",
+      "room/HallwayRoom"
+    ],
+    "src": "levels/rooms/standard/entrance/HallwayEntranceRoom.java#L31",
+    "group": "楼层入口",
+    "tags": "房间 楼层入口 HallwayEntranceRoom HallwayRoom"
+  },
+  {
+    "id": "room/LibraryHallEntranceRoom",
+    "name": "书架长廊 · 入口",
+    "sub": "楼层入口",
+    "art": "terrain/ENTRANCE",
+    "desc": "成排书架隔开长廊，书架既能阻挡视线也会燃烧。点火前确认是否会打开敌人的射界。",
+    "sections": [
+      [
+        "生成表",
+        "第16层表  2/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "区域装饰、楼层入口"
+      ],
+      [
+        "继承布局",
+        "书架长廊 · LibraryHallRoom"
+      ]
+    ],
+    "links": [
+      "terrain/ENTRANCE",
+      "room/EntranceRoom",
+      "terrain/BOOKSHELF",
+      "i/PotionOfLiquidFlame",
+      "terrain/REGION_DECO",
+      "room/LibraryHallRoom"
+    ],
+    "src": "levels/rooms/standard/entrance/LibraryHallEntranceRoom.java#L31",
+    "group": "楼层入口",
+    "tags": "房间 楼层入口 LibraryHallEntranceRoom LibraryHallRoom"
+  },
+  {
+    "id": "room/LibraryRingEntranceRoom",
+    "name": "环形书库 · 入口",
+    "sub": "楼层入口",
+    "art": "terrain/ENTRANCE",
+    "desc": "环状书架把通道分成内外圈。绕过架角可以暂时脱离敌人视线，火灾会改变原有的掩体分布。",
+    "sections": [
+      [
+        "生成表",
+        "第16层表  1/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "特殊地板、特殊楼层入口"
+      ],
+      [
+        "继承布局",
+        "环形书库 · LibraryRingRoom"
+      ]
+    ],
+    "links": [
+      "terrain/ENTRANCE",
+      "room/EntranceRoom",
+      "terrain/BOOKSHELF",
+      "terrain/EMPTY_SP",
+      "terrain/ENTRANCE_SP",
+      "room/LibraryRingRoom"
+    ],
+    "src": "levels/rooms/standard/entrance/LibraryRingEntranceRoom.java#L33",
+    "group": "楼层入口",
+    "tags": "房间 楼层入口 LibraryRingEntranceRoom LibraryRingRoom"
+  },
+  {
+    "id": "room/PillarsEntranceRoom",
+    "name": "柱廊 · 入口",
+    "sub": "楼层入口",
+    "art": "terrain/ENTRANCE",
+    "desc": "柱列的疏密随房间尺寸调整。横向挪到柱后可阻断射线，再借柱间缺口观察追兵。",
+    "sections": [
+      [
+        "生成表",
+        "第6层表  2/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "楼层入口"
+      ],
+      [
+        "继承布局",
+        "柱廊 · PillarsRoom"
+      ]
+    ],
+    "links": [
+      "terrain/ENTRANCE",
+      "room/EntranceRoom",
+      "terrain/WALL",
+      "room/PillarsRoom"
+    ],
+    "src": "levels/rooms/standard/entrance/PillarsEntranceRoom.java#L31",
+    "group": "楼层入口",
+    "tags": "房间 楼层入口 PillarsEntranceRoom PillarsRoom"
+  },
+  {
+    "id": "room/RegionDecoBridgeEntranceRoom",
+    "name": "区域装饰桥 · 入口",
+    "sub": "楼层入口",
+    "art": "terrain/ENTRANCE",
+    "desc": "特殊地板组成桥面，区域装饰限制桥外移动。对付射手时要区分阻挡行走的装饰和遮挡视线的墙壁。",
+    "sections": [
+      [
+        "生成表",
+        "第11层表  3/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "区域装饰变体、楼层入口"
+      ],
+      [
+        "继承布局",
+        "区域装饰桥 · RegionDecoBridgeRoom"
+      ]
+    ],
+    "links": [
+      "terrain/ENTRANCE",
+      "room/EntranceRoom",
+      "terrain/REGION_DECO_ALT",
+      "terrain/EMPTY_SP",
+      "room/RegionDecoBridgeRoom"
+    ],
+    "src": "levels/rooms/standard/entrance/RegionDecoBridgeEntranceRoom.java#L31",
+    "group": "楼层入口",
+    "tags": "房间 楼层入口 RegionDecoBridgeEntranceRoom RegionDecoBridgeRoom"
+  },
+  {
+    "id": "room/RegionDecoLineEntranceRoom",
+    "name": "装饰列阵 · 入口",
+    "sub": "楼层入口",
+    "art": "terrain/ENTRANCE",
+    "desc": "区域装饰排列成线。它们限制通行，视线仍可穿过，适合与近战追兵隔开距离。",
+    "sections": [
+      [
+        "生成表",
+        "第6层表  4/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "区域装饰"
+      ],
+      [
+        "继承布局",
+        "雕像长列 · 入口 · StatueLineEntranceRoom"
+      ]
+    ],
+    "links": [
+      "terrain/ENTRANCE",
+      "room/EntranceRoom",
+      "terrain/REGION_DECO",
+      "room/StatueLineEntranceRoom"
+    ],
+    "src": "levels/rooms/standard/entrance/RegionDecoLineEntranceRoom.java#L26",
+    "group": "楼层入口",
+    "tags": "房间 楼层入口 RegionDecoLineEntranceRoom StatueLineEntranceRoom"
+  },
+  {
+    "id": "room/RegionDecoPatchEntranceRoom",
+    "name": "装饰斑块 · 入口",
+    "sub": "楼层入口",
+    "art": "terrain/ENTRANCE",
+    "desc": "成片装饰形成不规则障碍。遇到远程敌人时先找真正能挡视线的墙角。",
+    "sections": [
+      [
+        "生成表",
+        "第1层表  3/7\n第3层表  3/10\n第21层表  4/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "区域装饰、楼层入口"
+      ],
+      [
+        "继承布局",
+        "装饰斑块 · RegionDecoPatchRoom"
+      ]
+    ],
+    "links": [
+      "terrain/ENTRANCE",
+      "room/EntranceRoom",
+      "terrain/REGION_DECO",
+      "room/RegionDecoPatchRoom"
+    ],
+    "src": "levels/rooms/standard/entrance/RegionDecoPatchEntranceRoom.java#L34",
+    "group": "楼层入口",
+    "tags": "房间 楼层入口 RegionDecoPatchEntranceRoom RegionDecoPatchRoom"
+  },
+  {
+    "id": "room/RingEntranceRoom",
+    "name": "回廊 · 入口",
+    "sub": "楼层入口",
+    "art": "terrain/ENTRANCE",
+    "desc": "中心区域外围留有一圈通道。内侧可能布置门或物品，沿环路拉开距离后再检查中央。",
+    "sections": [
+      [
+        "生成表",
+        "第3层表  2/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "特殊地板、特殊楼层入口"
+      ],
+      [
+        "继承布局",
+        "回廊 · RingRoom"
+      ]
+    ],
+    "links": [
+      "terrain/ENTRANCE",
+      "room/EntranceRoom",
+      "terrain/DOOR",
+      "terrain/EMPTY_SP",
+      "terrain/ENTRANCE_SP",
+      "room/RingRoom"
+    ],
+    "src": "levels/rooms/standard/entrance/RingEntranceRoom.java#L30",
+    "group": "楼层入口",
+    "tags": "房间 楼层入口 RingEntranceRoom RingRoom"
+  },
+  {
+    "id": "room/RitualEntranceRoom",
+    "name": "祭坛遗迹 · 入口",
+    "sub": "楼层入口",
+    "art": "terrain/ENTRANCE",
+    "desc": "雕像、余烬和基座构成祭坛，可能出现药剂或卷轴。老法杖匠的蜡烛仪式另有专用房间。",
+    "sections": [
+      [
+        "生成表",
+        "第21层表  1/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "楼层入口"
+      ],
+      [
+        "继承布局",
+        "祭坛遗迹 · RitualRoom"
+      ]
+    ],
+    "links": [
+      "terrain/ENTRANCE",
+      "room/EntranceRoom",
+      "terrain/PEDESTAL",
+      "terrain/EMBERS",
+      "room/RitualSiteRoom",
+      "room/RitualRoom"
+    ],
+    "src": "levels/rooms/standard/entrance/RitualEntranceRoom.java#L31",
+    "group": "楼层入口",
+    "tags": "房间 楼层入口 RitualEntranceRoom RitualRoom"
+  },
+  {
+    "id": "room/RuinsEntranceRoom",
+    "name": "断壁废墟 · 入口",
+    "sub": "楼层入口",
+    "art": "terrain/ENTRANCE",
+    "desc": "残墙和装饰散落在房内。墙体的间隙会突然打开视野，靠近缺口时注意对面的远程单位。",
+    "sections": [
+      [
+        "生成表",
+        "第21层表  3/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "区域装饰、楼层入口"
+      ],
+      [
+        "继承布局",
+        "断壁废墟 · RuinsRoom"
+      ]
+    ],
+    "links": [
+      "terrain/ENTRANCE",
+      "room/EntranceRoom",
+      "terrain/WALL",
+      "terrain/REGION_DECO",
+      "room/RuinsRoom"
+    ],
+    "src": "levels/rooms/standard/entrance/RuinsEntranceRoom.java#L31",
+    "group": "楼层入口",
+    "tags": "房间 楼层入口 RuinsEntranceRoom RuinsRoom"
+  },
+  {
+    "id": "room/StatueLineEntranceRoom",
+    "name": "雕像长列 · 入口",
+    "sub": "楼层入口",
+    "art": "terrain/ENTRANCE",
+    "desc": "成排雕像在房内留出直线走廊。穿行前先确认出口，普通雕像保留视线。",
+    "sections": [
+      [
+        "布局涉及地形",
+        "楼层入口"
+      ],
+      [
+        "继承布局",
+        "雕像长列 · StatueLineRoom"
+      ]
+    ],
+    "links": [
+      "terrain/ENTRANCE",
+      "room/EntranceRoom",
+      "terrain/STATUE",
+      "room/StatueLineRoom"
+    ],
+    "src": "levels/rooms/standard/entrance/StatueLineEntranceRoom.java#L30",
+    "group": "楼层入口",
+    "tags": "房间 楼层入口 StatueLineEntranceRoom StatueLineRoom"
+  },
+  {
+    "id": "room/StatuesEntranceRoom",
+    "name": "雕像大厅 · 入口",
+    "sub": "楼层入口",
+    "art": "terrain/ENTRANCE",
+    "desc": "成组雕像和装饰围出通道。可以隔着雕像观察敌人，再选择合适的缺口接战。",
+    "sections": [
+      [
+        "生成表",
+        "第16层表  3/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "雕像、装饰地板、楼层入口"
+      ],
+      [
+        "继承布局",
+        "雕像大厅 · StatuesRoom"
+      ]
+    ],
+    "links": [
+      "terrain/ENTRANCE",
+      "room/EntranceRoom",
+      "terrain/STATUE",
+      "terrain/REGION_DECO",
+      "terrain/EMPTY_DECO",
+      "room/StatuesRoom"
+    ],
+    "src": "levels/rooms/standard/entrance/StatuesEntranceRoom.java#L33",
+    "group": "楼层入口",
+    "tags": "房间 楼层入口 StatuesEntranceRoom StatuesRoom"
+  },
+  {
+    "id": "room/WaterBridgeEntranceRoom",
+    "name": "水上桥 · 入口",
+    "sub": "楼层入口",
+    "art": "terrain/ENTRANCE",
+    "desc": "桥面之外铺着水。可离桥入水处理燃烧，但冻结和电击会改变水面的安全性。",
+    "sections": [
+      [
+        "生成表",
+        "第1层表  4/7\n第3层表  4/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "楼层入口"
+      ],
+      [
+        "继承布局",
+        "水上桥 · WaterBridgeRoom"
+      ]
+    ],
+    "links": [
+      "terrain/ENTRANCE",
+      "room/EntranceRoom",
+      "terrain/WATER",
+      "terrain/EMPTY_SP",
+      "room/WaterBridgeRoom"
+    ],
+    "src": "levels/rooms/standard/entrance/WaterBridgeEntranceRoom.java#L34",
+    "group": "楼层入口",
+    "tags": "房间 楼层入口 WaterBridgeEntranceRoom WaterBridgeRoom"
+  },
+  {
+    "id": "room/CaveExitRoom",
+    "name": "洞窟 · 出口",
+    "sub": "楼层出口",
+    "art": "terrain/EXIT",
+    "desc": "不规则岩壁将开阔地切成多条小径。拐角能隔断视线，沿外缘移动时留意只容一人通过的缺口。",
+    "sections": [
+      [
+        "生成表",
+        "第11层表  4/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "楼层出口"
+      ],
+      [
+        "继承布局",
+        "洞窟 · CaveRoom"
+      ]
+    ],
+    "links": [
+      "terrain/EXIT",
+      "room/ExitRoom",
+      "terrain/WALL",
+      "room/CaveRoom"
+    ],
+    "src": "levels/rooms/standard/exit/CaveExitRoom.java#L32",
+    "group": "楼层出口",
+    "tags": "房间 楼层出口 CaveExitRoom CaveRoom"
+  },
+  {
+    "id": "room/CavesFissureExitRoom",
+    "name": "裂隙石桥 · 出口",
+    "sub": "楼层出口",
+    "art": "terrain/EXIT",
+    "desc": "斜向裂隙割开洞窟，桥面跨过深渊。敌人占住桥头时先确认另一侧是否有可退的空格。",
+    "sections": [
+      [
+        "生成表",
+        "第11层表  2/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "深渊、特殊地板、楼层出口"
+      ],
+      [
+        "继承布局",
+        "裂隙石桥 · CavesFissureRoom"
+      ]
+    ],
+    "links": [
+      "terrain/EXIT",
+      "room/ExitRoom",
+      "terrain/CHASM",
+      "terrain/EMPTY_SP",
+      "room/CavesFissureRoom"
+    ],
+    "src": "levels/rooms/standard/exit/CavesFissureExitRoom.java#L32",
+    "group": "楼层出口",
+    "tags": "房间 楼层出口 CavesFissureExitRoom CavesFissureRoom"
+  },
+  {
+    "id": "room/CellBlockExitRoom",
+    "name": "牢房区 · 出口",
+    "sub": "楼层出口",
+    "art": "terrain/EXIT",
+    "desc": "小隔间排列成牢房，两侧出口与内部房门改变视线。逐扇开门比站在中央同时迎敌更稳妥。",
+    "sections": [
+      [
+        "生成表",
+        "第6层表  1/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "特殊地板、关着的门、楼层出口"
+      ],
+      [
+        "继承布局",
+        "牢房区 · CellBlockRoom"
+      ]
+    ],
+    "links": [
+      "terrain/EXIT",
+      "room/ExitRoom",
+      "terrain/DOOR",
+      "terrain/REGION_DECO",
+      "terrain/EMPTY_SP",
+      "room/CellBlockRoom"
+    ],
+    "src": "levels/rooms/standard/exit/CellBlockExitRoom.java#L32",
+    "group": "楼层出口",
+    "tags": "房间 楼层出口 CellBlockExitRoom CellBlockRoom"
+  },
+  {
+    "id": "room/ChasmBridgeExitRoom",
+    "name": "深渊桥 · 出口",
+    "sub": "楼层出口",
+    "art": "terrain/EXIT",
+    "desc": "桥面外是深渊。靠近桥边时先看击退方向，浮空可以跨越桥外的缺口。",
+    "sections": [
+      [
+        "生成表",
+        "第6层表  3/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "楼层出口"
+      ],
+      [
+        "继承布局",
+        "深渊桥 · ChasmBridgeRoom"
+      ]
+    ],
+    "links": [
+      "terrain/EXIT",
+      "room/ExitRoom",
+      "terrain/CHASM",
+      "i/PotionOfLevitation",
+      "room/ChasmBridgeRoom"
+    ],
+    "src": "levels/rooms/standard/exit/ChasmBridgeExitRoom.java#L32",
+    "group": "楼层出口",
+    "tags": "房间 楼层出口 ChasmBridgeExitRoom ChasmBridgeRoom"
+  },
+  {
+    "id": "room/ChasmExitRoom",
+    "name": "深渊斑块 · 出口",
+    "sub": "楼层出口",
+    "art": "terrain/EXIT",
+    "desc": "房内分布不规则深坑，狭窄地面将多个门连在一起。确认浮空剩余时间后再走捷径。",
+    "sections": [
+      [
+        "生成表",
+        "第21层表  2/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "深渊、楼层出口"
+      ],
+      [
+        "继承布局",
+        "深渊斑块 · ChasmRoom"
+      ]
+    ],
+    "links": [
+      "terrain/EXIT",
+      "room/ExitRoom",
+      "terrain/CHASM",
+      "i/ElixirOfFeatherFall",
+      "room/ChasmRoom"
+    ],
+    "src": "levels/rooms/standard/exit/ChasmExitRoom.java#L32",
+    "group": "楼层出口",
+    "tags": "房间 楼层出口 ChasmExitRoom ChasmRoom"
+  },
+  {
+    "id": "room/CircleBasinExitRoom",
+    "name": "环形水池 · 出口",
+    "sub": "楼层出口",
+    "art": "terrain/EXIT",
+    "desc": "圆形地貌围出水面和深渊，门内铺有通路。沿弧线移动可避开直线攻击，但要留意内侧的落差。",
+    "sections": [
+      [
+        "生成表",
+        "第2层表  1/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "楼层出口"
+      ],
+      [
+        "继承布局",
+        "环形水池 · CircleBasinRoom"
+      ]
+    ],
+    "links": [
+      "terrain/EXIT",
+      "room/ExitRoom",
+      "terrain/WATER",
+      "terrain/CHASM",
+      "room/CircleBasinRoom"
+    ],
+    "src": "levels/rooms/standard/exit/CircleBasinExitRoom.java#L31",
+    "group": "楼层出口",
+    "tags": "房间 楼层出口 CircleBasinExitRoom CircleBasinRoom"
+  },
+  {
+    "id": "room/CircleWallEntranceRoom",
+    "name": "圆形岩壁 · 入口",
+    "sub": "楼层入口",
+    "art": "terrain/ENTRANCE",
+    "desc": "圆形轮廓改变从房门向内的视线。贴壁绕行时可以借弧线甩开远程敌人的射界。",
+    "sections": [
+      [
+        "生成表",
+        "第11层表  1/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "楼层入口"
+      ],
+      [
+        "继承布局",
+        "圆形岩壁 · CircleWallRoom"
+      ]
+    ],
+    "links": [
+      "terrain/ENTRANCE",
+      "room/EntranceRoom",
+      "terrain/WALL",
+      "room/CircleWallRoom"
+    ],
+    "src": "levels/rooms/standard/exit/CircleWallEntranceRoom.java#L33",
+    "group": "楼层入口",
+    "tags": "房间 楼层入口 CircleWallEntranceRoom CircleWallRoom"
+  },
+  {
+    "id": "room/CircleWallExitRoom",
+    "name": "圆形岩壁 · 出口",
+    "sub": "楼层出口",
+    "art": "terrain/EXIT",
+    "desc": "圆形轮廓改变从房门向内的视线。贴壁绕行时可以借弧线甩开远程敌人的射界。",
+    "sections": [
+      [
+        "生成表",
+        "第11层表  1/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "楼层出口"
+      ],
+      [
+        "继承布局",
+        "圆形岩壁 · CircleWallRoom"
+      ]
+    ],
+    "links": [
+      "terrain/EXIT",
+      "room/ExitRoom",
+      "terrain/WALL",
+      "room/CircleWallRoom"
+    ],
+    "src": "levels/rooms/standard/exit/CircleWallExitRoom.java#L33",
+    "group": "楼层出口",
+    "tags": "房间 楼层出口 CircleWallExitRoom CircleWallRoom"
+  },
+  {
+    "id": "room/HallwayExitRoom",
+    "name": "铺毯长厅 · 出口",
+    "sub": "楼层出口",
+    "art": "terrain/EXIT",
+    "desc": "长厅以特殊地板和装饰引导路线。尽头的门与雕像可以作为定位参照，穿行前先确认直线射界。",
+    "sections": [
+      [
+        "生成表",
+        "第16层表  4/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "楼层出口"
+      ],
+      [
+        "继承布局",
+        "铺毯长厅 · HallwayRoom"
+      ]
+    ],
+    "links": [
+      "terrain/EXIT",
+      "room/ExitRoom",
+      "terrain/EMPTY_SP",
+      "terrain/STATUE_SP",
+      "room/HallwayRoom"
+    ],
+    "src": "levels/rooms/standard/exit/HallwayExitRoom.java#L31",
+    "group": "楼层出口",
+    "tags": "房间 楼层出口 HallwayExitRoom HallwayRoom"
+  },
+  {
+    "id": "room/LibraryHallExitRoom",
+    "name": "书架长廊 · 出口",
+    "sub": "楼层出口",
+    "art": "terrain/EXIT",
+    "desc": "成排书架隔开长廊，书架既能阻挡视线也会燃烧。点火前确认是否会打开敌人的射界。",
+    "sections": [
+      [
+        "生成表",
+        "第16层表  2/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "区域装饰、楼层出口"
+      ],
+      [
+        "继承布局",
+        "书架长廊 · LibraryHallRoom"
+      ]
+    ],
+    "links": [
+      "terrain/EXIT",
+      "room/ExitRoom",
+      "terrain/BOOKSHELF",
+      "i/PotionOfLiquidFlame",
+      "terrain/REGION_DECO",
+      "room/LibraryHallRoom"
+    ],
+    "src": "levels/rooms/standard/exit/LibraryHallExitRoom.java#L31",
+    "group": "楼层出口",
+    "tags": "房间 楼层出口 LibraryHallExitRoom LibraryHallRoom"
+  },
+  {
+    "id": "room/LibraryRingExitRoom",
+    "name": "环形书库 · 出口",
+    "sub": "楼层出口",
+    "art": "terrain/EXIT",
+    "desc": "环状书架把通道分成内外圈。绕过架角可以暂时脱离敌人视线，火灾会改变原有的掩体分布。",
+    "sections": [
+      [
+        "生成表",
+        "第16层表  1/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "特殊地板、楼层出口"
+      ],
+      [
+        "继承布局",
+        "环形书库 · LibraryRingRoom"
+      ]
+    ],
+    "links": [
+      "terrain/EXIT",
+      "room/ExitRoom",
+      "terrain/BOOKSHELF",
+      "terrain/EMPTY_SP",
+      "room/LibraryRingRoom"
+    ],
+    "src": "levels/rooms/standard/exit/LibraryRingExitRoom.java#L33",
+    "group": "楼层出口",
+    "tags": "房间 楼层出口 LibraryRingExitRoom LibraryRingRoom"
+  },
+  {
+    "id": "room/PillarsExitRoom",
+    "name": "柱廊 · 出口",
+    "sub": "楼层出口",
+    "art": "terrain/EXIT",
+    "desc": "柱列的疏密随房间尺寸调整。横向挪到柱后可阻断射线，再借柱间缺口观察追兵。",
+    "sections": [
+      [
+        "生成表",
+        "第6层表  2/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "楼层出口"
+      ],
+      [
+        "继承布局",
+        "柱廊 · PillarsRoom"
+      ]
+    ],
+    "links": [
+      "terrain/EXIT",
+      "room/ExitRoom",
+      "terrain/WALL",
+      "room/PillarsRoom"
+    ],
+    "src": "levels/rooms/standard/exit/PillarsExitRoom.java#L32",
+    "group": "楼层出口",
+    "tags": "房间 楼层出口 PillarsExitRoom PillarsRoom"
+  },
+  {
+    "id": "room/RegionDecoBridgeExitRoom",
+    "name": "区域装饰桥 · 出口",
+    "sub": "楼层出口",
+    "art": "terrain/EXIT",
+    "desc": "特殊地板组成桥面，区域装饰限制桥外移动。对付射手时要区分阻挡行走的装饰和遮挡视线的墙壁。",
+    "sections": [
+      [
+        "生成表",
+        "第11层表  3/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "区域装饰变体、楼层出口"
+      ],
+      [
+        "继承布局",
+        "区域装饰桥 · RegionDecoBridgeRoom"
+      ]
+    ],
+    "links": [
+      "terrain/EXIT",
+      "room/ExitRoom",
+      "terrain/REGION_DECO_ALT",
+      "terrain/EMPTY_SP",
+      "room/RegionDecoBridgeRoom"
+    ],
+    "src": "levels/rooms/standard/exit/RegionDecoBridgeExitRoom.java#L32",
+    "group": "楼层出口",
+    "tags": "房间 楼层出口 RegionDecoBridgeExitRoom RegionDecoBridgeRoom"
+  },
+  {
+    "id": "room/RegionDecoLineExitRoom",
+    "name": "装饰列阵 · 出口",
+    "sub": "楼层出口",
+    "art": "terrain/EXIT",
+    "desc": "区域装饰排列成线。它们限制通行，视线仍可穿过，适合与近战追兵隔开距离。",
+    "sections": [
+      [
+        "生成表",
+        "第6层表  4/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "区域装饰"
+      ],
+      [
+        "继承布局",
+        "雕像长列 · 出口 · StatueLineExitRoom"
+      ]
+    ],
+    "links": [
+      "terrain/EXIT",
+      "room/ExitRoom",
+      "terrain/REGION_DECO",
+      "room/StatueLineExitRoom"
+    ],
+    "src": "levels/rooms/standard/exit/RegionDecoLineExitRoom.java#L26",
+    "group": "楼层出口",
+    "tags": "房间 楼层出口 RegionDecoLineExitRoom StatueLineExitRoom"
+  },
+  {
+    "id": "room/RegionDecoPatchExitRoom",
+    "name": "装饰斑块 · 出口",
+    "sub": "楼层出口",
+    "art": "terrain/EXIT",
+    "desc": "成片装饰形成不规则障碍。遇到远程敌人时先找真正能挡视线的墙角。",
+    "sections": [
+      [
+        "生成表",
+        "第1层表  3/7\n第2层表  3/10\n第21层表  4/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "区域装饰、楼层出口"
+      ],
+      [
+        "继承布局",
+        "装饰斑块 · RegionDecoPatchRoom"
+      ]
+    ],
+    "links": [
+      "terrain/EXIT",
+      "room/ExitRoom",
+      "terrain/REGION_DECO",
+      "room/RegionDecoPatchRoom"
+    ],
+    "src": "levels/rooms/standard/exit/RegionDecoPatchExitRoom.java#L32",
+    "group": "楼层出口",
+    "tags": "房间 楼层出口 RegionDecoPatchExitRoom RegionDecoPatchRoom"
+  },
+  {
+    "id": "room/RingExitRoom",
+    "name": "回廊 · 出口",
+    "sub": "楼层出口",
+    "art": "terrain/EXIT",
+    "desc": "中心区域外围留有一圈通道。内侧可能布置门或物品，沿环路拉开距离后再检查中央。",
+    "sections": [
+      [
+        "生成表",
+        "第2层表  2/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "特殊地板、楼层出口"
+      ],
+      [
+        "继承布局",
+        "回廊 · RingRoom"
+      ]
+    ],
+    "links": [
+      "terrain/EXIT",
+      "room/ExitRoom",
+      "terrain/DOOR",
+      "terrain/EMPTY_SP",
+      "room/RingRoom"
+    ],
+    "src": "levels/rooms/standard/exit/RingExitRoom.java#L31",
+    "group": "楼层出口",
+    "tags": "房间 楼层出口 RingExitRoom RingRoom"
+  },
+  {
+    "id": "room/RitualExitRoom",
+    "name": "祭坛遗迹 · 出口",
+    "sub": "楼层出口",
+    "art": "terrain/EXIT",
+    "desc": "雕像、余烬和基座构成祭坛，可能出现药剂或卷轴。老法杖匠的蜡烛仪式另有专用房间。",
+    "sections": [
+      [
+        "生成表",
+        "第21层表  1/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "楼层出口"
+      ],
+      [
+        "继承布局",
+        "祭坛遗迹 · RitualRoom"
+      ]
+    ],
+    "links": [
+      "terrain/EXIT",
+      "room/ExitRoom",
+      "terrain/PEDESTAL",
+      "terrain/EMBERS",
+      "room/RitualSiteRoom",
+      "room/RitualRoom"
+    ],
+    "src": "levels/rooms/standard/exit/RitualExitRoom.java#L31",
+    "group": "楼层出口",
+    "tags": "房间 楼层出口 RitualExitRoom RitualRoom"
+  },
+  {
+    "id": "room/RuinsExitRoom",
+    "name": "断壁废墟 · 出口",
+    "sub": "楼层出口",
+    "art": "terrain/EXIT",
+    "desc": "残墙和装饰散落在房内。墙体的间隙会突然打开视野，靠近缺口时注意对面的远程单位。",
+    "sections": [
+      [
+        "生成表",
+        "第21层表  3/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "区域装饰、楼层出口"
+      ],
+      [
+        "继承布局",
+        "断壁废墟 · RuinsRoom"
+      ]
+    ],
+    "links": [
+      "terrain/EXIT",
+      "room/ExitRoom",
+      "terrain/WALL",
+      "terrain/REGION_DECO",
+      "room/RuinsRoom"
+    ],
+    "src": "levels/rooms/standard/exit/RuinsExitRoom.java#L32",
+    "group": "楼层出口",
+    "tags": "房间 楼层出口 RuinsExitRoom RuinsRoom"
+  },
+  {
+    "id": "room/StatueLineExitRoom",
+    "name": "雕像长列 · 出口",
+    "sub": "楼层出口",
+    "art": "terrain/EXIT",
+    "desc": "成排雕像在房内留出直线走廊。穿行前先确认出口，普通雕像保留视线。",
+    "sections": [
+      [
+        "布局涉及地形",
+        "楼层出口"
+      ],
+      [
+        "继承布局",
+        "雕像长列 · StatueLineRoom"
+      ]
+    ],
+    "links": [
+      "terrain/EXIT",
+      "room/ExitRoom",
+      "terrain/STATUE",
+      "room/StatueLineRoom"
+    ],
+    "src": "levels/rooms/standard/exit/StatueLineExitRoom.java#L31",
+    "group": "楼层出口",
+    "tags": "房间 楼层出口 StatueLineExitRoom StatueLineRoom"
+  },
+  {
+    "id": "room/StatuesExitRoom",
+    "name": "雕像大厅 · 出口",
+    "sub": "楼层出口",
+    "art": "terrain/EXIT",
+    "desc": "成组雕像和装饰围出通道。可以隔着雕像观察敌人，再选择合适的缺口接战。",
+    "sections": [
+      [
+        "生成表",
+        "第16层表  3/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "雕像、装饰地板、楼层出口"
+      ],
+      [
+        "继承布局",
+        "雕像大厅 · StatuesRoom"
+      ]
+    ],
+    "links": [
+      "terrain/EXIT",
+      "room/ExitRoom",
+      "terrain/STATUE",
+      "terrain/REGION_DECO",
+      "terrain/EMPTY_DECO",
+      "room/StatuesRoom"
+    ],
+    "src": "levels/rooms/standard/exit/StatuesExitRoom.java#L33",
+    "group": "楼层出口",
+    "tags": "房间 楼层出口 StatuesExitRoom StatuesRoom"
+  },
+  {
+    "id": "room/WaterBridgeExitRoom",
+    "name": "水上桥 · 出口",
+    "sub": "楼层出口",
+    "art": "terrain/EXIT",
+    "desc": "桥面之外铺着水。可离桥入水处理燃烧，但冻结和电击会改变水面的安全性。",
+    "sections": [
+      [
+        "生成表",
+        "第1层表  4/7\n第2层表  4/10\n列出各份独立权重表的起始层。共用同表的后续楼层沿用该比例，特殊楼层另有布局。"
+      ],
+      [
+        "布局涉及地形",
+        "楼层出口"
+      ],
+      [
+        "继承布局",
+        "水上桥 · WaterBridgeRoom"
+      ]
+    ],
+    "links": [
+      "terrain/EXIT",
+      "room/ExitRoom",
+      "terrain/WATER",
+      "terrain/EMPTY_SP",
+      "room/WaterBridgeRoom"
+    ],
+    "src": "levels/rooms/standard/exit/WaterBridgeExitRoom.java#L32",
+    "group": "楼层出口",
+    "tags": "房间 楼层出口 WaterBridgeExitRoom WaterBridgeRoom"
+  }
+]

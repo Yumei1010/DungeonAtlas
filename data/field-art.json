@@ -1,0 +1,3229 @@
+{
+  "Badge_1": [
+    "world/badges.png",
+    16,
+    0,
+    16,
+    16
+  ],
+  "Badge_10": [
+    "world/badges.png",
+    32,
+    16,
+    16,
+    16
+  ],
+  "Badge_100": [
+    "world/badges.png",
+    64,
+    192,
+    16,
+    16
+  ],
+  "Badge_101": [
+    "world/badges.png",
+    80,
+    192,
+    16,
+    16
+  ],
+  "Badge_102": [
+    "world/badges.png",
+    96,
+    192,
+    16,
+    16
+  ],
+  "Badge_103": [
+    "world/badges.png",
+    112,
+    192,
+    16,
+    16
+  ],
+  "Badge_104": [
+    "world/badges.png",
+    0,
+    208,
+    16,
+    16
+  ],
+  "Badge_105": [
+    "world/badges.png",
+    16,
+    208,
+    16,
+    16
+  ],
+  "Badge_106": [
+    "world/badges.png",
+    32,
+    208,
+    16,
+    16
+  ],
+  "Badge_107": [
+    "world/badges.png",
+    48,
+    208,
+    16,
+    16
+  ],
+  "Badge_108": [
+    "world/badges.png",
+    64,
+    208,
+    16,
+    16
+  ],
+  "Badge_109": [
+    "world/badges.png",
+    80,
+    208,
+    16,
+    16
+  ],
+  "Badge_11": [
+    "world/badges.png",
+    48,
+    16,
+    16,
+    16
+  ],
+  "Badge_110": [
+    "world/badges.png",
+    96,
+    208,
+    16,
+    16
+  ],
+  "Badge_111": [
+    "world/badges.png",
+    112,
+    208,
+    16,
+    16
+  ],
+  "Badge_12": [
+    "world/badges.png",
+    64,
+    16,
+    16,
+    16
+  ],
+  "Badge_120": [
+    "world/badges.png",
+    0,
+    240,
+    16,
+    16
+  ],
+  "Badge_121": [
+    "world/badges.png",
+    16,
+    240,
+    16,
+    16
+  ],
+  "Badge_122": [
+    "world/badges.png",
+    32,
+    240,
+    16,
+    16
+  ],
+  "Badge_123": [
+    "world/badges.png",
+    48,
+    240,
+    16,
+    16
+  ],
+  "Badge_124": [
+    "world/badges.png",
+    64,
+    240,
+    16,
+    16
+  ],
+  "Badge_125": [
+    "world/badges.png",
+    80,
+    240,
+    16,
+    16
+  ],
+  "Badge_126": [
+    "world/badges.png",
+    96,
+    240,
+    16,
+    16
+  ],
+  "Badge_127": [
+    "world/badges.png",
+    112,
+    240,
+    16,
+    16
+  ],
+  "Badge_13": [
+    "world/badges.png",
+    80,
+    16,
+    16,
+    16
+  ],
+  "Badge_14": [
+    "world/badges.png",
+    96,
+    16,
+    16,
+    16
+  ],
+  "Badge_15": [
+    "world/badges.png",
+    112,
+    16,
+    16,
+    16
+  ],
+  "Badge_16": [
+    "world/badges.png",
+    0,
+    32,
+    16,
+    16
+  ],
+  "Badge_17": [
+    "world/badges.png",
+    16,
+    32,
+    16,
+    16
+  ],
+  "Badge_18": [
+    "world/badges.png",
+    32,
+    32,
+    16,
+    16
+  ],
+  "Badge_19": [
+    "world/badges.png",
+    48,
+    32,
+    16,
+    16
+  ],
+  "Badge_2": [
+    "world/badges.png",
+    32,
+    0,
+    16,
+    16
+  ],
+  "Badge_20": [
+    "world/badges.png",
+    64,
+    32,
+    16,
+    16
+  ],
+  "Badge_21": [
+    "world/badges.png",
+    80,
+    32,
+    16,
+    16
+  ],
+  "Badge_22": [
+    "world/badges.png",
+    96,
+    32,
+    16,
+    16
+  ],
+  "Badge_23": [
+    "world/badges.png",
+    112,
+    32,
+    16,
+    16
+  ],
+  "Badge_24": [
+    "world/badges.png",
+    0,
+    48,
+    16,
+    16
+  ],
+  "Badge_3": [
+    "world/badges.png",
+    48,
+    0,
+    16,
+    16
+  ],
+  "Badge_32": [
+    "world/badges.png",
+    0,
+    64,
+    16,
+    16
+  ],
+  "Badge_33": [
+    "world/badges.png",
+    16,
+    64,
+    16,
+    16
+  ],
+  "Badge_34": [
+    "world/badges.png",
+    32,
+    64,
+    16,
+    16
+  ],
+  "Badge_35": [
+    "world/badges.png",
+    48,
+    64,
+    16,
+    16
+  ],
+  "Badge_36": [
+    "world/badges.png",
+    64,
+    64,
+    16,
+    16
+  ],
+  "Badge_37": [
+    "world/badges.png",
+    80,
+    64,
+    16,
+    16
+  ],
+  "Badge_38": [
+    "world/badges.png",
+    96,
+    64,
+    16,
+    16
+  ],
+  "Badge_39": [
+    "world/badges.png",
+    112,
+    64,
+    16,
+    16
+  ],
+  "Badge_4": [
+    "world/badges.png",
+    64,
+    0,
+    16,
+    16
+  ],
+  "Badge_40": [
+    "world/badges.png",
+    0,
+    80,
+    16,
+    16
+  ],
+  "Badge_41": [
+    "world/badges.png",
+    16,
+    80,
+    16,
+    16
+  ],
+  "Badge_42": [
+    "world/badges.png",
+    32,
+    80,
+    16,
+    16
+  ],
+  "Badge_43": [
+    "world/badges.png",
+    48,
+    80,
+    16,
+    16
+  ],
+  "Badge_44": [
+    "world/badges.png",
+    64,
+    80,
+    16,
+    16
+  ],
+  "Badge_45": [
+    "world/badges.png",
+    80,
+    80,
+    16,
+    16
+  ],
+  "Badge_46": [
+    "world/badges.png",
+    96,
+    80,
+    16,
+    16
+  ],
+  "Badge_47": [
+    "world/badges.png",
+    112,
+    80,
+    16,
+    16
+  ],
+  "Badge_48": [
+    "world/badges.png",
+    0,
+    96,
+    16,
+    16
+  ],
+  "Badge_49": [
+    "world/badges.png",
+    16,
+    96,
+    16,
+    16
+  ],
+  "Badge_5": [
+    "world/badges.png",
+    80,
+    0,
+    16,
+    16
+  ],
+  "Badge_50": [
+    "world/badges.png",
+    32,
+    96,
+    16,
+    16
+  ],
+  "Badge_51": [
+    "world/badges.png",
+    48,
+    96,
+    16,
+    16
+  ],
+  "Badge_52": [
+    "world/badges.png",
+    64,
+    96,
+    16,
+    16
+  ],
+  "Badge_53": [
+    "world/badges.png",
+    80,
+    96,
+    16,
+    16
+  ],
+  "Badge_54": [
+    "world/badges.png",
+    96,
+    96,
+    16,
+    16
+  ],
+  "Badge_55": [
+    "world/badges.png",
+    112,
+    96,
+    16,
+    16
+  ],
+  "Badge_56": [
+    "world/badges.png",
+    0,
+    112,
+    16,
+    16
+  ],
+  "Badge_57": [
+    "world/badges.png",
+    16,
+    112,
+    16,
+    16
+  ],
+  "Badge_6": [
+    "world/badges.png",
+    96,
+    0,
+    16,
+    16
+  ],
+  "Badge_64": [
+    "world/badges.png",
+    0,
+    128,
+    16,
+    16
+  ],
+  "Badge_65": [
+    "world/badges.png",
+    16,
+    128,
+    16,
+    16
+  ],
+  "Badge_66": [
+    "world/badges.png",
+    32,
+    128,
+    16,
+    16
+  ],
+  "Badge_67": [
+    "world/badges.png",
+    48,
+    128,
+    16,
+    16
+  ],
+  "Badge_68": [
+    "world/badges.png",
+    64,
+    128,
+    16,
+    16
+  ],
+  "Badge_69": [
+    "world/badges.png",
+    80,
+    128,
+    16,
+    16
+  ],
+  "Badge_7": [
+    "world/badges.png",
+    112,
+    0,
+    16,
+    16
+  ],
+  "Badge_70": [
+    "world/badges.png",
+    96,
+    128,
+    16,
+    16
+  ],
+  "Badge_71": [
+    "world/badges.png",
+    112,
+    128,
+    16,
+    16
+  ],
+  "Badge_72": [
+    "world/badges.png",
+    0,
+    144,
+    16,
+    16
+  ],
+  "Badge_73": [
+    "world/badges.png",
+    16,
+    144,
+    16,
+    16
+  ],
+  "Badge_74": [
+    "world/badges.png",
+    32,
+    144,
+    16,
+    16
+  ],
+  "Badge_75": [
+    "world/badges.png",
+    48,
+    144,
+    16,
+    16
+  ],
+  "Badge_76": [
+    "world/badges.png",
+    64,
+    144,
+    16,
+    16
+  ],
+  "Badge_77": [
+    "world/badges.png",
+    80,
+    144,
+    16,
+    16
+  ],
+  "Badge_78": [
+    "world/badges.png",
+    96,
+    144,
+    16,
+    16
+  ],
+  "Badge_79": [
+    "world/badges.png",
+    112,
+    144,
+    16,
+    16
+  ],
+  "Badge_8": [
+    "world/badges.png",
+    0,
+    16,
+    16,
+    16
+  ],
+  "Badge_80": [
+    "world/badges.png",
+    0,
+    160,
+    16,
+    16
+  ],
+  "Badge_81": [
+    "world/badges.png",
+    16,
+    160,
+    16,
+    16
+  ],
+  "Badge_82": [
+    "world/badges.png",
+    32,
+    160,
+    16,
+    16
+  ],
+  "Badge_83": [
+    "world/badges.png",
+    48,
+    160,
+    16,
+    16
+  ],
+  "Badge_84": [
+    "world/badges.png",
+    64,
+    160,
+    16,
+    16
+  ],
+  "Badge_85": [
+    "world/badges.png",
+    80,
+    160,
+    16,
+    16
+  ],
+  "Badge_86": [
+    "world/badges.png",
+    96,
+    160,
+    16,
+    16
+  ],
+  "Badge_87": [
+    "world/badges.png",
+    112,
+    160,
+    16,
+    16
+  ],
+  "Badge_9": [
+    "world/badges.png",
+    16,
+    16,
+    16,
+    16
+  ],
+  "Badge_96": [
+    "world/badges.png",
+    0,
+    192,
+    16,
+    16
+  ],
+  "Badge_97": [
+    "world/badges.png",
+    16,
+    192,
+    16,
+    16
+  ],
+  "Badge_98": [
+    "world/badges.png",
+    32,
+    192,
+    16,
+    16
+  ],
+  "Badge_99": [
+    "world/badges.png",
+    48,
+    192,
+    16,
+    16
+  ],
+  "Buff_0": [
+    "world/large_buffs.png",
+    0,
+    0,
+    16,
+    16
+  ],
+  "Buff_1": [
+    "world/large_buffs.png",
+    16,
+    0,
+    16,
+    16
+  ],
+  "Buff_10": [
+    "world/large_buffs.png",
+    160,
+    0,
+    16,
+    16
+  ],
+  "Buff_11": [
+    "world/large_buffs.png",
+    176,
+    0,
+    16,
+    16
+  ],
+  "Buff_12": [
+    "world/large_buffs.png",
+    192,
+    0,
+    16,
+    16
+  ],
+  "Buff_13": [
+    "world/large_buffs.png",
+    208,
+    0,
+    16,
+    16
+  ],
+  "Buff_14": [
+    "world/large_buffs.png",
+    224,
+    0,
+    16,
+    16
+  ],
+  "Buff_15": [
+    "world/large_buffs.png",
+    240,
+    0,
+    16,
+    16
+  ],
+  "Buff_16": [
+    "world/large_buffs.png",
+    0,
+    16,
+    16,
+    16
+  ],
+  "Buff_17": [
+    "world/large_buffs.png",
+    16,
+    16,
+    16,
+    16
+  ],
+  "Buff_18": [
+    "world/large_buffs.png",
+    32,
+    16,
+    16,
+    16
+  ],
+  "Buff_19": [
+    "world/large_buffs.png",
+    48,
+    16,
+    16,
+    16
+  ],
+  "Buff_2": [
+    "world/large_buffs.png",
+    32,
+    0,
+    16,
+    16
+  ],
+  "Buff_20": [
+    "world/large_buffs.png",
+    64,
+    16,
+    16,
+    16
+  ],
+  "Buff_21": [
+    "world/large_buffs.png",
+    80,
+    16,
+    16,
+    16
+  ],
+  "Buff_22": [
+    "world/large_buffs.png",
+    96,
+    16,
+    16,
+    16
+  ],
+  "Buff_23": [
+    "world/large_buffs.png",
+    112,
+    16,
+    16,
+    16
+  ],
+  "Buff_24": [
+    "world/large_buffs.png",
+    128,
+    16,
+    16,
+    16
+  ],
+  "Buff_25": [
+    "world/large_buffs.png",
+    144,
+    16,
+    16,
+    16
+  ],
+  "Buff_26": [
+    "world/large_buffs.png",
+    160,
+    16,
+    16,
+    16
+  ],
+  "Buff_27": [
+    "world/large_buffs.png",
+    176,
+    16,
+    16,
+    16
+  ],
+  "Buff_28": [
+    "world/large_buffs.png",
+    192,
+    16,
+    16,
+    16
+  ],
+  "Buff_29": [
+    "world/large_buffs.png",
+    208,
+    16,
+    16,
+    16
+  ],
+  "Buff_3": [
+    "world/large_buffs.png",
+    48,
+    0,
+    16,
+    16
+  ],
+  "Buff_30": [
+    "world/large_buffs.png",
+    224,
+    16,
+    16,
+    16
+  ],
+  "Buff_31": [
+    "world/large_buffs.png",
+    240,
+    16,
+    16,
+    16
+  ],
+  "Buff_32": [
+    "world/large_buffs.png",
+    0,
+    32,
+    16,
+    16
+  ],
+  "Buff_33": [
+    "world/large_buffs.png",
+    16,
+    32,
+    16,
+    16
+  ],
+  "Buff_34": [
+    "world/large_buffs.png",
+    32,
+    32,
+    16,
+    16
+  ],
+  "Buff_35": [
+    "world/large_buffs.png",
+    48,
+    32,
+    16,
+    16
+  ],
+  "Buff_36": [
+    "world/large_buffs.png",
+    64,
+    32,
+    16,
+    16
+  ],
+  "Buff_37": [
+    "world/large_buffs.png",
+    80,
+    32,
+    16,
+    16
+  ],
+  "Buff_38": [
+    "world/large_buffs.png",
+    96,
+    32,
+    16,
+    16
+  ],
+  "Buff_39": [
+    "world/large_buffs.png",
+    112,
+    32,
+    16,
+    16
+  ],
+  "Buff_4": [
+    "world/large_buffs.png",
+    64,
+    0,
+    16,
+    16
+  ],
+  "Buff_40": [
+    "world/large_buffs.png",
+    128,
+    32,
+    16,
+    16
+  ],
+  "Buff_41": [
+    "world/large_buffs.png",
+    144,
+    32,
+    16,
+    16
+  ],
+  "Buff_42": [
+    "world/large_buffs.png",
+    160,
+    32,
+    16,
+    16
+  ],
+  "Buff_43": [
+    "world/large_buffs.png",
+    176,
+    32,
+    16,
+    16
+  ],
+  "Buff_44": [
+    "world/large_buffs.png",
+    192,
+    32,
+    16,
+    16
+  ],
+  "Buff_45": [
+    "world/large_buffs.png",
+    208,
+    32,
+    16,
+    16
+  ],
+  "Buff_46": [
+    "world/large_buffs.png",
+    224,
+    32,
+    16,
+    16
+  ],
+  "Buff_47": [
+    "world/large_buffs.png",
+    240,
+    32,
+    16,
+    16
+  ],
+  "Buff_48": [
+    "world/large_buffs.png",
+    0,
+    48,
+    16,
+    16
+  ],
+  "Buff_49": [
+    "world/large_buffs.png",
+    16,
+    48,
+    16,
+    16
+  ],
+  "Buff_5": [
+    "world/large_buffs.png",
+    80,
+    0,
+    16,
+    16
+  ],
+  "Buff_50": [
+    "world/large_buffs.png",
+    32,
+    48,
+    16,
+    16
+  ],
+  "Buff_51": [
+    "world/large_buffs.png",
+    48,
+    48,
+    16,
+    16
+  ],
+  "Buff_52": [
+    "world/large_buffs.png",
+    64,
+    48,
+    16,
+    16
+  ],
+  "Buff_53": [
+    "world/large_buffs.png",
+    80,
+    48,
+    16,
+    16
+  ],
+  "Buff_54": [
+    "world/large_buffs.png",
+    96,
+    48,
+    16,
+    16
+  ],
+  "Buff_55": [
+    "world/large_buffs.png",
+    112,
+    48,
+    16,
+    16
+  ],
+  "Buff_56": [
+    "world/large_buffs.png",
+    128,
+    48,
+    16,
+    16
+  ],
+  "Buff_57": [
+    "world/large_buffs.png",
+    144,
+    48,
+    16,
+    16
+  ],
+  "Buff_58": [
+    "world/large_buffs.png",
+    160,
+    48,
+    16,
+    16
+  ],
+  "Buff_59": [
+    "world/large_buffs.png",
+    176,
+    48,
+    16,
+    16
+  ],
+  "Buff_6": [
+    "world/large_buffs.png",
+    96,
+    0,
+    16,
+    16
+  ],
+  "Buff_60": [
+    "world/large_buffs.png",
+    192,
+    48,
+    16,
+    16
+  ],
+  "Buff_61": [
+    "world/large_buffs.png",
+    208,
+    48,
+    16,
+    16
+  ],
+  "Buff_62": [
+    "world/large_buffs.png",
+    224,
+    48,
+    16,
+    16
+  ],
+  "Buff_63": [
+    "world/large_buffs.png",
+    240,
+    48,
+    16,
+    16
+  ],
+  "Buff_64": [
+    "world/large_buffs.png",
+    0,
+    64,
+    16,
+    16
+  ],
+  "Buff_65": [
+    "world/large_buffs.png",
+    16,
+    64,
+    16,
+    16
+  ],
+  "Buff_66": [
+    "world/large_buffs.png",
+    32,
+    64,
+    16,
+    16
+  ],
+  "Buff_67": [
+    "world/large_buffs.png",
+    48,
+    64,
+    16,
+    16
+  ],
+  "Buff_68": [
+    "world/large_buffs.png",
+    64,
+    64,
+    16,
+    16
+  ],
+  "Buff_69": [
+    "world/large_buffs.png",
+    80,
+    64,
+    16,
+    16
+  ],
+  "Buff_7": [
+    "world/large_buffs.png",
+    112,
+    0,
+    16,
+    16
+  ],
+  "Buff_70": [
+    "world/large_buffs.png",
+    96,
+    64,
+    16,
+    16
+  ],
+  "Buff_71": [
+    "world/large_buffs.png",
+    112,
+    64,
+    16,
+    16
+  ],
+  "Buff_72": [
+    "world/large_buffs.png",
+    128,
+    64,
+    16,
+    16
+  ],
+  "Buff_73": [
+    "world/large_buffs.png",
+    144,
+    64,
+    16,
+    16
+  ],
+  "Buff_74": [
+    "world/large_buffs.png",
+    160,
+    64,
+    16,
+    16
+  ],
+  "Buff_75": [
+    "world/large_buffs.png",
+    176,
+    64,
+    16,
+    16
+  ],
+  "Buff_76": [
+    "world/large_buffs.png",
+    192,
+    64,
+    16,
+    16
+  ],
+  "Buff_77": [
+    "world/large_buffs.png",
+    208,
+    64,
+    16,
+    16
+  ],
+  "Buff_78": [
+    "world/large_buffs.png",
+    224,
+    64,
+    16,
+    16
+  ],
+  "Buff_79": [
+    "world/large_buffs.png",
+    240,
+    64,
+    16,
+    16
+  ],
+  "Buff_8": [
+    "world/large_buffs.png",
+    128,
+    0,
+    16,
+    16
+  ],
+  "Buff_80": [
+    "world/large_buffs.png",
+    0,
+    80,
+    16,
+    16
+  ],
+  "Buff_81": [
+    "world/large_buffs.png",
+    16,
+    80,
+    16,
+    16
+  ],
+  "Buff_82": [
+    "world/large_buffs.png",
+    32,
+    80,
+    16,
+    16
+  ],
+  "Buff_83": [
+    "world/large_buffs.png",
+    48,
+    80,
+    16,
+    16
+  ],
+  "Buff_84": [
+    "world/large_buffs.png",
+    64,
+    80,
+    16,
+    16
+  ],
+  "Buff_85": [
+    "world/large_buffs.png",
+    80,
+    80,
+    16,
+    16
+  ],
+  "Buff_9": [
+    "world/large_buffs.png",
+    144,
+    0,
+    16,
+    16
+  ],
+  "ChallengeBadge": [
+    "heroes/icons.png",
+    144,
+    32,
+    15,
+    12
+  ],
+  "HeroIcon_0": [
+    "heroes/hero_icons.png",
+    0,
+    0,
+    16,
+    16
+  ],
+  "HeroIcon_1": [
+    "heroes/hero_icons.png",
+    16,
+    0,
+    16,
+    16
+  ],
+  "HeroIcon_10": [
+    "heroes/hero_icons.png",
+    32,
+    16,
+    16,
+    16
+  ],
+  "HeroIcon_11": [
+    "heroes/hero_icons.png",
+    48,
+    16,
+    16,
+    16
+  ],
+  "HeroIcon_16": [
+    "heroes/hero_icons.png",
+    0,
+    32,
+    16,
+    16
+  ],
+  "HeroIcon_17": [
+    "heroes/hero_icons.png",
+    16,
+    32,
+    16,
+    16
+  ],
+  "HeroIcon_18": [
+    "heroes/hero_icons.png",
+    32,
+    32,
+    16,
+    16
+  ],
+  "HeroIcon_19": [
+    "heroes/hero_icons.png",
+    48,
+    32,
+    16,
+    16
+  ],
+  "HeroIcon_2": [
+    "heroes/hero_icons.png",
+    32,
+    0,
+    16,
+    16
+  ],
+  "HeroIcon_20": [
+    "heroes/hero_icons.png",
+    64,
+    32,
+    16,
+    16
+  ],
+  "HeroIcon_21": [
+    "heroes/hero_icons.png",
+    80,
+    32,
+    16,
+    16
+  ],
+  "HeroIcon_22": [
+    "heroes/hero_icons.png",
+    96,
+    32,
+    16,
+    16
+  ],
+  "HeroIcon_23": [
+    "heroes/hero_icons.png",
+    112,
+    32,
+    16,
+    16
+  ],
+  "HeroIcon_24": [
+    "heroes/hero_icons.png",
+    0,
+    48,
+    16,
+    16
+  ],
+  "HeroIcon_25": [
+    "heroes/hero_icons.png",
+    16,
+    48,
+    16,
+    16
+  ],
+  "HeroIcon_26": [
+    "heroes/hero_icons.png",
+    32,
+    48,
+    16,
+    16
+  ],
+  "HeroIcon_27": [
+    "heroes/hero_icons.png",
+    48,
+    48,
+    16,
+    16
+  ],
+  "HeroIcon_28": [
+    "heroes/hero_icons.png",
+    64,
+    48,
+    16,
+    16
+  ],
+  "HeroIcon_29": [
+    "heroes/hero_icons.png",
+    80,
+    48,
+    16,
+    16
+  ],
+  "HeroIcon_3": [
+    "heroes/hero_icons.png",
+    48,
+    0,
+    16,
+    16
+  ],
+  "HeroIcon_30": [
+    "heroes/hero_icons.png",
+    96,
+    48,
+    16,
+    16
+  ],
+  "HeroIcon_31": [
+    "heroes/hero_icons.png",
+    112,
+    48,
+    16,
+    16
+  ],
+  "HeroIcon_32": [
+    "heroes/hero_icons.png",
+    0,
+    64,
+    16,
+    16
+  ],
+  "HeroIcon_33": [
+    "heroes/hero_icons.png",
+    16,
+    64,
+    16,
+    16
+  ],
+  "HeroIcon_34": [
+    "heroes/hero_icons.png",
+    32,
+    64,
+    16,
+    16
+  ],
+  "HeroIcon_4": [
+    "heroes/hero_icons.png",
+    64,
+    0,
+    16,
+    16
+  ],
+  "HeroIcon_5": [
+    "heroes/hero_icons.png",
+    80,
+    0,
+    16,
+    16
+  ],
+  "HeroIcon_6": [
+    "heroes/hero_icons.png",
+    96,
+    0,
+    16,
+    16
+  ],
+  "HeroIcon_7": [
+    "heroes/hero_icons.png",
+    112,
+    0,
+    16,
+    16
+  ],
+  "HeroIcon_8": [
+    "heroes/hero_icons.png",
+    0,
+    16,
+    16,
+    16
+  ],
+  "HeroIcon_9": [
+    "heroes/hero_icons.png",
+    16,
+    16,
+    16,
+    16
+  ],
+  "Hero_CLERIC": [
+    "heroes/avatars.png",
+    120,
+    0,
+    24,
+    32
+  ],
+  "Hero_DUELIST": [
+    "heroes/avatars.png",
+    96,
+    0,
+    24,
+    32
+  ],
+  "Hero_HUNTRESS": [
+    "heroes/avatars.png",
+    72,
+    0,
+    24,
+    32
+  ],
+  "Hero_MAGE": [
+    "heroes/avatars.png",
+    24,
+    0,
+    24,
+    32
+  ],
+  "Hero_ROGUE": [
+    "heroes/avatars.png",
+    48,
+    0,
+    24,
+    32
+  ],
+  "Hero_WARRIOR": [
+    "heroes/avatars.png",
+    0,
+    0,
+    24,
+    32
+  ],
+  "Talent_0": [
+    "heroes/talent_icons.png",
+    0,
+    0,
+    16,
+    16
+  ],
+  "Talent_1": [
+    "heroes/talent_icons.png",
+    16,
+    0,
+    16,
+    16
+  ],
+  "Talent_10": [
+    "heroes/talent_icons.png",
+    160,
+    0,
+    16,
+    16
+  ],
+  "Talent_100": [
+    "heroes/talent_icons.png",
+    64,
+    48,
+    16,
+    16
+  ],
+  "Talent_101": [
+    "heroes/talent_icons.png",
+    80,
+    48,
+    16,
+    16
+  ],
+  "Talent_102": [
+    "heroes/talent_icons.png",
+    96,
+    48,
+    16,
+    16
+  ],
+  "Talent_103": [
+    "heroes/talent_icons.png",
+    112,
+    48,
+    16,
+    16
+  ],
+  "Talent_104": [
+    "heroes/talent_icons.png",
+    128,
+    48,
+    16,
+    16
+  ],
+  "Talent_105": [
+    "heroes/talent_icons.png",
+    144,
+    48,
+    16,
+    16
+  ],
+  "Talent_106": [
+    "heroes/talent_icons.png",
+    160,
+    48,
+    16,
+    16
+  ],
+  "Talent_107": [
+    "heroes/talent_icons.png",
+    176,
+    48,
+    16,
+    16
+  ],
+  "Talent_108": [
+    "heroes/talent_icons.png",
+    192,
+    48,
+    16,
+    16
+  ],
+  "Talent_109": [
+    "heroes/talent_icons.png",
+    208,
+    48,
+    16,
+    16
+  ],
+  "Talent_11": [
+    "heroes/talent_icons.png",
+    176,
+    0,
+    16,
+    16
+  ],
+  "Talent_110": [
+    "heroes/talent_icons.png",
+    224,
+    48,
+    16,
+    16
+  ],
+  "Talent_111": [
+    "heroes/talent_icons.png",
+    240,
+    48,
+    16,
+    16
+  ],
+  "Talent_112": [
+    "heroes/talent_icons.png",
+    256,
+    48,
+    16,
+    16
+  ],
+  "Talent_113": [
+    "heroes/talent_icons.png",
+    272,
+    48,
+    16,
+    16
+  ],
+  "Talent_114": [
+    "heroes/talent_icons.png",
+    288,
+    48,
+    16,
+    16
+  ],
+  "Talent_115": [
+    "heroes/talent_icons.png",
+    304,
+    48,
+    16,
+    16
+  ],
+  "Talent_116": [
+    "heroes/talent_icons.png",
+    320,
+    48,
+    16,
+    16
+  ],
+  "Talent_117": [
+    "heroes/talent_icons.png",
+    336,
+    48,
+    16,
+    16
+  ],
+  "Talent_118": [
+    "heroes/talent_icons.png",
+    352,
+    48,
+    16,
+    16
+  ],
+  "Talent_119": [
+    "heroes/talent_icons.png",
+    368,
+    48,
+    16,
+    16
+  ],
+  "Talent_12": [
+    "heroes/talent_icons.png",
+    192,
+    0,
+    16,
+    16
+  ],
+  "Talent_120": [
+    "heroes/talent_icons.png",
+    384,
+    48,
+    16,
+    16
+  ],
+  "Talent_121": [
+    "heroes/talent_icons.png",
+    400,
+    48,
+    16,
+    16
+  ],
+  "Talent_122": [
+    "heroes/talent_icons.png",
+    416,
+    48,
+    16,
+    16
+  ],
+  "Talent_128": [
+    "heroes/talent_icons.png",
+    0,
+    64,
+    16,
+    16
+  ],
+  "Talent_129": [
+    "heroes/talent_icons.png",
+    16,
+    64,
+    16,
+    16
+  ],
+  "Talent_13": [
+    "heroes/talent_icons.png",
+    208,
+    0,
+    16,
+    16
+  ],
+  "Talent_130": [
+    "heroes/talent_icons.png",
+    32,
+    64,
+    16,
+    16
+  ],
+  "Talent_131": [
+    "heroes/talent_icons.png",
+    48,
+    64,
+    16,
+    16
+  ],
+  "Talent_132": [
+    "heroes/talent_icons.png",
+    64,
+    64,
+    16,
+    16
+  ],
+  "Talent_133": [
+    "heroes/talent_icons.png",
+    80,
+    64,
+    16,
+    16
+  ],
+  "Talent_134": [
+    "heroes/talent_icons.png",
+    96,
+    64,
+    16,
+    16
+  ],
+  "Talent_135": [
+    "heroes/talent_icons.png",
+    112,
+    64,
+    16,
+    16
+  ],
+  "Talent_136": [
+    "heroes/talent_icons.png",
+    128,
+    64,
+    16,
+    16
+  ],
+  "Talent_137": [
+    "heroes/talent_icons.png",
+    144,
+    64,
+    16,
+    16
+  ],
+  "Talent_138": [
+    "heroes/talent_icons.png",
+    160,
+    64,
+    16,
+    16
+  ],
+  "Talent_139": [
+    "heroes/talent_icons.png",
+    176,
+    64,
+    16,
+    16
+  ],
+  "Talent_14": [
+    "heroes/talent_icons.png",
+    224,
+    0,
+    16,
+    16
+  ],
+  "Talent_140": [
+    "heroes/talent_icons.png",
+    192,
+    64,
+    16,
+    16
+  ],
+  "Talent_141": [
+    "heroes/talent_icons.png",
+    208,
+    64,
+    16,
+    16
+  ],
+  "Talent_142": [
+    "heroes/talent_icons.png",
+    224,
+    64,
+    16,
+    16
+  ],
+  "Talent_143": [
+    "heroes/talent_icons.png",
+    240,
+    64,
+    16,
+    16
+  ],
+  "Talent_144": [
+    "heroes/talent_icons.png",
+    256,
+    64,
+    16,
+    16
+  ],
+  "Talent_145": [
+    "heroes/talent_icons.png",
+    272,
+    64,
+    16,
+    16
+  ],
+  "Talent_146": [
+    "heroes/talent_icons.png",
+    288,
+    64,
+    16,
+    16
+  ],
+  "Talent_147": [
+    "heroes/talent_icons.png",
+    304,
+    64,
+    16,
+    16
+  ],
+  "Talent_148": [
+    "heroes/talent_icons.png",
+    320,
+    64,
+    16,
+    16
+  ],
+  "Talent_149": [
+    "heroes/talent_icons.png",
+    336,
+    64,
+    16,
+    16
+  ],
+  "Talent_15": [
+    "heroes/talent_icons.png",
+    240,
+    0,
+    16,
+    16
+  ],
+  "Talent_150": [
+    "heroes/talent_icons.png",
+    352,
+    64,
+    16,
+    16
+  ],
+  "Talent_151": [
+    "heroes/talent_icons.png",
+    368,
+    64,
+    16,
+    16
+  ],
+  "Talent_152": [
+    "heroes/talent_icons.png",
+    384,
+    64,
+    16,
+    16
+  ],
+  "Talent_153": [
+    "heroes/talent_icons.png",
+    400,
+    64,
+    16,
+    16
+  ],
+  "Talent_154": [
+    "heroes/talent_icons.png",
+    416,
+    64,
+    16,
+    16
+  ],
+  "Talent_16": [
+    "heroes/talent_icons.png",
+    256,
+    0,
+    16,
+    16
+  ],
+  "Talent_160": [
+    "heroes/talent_icons.png",
+    0,
+    80,
+    16,
+    16
+  ],
+  "Talent_161": [
+    "heroes/talent_icons.png",
+    16,
+    80,
+    16,
+    16
+  ],
+  "Talent_162": [
+    "heroes/talent_icons.png",
+    32,
+    80,
+    16,
+    16
+  ],
+  "Talent_163": [
+    "heroes/talent_icons.png",
+    48,
+    80,
+    16,
+    16
+  ],
+  "Talent_164": [
+    "heroes/talent_icons.png",
+    64,
+    80,
+    16,
+    16
+  ],
+  "Talent_165": [
+    "heroes/talent_icons.png",
+    80,
+    80,
+    16,
+    16
+  ],
+  "Talent_166": [
+    "heroes/talent_icons.png",
+    96,
+    80,
+    16,
+    16
+  ],
+  "Talent_167": [
+    "heroes/talent_icons.png",
+    112,
+    80,
+    16,
+    16
+  ],
+  "Talent_168": [
+    "heroes/talent_icons.png",
+    128,
+    80,
+    16,
+    16
+  ],
+  "Talent_169": [
+    "heroes/talent_icons.png",
+    144,
+    80,
+    16,
+    16
+  ],
+  "Talent_17": [
+    "heroes/talent_icons.png",
+    272,
+    0,
+    16,
+    16
+  ],
+  "Talent_170": [
+    "heroes/talent_icons.png",
+    160,
+    80,
+    16,
+    16
+  ],
+  "Talent_171": [
+    "heroes/talent_icons.png",
+    176,
+    80,
+    16,
+    16
+  ],
+  "Talent_172": [
+    "heroes/talent_icons.png",
+    192,
+    80,
+    16,
+    16
+  ],
+  "Talent_173": [
+    "heroes/talent_icons.png",
+    208,
+    80,
+    16,
+    16
+  ],
+  "Talent_174": [
+    "heroes/talent_icons.png",
+    224,
+    80,
+    16,
+    16
+  ],
+  "Talent_175": [
+    "heroes/talent_icons.png",
+    240,
+    80,
+    16,
+    16
+  ],
+  "Talent_176": [
+    "heroes/talent_icons.png",
+    256,
+    80,
+    16,
+    16
+  ],
+  "Talent_177": [
+    "heroes/talent_icons.png",
+    272,
+    80,
+    16,
+    16
+  ],
+  "Talent_178": [
+    "heroes/talent_icons.png",
+    288,
+    80,
+    16,
+    16
+  ],
+  "Talent_179": [
+    "heroes/talent_icons.png",
+    304,
+    80,
+    16,
+    16
+  ],
+  "Talent_18": [
+    "heroes/talent_icons.png",
+    288,
+    0,
+    16,
+    16
+  ],
+  "Talent_180": [
+    "heroes/talent_icons.png",
+    320,
+    80,
+    16,
+    16
+  ],
+  "Talent_181": [
+    "heroes/talent_icons.png",
+    336,
+    80,
+    16,
+    16
+  ],
+  "Talent_182": [
+    "heroes/talent_icons.png",
+    352,
+    80,
+    16,
+    16
+  ],
+  "Talent_183": [
+    "heroes/talent_icons.png",
+    368,
+    80,
+    16,
+    16
+  ],
+  "Talent_184": [
+    "heroes/talent_icons.png",
+    384,
+    80,
+    16,
+    16
+  ],
+  "Talent_185": [
+    "heroes/talent_icons.png",
+    400,
+    80,
+    16,
+    16
+  ],
+  "Talent_186": [
+    "heroes/talent_icons.png",
+    416,
+    80,
+    16,
+    16
+  ],
+  "Talent_19": [
+    "heroes/talent_icons.png",
+    304,
+    0,
+    16,
+    16
+  ],
+  "Talent_2": [
+    "heroes/talent_icons.png",
+    32,
+    0,
+    16,
+    16
+  ],
+  "Talent_20": [
+    "heroes/talent_icons.png",
+    320,
+    0,
+    16,
+    16
+  ],
+  "Talent_21": [
+    "heroes/talent_icons.png",
+    336,
+    0,
+    16,
+    16
+  ],
+  "Talent_215": [
+    "heroes/talent_icons.png",
+    368,
+    96,
+    16,
+    16
+  ],
+  "Talent_216": [
+    "heroes/talent_icons.png",
+    384,
+    96,
+    16,
+    16
+  ],
+  "Talent_217": [
+    "heroes/talent_icons.png",
+    400,
+    96,
+    16,
+    16
+  ],
+  "Talent_218": [
+    "heroes/talent_icons.png",
+    416,
+    96,
+    16,
+    16
+  ],
+  "Talent_22": [
+    "heroes/talent_icons.png",
+    352,
+    0,
+    16,
+    16
+  ],
+  "Talent_23": [
+    "heroes/talent_icons.png",
+    368,
+    0,
+    16,
+    16
+  ],
+  "Talent_24": [
+    "heroes/talent_icons.png",
+    384,
+    0,
+    16,
+    16
+  ],
+  "Talent_25": [
+    "heroes/talent_icons.png",
+    400,
+    0,
+    16,
+    16
+  ],
+  "Talent_26": [
+    "heroes/talent_icons.png",
+    416,
+    0,
+    16,
+    16
+  ],
+  "Talent_3": [
+    "heroes/talent_icons.png",
+    48,
+    0,
+    16,
+    16
+  ],
+  "Talent_32": [
+    "heroes/talent_icons.png",
+    0,
+    16,
+    16,
+    16
+  ],
+  "Talent_33": [
+    "heroes/talent_icons.png",
+    16,
+    16,
+    16,
+    16
+  ],
+  "Talent_34": [
+    "heroes/talent_icons.png",
+    32,
+    16,
+    16,
+    16
+  ],
+  "Talent_35": [
+    "heroes/talent_icons.png",
+    48,
+    16,
+    16,
+    16
+  ],
+  "Talent_36": [
+    "heroes/talent_icons.png",
+    64,
+    16,
+    16,
+    16
+  ],
+  "Talent_37": [
+    "heroes/talent_icons.png",
+    80,
+    16,
+    16,
+    16
+  ],
+  "Talent_38": [
+    "heroes/talent_icons.png",
+    96,
+    16,
+    16,
+    16
+  ],
+  "Talent_39": [
+    "heroes/talent_icons.png",
+    112,
+    16,
+    16,
+    16
+  ],
+  "Talent_4": [
+    "heroes/talent_icons.png",
+    64,
+    0,
+    16,
+    16
+  ],
+  "Talent_40": [
+    "heroes/talent_icons.png",
+    128,
+    16,
+    16,
+    16
+  ],
+  "Talent_41": [
+    "heroes/talent_icons.png",
+    144,
+    16,
+    16,
+    16
+  ],
+  "Talent_42": [
+    "heroes/talent_icons.png",
+    160,
+    16,
+    16,
+    16
+  ],
+  "Talent_43": [
+    "heroes/talent_icons.png",
+    176,
+    16,
+    16,
+    16
+  ],
+  "Talent_44": [
+    "heroes/talent_icons.png",
+    192,
+    16,
+    16,
+    16
+  ],
+  "Talent_45": [
+    "heroes/talent_icons.png",
+    208,
+    16,
+    16,
+    16
+  ],
+  "Talent_46": [
+    "heroes/talent_icons.png",
+    224,
+    16,
+    16,
+    16
+  ],
+  "Talent_47": [
+    "heroes/talent_icons.png",
+    240,
+    16,
+    16,
+    16
+  ],
+  "Talent_48": [
+    "heroes/talent_icons.png",
+    256,
+    16,
+    16,
+    16
+  ],
+  "Talent_49": [
+    "heroes/talent_icons.png",
+    272,
+    16,
+    16,
+    16
+  ],
+  "Talent_5": [
+    "heroes/talent_icons.png",
+    80,
+    0,
+    16,
+    16
+  ],
+  "Talent_50": [
+    "heroes/talent_icons.png",
+    288,
+    16,
+    16,
+    16
+  ],
+  "Talent_51": [
+    "heroes/talent_icons.png",
+    304,
+    16,
+    16,
+    16
+  ],
+  "Talent_52": [
+    "heroes/talent_icons.png",
+    320,
+    16,
+    16,
+    16
+  ],
+  "Talent_53": [
+    "heroes/talent_icons.png",
+    336,
+    16,
+    16,
+    16
+  ],
+  "Talent_54": [
+    "heroes/talent_icons.png",
+    352,
+    16,
+    16,
+    16
+  ],
+  "Talent_55": [
+    "heroes/talent_icons.png",
+    368,
+    16,
+    16,
+    16
+  ],
+  "Talent_56": [
+    "heroes/talent_icons.png",
+    384,
+    16,
+    16,
+    16
+  ],
+  "Talent_57": [
+    "heroes/talent_icons.png",
+    400,
+    16,
+    16,
+    16
+  ],
+  "Talent_58": [
+    "heroes/talent_icons.png",
+    416,
+    16,
+    16,
+    16
+  ],
+  "Talent_6": [
+    "heroes/talent_icons.png",
+    96,
+    0,
+    16,
+    16
+  ],
+  "Talent_64": [
+    "heroes/talent_icons.png",
+    0,
+    32,
+    16,
+    16
+  ],
+  "Talent_65": [
+    "heroes/talent_icons.png",
+    16,
+    32,
+    16,
+    16
+  ],
+  "Talent_66": [
+    "heroes/talent_icons.png",
+    32,
+    32,
+    16,
+    16
+  ],
+  "Talent_67": [
+    "heroes/talent_icons.png",
+    48,
+    32,
+    16,
+    16
+  ],
+  "Talent_68": [
+    "heroes/talent_icons.png",
+    64,
+    32,
+    16,
+    16
+  ],
+  "Talent_69": [
+    "heroes/talent_icons.png",
+    80,
+    32,
+    16,
+    16
+  ],
+  "Talent_7": [
+    "heroes/talent_icons.png",
+    112,
+    0,
+    16,
+    16
+  ],
+  "Talent_70": [
+    "heroes/talent_icons.png",
+    96,
+    32,
+    16,
+    16
+  ],
+  "Talent_71": [
+    "heroes/talent_icons.png",
+    112,
+    32,
+    16,
+    16
+  ],
+  "Talent_72": [
+    "heroes/talent_icons.png",
+    128,
+    32,
+    16,
+    16
+  ],
+  "Talent_73": [
+    "heroes/talent_icons.png",
+    144,
+    32,
+    16,
+    16
+  ],
+  "Talent_74": [
+    "heroes/talent_icons.png",
+    160,
+    32,
+    16,
+    16
+  ],
+  "Talent_75": [
+    "heroes/talent_icons.png",
+    176,
+    32,
+    16,
+    16
+  ],
+  "Talent_76": [
+    "heroes/talent_icons.png",
+    192,
+    32,
+    16,
+    16
+  ],
+  "Talent_77": [
+    "heroes/talent_icons.png",
+    208,
+    32,
+    16,
+    16
+  ],
+  "Talent_78": [
+    "heroes/talent_icons.png",
+    224,
+    32,
+    16,
+    16
+  ],
+  "Talent_79": [
+    "heroes/talent_icons.png",
+    240,
+    32,
+    16,
+    16
+  ],
+  "Talent_8": [
+    "heroes/talent_icons.png",
+    128,
+    0,
+    16,
+    16
+  ],
+  "Talent_80": [
+    "heroes/talent_icons.png",
+    256,
+    32,
+    16,
+    16
+  ],
+  "Talent_81": [
+    "heroes/talent_icons.png",
+    272,
+    32,
+    16,
+    16
+  ],
+  "Talent_82": [
+    "heroes/talent_icons.png",
+    288,
+    32,
+    16,
+    16
+  ],
+  "Talent_83": [
+    "heroes/talent_icons.png",
+    304,
+    32,
+    16,
+    16
+  ],
+  "Talent_84": [
+    "heroes/talent_icons.png",
+    320,
+    32,
+    16,
+    16
+  ],
+  "Talent_85": [
+    "heroes/talent_icons.png",
+    336,
+    32,
+    16,
+    16
+  ],
+  "Talent_86": [
+    "heroes/talent_icons.png",
+    352,
+    32,
+    16,
+    16
+  ],
+  "Talent_87": [
+    "heroes/talent_icons.png",
+    368,
+    32,
+    16,
+    16
+  ],
+  "Talent_88": [
+    "heroes/talent_icons.png",
+    384,
+    32,
+    16,
+    16
+  ],
+  "Talent_89": [
+    "heroes/talent_icons.png",
+    400,
+    32,
+    16,
+    16
+  ],
+  "Talent_9": [
+    "heroes/talent_icons.png",
+    144,
+    0,
+    16,
+    16
+  ],
+  "Talent_90": [
+    "heroes/talent_icons.png",
+    416,
+    32,
+    16,
+    16
+  ],
+  "Talent_96": [
+    "heroes/talent_icons.png",
+    0,
+    48,
+    16,
+    16
+  ],
+  "Talent_97": [
+    "heroes/talent_icons.png",
+    16,
+    48,
+    16,
+    16
+  ],
+  "Talent_98": [
+    "heroes/talent_icons.png",
+    32,
+    48,
+    16,
+    16
+  ],
+  "Talent_99": [
+    "heroes/talent_icons.png",
+    48,
+    48,
+    16,
+    16
+  ],
+  "terrain/ALCHEMY": [
+    "world/tiles_sewers.png",
+    0,
+    64,
+    16,
+    16
+  ],
+  "terrain/BARRICADE": [
+    "world/tiles_sewers.png",
+    16,
+    64,
+    16,
+    16
+  ],
+  "terrain/BOOKSHELF": [
+    "world/tiles_sewers.png",
+    32,
+    48,
+    16,
+    16
+  ],
+  "terrain/CHASM": [
+    "world/tiles_sewers.png",
+    144,
+    16,
+    16,
+    16
+  ],
+  "terrain/CRYSTAL_DOOR": [
+    "world/tiles_sewers.png",
+    176,
+    48,
+    16,
+    16
+  ],
+  "terrain/CUSTOM_DECO": [
+    "world/tiles_sewers.png",
+    0,
+    0,
+    16,
+    16
+  ],
+  "terrain/CUSTOM_DECO_EMPTY": [
+    "world/tiles_sewers.png",
+    0,
+    0,
+    16,
+    16
+  ],
+  "terrain/CUSTOM_DECO_WTR": [
+    "world/water0.png",
+    0,
+    0,
+    16,
+    16
+  ],
+  "terrain/DOOR": [
+    "world/tiles_sewers.png",
+    128,
+    48,
+    16,
+    16
+  ],
+  "terrain/EMBERS": [
+    "world/tiles_sewers.png",
+    48,
+    0,
+    16,
+    16
+  ],
+  "terrain/EMPTY": [
+    "world/tiles_sewers.png",
+    0,
+    0,
+    16,
+    16
+  ],
+  "terrain/EMPTY_DECO": [
+    "world/tiles_sewers.png",
+    16,
+    0,
+    16,
+    16
+  ],
+  "terrain/EMPTY_SP": [
+    "world/tiles_sewers.png",
+    64,
+    0,
+    16,
+    16
+  ],
+  "terrain/EMPTY_WELL": [
+    "world/tiles_sewers.png",
+    48,
+    16,
+    16,
+    16
+  ],
+  "terrain/ENTRANCE": [
+    "world/tiles_sewers.png",
+    0,
+    16,
+    16,
+    16
+  ],
+  "terrain/ENTRANCE_SP": [
+    "world/tiles_sewers.png",
+    96,
+    16,
+    16,
+    16
+  ],
+  "terrain/EXIT": [
+    "world/tiles_sewers.png",
+    16,
+    16,
+    16,
+    16
+  ],
+  "terrain/FURROWED_GRASS": [
+    "world/tiles_sewers.png",
+    48,
+    64,
+    16,
+    16
+  ],
+  "terrain/GRASS": [
+    "world/tiles_sewers.png",
+    32,
+    0,
+    16,
+    16
+  ],
+  "terrain/HERO_LKD_DR": [
+    "world/tiles_sewers.png",
+    160,
+    48,
+    16,
+    16
+  ],
+  "terrain/HIGH_GRASS": [
+    "world/tiles_sewers.png",
+    32,
+    64,
+    16,
+    16
+  ],
+  "terrain/INACTIVE_TRAP": [
+    "world/terrain_features.png",
+    128,
+    80,
+    16,
+    16
+  ],
+  "terrain/LOCKED_DOOR": [
+    "world/tiles_sewers.png",
+    160,
+    48,
+    16,
+    16
+  ],
+  "terrain/LOCKED_EXIT": [
+    "world/tiles_sewers.png",
+    208,
+    48,
+    16,
+    16
+  ],
+  "terrain/MINE_BOULDER": [
+    "world/tiles_caves_gnoll.png",
+    192,
+    64,
+    16,
+    16
+  ],
+  "terrain/MINE_CRYSTAL": [
+    "world/tiles_caves_crystal.png",
+    192,
+    64,
+    16,
+    16
+  ],
+  "terrain/OPEN_DOOR": [
+    "world/tiles_sewers.png",
+    144,
+    48,
+    16,
+    16
+  ],
+  "terrain/PEDESTAL": [
+    "world/tiles_sewers.png",
+    64,
+    16,
+    16,
+    16
+  ],
+  "terrain/REGION_DECO": [
+    "world/tiles_sewers.png",
+    160,
+    64,
+    16,
+    16
+  ],
+  "terrain/REGION_DECO_ALT": [
+    "world/tiles_sewers.png",
+    176,
+    64,
+    16,
+    16
+  ],
+  "terrain/SECRET_DOOR": [
+    "world/tiles_sewers.png",
+    0,
+    48,
+    16,
+    16
+  ],
+  "terrain/SECRET_TRAP": [
+    "world/tiles_sewers.png",
+    0,
+    0,
+    16,
+    16
+  ],
+  "terrain/STATUE": [
+    "world/tiles_sewers.png",
+    128,
+    64,
+    16,
+    16
+  ],
+  "terrain/STATUE_SP": [
+    "world/tiles_sewers.png",
+    144,
+    64,
+    16,
+    16
+  ],
+  "terrain/TRAP": [
+    "world/terrain_features.png",
+    112,
+    80,
+    16,
+    16
+  ],
+  "terrain/UNLOCKED_EXIT": [
+    "world/tiles_sewers.png",
+    192,
+    48,
+    16,
+    16
+  ],
+  "terrain/WALL": [
+    "world/tiles_sewers.png",
+    0,
+    48,
+    16,
+    16
+  ],
+  "terrain/WALL_DECO": [
+    "world/tiles_sewers.png",
+    16,
+    48,
+    16,
+    16
+  ],
+  "terrain/WATER": [
+    "world/water0.png",
+    0,
+    0,
+    16,
+    16
+  ],
+  "terrain/WELL": [
+    "world/tiles_sewers.png",
+    32,
+    16,
+    16,
+    16
+  ],
+  "trap/AlarmTrap": [
+    "world/terrain_features.png",
+    0,
+    0,
+    16,
+    16
+  ],
+  "trap/BlazingTrap": [
+    "world/terrain_features.png",
+    16,
+    48,
+    16,
+    16
+  ],
+  "trap/BurningTrap": [
+    "world/terrain_features.png",
+    16,
+    0,
+    16,
+    16
+  ],
+  "trap/ChillingTrap": [
+    "world/terrain_features.png",
+    96,
+    0,
+    16,
+    16
+  ],
+  "trap/ConfusionTrap": [
+    "world/terrain_features.png",
+    64,
+    32,
+    16,
+    16
+  ],
+  "trap/CorrosionTrap": [
+    "world/terrain_features.png",
+    112,
+    32,
+    16,
+    16
+  ],
+  "trap/CursingTrap": [
+    "world/terrain_features.png",
+    80,
+    16,
+    16,
+    16
+  ],
+  "trap/DisarmingTrap": [
+    "world/terrain_features.png",
+    0,
+    96,
+    16,
+    16
+  ],
+  "trap/DisintegrationTrap": [
+    "world/terrain_features.png",
+    80,
+    80,
+    16,
+    16
+  ],
+  "trap/DistortionTrap": [
+    "world/terrain_features.png",
+    64,
+    96,
+    16,
+    16
+  ],
+  "trap/ExplosiveTrap": [
+    "world/terrain_features.png",
+    16,
+    64,
+    16,
+    16
+  ],
+  "trap/FlashingTrap": [
+    "world/terrain_features.png",
+    112,
+    48,
+    16,
+    16
+  ],
+  "trap/FlockTrap": [
+    "world/terrain_features.png",
+    96,
+    16,
+    16,
+    16
+  ],
+  "trap/FrostTrap": [
+    "world/terrain_features.png",
+    96,
+    48,
+    16,
+    16
+  ],
+  "trap/GatewayTrap": [
+    "world/terrain_features.png",
+    64,
+    80,
+    16,
+    16
+  ],
+  "trap/GeyserTrap": [
+    "world/terrain_features.png",
+    64,
+    64,
+    16,
+    16
+  ],
+  "trap/GnollRockfallTrap": [
+    "world/terrain_features.png",
+    112,
+    64,
+    16,
+    16
+  ],
+  "trap/GrimTrap": [
+    "world/terrain_features.png",
+    112,
+    96,
+    16,
+    16
+  ],
+  "trap/GrippingTrap": [
+    "world/terrain_features.png",
+    112,
+    0,
+    16,
+    16
+  ],
+  "trap/GuardianTrap": [
+    "world/terrain_features.png",
+    0,
+    48,
+    16,
+    16
+  ],
+  "trap/OozeTrap": [
+    "world/terrain_features.png",
+    48,
+    0,
+    16,
+    16
+  ],
+  "trap/PitfallTrap": [
+    "world/terrain_features.png",
+    0,
+    64,
+    16,
+    16
+  ],
+  "trap/PoisonDartTrap": [
+    "world/terrain_features.png",
+    48,
+    80,
+    16,
+    16
+  ],
+  "trap/RockfallTrap": [
+    "world/terrain_features.png",
+    112,
+    64,
+    16,
+    16
+  ],
+  "trap/ShockingTrap": [
+    "world/terrain_features.png",
+    32,
+    0,
+    16,
+    16
+  ],
+  "trap/StormTrap": [
+    "world/terrain_features.png",
+    32,
+    48,
+    16,
+    16
+  ],
+  "trap/SummoningTrap": [
+    "world/terrain_features.png",
+    64,
+    16,
+    16,
+    16
+  ],
+  "trap/TeleportationTrap": [
+    "world/terrain_features.png",
+    64,
+    0,
+    16,
+    16
+  ],
+  "trap/TenguDartTrap": [
+    "world/terrain_features.png",
+    48,
+    80,
+    16,
+    16
+  ],
+  "trap/ToxicTrap": [
+    "world/terrain_features.png",
+    48,
+    32,
+    16,
+    16
+  ],
+  "trap/WarpingTrap": [
+    "world/terrain_features.png",
+    64,
+    48,
+    16,
+    16
+  ],
+  "trap/WeakeningTrap": [
+    "world/terrain_features.png",
+    48,
+    16,
+    16,
+    16
+  ],
+  "trap/WornDartTrap": [
+    "world/terrain_features.png",
+    112,
+    80,
+    16,
+    16
+  ]
+}

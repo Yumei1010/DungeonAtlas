@@ -1,0 +1,597 @@
+{
+  "encounter/Albino": [
+    "rat.png",
+    0,
+    15,
+    16,
+    15
+  ],
+  "encounter/GnollExile": [
+    "gnoll.png",
+    0,
+    15,
+    12,
+    15
+  ],
+  "encounter/HermitCrab": [
+    "crab.png",
+    0,
+    16,
+    16,
+    16
+  ],
+  "encounter/CausticSlime": [
+    "slime.png",
+    0,
+    12,
+    14,
+    12
+  ],
+  "encounter/Bandit": [
+    "thief.png",
+    0,
+    13,
+    12,
+    13
+  ],
+  "encounter/SpectralNecromancer": [
+    "necromancer.png",
+    0,
+    16,
+    16,
+    16
+  ],
+  "encounter/ArmoredBrute": [
+    "brute.png",
+    0,
+    16,
+    12,
+    16
+  ],
+  "encounter/DM201": [
+    "dm200.png",
+    0,
+    18,
+    21,
+    18
+  ],
+  "encounter/Senior": [
+    "monk.png",
+    15,
+    14,
+    15,
+    14
+  ],
+  "encounter/ChaosElemental": [
+    "elemental.png",
+    168,
+    14,
+    12,
+    14
+  ],
+  "encounter/Acidic": [
+    "scorpio.png",
+    0,
+    17,
+    17,
+    17
+  ],
+  "encounter/TormentedSpirit": [
+    "wraith.png",
+    0,
+    15,
+    14,
+    15
+  ],
+  "encounter/PhantomPiranha": [
+    "piranha.png",
+    0,
+    16,
+    12,
+    16
+  ],
+  "encounter/CrystalMimic": [
+    "mimic.png",
+    48,
+    32,
+    16,
+    16
+  ],
+  "encounter/ArmoredStatue": [
+    "statue.png",
+    12,
+    30,
+    12,
+    15
+  ],
+  "encounter/RedShaman": [
+    "shaman.png",
+    0,
+    0,
+    12,
+    15
+  ],
+  "encounter/BlueShaman": [
+    "shaman.png",
+    0,
+    15,
+    12,
+    15
+  ],
+  "encounter/PurpleShaman": [
+    "shaman.png",
+    0,
+    30,
+    12,
+    15
+  ],
+  "encounter/FireElemental": [
+    "elemental.png",
+    0,
+    0,
+    12,
+    14
+  ],
+  "encounter/FrostElemental": [
+    "elemental.png",
+    336,
+    0,
+    12,
+    14
+  ],
+  "encounter/ShockElemental": [
+    "elemental.png",
+    0,
+    14,
+    12,
+    14
+  ],
+  "encounter/DemonSpawner": [
+    "spawner.png",
+    0,
+    0,
+    16,
+    16
+  ],
+  "encounter/RipperDemon": [
+    "ripper.png",
+    15,
+    0,
+    15,
+    14
+  ],
+  "encounter/Wraith": [
+    "wraith.png",
+    0,
+    0,
+    14,
+    15
+  ],
+  "encounter/Piranha": [
+    "piranha.png",
+    0,
+    0,
+    12,
+    16
+  ],
+  "encounter/Mimic": [
+    "mimic.png",
+    48,
+    0,
+    16,
+    16
+  ],
+  "encounter/GoldenMimic": [
+    "mimic.png",
+    48,
+    16,
+    16,
+    16
+  ],
+  "encounter/EbonyMimic": [
+    "mimic.png",
+    48,
+    48,
+    16,
+    16
+  ],
+  "encounter/Statue": [
+    "statue.png",
+    0,
+    0,
+    12,
+    15
+  ],
+  "encounter/Guardian": [
+    "statue.png",
+    0,
+    0,
+    12,
+    15
+  ],
+  "encounter/Sentry": [
+    "sentry.png",
+    0,
+    0,
+    8,
+    15
+  ],
+  "encounter/FetidRat": [
+    "rat.png",
+    0,
+    30,
+    16,
+    15
+  ],
+  "encounter/GnollTrickster": [
+    "gnoll.png",
+    0,
+    30,
+    12,
+    15
+  ],
+  "encounter/GreatCrab": [
+    "crab.png",
+    0,
+    32,
+    16,
+    16
+  ],
+  "encounter/NewbornFireElemental": [
+    "elemental.png",
+    168,
+    0,
+    12,
+    14
+  ],
+  "encounter/RotHeart": [
+    "rot_heart.png",
+    0,
+    0,
+    16,
+    16
+  ],
+  "encounter/RotLasher": [
+    "rot_lasher.png",
+    0,
+    0,
+    12,
+    16
+  ],
+  "encounter/CrystalWisp": [
+    "crystal_wisp.png",
+    0,
+    0,
+    12,
+    14
+  ],
+  "encounter/CrystalGuardian": [
+    "crystal_guardian.png",
+    0,
+    0,
+    12,
+    15
+  ],
+  "encounter/CrystalSpire": [
+    "crystal_spire.png",
+    0,
+    0,
+    29,
+    40
+  ],
+  "encounter/GnollGuard": [
+    "gnoll_guard.png",
+    0,
+    0,
+    12,
+    16
+  ],
+  "encounter/GnollSapper": [
+    "gnoll_sapper.png",
+    0,
+    0,
+    12,
+    15
+  ],
+  "encounter/GnollGeomancer": [
+    "gnoll_geomancer.png",
+    0,
+    0,
+    12,
+    16
+  ],
+  "encounter/VaultSkeleton": [
+    "skeleton.png",
+    0,
+    16,
+    12,
+    16
+  ],
+  "encounter/VaultDM100": [
+    "dm100.png",
+    0,
+    14,
+    16,
+    14
+  ],
+  "encounter/VaultShaman": [
+    "shaman.png",
+    0,
+    45,
+    12,
+    15
+  ],
+  "encounter/VaultDM200": [
+    "dm200.png",
+    0,
+    36,
+    21,
+    18
+  ],
+  "encounter/VaultGhoul": [
+    "ghoul.png",
+    0,
+    0,
+    12,
+    14
+  ],
+  "encounter/VaultGolem": [
+    "golem.png",
+    0,
+    0,
+    17,
+    19
+  ],
+  "encounter/VaultElemental": [
+    "elemental.png",
+    0,
+    0,
+    12,
+    14
+  ],
+  "encounter/VaultSentry": [
+    "sentry.png",
+    8,
+    0,
+    8,
+    15
+  ],
+  "encounter/VaultLaser": [
+    "sentry.png",
+    16,
+    0,
+    8,
+    15
+  ],
+  "encounter/VaultBossElemental": [
+    "vault_boss_elemental.png",
+    0,
+    0,
+    31,
+    30
+  ],
+  "encounter/Pylon": [
+    "pylon.png",
+    0,
+    0,
+    10,
+    20
+  ],
+  "encounter/DKGhoul": [
+    "ghoul.png",
+    0,
+    0,
+    12,
+    14
+  ],
+  "encounter/DKMonk": [
+    "monk.png",
+    15,
+    0,
+    15,
+    14
+  ],
+  "encounter/DKWarlock": [
+    "warlock.png",
+    0,
+    0,
+    12,
+    15
+  ],
+  "encounter/DKGolem": [
+    "golem.png",
+    0,
+    0,
+    17,
+    19
+  ],
+  "encounter/Larva": [
+    "larva.png",
+    48,
+    0,
+    12,
+    8
+  ],
+  "encounter/BurningFist": [
+    "yog_fists.png",
+    0,
+    0,
+    24,
+    17
+  ],
+  "encounter/SoiledFist": [
+    "yog_fists.png",
+    0,
+    17,
+    24,
+    17
+  ],
+  "encounter/RottingFist": [
+    "yog_fists.png",
+    0,
+    34,
+    24,
+    17
+  ],
+  "encounter/RustedFist": [
+    "yog_fists.png",
+    0,
+    51,
+    24,
+    17
+  ],
+  "encounter/BrightFist": [
+    "yog_fists.png",
+    0,
+    68,
+    24,
+    17
+  ],
+  "encounter/DarkFist": [
+    "yog_fists.png",
+    0,
+    85,
+    24,
+    17
+  ],
+  "encounter/Ghost": [
+    "ghost.png",
+    0,
+    0,
+    14,
+    15
+  ],
+  "encounter/RatKing": [
+    "ratking.png",
+    0,
+    0,
+    16,
+    16
+  ],
+  "encounter/Shopkeeper": [
+    "shopkeeper.png",
+    14,
+    0,
+    14,
+    14
+  ],
+  "encounter/Wandmaker": [
+    "wandmaker.png",
+    0,
+    0,
+    12,
+    14
+  ],
+  "encounter/Blacksmith": [
+    "blacksmith.png",
+    0,
+    0,
+    13,
+    16
+  ],
+  "encounter/Imp": [
+    "imp.png",
+    0,
+    0,
+    12,
+    14
+  ],
+  "encounter/Sheep": [
+    "sheep.png",
+    0,
+    0,
+    16,
+    15
+  ],
+  "encounter/Bee": [
+    "bee.png",
+    0,
+    0,
+    16,
+    16
+  ],
+  "encounter/NecroSkeleton": [
+    "skeleton.png",
+    0,
+    0,
+    12,
+    15
+  ],
+  "encounter/DustWraith": [
+    "wraith.png",
+    0,
+    0,
+    14,
+    15
+  ],
+  "encounter/GhostHero": [
+    "ghost.png",
+    0,
+    0,
+    14,
+    15
+  ],
+  "encounter/Ward": [
+    "wards.png",
+    0,
+    0,
+    9,
+    10
+  ],
+  "encounter/WardSentry": [
+    "wards.png",
+    38,
+    0,
+    6,
+    13
+  ],
+  "encounter/EarthGuardian": [
+    "guardian.png",
+    0,
+    0,
+    12,
+    15
+  ],
+  "encounter/Lotus": [
+    "lotus.png",
+    0,
+    0,
+    19,
+    16
+  ],
+  "encounter/ShadowAlly": [
+    "rogue.png",
+    0,
+    90,
+    12,
+    15
+  ],
+  "encounter/NinjaLog": [
+    "ninja_log.png",
+    0,
+    0,
+    11,
+    12
+  ],
+  "encounter/HawkAlly": [
+    "spirit_hawk.png",
+    0,
+    0,
+    15,
+    15
+  ],
+  "encounter/LightAlly": [
+    "warrior.png",
+    0,
+    90,
+    12,
+    15
+  ],
+  "encounter/AllyNewBornElemental": [
+    "elemental.png",
+    168,
+    0,
+    12,
+    14
+  ]
+}

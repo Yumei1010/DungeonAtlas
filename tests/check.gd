@@ -22,13 +22,15 @@ func show(id,params={}):
 		print(id," body ",app.body.size, " view ",app.scroller.size)
 	if id=="home":
 		for n in app.body.get_children(): print(n.get_class()," ",n.position," ",n.size)
-		for tile in app.body.get_child(3).get_children():
+		for tile in app.body.find_children("*", "GridContainer", true, false)[0].get_children():
 			var wrapper=tile.get_child(0)
 			check(wrapper.size.y<=tile.size.y+1,"tile height")
 			check(wrapper.size.x<=tile.size.x+1,"tile width")
 	if id.begins_with("t/"):
-		check(app.body.get_child(1).size.y>30,id+" guide text invisible")
-		check(app.body.get_child(1).get_parsed_text().length()>20,"guide missing "+id)
+		# Boss chapters have an extra shortcut ahead of the article.
+		var article = app.body.find_children("*","RichTextLabel",false,false)
+		check(article.size()==1 and article[0].size.y>30,id+" guide text invisible")
+		check(article.size()==1 and article[0].get_parsed_text().length()>20,"guide missing "+id)
 	if id.begins_with("i/") or id.begins_with("m/"):
 		check(app.body.get_child(0).size.y>60,id+" header missing")
 
@@ -43,14 +45,14 @@ func exercise():
 	check(app.items.size()==344,"items")
 	check(app.mobs.size()==24,"mobs")
 	check(app.topics.size()==74,"topics")
-	check(app.art.size()==323,"sprite count "+str(app.art.size()))
-	check(app.entries.size()==442,"entries")
+	check(app.art.size()==323 + app.read_json("field-art").size() + app.read_json("encounter-art").size(), "sprite count")
+	check(app.entries.size()==442 + app.extras.size(), "entries")
 	check(app.nums.sim.size()==690,"sim")
 	for key in app.art:
 		app.sprite(app.body,key)
-		check(app.textures[key].atlas!=null,key)
-		check(Rect2(Vector2.ZERO,app.textures[key].atlas.get_size()).encloses(app.art[key][1]),key+" bounds")
-	for id in ["home","items","mobs","guide","mine","search","compare","sim","floors","recipes","about","license/godot","license/OFL","license/dejavu","license/shattered","license/items","license/monsters"]:
+		check(app.cached_texture(key).atlas!=null,key)
+		check(Rect2(Vector2.ZERO,app.cached_texture(key).atlas.get_size()).encloses(app.art[key][1]),key+" bounds")
+	for id in ["home","items","mobs","guide","mine","search","compare","sim","planner","journal","transfer","loot","bosses","floors","recipes","about","license/godot","license/OFL","license/dejavu","license/shattered","license/items","license/monsters","license/field","license/badges","heroes"]:
 		await show(id)
 		if id=="recipes": check(app.matches_box.get_child_count()==26,"all fixed recipes")
 		if id=="search":
@@ -66,6 +68,9 @@ func exercise():
 				total+=app.find_results().size()
 			check(total==344,"categories "+str(total))
 		if id=="mobs": check(app.find_results().size()==29,"monsters + bosses")
+	for kind in ["talent","sub","ability","challenge","encounter","trap","terrain","formula","buff","room","badge","plant","quest","score","hazard","effect","lore"]:
+		await show("index",{"kind":kind})
+		check(app.find_results().size() > 0, "empty index " + kind)
 	for n in range(1,15): await show("c/"+str(n))
 	for id in app.entries:
 		if checked%30<3: print("Checking ",id)

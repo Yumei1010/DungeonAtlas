@@ -1,0 +1,20 @@
+《破碎的像素地牢》扩展图鉴 · v4.0.4
+Shattered Pixel Dungeon © 2014–2026 Evan Debenham and contributors
+Pixel Dungeon © 2012–2015 Oleg Dolya (Watabou)
+本项目按 GNU GPL v3 或更高版本发布。完整许可见「关于图鉴」的 GPL v3 页面及仓库 LICENSE.txt。
+
+上游固定版本
+https://github.com/00-Evan/shattered-pixel-dungeon/tree/2c0f83b57a248008c7db2c54f41c8f2a39c03475/core/src/main
+
+图片来自上游 assets，保留原文件。图鉴独立整理条目、索引与交叉引用。中文名称、天赋分级、挑战和部分技能与怪物说明使用 v4.0.4 的 assets/messages 简体中文资源。数值及行为依据相应 Java 类，详情里的「查看源码位置」可打开固定版本。
+
+英雄与能力
+images/heroes 中六幅 JPG 对应 splashes 下的 warrior、mage、rogue、huntress、duelist、cleric。头像为 sprites/avatars.png，采用 SurfaceScene.Avatar 的 24 × 32 网格。天赋和职业图标对应 interfaces/talent_icons.png 和 interfaces/hero_icons.png，均为 16 × 16。挑战标志来自 interfaces/icons.png 的 CHALLENGE_COLOR。
+
+怪物与环境
+images/monsters 的原始图来自 sprites。新增裁剪索引见 data/encounter-art.json。变体可能与原型共用底图。静态参考保留基础原画，游戏内动态着色、光效和装备叠层可能不同。
+
+images/world 来自 environment 的 terrain_features.png、tiles_sewers.png、tiles_caves_crystal.png、tiles_caves_gnoll.png 和 water0.png。陷阱按 TerrainFeaturesTilemap 的颜色和形状取图。地形根据 DungeonTileSheet 的平面图块选取，下水道为默认环境，矿区选用对应分支。隐藏机关和特殊覆盖层以基础地面示意。通用陷阱用飞镖图案作示例。详细裁剪见 data/field-art.json 和 tools/build_field_art.py。
+
+状态与区域
+状态图标对应 interfaces/large_buffs.png。按 BuffIndicator.SIZE_LARGE 采用 16 × 16 图格，部分效果共用图案。固定色调按原版 tintIcon 的 RGB 系数显示，动态色调保留基础图。五幅区域插图来自 splashes 下的 sewers、prison、caves、city、halls。房间以区域场景、地形与相关物品作示意，具体布局由原作随机生成。

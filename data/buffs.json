@@ -1,0 +1,2159 @@
+[
+  {
+    "id": "buff/Burning",
+    "name": "燃烧",
+    "sub": "减益 · 状态效果",
+    "art": "Buff_2",
+    "desc": "没什么比被火焰吞没更痛苦了。\n\n火焰每回合都会造成伤害，直到它被液体扑灭或者自行消散。火会在你进入水中时熄灭，打碎药瓶产生的水花也具有同样的效果。\n\n此外，火焰还会点燃所有接触到的可燃地形与可燃物。",
+    "group": "减益",
+    "src": "actors/buffs/Burning.java#L52",
+    "icon": 2,
+    "tags": "Burning FIRE 状态 效果 Buff 全面净化合剂",
+    "sections": [
+      [
+        "触发与持续",
+        "踏入火场或被火焰波及。常规重新点燃为 8 回合。"
+      ],
+      [
+        "实战提示",
+        "尽快踩进水中或利用药瓶溅水。飘浮时接触不到水面，久烧还有背包物品损失风险。"
+      ],
+      [
+        "解除途径",
+        "全面净化合剂可解除该状态。"
+      ]
+    ],
+    "links": [
+      "i/WandOfFireblast",
+      "trap/BurningTrap",
+      "buff/FireImbue",
+      "buff/Levitation",
+      "i/PotionOfCleansing"
+    ]
+  },
+  {
+    "id": "buff/Poison",
+    "name": "中毒",
+    "sub": "减益 · 状态效果",
+    "art": "Buff_3",
+    "desc": "毒素传遍全身，缓慢地损伤着各个脏器。\n\n毒素每回合造成的伤害与其剩余的回合数成正比。",
+    "group": "减益",
+    "src": "actors/buffs/Poison.java#L36",
+    "icon": 3,
+    "tags": "Poison POISON 状态 效果 Buff 治疗药剂 全面净化合剂",
+    "sections": [
+      [
+        "触发与持续",
+        "毒镖或断肠苔可施毒，时长随来源变化。剩余整数回合数除以 3 向上取整，即下一次基础伤害。"
+      ],
+      [
+        "实战提示",
+        "剩 7 回合时，每回合基础伤害依次为 3、2、2、2、1、1、1。尽早处理可省下更多生命。"
+      ],
+      [
+        "解除途径",
+        "治疗药剂、全面净化合剂可解除该状态。"
+      ]
+    ],
+    "links": [
+      "trap/PoisonDartTrap",
+      "i/PoisonDart",
+      "i/Sorrowmoss.Seed",
+      "buff/ToxicImbue",
+      "i/PotionOfHealing",
+      "i/PotionOfCleansing"
+    ],
+    "tint": [
+      0.6,
+      0.2,
+      0.6
+    ]
+  },
+  {
+    "id": "buff/Bleeding",
+    "name": "流血",
+    "sub": "减益 · 状态效果",
+    "art": "Buff_26",
+    "desc": "伤口正在令人不安地涌出大量血液。\n\n流血每回合都会造成伤害。每回合这个伤害数值都会随机减少，直到出血最终停止。",
+    "group": "减益",
+    "src": "actors/buffs/Bleeding.java#L38",
+    "icon": 26,
+    "tags": "Bleeding BLEEDING 状态 效果 Buff 治疗药剂 全面净化合剂",
+    "sections": [
+      [
+        "触发与持续",
+        "跌落深渊、踩中捕兽类陷阱或被飞斧命中。每回合结算后在当前强度的一半至全值间重新取样。"
+      ],
+      [
+        "实战提示",
+        "伤害四舍五入，降至零时结束。初始强度相同也可能流血不同回合，跳楼后先看状态。"
+      ],
+      [
+        "解除途径",
+        "治疗药剂、全面净化合剂可解除该状态。"
+      ]
+    ],
+    "links": [
+      "trap/GrippingTrap",
+      "i/Tomahawk",
+      "i/PotionOfHealing",
+      "i/PotionOfCleansing"
+    ]
+  },
+  {
+    "id": "buff/Ooze",
+    "name": "腐蚀淤泥",
+    "sub": "减益 · 状态效果",
+    "art": "Buff_8",
+    "desc": "这种粘稠的酸性淤泥正在紧贴你的骨肉，并缓慢地将它们腐蚀融化。\n\n腐蚀淤泥会对受害者持续造成伤害，不过能够立刻在水中洗掉。",
+    "group": "减益",
+    "src": "actors/buffs/Ooze.java#L30",
+    "icon": 8,
+    "tags": "Ooze OOZE 状态 效果 Buff 全面净化合剂",
+    "sections": [
+      [
+        "触发与持续",
+        "淤泥陷阱或淤泥魔药可附着淤泥，常规持续 20 回合。"
+      ],
+      [
+        "实战提示",
+        "尽快下水冲洗。若当前格可让药瓶溅水，也能洗掉友方身上的淤泥。"
+      ],
+      [
+        "解除途径",
+        "全面净化合剂可解除该状态。"
+      ]
+    ],
+    "links": [
+      "trap/OozeTrap",
+      "i/CausticBrew",
+      "buff/Corrosion",
+      "i/PotionOfCleansing"
+    ]
+  },
+  {
+    "id": "buff/Corrosion",
+    "name": "酸蚀",
+    "sub": "减益 · 状态效果",
+    "art": "Buff_3",
+    "desc": "强酸能以惊人的速度腐蚀掉血肉、金属和骨头。\n\n目标被腐蚀的时间越长，酸蚀伤害越高。",
+    "group": "减益",
+    "src": "actors/buffs/Corrosion.java#L34",
+    "icon": 3,
+    "tags": "Corrosion POISON 状态 效果 Buff 全面净化合剂",
+    "sections": [
+      [
+        "触发与持续",
+        "酸雾持续为目标补足至少 2 回合酸蚀，离开后剩余时间逐回合扣减。"
+      ],
+      [
+        "实战提示",
+        "伤害会随滞留时间上涨。先出雾区再处理残余效果，冲洗淤泥的方法对酸蚀无效。"
+      ],
+      [
+        "解除途径",
+        "全面净化合剂可解除该状态。"
+      ]
+    ],
+    "links": [
+      "i/PotionOfCorrosiveGas",
+      "trap/CorrosionTrap",
+      "buff/Ooze",
+      "i/PotionOfCleansing"
+    ],
+    "tint": [
+      1.0,
+      0.5,
+      0.0
+    ]
+  },
+  {
+    "id": "buff/Paralysis",
+    "name": "麻痹",
+    "sub": "减益 · 状态效果",
+    "art": "Buff_4",
+    "desc": "通常最坏的事就是什么事都做不出来。\n\n麻痹会制止目标的一切行动，迫使目标静等到效果消失。受伤导致的疼痛也有助于目标摆脱麻痹。",
+    "group": "减益",
+    "src": "actors/buffs/Paralysis.java#L34",
+    "icon": 4,
+    "tags": "Paralysis PARALYSIS 状态 效果 Buff 全面净化合剂",
+    "sections": [
+      [
+        "触发与持续",
+        "麻痹飞镖可使敌人麻痹 5 回合。气体可持续补充控制时间。"
+      ],
+      [
+        "实战提示",
+        "累积受伤越多，提前挣脱机会越大。用麻痹隔离敌人时先处理能行动的目标。"
+      ],
+      [
+        "解除途径",
+        "全面净化合剂可解除该状态。"
+      ]
+    ],
+    "links": [
+      "i/ParalyticDart",
+      "i/PotionOfParalyticGas",
+      "buff/Frost",
+      "i/PotionOfCleansing"
+    ]
+  },
+  {
+    "id": "buff/Frost",
+    "name": "冻结",
+    "sub": "减益 · 状态效果",
+    "art": "Buff_15",
+    "desc": "不要与冻成冰雕混淆，这种温和的冰冻只是把目标包裹在冰里。\n\n冻结效果类似于麻痹，使目标不能行动。与麻痹不同的是，冻结效果会在目标受到伤害时立即消失，因为冰会碎。",
+    "group": "减益",
+    "src": "actors/buffs/Frost.java#L42",
+    "icon": 15,
+    "tags": "Frost FROST 状态 效果 Buff 全面净化合剂",
+    "sections": [
+      [
+        "触发与持续",
+        "冰冻区域能使目标冻结。标准时长 10 回合，具体施法可能只冻住数回合。"
+      ],
+      [
+        "实战提示",
+        "受伤立即破冰，在水中解冻还可能留下冻伤。先绕过冻结目标处理其他威胁。"
+      ],
+      [
+        "解除途径",
+        "全面净化合剂可解除该状态。"
+      ]
+    ],
+    "links": [
+      "trap/FrostTrap",
+      "buff/Chill",
+      "buff/Burning",
+      "i/PotionOfCleansing"
+    ],
+    "tint": [
+      0.0,
+      0.75,
+      1.0
+    ]
+  },
+  {
+    "id": "buff/Chill",
+    "name": "冻伤",
+    "sub": "减益 · 状态效果",
+    "art": "Buff_15",
+    "desc": "还没有完全冻住，不过已经非常冷了。\n\n冻伤的目标所有行动都会更加缓慢，减速程度取决于剩余的冻伤效果时间。最严重的冻伤情况等同于迟缓效果。",
+    "group": "减益",
+    "src": "actors/buffs/Chill.java#L29",
+    "icon": 15,
+    "tags": "Chill FROST 状态 效果 Buff 全面净化合剂",
+    "sections": [
+      [
+        "触发与持续",
+        "寒霜飞镖命中水中的目标时持续 10 回合，其他地形持续 6 回合。冰霜法杖另算。"
+      ],
+      [
+        "实战提示",
+        "剩余时间越长，减速越明显。趁刚冻伤时拉开距离，点燃目标会驱散冻伤。"
+      ],
+      [
+        "解除途径",
+        "全面净化合剂可解除该状态。"
+      ]
+    ],
+    "links": [
+      "i/WandOfFrost",
+      "i/ChillingDart",
+      "buff/FrostImbue",
+      "i/PotionOfCleansing"
+    ]
+  },
+  {
+    "id": "buff/Cripple",
+    "name": "残废",
+    "sub": "减益 · 状态效果",
+    "art": "Buff_23",
+    "desc": "你很确定自己的腿不该折成那样。\n\n残废会减半移动速度，移动一格会消耗二回合而不是正常情况下的一回合。",
+    "group": "减益",
+    "src": "actors/buffs/Cripple.java#L26",
+    "icon": 23,
+    "tags": "Cripple CRIPPLE 状态 效果 Buff 治疗药剂 全面净化合剂",
+    "sections": [
+      [
+        "触发与持续",
+        "普通目标踩中致盲草可残废 10 回合，激素飞镖攻击敌人时取一半。"
+      ],
+      [
+        "实战提示",
+        "影响走位，原地攻击仍按原速度结算。卡门时优先还击或使用传送。"
+      ],
+      [
+        "解除途径",
+        "治疗药剂、全面净化合剂可解除该状态。"
+      ]
+    ],
+    "links": [
+      "i/Blindweed.Seed",
+      "i/AdrenalineDart",
+      "buff/Slow",
+      "i/PotionOfHealing",
+      "i/PotionOfCleansing"
+    ]
+  },
+  {
+    "id": "buff/Slow",
+    "name": "迟缓",
+    "sub": "减益 · 状态效果",
+    "art": "Buff_7",
+    "desc": "减速魔法影响了目标的时间流速，在目标眼中所有的事物都移动得飞快。\n\n迟缓下的角色执行所有行动花费的时间是正常状态下的两倍。",
+    "group": "减益",
+    "src": "actors/buffs/Slow.java#L27",
+    "icon": 7,
+    "tags": "Slow TIME 状态 效果 Buff 治疗药剂 全面净化合剂",
+    "sections": [
+      [
+        "触发与持续",
+        "生吃神秘的肉可能触发 10 回合迟缓。"
+      ],
+      [
+        "实战提示",
+        "走路、攻击都会耗费更多时间，尽量先把肉烹熟。中招后可在安全处等效果消退。"
+      ],
+      [
+        "解除途径",
+        "治疗药剂、全面净化合剂可解除该状态。"
+      ]
+    ],
+    "links": [
+      "i/MysteryMeat",
+      "buff/Cripple",
+      "buff/Chill",
+      "i/PotionOfHealing",
+      "i/PotionOfCleansing"
+    ],
+    "tint": [
+      1.0,
+      0.33,
+      0.2
+    ]
+  },
+  {
+    "id": "buff/Vertigo",
+    "name": "眩晕",
+    "sub": "减益 · 状态效果",
+    "art": "Buff_33",
+    "desc": "如果整个世界都在旋转的话，想走直线会变得十分困难。\n\n眩晕效果持续时，目标的移动将会向一个随机区域进行，而不是目标原本想到达的地方。",
+    "group": "减益",
+    "src": "actors/buffs/Vertigo.java#L26",
+    "icon": 33,
+    "tags": "Vertigo VERTIGO 状态 效果 Buff 治疗药剂 全面净化合剂",
+    "sections": [
+      [
+        "触发与持续",
+        "普通目标踩中风暴藤会眩晕 10 回合，混乱气体也能连续施加。"
+      ],
+      [
+        "实战提示",
+        "临近悬崖时原地等待或远攻，避免随机迈入深渊。"
+      ],
+      [
+        "解除途径",
+        "治疗药剂、全面净化合剂可解除该状态。"
+      ]
+    ],
+    "links": [
+      "i/Stormvine.Seed",
+      "trap/ConfusionTrap",
+      "i/PotionOfHealing",
+      "i/PotionOfCleansing"
+    ]
+  },
+  {
+    "id": "buff/Roots",
+    "name": "缠绕",
+    "sub": "减益 · 状态效果",
+    "art": "Buff_11",
+    "desc": "一些根系(不论是自然或魔法产生)缠到了脚上，牢牢将其缚在地面。\n\n根系会让目标被困在当前区域，使其不能移动或使用大部分移动技能。其他行动不受干扰，包括传送效果。",
+    "group": "减益",
+    "src": "actors/buffs/Roots.java#L27",
+    "icon": 11,
+    "tags": "Roots ROOTS 状态 效果 Buff 全面净化合剂",
+    "sections": [
+      [
+        "触发与持续",
+        "蜘蛛网可使目标缠绕 5 回合，冰冻合剂等来源有独立时长。"
+      ],
+      [
+        "实战提示",
+        "倒计时结束后恢复移动。被困时仍可用传送脱身，提前飘浮可以绕过蛛网。"
+      ],
+      [
+        "解除途径",
+        "全面净化合剂可解除该状态。"
+      ]
+    ],
+    "links": [
+      "i/PotionOfSnapFreeze",
+      "i/WandOfRegrowth",
+      "buff/Levitation",
+      "i/PotionOfCleansing"
+    ]
+  },
+  {
+    "id": "buff/Blindness",
+    "name": "失明",
+    "sub": "减益 · 状态效果",
+    "art": "Buff_16",
+    "desc": "失明使周遭的一切陷入黑暗。\n\n失明时，单位的视距被减少至一格，致使远程攻击难堪大用，并使其很容易失去对远处敌人的追踪。此外，失明的英雄无法阅读卷轴或书籍。",
+    "group": "减益",
+    "src": "actors/buffs/Blindness.java#L27",
+    "icon": 16,
+    "tags": "Blindness BLINDNESS 状态 效果 Buff 治疗药剂 全面净化合剂",
+    "sections": [
+      [
+        "触发与持续",
+        "普通目标踩中致盲草或受复仇卷轴影响时，标准时长 10 回合。"
+      ],
+      [
+        "实战提示",
+        "受影响时读卷受限，保留非卷轴的应急手段。可借拐角迫使远程敌人走近。"
+      ],
+      [
+        "解除途径",
+        "治疗药剂、全面净化合剂可解除该状态。"
+      ]
+    ],
+    "links": [
+      "i/Blindweed.Seed",
+      "i/ScrollOfRetribution",
+      "i/PotionOfHealing",
+      "i/PotionOfCleansing"
+    ]
+  },
+  {
+    "id": "buff/Daze",
+    "name": "恍惚",
+    "sub": "减益 · 状态效果",
+    "art": "Buff_70",
+    "desc": "耳畔嗡鸣，视野模糊，战斗因此变得十分困难。\n\n在恍惚状态下，精准和闪避都会减少50%，使得命中和躲避都变得更加困难。",
+    "group": "减益",
+    "src": "actors/buffs/Daze.java#L26",
+    "icon": 70,
+    "tags": "Daze DAZE 状态 效果 Buff 全面净化合剂",
+    "sections": [
+      [
+        "触发与持续",
+        "决斗家使用硬头锤的重击武技能施加 5 回合恍惚。"
+      ],
+      [
+        "实战提示",
+        "命中与闪避同时减半，趁效果还在继续压制强敌。"
+      ],
+      [
+        "解除途径",
+        "全面净化合剂可解除该状态。"
+      ]
+    ],
+    "links": [
+      "i/Mace",
+      "buff/Hex",
+      "i/PotionOfCleansing"
+    ]
+  },
+  {
+    "id": "buff/Hex",
+    "name": "幻惑",
+    "sub": "减益 · 状态效果",
+    "art": "Buff_47",
+    "desc": "干扰集中力的黑暗魔法，使目标无法准确地判断方位。\n\n幻惑状态会降低目标20%的精准与闪避属性，使其在战斗中更容易处于下风。",
+    "group": "减益",
+    "src": "actors/buffs/Hex.java#L26",
+    "icon": 47,
+    "tags": "Hex HEX 状态 效果 Buff 全面净化合剂",
+    "sections": [
+      [
+        "触发与持续",
+        "萨满施法可附加 30 回合幻惑。"
+      ],
+      [
+        "实战提示",
+        "利用门后伏击缓解命中损失。拉开射线，避免刚结束又被施加。"
+      ],
+      [
+        "解除途径",
+        "全面净化合剂可解除该状态。"
+      ]
+    ],
+    "links": [
+      "buff/Daze",
+      "buff/Bless",
+      "i/PotionOfCleansing"
+    ]
+  },
+  {
+    "id": "buff/Vulnerable",
+    "name": "易伤",
+    "sub": "减益 · 状态效果",
+    "art": "Buff_46",
+    "desc": "易伤魔法会使得目标受到的所有被护甲减免过的物理伤害增加33%。",
+    "group": "减益",
+    "src": "actors/buffs/Vulnerable.java#L26",
+    "icon": 46,
+    "tags": "Vulnerable VULNERABLE 状态 效果 Buff 治疗药剂 全面净化合剂",
+    "sections": [
+      [
+        "触发与持续",
+        "萨满的易伤术标准时长 20 回合，英勇之跃也可造成短暂易伤。"
+      ],
+      [
+        "实战提示",
+        "增伤在护甲减免后计算，适合跟进高伤物理攻击。状态将结束时优先完成输出。"
+      ],
+      [
+        "解除途径",
+        "治疗药剂、全面净化合剂可解除该状态。"
+      ]
+    ],
+    "links": [
+      "i/Pickaxe",
+      "ability/HEROIC_LEAP",
+      "buff/Weakness",
+      "i/PotionOfHealing",
+      "i/PotionOfCleansing"
+    ]
+  },
+  {
+    "id": "buff/Weakness",
+    "name": "虚弱",
+    "sub": "减益 · 状态效果",
+    "art": "Buff_14",
+    "desc": "你感觉自己的装备突然变得沉重起来。\n\n虚弱魔法会减弱角色的肉体力量，使其造成的伤害减少33%。",
+    "group": "减益",
+    "src": "actors/buffs/Weakness.java#L26",
+    "icon": 14,
+    "tags": "Weakness WEAKNESS 状态 效果 Buff 治疗药剂 全面净化合剂",
+    "sections": [
+      [
+        "触发与持续",
+        "萨满的虚弱术标准时长 20 回合，陷阱有不同的持续时间。"
+      ],
+      [
+        "实战提示",
+        "物理伤害降低时改用伤害型法杖，待状态解除再近战。"
+      ],
+      [
+        "解除途径",
+        "治疗药剂、全面净化合剂可解除该状态。"
+      ]
+    ],
+    "links": [
+      "trap/WeakeningTrap",
+      "i/ScrollOfRetribution",
+      "i/PotionOfHealing",
+      "i/PotionOfCleansing"
+    ]
+  },
+  {
+    "id": "buff/Degrade",
+    "name": "降级",
+    "sub": "减益 · 状态效果",
+    "art": "Buff_48",
+    "desc": "强大的黑暗魔法正在吞噬升级卷轴注入你装备的魔力！\n\n降级状态下的装备会被视作比起原有等级更低的状态。超过3级的每次升级都会遭受愈加严重的反噬。物品的描述也会根据降级的影响而改变。\n\n不过，降级不会影响装备的力量需求，法杖充能，投武耐久以及神器。\n\n使用一张升级卷轴或祛邪卷轴可以立即驱散这种黑暗魔法。",
+    "group": "减益",
+    "src": "actors/buffs/Degrade.java#L30",
+    "icon": 48,
+    "tags": "Degrade DEGRADE 状态 效果 Buff 全面净化合剂",
+    "sections": [
+      [
+        "触发与持续",
+        "矮人术士的攻击可临时压低装备等级，标准时长 30 回合。"
+      ],
+      [
+        "实战提示",
+        "等倒计时结束再看真实面板，武器力量需求保持原值。"
+      ],
+      [
+        "解除途径",
+        "全面净化合剂可解除该状态。"
+      ]
+    ],
+    "links": [
+      "i/ScrollOfUpgrade",
+      "i/ScrollOfRemoveCurse",
+      "i/PotionOfCleansing"
+    ]
+  },
+  {
+    "id": "buff/Doom",
+    "name": "定命",
+    "sub": "减益 · 状态效果",
+    "art": "Buff_36",
+    "desc": "当整个宇宙都看起来想置你于死地时，继续斗争还有什么意义呢？\n\n被定命的角色受到的任何伤害都会提升67%。\n\n定命是永久性的，死后才能解脱。",
+    "group": "减益",
+    "src": "actors/buffs/Doom.java#L27",
+    "icon": 36,
+    "tags": "Doom CORRUPT 状态 效果 Buff 全面净化合剂",
+    "sections": [
+      [
+        "触发与持续",
+        "腐化法杖可施加持续到死亡的定命。"
+      ],
+      [
+        "实战提示",
+        "一般不会自行消退，优先集火已被定命的敌人，魔法输出也受益。"
+      ],
+      [
+        "解除途径",
+        "全面净化合剂可解除该状态。"
+      ]
+    ],
+    "links": [
+      "i/WandOfCorruption",
+      "buff/Vulnerable",
+      "i/PotionOfCleansing"
+    ]
+  },
+  {
+    "id": "buff/Amok",
+    "name": "狂乱",
+    "sub": "减益 · 状态效果",
+    "art": "Buff_9",
+    "desc": "狂乱会导致目标陷入极度愤怒和混乱的状态。\n\n狂乱的生物会不分敌我地攻击任何靠近它们的人。",
+    "group": "减益",
+    "src": "actors/buffs/Amok.java#L29",
+    "icon": 9,
+    "tags": "Amok AMOK 状态 效果 Buff 全面净化合剂",
+    "sections": [
+      [
+        "触发与持续",
+        "盛怒卷轴可施加 5 回合狂乱，法杖另算。"
+      ],
+      [
+        "实战提示",
+        "引导多个敌人互相接近后再施放，自己退到走廊后方，避免成为最近的目标。"
+      ],
+      [
+        "解除途径",
+        "全面净化合剂可解除该状态。"
+      ]
+    ],
+    "links": [
+      "i/ScrollOfRage",
+      "i/WandOfCorruption",
+      "i/PotionOfCleansing"
+    ]
+  },
+  {
+    "id": "buff/Charm",
+    "name": "魅惑",
+    "sub": "减益 · 状态效果",
+    "art": "Buff_21",
+    "desc": "魅惑是一种能让一对夙敌暂时陷入互相倾慕的控制类魔法。\n\n被魅惑的单位将无法对魅惑施行者进行直接攻击，但依然可以攻击其他敌人。伤痛会激醒被魅惑单位，减少魅惑状态的持续时间。",
+    "group": "减益",
+    "src": "actors/buffs/Charm.java#L29",
+    "icon": 21,
+    "tags": "Charm HEART 状态 效果 Buff 全面净化合剂",
+    "sections": [
+      [
+        "触发与持续",
+        "魅音秘卷可触发 10 回合魅惑，注魂法杖对适用目标取一半。"
+      ],
+      [
+        "实战提示",
+        "受伤通常会缩短 5 回合。先利用安全窗口撤退或集火另一个敌人。"
+      ],
+      [
+        "解除途径",
+        "全面净化合剂可解除该状态。"
+      ]
+    ],
+    "links": [
+      "i/WandOfTransfusion",
+      "i/ScrollOfSirensSong",
+      "i/PotionOfCleansing"
+    ]
+  },
+  {
+    "id": "buff/Terror",
+    "name": "恐惧",
+    "sub": "减益 · 状态效果",
+    "art": "Buff_10",
+    "desc": "恐惧是使敌人陷入不可控制的恐慌的操纵性魔法。\n\n恐惧中的角色会远离自己的敌人，试图和敌人隔开尽可能多的门或墙。然而疼痛的刺激会减少恐惧的持续时间。",
+    "group": "减益",
+    "src": "actors/buffs/Terror.java#L27",
+    "icon": 10,
+    "tags": "Terror TERROR 状态 效果 Buff 全面净化合剂",
+    "sections": [
+      [
+        "触发与持续",
+        "恐惧卷轴或恐惧符石可施加 20 回合恐惧。"
+      ],
+      [
+        "实战提示",
+        "受伤会缩短 5 回合。只想分散敌群时，别立即追击逃跑者。"
+      ],
+      [
+        "解除途径",
+        "全面净化合剂可解除该状态。"
+      ]
+    ],
+    "links": [
+      "i/ScrollOfTerror",
+      "i/StoneOfFear",
+      "buff/Dread",
+      "i/PotionOfCleansing"
+    ]
+  },
+  {
+    "id": "buff/Dread",
+    "name": "魂飞魄散",
+    "sub": "减益 · 状态效果",
+    "art": "Buff_10",
+    "desc": "令人魂飞魄散的恐慌正在驱使目标尝试逃出这座地牢！\n\n魂飞魄散状态下的生物将快速逃离它们的敌人，并且会在脱离敌人视野后立即消失在整座地牢中。逃离的敌人不会掉落道具，只会给予玩家减半的经验值奖励。伤害所造成的痛楚将促使其镇定下来。",
+    "group": "减益",
+    "src": "actors/buffs/Dread.java#L32",
+    "icon": 10,
+    "tags": "Dread TERROR 状态 效果 Buff 全面净化合剂",
+    "sections": [
+      [
+        "触发与持续",
+        "在目标上成功施加魂飞魄散后，初始计时 20 回合。"
+      ],
+      [
+        "实战提示",
+        "每次受伤缩短 5 回合。想保留掉落时要在目标逃离视野前解决战斗。"
+      ],
+      [
+        "解除途径",
+        "全面净化合剂可解除该状态。"
+      ]
+    ],
+    "links": [
+      "i/ScrollOfDread",
+      "buff/Terror",
+      "i/PotionOfCleansing"
+    ],
+    "tint": [
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "buff/Corruption",
+    "name": "腐化",
+    "sub": "减益 · 状态效果",
+    "art": "Buff_36",
+    "desc": "腐化魔法会侵入生物体的生命本质，扭转他们原有的天性。\n\n被腐化的生物会攻击他们的盟友，还会忽视其原先的敌人。腐化效果同时也是有伤害性的，会导致其目标缓慢走向死亡。\n\n腐化是永久性的，死后才能解脱。",
+    "group": "减益",
+    "src": "actors/buffs/Corruption.java#L30",
+    "icon": 36,
+    "tags": "Corruption CORRUPT 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "腐化法杖可将敌人转成友方，状态维持至死亡并持续损耗生命。"
+      ],
+      [
+        "实战提示",
+        "先削弱再尝试腐化，让转化后的盟友尽早接敌。全面净化会保留这种阵营转化。"
+      ]
+    ],
+    "links": [
+      "i/WandOfCorruption",
+      "buff/Amok"
+    ]
+  },
+  {
+    "id": "buff/SoulMark",
+    "name": "灵魂标记",
+    "sub": "减益 · 状态效果",
+    "art": "Buff_57",
+    "desc": "术士已经击穿了目标的灵魂。其在受到物理伤害时将会恢复术士的生命。",
+    "group": "减益",
+    "src": "actors/buffs/SoulMark.java#L28",
+    "icon": 57,
+    "tags": "SoulMark INVERT_MARK 状态 效果 Buff 全面净化合剂",
+    "sections": [
+      [
+        "触发与持续",
+        "术士使用法杖时有机会标记目标，时长为 10 回合加法杖等级。"
+      ],
+      [
+        "实战提示",
+        "在标记消退前切换物理输出。对多个目标分散施法时留意自己的追击路线。"
+      ],
+      [
+        "解除途径",
+        "全面净化合剂可解除该状态。"
+      ]
+    ],
+    "links": [
+      "sub/WARLOCK",
+      "i/WandOfMagicMissile",
+      "i/PotionOfCleansing"
+    ],
+    "tint": [
+      0.5,
+      0.2,
+      1.0
+    ]
+  },
+  {
+    "id": "buff/LostInventory",
+    "name": "遗落行囊",
+    "sub": "减益 · 状态效果",
+    "art": "Buff_53",
+    "desc": "你的行囊被遗落在了地牢中的某处！\n在找回你的行囊之前，你将无法拾起或使用绝大多数道具。",
+    "group": "减益",
+    "src": "actors/buffs/LostInventory.java#L28",
+    "icon": 53,
+    "tags": "LostInventory NOINV 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "未祝福的重生十字架复活后，状态持续到找回行囊。"
+      ],
+      [
+        "实战提示",
+        "先定位行囊，靠保留下来的物品沿安全路径返回。全面净化会保留此状态。"
+      ]
+    ],
+    "links": [
+      "i/Ankh",
+      "buff/Invulnerability"
+    ]
+  },
+  {
+    "id": "buff/Hunger",
+    "name": "饥饿",
+    "sub": "中性 · 状态效果",
+    "art": "Buff_5",
+    "desc": "饥饿会在你在地牢里花费时间的同时缓慢累计，直到你饿得难以忍受。在你极度饥饿时生命值会停止回复并且开始缓慢减少。\n\n合理利用食物非常重要！如果你有足够的生命值来维持饥饿，你就该等到一会儿食物更多的时候再吃。正确的配给可以让食物更有效地发挥作用！",
+    "group": "中性",
+    "src": "actors/buffs/Hunger.java#L38",
+    "icon": 5,
+    "tags": "Hunger HUNGER 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "常规饥饿值达到 300 时饥饿，达到 450 时极度饥饿。进食可降低饥饿值。"
+      ],
+      [
+        "实战提示",
+        "极度饥饿时自然回复停止。预留一份食物给长距离探索，全面净化合剂也能补充饱腹度。"
+      ]
+    ],
+    "links": [
+      "i/Food",
+      "buff/WellFed",
+      "buff/LockedFloor",
+      "i/PotionOfCleansing"
+    ]
+  },
+  {
+    "id": "buff/Drowsy",
+    "name": "催眠",
+    "sub": "中性 · 状态效果",
+    "art": "Buff_29",
+    "desc": "一股魔法力量使目标很难保持清醒，几个回合后，目标将会深陷魔法睡眠。\n\n对于英雄，若在本应睡着的那一回合为满生命值或在这个过程中受到了伤害，魔法睡眠则不会生效。",
+    "group": "中性",
+    "src": "actors/buffs/Drowsy.java#L27",
+    "icon": 29,
+    "tags": "Drowsy DROWSY 状态 效果 Buff 治疗药剂",
+    "sections": [
+      [
+        "触发与持续",
+        "催眠卷轴可使目标在 5 回合后陷入魔法睡眠。"
+      ],
+      [
+        "实战提示",
+        "英雄受伤会中断催眠，到点满血也会避免入睡。想借睡眠疗伤，施法前先找掩体。"
+      ],
+      [
+        "解除途径",
+        "治疗药剂可解除该状态。"
+      ]
+    ],
+    "links": [
+      "i/ScrollOfLullaby",
+      "buff/MagicalSleep",
+      "i/PotionOfHealing"
+    ]
+  },
+  {
+    "id": "buff/MagicalSleep",
+    "name": "魔法睡眠",
+    "sub": "中性 · 状态效果",
+    "art": "Buff_30",
+    "desc": "目标已深深陷入了魔法睡眠，不会自然醒来。\n\n魔法睡眠与一般的睡眠基本一样，但只有受伤会致使目标醒来。\n\n对于英雄和他们的盟友，魔法睡眠有一些恢复性的效果，使他们能够在睡眠中迅速愈合伤口。",
+    "group": "中性",
+    "src": "actors/buffs/MagicalSleep.java#L32",
+    "icon": 30,
+    "tags": "MagicalSleep MAGIC_SLEEP 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "沉睡符石可直接施加，催眠倒计时结束也可能触发。"
+      ],
+      [
+        "实战提示",
+        "伤害能唤醒目标，英雄及盟友还会在回满血时醒来。清场时先避开睡着的敌人。"
+      ]
+    ],
+    "links": [
+      "i/StoneOfDeepSleep",
+      "buff/Drowsy"
+    ]
+  },
+  {
+    "id": "buff/LockedFloor",
+    "name": "背水一战",
+    "sub": "中性 · 状态效果",
+    "art": "Buff_35",
+    "desc": "当前楼层被彻底封锁，你无法离开这里！\n\n封锁持续期间，你不会更加饥饿，或因极度饥饿减少生命值。此外，如果你没有在与Boss战斗，所有的被动回复都会停止。\n\n另外，如果你在楼层封锁时被未祝福的重生十字架复活了，封锁效果将被重置。\n\n击杀本层Boss以解除封锁。",
+    "group": "中性",
+    "src": "actors/buffs/LockedFloor.java#L29",
+    "icon": 35,
+    "tags": "LockedFloor LOCKED_FLOOR 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "首领战封锁楼层时生效，击败首领后解除。"
+      ],
+      [
+        "实战提示",
+        "饥饿暂时冻结，脱离交战后被动恢复受限。提前准备主动回复手段。"
+      ]
+    ],
+    "links": [
+      "i/Ankh",
+      "buff/Hunger"
+    ]
+  },
+  {
+    "id": "buff/AscensionChallenge",
+    "name": "护符诡咒",
+    "sub": "中性 · 状态效果",
+    "art": "Buff_59",
+    "desc": "不知为何古神仍能借护符维系自己对这个世界的影响，祂正借此设法阻止你向上返程！\n\n古神运用祂的力量使你的敌人变得更为众多、强大，整座地牢也因此变得更危险了！所幸你可以通过击败古神所加强过的敌人来削弱他的力量，若是置之不理则只会使古神之力愈发强大。",
+    "group": "中性",
+    "src": "actors/buffs/AscensionChallenge.java#L70",
+    "icon": 59,
+    "tags": "AscensionChallenge AMULET 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "取得护符后选择返程，状态伴随上行过程。击败受强化的敌人能削弱诡咒。"
+      ],
+      [
+        "实战提示",
+        "留意呼唤、加速、减速和直接伤害几个阶段。诡咒加重时应先清敌再上楼。"
+      ]
+    ],
+    "links": [
+      "i/Amulet"
+    ]
+  },
+  {
+    "id": "buff/PinCushion",
+    "name": "中矢",
+    "sub": "中性 · 状态效果",
+    "art": "Buff_49",
+    "desc": "你击中这个角色的投掷武器正卡在他们身上，打败他们后投掷武器将会掉在地上。",
+    "group": "中性",
+    "src": "actors/buffs/PinCushion.java#L36",
+    "icon": 49,
+    "tags": "PinCushion PINCUSHION 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "可嵌入目标的投掷武器命中后留在目标身上，击杀可回收。"
+      ],
+      [
+        "实战提示",
+        "优先击杀带有多件投武的目标，攻击会逃离视野的敌人时注意回收成本。"
+      ]
+    ],
+    "links": [
+      "i/ThrowingKnife"
+    ]
+  },
+  {
+    "id": "buff/SwarmIntelTracker",
+    "name": "集群智能",
+    "sub": "中性 · 状态效果",
+    "art": "Buff_54",
+    "desc": "集群智能会使敌人在发现你或你的盟友时吸引其他敌人至你所在的位置。\n\n集群智能的吸引距离是有限的，但你暴露于敌方视野中越久，此吸引距离成长得就越多，直到达到12格的上限。即使是一瞬的视野阻断也可以重置吸引范围。",
+    "group": "中性",
+    "src": "actors/buffs/SwarmIntelTracker.java#L31",
+    "icon": 54,
+    "tags": "SwarmIntelTracker TARGETED 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "开启集群智能后，持续暴露会扩大呼援半径，最大 12 格。"
+      ],
+      [
+        "实战提示",
+        "短暂遮挡视野即可重置呼援范围。善用门和拐角切断追踪。"
+      ]
+    ],
+    "links": [
+      "challenge/SWARM_INTELLIGENCE"
+    ]
+  },
+  {
+    "id": "buff/HeroDisguise",
+    "name": "伪装",
+    "sub": "中性 · 状态效果",
+    "art": "Buff_71",
+    "desc": "幻术魔法改变了你的外貌！虽然此效果是完全装饰性的，但无论如何感觉起来还是很奇怪。",
+    "group": "中性",
+    "src": "actors/buffs/HeroDisguise.java#L32",
+    "icon": 71,
+    "tags": "HeroDisguise DISGUISE 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "诅咒法杖可能引发持续 1000 回合的外观变化。"
+      ],
+      [
+        "实战提示",
+        "倒计时结束后恢复原貌。职业技能保持原样，仍按原计划分配天赋。"
+      ]
+    ],
+    "links": [
+      "i/WandOfMagicMissile"
+    ]
+  },
+  {
+    "id": "buff/GravityChaosTracker",
+    "name": "重力混乱",
+    "sub": "中性 · 状态效果",
+    "art": "Buff_33",
+    "desc": "每经几回合，当前楼层的所有单位都会被抛向某个随机方向。",
+    "group": "中性",
+    "src": "actors/buffs/GravityChaosTracker.java#L43",
+    "icon": 33,
+    "tags": "GravityChaosTracker VERTIGO 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "诅咒法杖可能扰乱整层重力，持续时间随机。"
+      ],
+      [
+        "实战提示",
+        "推移会反复发生，尽量背靠实墙并远离深渊。某些结果会让友方免疫推移。"
+      ]
+    ],
+    "links": [
+      "i/WandOfMagicMissile"
+    ]
+  },
+  {
+    "id": "buff/Haste",
+    "name": "极速",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_41",
+    "desc": "强大的能量灌入到你的双腿肌肉上，允许你以不可思议的速度移动！\n\n在极速状态下，你将拥有3倍的移动速度，但是其他行动速度仍然和原来一样。",
+    "group": "增益",
+    "src": "actors/buffs/Haste.java#L27",
+    "icon": 41,
+    "tags": "Haste HASTE 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "饮用极速药剂可获得 20 回合极速。"
+      ],
+      [
+        "实战提示",
+        "每步耗时缩短，适合脱离包围或赶路。留出最后几步的安全余量。"
+      ]
+    ],
+    "links": [
+      "i/PotionOfHaste",
+      "buff/Stamina"
+    ],
+    "tint": [
+      1.0,
+      0.8,
+      0.0
+    ]
+  },
+  {
+    "id": "buff/Stamina",
+    "name": "体力充沛",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_41",
+    "desc": "你感受到了体内无尽的精力，让你可以以更快的速度移动！\n\n当你处于体力充沛状态下你的移动速度将提升50%，但是此效果不影响其他行动的耗时。",
+    "group": "增益",
+    "src": "actors/buffs/Stamina.java#L27",
+    "icon": 41,
+    "tags": "Stamina HASTE 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "精力回复合剂可提供 100 回合移动加速。"
+      ],
+      [
+        "实战提示",
+        "适合长距离折返。需要短时间摆脱追兵时，极速药剂的移速更高。"
+      ]
+    ],
+    "links": [
+      "i/PotionOfStamina",
+      "buff/Haste"
+    ],
+    "tint": [
+      0.5,
+      1.0,
+      0.5
+    ]
+  },
+  {
+    "id": "buff/GreaterHaste",
+    "name": "飞影",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_41",
+    "desc": "惊人的速度加成效果使得一切都好像在此刻静止了。\n\n在飞影的效果下，移动完全不消耗回合，但其它行动的速度仍旧。每一格移动都会消耗一回合飞影。",
+    "group": "增益",
+    "src": "actors/buffs/GreaterHaste.java#L32",
+    "icon": 41,
+    "tags": "GreaterHaste HASTE 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "夺命余势天赋触发后可获得 4 或 6 步飞影。"
+      ],
+      [
+        "实战提示",
+        "每走一格消耗一次，步数用完即结束。用来跨过敌人射线或转移到掩体。"
+      ]
+    ],
+    "links": [
+      "talent/LETHAL_HASTE",
+      "buff/Haste"
+    ],
+    "tint": [
+      1.0,
+      0.3,
+      0.0
+    ]
+  },
+  {
+    "id": "buff/Adrenaline",
+    "name": "激素涌动",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_50",
+    "desc": "由肾上腺素带来的纯粹的潜能爆发，激素涌动能够增强一名角色的移动和攻击速度。\n\n激素涌动允许角色拥有2倍的移动速度和1.5倍的攻击速度。",
+    "group": "增益",
+    "src": "actors/buffs/Adrenaline.java#L27",
+    "icon": 50,
+    "tags": "Adrenaline UPGRADE 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "激素飞镖命中盟友可提供 10 回合增益。"
+      ],
+      [
+        "实战提示",
+        "让友军快速接敌，战斗开始后再施加，减少赶路浪费。"
+      ]
+    ],
+    "links": [
+      "i/AdrenalineDart",
+      "buff/Cripple"
+    ],
+    "tint": [
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "id": "buff/AdrenalineSurge",
+    "name": "力量激发",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_50",
+    "desc": "一股强大的力量，不过很可惜不是永久的。",
+    "group": "增益",
+    "src": "actors/buffs/AdrenalineSurge.java#L29",
+    "icon": 50,
+    "tags": "AdrenalineSurge UPGRADE 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "守望者触发腐莓植株可获得 1 点力量，200 回合后衰减。"
+      ],
+      [
+        "实战提示",
+        "提前估算临时加成消退后的力量，避免关键阶段装备超重。"
+      ]
+    ],
+    "links": [
+      "i/Rotberry.Seed",
+      "sub/WARDEN"
+    ],
+    "tint": [
+      1.0,
+      0.5,
+      0.0
+    ]
+  },
+  {
+    "id": "buff/Levitation",
+    "name": "飘浮",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_1",
+    "desc": "一股魔力把你从地面托起，让你觉得自己身轻如燕。\n\n飘浮中的角色能够悄无声息地移动，并会无视所有以地面为基础的效果。陷阱不会被触发、火焰不会被水扑灭、植物不会被踩踏、根系无法缠绕你、并且深渊能被跨越。小心，在效果结束时上述效果都会失效！",
+    "group": "增益",
+    "src": "actors/buffs/Levitation.java#L34",
+    "icon": 1,
+    "tags": "Levitation LEVITATION 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "饮用浮空药剂可飘浮 20 回合。"
+      ],
+      [
+        "实战提示",
+        "跨越深渊后先确认落脚点安全。落地会重新触发地面效果，留意当前位置的陷阱。"
+      ]
+    ],
+    "links": [
+      "i/PotionOfLevitation",
+      "buff/Burning",
+      "buff/Roots"
+    ],
+    "tint": [
+      1.0,
+      2.1,
+      2.5
+    ]
+  },
+  {
+    "id": "buff/Invisibility",
+    "name": "隐形",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_12",
+    "desc": "你和周围的地形完全融为一体，使你不可能被看到。\n\n当你在隐形时敌人无法追踪或攻击你。大部分物理攻击和魔法(比如卷轴和法杖)会立即解除隐形效果。",
+    "group": "增益",
+    "src": "actors/buffs/Invisibility.java#L36",
+    "icon": 12,
+    "tags": "Invisibility INVISIBLE 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "隐形药剂提供 20 回合隐形。"
+      ],
+      [
+        "实战提示",
+        "攻击或大部分主动魔法会提前解除。先绕到合适位置再出手。"
+      ]
+    ],
+    "links": [
+      "i/PotionOfInvisibility",
+      "sub/ASSASSIN",
+      "buff/Preparation"
+    ]
+  },
+  {
+    "id": "buff/Shadows",
+    "name": "暗影融合",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_13",
+    "desc": "你和周围的阴影融为一体，使你隐形并减缓你的新陈代谢。\n\n当你在隐形时敌人无法追踪或攻击你。大部分物理攻击和魔法(比如卷轴和法杖)会立即解除隐形效果。此外，当你处于暗影融合状态下时，饥饿值增加的速率会降低。\n\n暗影融合状态会一直持续直到你离开阴影或与敌人直接接触。",
+    "group": "增益",
+    "src": "actors/buffs/Shadows.java#L33",
+    "icon": 13,
+    "tags": "Shadows SHADOWS 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "进入花园的庇护区域后触发，离开或接触敌人时结束。"
+      ],
+      [
+        "实战提示",
+        "适合等待和观察敌人走位，出手前先规划暴露后的撤退路线。"
+      ]
+    ],
+    "links": [
+      "buff/Hunger",
+      "buff/Invisibility"
+    ]
+  },
+  {
+    "id": "buff/Healing",
+    "name": "治疗",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_44",
+    "desc": "一股治愈魔力让你的伤口开始愈合。\n\n你的生命将逐回合稳定回复，直到治疗效果终止。治疗量将随着时间逐渐减少。",
+    "group": "增益",
+    "src": "actors/buffs/Healing.java#L33",
+    "icon": 44,
+    "tags": "Healing HEALING 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "常规治疗药剂的基础总治疗量为生命上限的 80% 加 14 点，向下取整。每回合按剩余治疗量的 25% 四舍五入，至少 1 点，直到耗尽或回满。"
+      ],
+      [
+        "实战提示",
+        "治疗需要时间，预判接下来的伤害后提前饮用。开启禁用治疗药剂的挑战时会改为中毒。"
+      ]
+    ],
+    "links": [
+      "i/PotionOfHealing",
+      "challenge/NO_HEALING"
+    ]
+  },
+  {
+    "id": "buff/WellFed",
+    "name": "饱腹",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_43",
+    "desc": "你感觉自己吃得非常饱。\n\n当你处于饱腹状态时，你的饥饿值不会增加，并且会随着时间的推移恢复额外的生命值。",
+    "group": "增益",
+    "src": "actors/buffs/WellFed.java#L34",
+    "icon": 43,
+    "tags": "WellFed WELL_FED 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "全肉大饼提供 450 回合饱腹，节食挑战下为 150 回合。"
+      ],
+      [
+        "实战提示",
+        "每隔 18 回合可额外恢复 1 点生命。适合安排长时间探索或回头炼金。"
+      ]
+    ],
+    "links": [
+      "i/MeatPie",
+      "challenge/NO_FOOD",
+      "buff/Hunger"
+    ]
+  },
+  {
+    "id": "buff/Barkskin",
+    "name": "树肤",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_24",
+    "desc": "你的皮肤硬化了，摸起来如同树皮般粗糙而坚固。\n\n硬化的皮肤增强了你的护甲，使你能更好地抵御物理攻击。\n\n从多个来源获得树肤效果时，只有效果最强的那一个会起效。",
+    "group": "增益",
+    "src": "actors/buffs/Barkskin.java#L31",
+    "icon": 24,
+    "tags": "Barkskin BARKSKIN 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "大地护甲合剂提供 2 加英雄等级除以 3 向下取整的树肤强度，每 50 回合降 1 点。"
+      ],
+      [
+        "实战提示",
+        "强度耗尽后结束，多个来源只取最高值。尽量把高强度窗口留给近战群敌。"
+      ]
+    ],
+    "links": [
+      "i/PotionOfEarthenArmor",
+      "talent/BARKSKIN"
+    ]
+  },
+  {
+    "id": "buff/ArcaneArmor",
+    "name": "奥术护甲",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_20",
+    "desc": "一层淡薄的护盾环绕着你，可为你抵挡一定的魔法伤害。",
+    "group": "增益",
+    "src": "actors/buffs/ArcaneArmor.java#L31",
+    "icon": 20,
+    "tags": "ArcaneArmor ARMOR 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "抗魔秘药初始强度为 5 加英雄等级的一半向下取整，每 80 回合降 1 点。"
+      ],
+      [
+        "实战提示",
+        "每次抵挡 0 至当前强度的魔法伤害，强度归零后消退。仍应利用掩体避开法术。"
+      ]
+    ],
+    "links": [
+      "i/ElixirOfArcaneArmor",
+      "buff/Barkskin"
+    ],
+    "tint": [
+      1.0,
+      0.5,
+      2.0
+    ]
+  },
+  {
+    "id": "buff/Barrier",
+    "name": "奥术屏障",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_20",
+    "desc": "一团可以抵挡全部伤害的能量屏障。\n\n只要奥术屏障的能量仍然存在，它将完全抵挡单位所受到的任何伤害。同时这种能量会随时间逐渐衰减。",
+    "group": "增益",
+    "src": "actors/buffs/Barrier.java#L31",
+    "icon": 20,
+    "tags": "Barrier ARMOR 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "常规模式下，奥术护盾合剂提供生命上限的 60% 加 10 点护盾，向下取整。注魂法杖也能提供护盾。"
+      ],
+      [
+        "实战提示",
+        "护盾会随时间和受击消耗，耗尽后解除。临近接敌再获取护盾，利用短期缓冲换取攻击机会。"
+      ]
+    ],
+    "links": [
+      "i/PotionOfShielding",
+      "i/WandOfTransfusion"
+    ],
+    "tint": [
+      0.5,
+      1.0,
+      2.0
+    ]
+  },
+  {
+    "id": "buff/HoldFast",
+    "name": "不动如山",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_20",
+    "desc": "战士据守原地时获得额外护甲，并减缓连击与护盾的衰减。各级额外护甲分别为 1～2、2～4、3～6 点。",
+    "group": "增益",
+    "src": "actors/buffs/HoldFast.java#L36",
+    "icon": 20,
+    "tags": "HoldFast ARMOR 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "学习天赋后原地等待生效，移动后解除。"
+      ],
+      [
+        "实战提示",
+        "据守门口可同时保持护甲、连击和护盾。三级天赋会暂停相关衰减。"
+      ]
+    ],
+    "links": [
+      "talent/HOLD_FAST",
+      "buff/Combo"
+    ],
+    "tint": [
+      1.9,
+      2.4,
+      3.25
+    ]
+  },
+  {
+    "id": "buff/Invulnerability",
+    "name": "无敌",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_52",
+    "desc": "这个单位充满了金刚不坏之力，获得了短暂的无敌效果！",
+    "group": "增益",
+    "src": "actors/buffs/Invulnerability.java#L27",
+    "icon": 52,
+    "tags": "Invulnerability ANKH 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "重生十字架提供的短暂无敌标准时长为 3 回合。"
+      ],
+      [
+        "实战提示",
+        "复活后优先离开危险区域，趁保护还在时处理身旁威胁。"
+      ]
+    ],
+    "links": [
+      "i/Ankh",
+      "buff/LostInventory"
+    ]
+  },
+  {
+    "id": "buff/LifeLink",
+    "name": "生命联结",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_19",
+    "desc": "该单位的生命力与附近的另一个单位相连。双方会共同承担所有所受伤害。\n\n每当该单位受伤时，半数伤害会转移到与该单位有生命联结的单位上。",
+    "group": "增益",
+    "src": "actors/buffs/LifeLink.java#L32",
+    "icon": 19,
+    "tags": "LifeLink HERB_HEALING 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "矮人国王可与部下建立 100 回合联结，牧师的圣天誓盟也有对应天赋。"
+      ],
+      [
+        "实战提示",
+        "时间耗尽或联结对象消失后结束。考虑被分摊的伤害，优先打掉较弱的连接对象。"
+      ]
+    ],
+    "links": [
+      "talent/LIFE_LINK",
+      "ability/POWER_OF_MANY"
+    ],
+    "tint": [
+      1.0,
+      0.0,
+      1.0
+    ]
+  },
+  {
+    "id": "buff/Bless",
+    "name": "赐福",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_37",
+    "desc": "你的集中力正在喷薄而出，有人说这是神赐的礼物。\n\n赐福状态能够提高自己25%的精准与闪避属性，使被赐福者在战斗中势如破竹。",
+    "group": "增益",
+    "src": "actors/buffs/Bless.java#L26",
+    "icon": 37,
+    "tags": "Bless BLESS 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "触发星陨花可获得 30 回合赐福，牧师法术有单独时长。"
+      ],
+      [
+        "实战提示",
+        "适合需要反复命中的近战和投掷，等敌人靠近后再触发。"
+      ]
+    ],
+    "links": [
+      "i/Starflower.Seed",
+      "talent/BLESS"
+    ]
+  },
+  {
+    "id": "buff/Light",
+    "name": "发光",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_22",
+    "desc": "即使是在最黑暗的地牢中，身边有一个稳定的光源也总是令人欣慰。\n\n光照能驱散黑暗，使你能够无视周遭的黑暗环境并拥有一个合理的视野范围。",
+    "group": "增益",
+    "src": "actors/buffs/Light.java#L29",
+    "icon": 22,
+    "tags": "Light LIGHT 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "点燃火把按 250 回合的标准时长施加发光。"
+      ],
+      [
+        "实战提示",
+        "在黑暗区域提前照明，接近熄灭时寻找有掩体的路线。"
+      ]
+    ],
+    "links": [
+      "i/Torch",
+      "challenge/DARKNESS"
+    ]
+  },
+  {
+    "id": "buff/MindVision",
+    "name": "灵视",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_0",
+    "desc": "你可以在脑海中以某种方式看到这一层的所有生物。这种感觉非常奇异。\n\n只要灵视效果依然存在，这层的所有生物都会在你的视野当中。通过灵视看到的生物同样算作视野中的目标，可以被很多魔法效果影响。",
+    "group": "增益",
+    "src": "actors/buffs/MindVision.java#L28",
+    "icon": 0,
+    "tags": "MindVision MIND_VISION 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "饮用灵视药剂后可感知全层生物，持续 20 回合。"
+      ],
+      [
+        "实战提示",
+        "搭配作用于视野目标的卷轴使用，注意卷轴对自己的副作用。"
+      ]
+    ],
+    "links": [
+      "i/PotionOfMindVision",
+      "i/ScrollOfRetribution"
+    ]
+  },
+  {
+    "id": "buff/MagicalSight",
+    "name": "魔能透视",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_0",
+    "desc": "不知为何，即使闭上眼睛你也可以用心灵洞察到周围发生的一切。\n\n当处于魔能透视状态时，你的视线将透过墙体与地形，并且视距的半径也会扩展为 12 格。",
+    "group": "增益",
+    "src": "actors/buffs/MagicalSight.java#L30",
+    "icon": 0,
+    "tags": "MagicalSight MIND_VISION 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "魔能透视合剂持续 50 回合。"
+      ],
+      [
+        "实战提示",
+        "隔墙查看周围地形和敌人，提前挑选可供射击的安全位置。"
+      ]
+    ],
+    "links": [
+      "i/PotionOfMagicalSight",
+      "buff/MindVision"
+    ],
+    "tint": [
+      1.0,
+      1.67,
+      1.0
+    ]
+  },
+  {
+    "id": "buff/Foresight",
+    "name": "危险预知",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_32",
+    "desc": "不知为何，你的脑海中映射出了周遭的地形。\n\n危险预知状态持续时，你周遭大范围的地格都会被揭示，包括隐藏门与陷阱。",
+    "group": "增益",
+    "src": "actors/buffs/Foresight.java#L28",
+    "icon": 32,
+    "tags": "Foresight FORESIGHT 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "先见秘卷提供 400 回合危险预知。"
+      ],
+      [
+        "实战提示",
+        "抓紧探索未知区域。揭示陷阱后仍须绕行，或用飘浮越过。"
+      ]
+    ],
+    "links": [
+      "i/ScrollOfForesight",
+      "buff/MagicalSight"
+    ]
+  },
+  {
+    "id": "buff/RevealedArea",
+    "name": "区域揭示",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_0",
+    "desc": "揭示地牢中一片区域的视野，无论你身处这层中的何处都能对那里一览无遗。",
+    "group": "增益",
+    "src": "actors/buffs/RevealedArea.java#L32",
+    "icon": 0,
+    "tags": "RevealedArea MIND_VISION 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "天赋触发时揭示目标区域，持续时间为 5 回合乘以天赋等级。"
+      ],
+      [
+        "实战提示",
+        "监视转角和门后的敌人，在视野消退前调整站位。"
+      ]
+    ],
+    "links": [
+      "talent/SEER_SHOT",
+      "i/SpiritBow"
+    ],
+    "tint": [
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  {
+    "id": "buff/BlobImmunity",
+    "name": "净化屏障",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_25",
+    "desc": "一种奇怪的能量环绕在你的周围，为你阻挡有害的环境效果。\n\n在净化屏障的持续时间内，你将免疫所有负面环境效果。",
+    "group": "增益",
+    "src": "actors/buffs/BlobImmunity.java#L43",
+    "icon": 25,
+    "tags": "BlobImmunity IMMUNITY 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "饮用净化药剂可提供 20 回合环境保护。"
+      ],
+      [
+        "实战提示",
+        "进入毒气区前先饮用，计时结束前撤出。已中毒时还应处理身上的毒素。"
+      ]
+    ],
+    "links": [
+      "i/PotionOfPurity",
+      "i/PotionOfToxicGas"
+    ]
+  },
+  {
+    "id": "buff/MagicImmune",
+    "name": "魔法免疫",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_17",
+    "desc": "任何魔法都奈何不了你，你对魔法完全免疫。\n\n在魔法免疫状态下，所有魔法效果无论益害都无法影响你，包括但不限于诅咒、附魔、刻印、法杖、卷轴、戒指、神器等。但英雄护甲的能力足够强大，能够不受这种效果影响，正常发挥作用。",
+    "group": "增益",
+    "src": "actors/buffs/MagicImmune.java#L30",
+    "icon": 17,
+    "tags": "MagicImmune COMBO 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "阅读驱魔秘卷后持续 20 回合。"
+      ],
+      [
+        "实战提示",
+        "戒指和法杖等也会暂时失效，先确认自身力量和退路，再用来对抗施法者。"
+      ]
+    ],
+    "links": [
+      "i/ScrollOfAntiMagic"
+    ],
+    "tint": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  {
+    "id": "buff/FireImbue",
+    "name": "烈焰之力",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_55",
+    "desc": "你被灌注了烈焰的力量！\n\n所有物理攻击都有机会使敌人燃烧。与此同时你对火焰完全免疫。",
+    "group": "增益",
+    "src": "actors/buffs/FireImbue.java#L35",
+    "icon": 55,
+    "tags": "FireImbue IMBUE 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "龙血秘药提供 50 回合烈焰之力。"
+      ],
+      [
+        "实战提示",
+        "对易燃敌人使用高频物理攻击。离开火场后再等增益结束，避免余火。"
+      ]
+    ],
+    "links": [
+      "i/ElixirOfDragonsBlood",
+      "buff/Burning"
+    ],
+    "tint": [
+      2.0,
+      0.75,
+      0.0
+    ]
+  },
+  {
+    "id": "buff/FrostImbue",
+    "name": "寒霜之力",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_55",
+    "desc": "你被灌注了寒霜的力量！\n\n所有的物理攻击都会在敌人身上累加冻伤效果。与此同时你对寒冷完全免疫。",
+    "group": "增益",
+    "src": "actors/buffs/FrostImbue.java#L29",
+    "icon": 55,
+    "tags": "FrostImbue IMBUE 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "晶触秘药提供 50 回合寒霜之力。"
+      ],
+      [
+        "实战提示",
+        "趁增益存在时连续命中并累积冻伤，减速后拉开距离。"
+      ]
+    ],
+    "links": [
+      "i/ElixirOfIcyTouch",
+      "buff/Chill"
+    ],
+    "tint": [
+      0.0,
+      2.0,
+      3.0
+    ]
+  },
+  {
+    "id": "buff/ToxicImbue",
+    "name": "毒素之力",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_55",
+    "desc": "你被灌注了毒素的力量！\n\n在你移动时毒气会从你的身体中翻腾而出，伤害你的敌人。持续期间，甚至直到效果结束后的数回合内，你都免疫毒气和中毒效果。",
+    "group": "增益",
+    "src": "actors/buffs/ToxicImbue.java#L35",
+    "icon": 55,
+    "tags": "ToxicImbue IMBUE 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "毒粹秘药提供 50 回合毒素之力，结束后还有短暂毒素保护。"
+      ],
+      [
+        "实战提示",
+        "移动引导追兵穿过毒雾，提前让友军避开路线，别在残留毒气里久等。"
+      ]
+    ],
+    "links": [
+      "i/ElixirOfToxicEssence",
+      "buff/Poison"
+    ],
+    "tint": [
+      1.0,
+      1.5,
+      0.0
+    ]
+  },
+  {
+    "id": "buff/Recharging",
+    "name": "充能",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_34",
+    "desc": "魔力在你体内奔腾而过，提高你的法杖与魔杖的充能速率。\n\n此效果将会在正常充能速率的基础上每回合为你额外回复0.25点法杖充能。",
+    "group": "增益",
+    "src": "actors/buffs/Recharging.java#L27",
+    "icon": 34,
+    "tags": "Recharging RECHARGING 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "充能卷轴提供 30 回合充能。"
+      ],
+      [
+        "实战提示",
+        "在多根法杖都缺充能时使用，及时施法腾出充能空间。"
+      ]
+    ],
+    "links": [
+      "i/ScrollOfRecharging",
+      "i/MagesStaff"
+    ],
+    "tint": [
+      1.0,
+      1.0,
+      0.0
+    ]
+  },
+  {
+    "id": "buff/ArtifactRecharge",
+    "name": "神器充能",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_34",
+    "desc": "魔力在你体内奔腾而过，提高你手中神器的充能速率。\n\n每件神器受到的影响都不尽相同，但它们的充能速率都会大幅提升。",
+    "group": "增益",
+    "src": "actors/buffs/ArtifactRecharge.java#L32",
+    "icon": 34,
+    "tags": "ArtifactRecharge RECHARGING 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "魔能秘卷可让神器加速充能 30 回合。"
+      ],
+      [
+        "实战提示",
+        "倒计时期间多观察神器的实际充能变化，尽量避开满充能时使用。"
+      ]
+    ],
+    "links": [
+      "i/ScrollOfMysticalEnergy",
+      "buff/Recharging"
+    ],
+    "tint": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  {
+    "id": "buff/EnhancedRings",
+    "name": "戒指强化",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_50",
+    "desc": "盗贼在使用神器时强化了他的戒指，使它们获得+1升级。",
+    "group": "增益",
+    "src": "actors/buffs/EnhancedRings.java#L31",
+    "icon": 50,
+    "tags": "EnhancedRings UPGRADE 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "戒指强化天赋在使用神器时触发，每级持续 3 回合。"
+      ],
+      [
+        "实战提示",
+        "戒指等级会在效果结束后恢复。把神器安排在需要戒指加成的行动之前。"
+      ]
+    ],
+    "links": [
+      "talent/ENHANCED_RINGS",
+      "hero/ROGUE"
+    ],
+    "tint": [
+      0.0,
+      1.0,
+      0.0
+    ]
+  },
+  {
+    "id": "buff/PhysicalEmpower",
+    "name": "体能增幅",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_50",
+    "desc": "你的攻击已被强化，接下来的几次物理攻击击中敌人时将会造成额外伤害。",
+    "group": "增益",
+    "src": "actors/buffs/PhysicalEmpower.java#L31",
+    "icon": 50,
+    "tags": "PhysicalEmpower UPGRADE 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "对应天赋进食后获得 2 或 3 次强化命中，各增加 3 点伤害。"
+      ],
+      [
+        "实战提示",
+        "次数用完结束。预留给高威胁目标，减少对残血敌人的溢出伤害。"
+      ]
+    ],
+    "links": [
+      "talent/STRENGTHENING_MEAL"
+    ],
+    "tint": [
+      1.0,
+      0.5,
+      0.0
+    ]
+  },
+  {
+    "id": "buff/WandEmpower",
+    "name": "盈能法杖",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_72",
+    "desc": "你的伤害型法杖已被强化，接下来的几次攻击会造成额外伤害。",
+    "group": "增益",
+    "src": "actors/buffs/WandEmpower.java#L29",
+    "icon": 72,
+    "tags": "WandEmpower WAND 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "对应天赋进食后强化接下来 3 次伤害型法杖攻击，额外伤害为 2 或 3 点。"
+      ],
+      [
+        "实战提示",
+        "按攻击次数消耗，可提前进食并把加成留给远程强敌。"
+      ]
+    ],
+    "links": [
+      "talent/EMPOWERING_MEAL"
+    ],
+    "tint": [
+      1.0,
+      1.0,
+      0.0
+    ]
+  },
+  {
+    "id": "buff/ScrollEmpower",
+    "name": "卷轴赋能",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_72",
+    "desc": "法师阅读卷轴时产生的能量会暂时强化他的法杖！",
+    "group": "增益",
+    "src": "actors/buffs/ScrollEmpower.java#L30",
+    "icon": 72,
+    "tags": "ScrollEmpower WAND 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "学习对应天赋后阅读卷轴会强化法杖，持续次数受天赋等级与触发来源影响。"
+      ],
+      [
+        "实战提示",
+        "用完指定施法次数后结束。优先选用等级收益明显的法杖。"
+      ]
+    ],
+    "links": [
+      "talent/INSCRIBED_POWER"
+    ],
+    "tint": [
+      0.84,
+      0.79,
+      0.65
+    ]
+  },
+  {
+    "id": "buff/PrismaticGuard",
+    "name": "虹光守卫",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_20",
+    "desc": "你正在被一个目前看不见的虹光守卫所保护。当有敌人出现时这个虹光守卫将出现并为你战斗！\n\n当虹光守卫未激活时，它将逐渐恢复所有所受到的伤害。",
+    "group": "增益",
+    "src": "actors/buffs/PrismaticGuard.java#L38",
+    "icon": 20,
+    "tags": "PrismaticGuard ARMOR 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "虹卫秘卷召唤的守卫在待命时显示此状态，发现敌人后转入战斗。"
+      ],
+      [
+        "实战提示",
+        "待命时可恢复生命，下一战前留出恢复空间，避免守卫直接陷入围攻。"
+      ]
+    ],
+    "links": [
+      "i/ScrollOfPrismaticImage"
+    ]
+  },
+  {
+    "id": "buff/Berserk",
+    "name": "狂暴",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_40",
+    "desc": "狂战士受伤的严重程度会增强他的攻击。每当狂战士受到物理伤害时，他会积累怒气并获得额外伤害，被护甲格挡的伤害仍可作为怒气积累。\n\n怒气会随时间消逝，狂战士生命值越低，怒气留存时间越长。\n\n狂战士可以在怒气达到100%时进入狂暴，使他获得基于护甲等级与已损生命值的护盾。狂暴时，他的护盾会随时间衰减，而且其一旦耗尽则他必须稍作休息之后才能再次积累怒气。",
+    "group": "增益",
+    "src": "actors/buffs/Berserk.java#L47",
+    "icon": 40,
+    "tags": "Berserk BERSERK 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "狂战士受物理攻击积怒，达到 100% 后可主动狂暴。"
+      ],
+      [
+        "实战提示",
+        "护盾耗尽后结束并进入恢复期。生命偏低时留意护盾流失，提前准备回复手段。"
+      ]
+    ],
+    "links": [
+      "sub/BERSERKER",
+      "i/BrokenSeal"
+    ]
+  },
+  {
+    "id": "buff/Combo",
+    "name": "连击",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_17",
+    "desc": "角斗士在成功击中对手时会积累战斗气势。每次攻击命中都会增加1次连击，但长时间不进行攻击，连击数就会归零。只要角斗士仍在积攒连击，其破损纹章提供的护盾就不会衰减。\n积攒连击可以激活必定命中的连击战技！当连击数到达2、4、6、8、10时可分别激活不同的连击战技。部分连击战技会重置连击数，部分则不会，但每种连击战技在每次连击中只能使用一次。",
+    "group": "增益",
+    "src": "actors/buffs/Combo.java#L55",
+    "icon": 17,
+    "tags": "Combo COMBO 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "角斗士命中后通常有 5 回合续接连击，部分天赋能延长窗口。"
+      ],
+      [
+        "实战提示",
+        "倒计时结束会清空连击。无法及时接近下个目标时，用投掷武器衔接。"
+      ]
+    ],
+    "links": [
+      "sub/GLADIATOR",
+      "talent/CLEAVE"
+    ]
+  },
+  {
+    "id": "buff/Momentum",
+    "name": "动量积蓄",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_51",
+    "desc": "移动的时候，疾行者会逐渐积蓄动量。疾行者可以消耗动量以开启逸动状态。\n\n处于逸动状态时，疾行者能够以两倍速移动，并且基于自身等级获得额外的闪避属性。",
+    "group": "增益",
+    "src": "actors/buffs/Momentum.java#L42",
+    "icon": 51,
+    "tags": "Momentum MOMENTUM 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "疾行者移动累积动量，最多 10 点，每点支持 2 回合逸动。"
+      ],
+      [
+        "实战提示",
+        "停步会快速消耗动量。接敌前开启逸动可利用额外闪避，结束后需要恢复。"
+      ]
+    ],
+    "links": [
+      "sub/FREERUNNER"
+    ]
+  },
+  {
+    "id": "buff/MonkEnergy",
+    "name": "内力",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_68",
+    "desc": "每当武僧击败一个敌人，她都会获得可用于施展多门武功的内力。击败大多数种类的敌人时只会获得1点内力，并且武僧不会随时间流失内力。",
+    "group": "增益",
+    "src": "actors/buffs/MonkEnergy.java#L61",
+    "icon": 68,
+    "tags": "MonkEnergy MONK_ENERGY 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "武僧击败敌人后获得内力，保留至施展武功时消耗。"
+      ],
+      [
+        "实战提示",
+        "接近上限时先用武功腾出空间，再收割下一批敌人。"
+      ]
+    ],
+    "links": [
+      "sub/MONK",
+      "talent/COMBINED_ENERGY"
+    ]
+  },
+  {
+    "id": "buff/Preparation",
+    "name": "准备阶段",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_42",
+    "desc": "刺客正耐心地等待着，准备从暗影中给出致命一击。",
+    "group": "增益",
+    "src": "actors/buffs/Preparation.java#L54",
+    "icon": 42,
+    "tags": "Preparation PREPARATION 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "刺客进入隐形时开始准备，隐形第 1、3、5、9 回合进入各阶段，基础伤害加成依次为 10%、20%、35%、50%。解除隐形后结束。"
+      ],
+      [
+        "实战提示",
+        "确认斩杀范围后再出手，提前使用攻击性魔法可能打断蓄势。"
+      ]
+    ],
+    "links": [
+      "sub/ASSASSIN",
+      "i/CloakOfShadows",
+      "buff/Invisibility"
+    ]
+  },
+  {
+    "id": "buff/SnipersMark",
+    "name": "狙击标记",
+    "sub": "增益 · 状态效果",
+    "art": "Buff_27",
+    "desc": "狙击手专注于最近射击的目标。她能够用灵能弓进行一次特殊攻击，攻击方式取决于弓的强化方式。\n\n未被强化的弓可以施展速射，进行一次低伤害但不消耗回合的射击。\n\n强化速度的弓可以施展三箭连射。每支箭矢伤害虽低，但仍能触发附魔效果。连射消耗1回合。\n\n强化伤害的弓可以施展狙杀。这支箭矢必定命中，根据目标距离造成额外伤害。狙杀消耗2回合。",
+    "group": "增益",
+    "src": "actors/buffs/SnipersMark.java#L36",
+    "icon": 27,
+    "tags": "SnipersMark MARK 状态 效果 Buff",
+    "sections": [
+      [
+        "触发与持续",
+        "狙击手用投掷武器命中后标记目标，基础 4 回合，部分效果可延长。"
+      ],
+      [
+        "实战提示",
+        "在标记消退前使用灵能弓特殊攻击。伤害强化的狙杀耗时较长，先保证安全距离。"
+      ]
+    ],
+    "links": [
+      "sub/SNIPER",
+      "i/SpiritBow"
+    ]
+  }
+]
