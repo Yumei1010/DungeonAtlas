@@ -5,6 +5,14 @@ func jump(where, args = {}):
 	await settle()
 
 func topics():
+	# The logical caption can still be found by tap() when its last glyph is clipped.
+	var shortcut = button(app.body, "日志查漏")
+	if not check(shortcut != null, "journal shortcut"): return
+	var caption_width = shortcut.get_theme_font("font").get_string_size(
+		shortcut.text, HORIZONTAL_ALIGNMENT_LEFT, -1, shortcut.get_theme_font_size("font_size")).x
+	var chrome = shortcut.get_theme_stylebox("normal").get_minimum_size().x
+	var art = shortcut.get_theme_constant("icon_max_width") + shortcut.get_theme_constant("h_separation")
+	check(shortcut.size.x >= caption_width + chrome + art, "journal shortcut caption fits")
 	await tap("植物图鉴", "index")
 	check(app.page.kind == "plant" and app.find_results().size() == 20, "plant catalog")
 	await tap("守望者速查", "index")

@@ -40,7 +40,8 @@ internal sealed partial class FieldGuide
         var button = Btn(strip, "", () => Open("badge"));
         button.CustomMinimumSize = new Vector2(0, 60);
         button.AddThemeStyleboxOverride("normal", Art.Frame(new Color("#322b28"), Brass, true));
-        var row = Inset(button, 12, 6);
+        var row = Inset(button, 9, 6);
+        row.AddThemeConstantOverride("separation", 8);
         Sprite(row, "Badge_122", 36);
         var column = Flex(Col(row, 4));
         column.Alignment = BoxContainer.AlignmentMode.Center;
@@ -50,9 +51,9 @@ internal sealed partial class FieldGuide
         arrow.AutowrapMode = TextServer.AutowrapMode.Off;
         arrow.VerticalAlignment = VerticalAlignment.Center;
         Passive(row);
-        var journal = SmallButton(strip, "日志查漏", () => Go("journal"), false, 96);
+        var journal = SmallButton(strip, "日志查漏", () => Go("journal"), false, 106);
         Art.Icon(journal, "Guidebook", 20);
-        journal.CustomMinimumSize = new Vector2(96, 60);
+        journal.CustomMinimumSize = new Vector2(106, 60);
     }
 
     private void BadgeFilters()
