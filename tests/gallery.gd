@@ -38,6 +38,27 @@ const PAGES := [
 	["34-classes", {"id":"badge/BOSS_SLAIN_1_ALL_CLASSES"}],
 	["35-subclasses", {"id":"badge/BOSS_SLAIN_3_ALL_SUBCLASSES"}],
 	["36-causes", {"id":"badge/DEATH_FROM_ALL"}],
+	["37-plants", {"id":"index","kind":"plant"}],
+	["38-warden", {"id":"index","kind":"plant","warden":true}],
+	["39-sungrass", {"id":"plant/Sungrass"}],
+	["40-quests", {"id":"index","kind":"quest"}],
+	["41-reforge", {"id":"quest/Reforge"}],
+	["42-vault", {"id":"quest/VaultScore"}],
+	["43-scoring", {"id":"index","kind":"score"}],
+	["44-million", {"id":"score/Million"}],
+	["45-planner", {"id":"planner","progress":"50000","treasure":"18000","explore":"15000",
+		"bosses":"14000","quests":"8000","ending":2,"challenges":6}],
+	["46-details", {"id":"planner","details":true,"level":"30","depth":"26","gold":"11500","held":"9500",
+		"full":"16","one":"2","two":"2","ending":2,"challenges":7,"goo":"1000","yog":"8500","smith":"3000"}],
+	["47-journal", {"id":"journal"}],
+	["48-rare-log", {"id":"journal","section":"RARE","view":1}],
+	["49-hazards", {"id":"index","kind":"hazard"}],
+	["50-fire", {"id":"hazard/Fire"}],
+	["51-contents", {"id":"guide"}],
+	["52-champions", {"id":"index","kind":"effect","filter":"精英词缀"}],
+	["53-giant", {"id":"effect/Giant"}],
+	["54-stories", {"id":"index","kind":"lore"}],
+	["55-epilogue", {"id":"lore/HALLS_KING"}],
 ]
 const EARNED := ["badge/UNLOCK_MAGE", "badge/UNLOCK_HUNTRESS", "badge/UNLOCK_CLERIC",
 	"badge/DEATH_FROM_FIRE", "badge/BOSS_CHALLENGE_5", "badge/MONSTERS_SLAIN_1"]
@@ -157,7 +178,7 @@ func check_visuals(app) -> String:
 			var splash = app.body.get_child(0)
 			if not splash is TextureRect or not splash.texture.resource_path.ends_with("/sewers.jpg"):
 				return "missing sewers illustration"
-		"badge/UNLOCK_MAGE", "buff/Burning", "room/CrystalChoiceRoom", "talent/HEARTY_MEAL", "sub/GLADIATOR", "ability/HEROIC_LEAP":
+		"effect/Giant", "lore/HALLS_KING", "hazard/Fire", "plant/Sungrass", "quest/Reforge", "quest/VaultScore", "score/Million", "badge/UNLOCK_MAGE", "buff/Burning", "room/CrystalChoiceRoom", "talent/HEARTY_MEAL", "sub/GLADIATOR", "ability/HEROIC_LEAP":
 			if not portrait(app, app.body.get_child(0), app.extras[app.page.id].art):
 				return "original skill icon"
 		"i/Longsword", "m/Skeleton":
@@ -216,6 +237,8 @@ func capture():
 			app.record = {"stars": STARS.duplicate(), "recent": [], "notes": {}}
 		if app.page.get("kind") == "badge" or app.page.id.begins_with("badge/"):
 			app.record = {"stars": [], "recent": [], "notes": {}, "badges": EARNED.duplicate(), "badgeSteps": STEPS.duplicate()}
+		if app.page.id == "journal":
+			app.record["journalSeen"] = ["encounter/Albino","m/Skeleton","i/Longsword","plant/Sungrass"]
 		app.repaint()
 		for i in 6:
 			await process_frame

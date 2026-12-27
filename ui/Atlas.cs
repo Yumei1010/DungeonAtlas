@@ -106,6 +106,26 @@ public partial class Atlas : Control
         Repaint();
     }
 
+    internal bool HasDiscovery(string id) => _session.HasDiscovery(id);
+
+    internal void ToggleDiscovery(string id, Control source)
+    {
+        if (!source.IsInsideTree() || ReaderLocked()) return;
+        string route = Page.Str("id");
+        bool valid = route == "journal" ? Data.Journal.Ids.Contains(id)
+            : route.StartsWith("lore/", StringComparison.Ordinal) && Data.Extra.ContainsKey(route)
+                && Array.IndexOf(FieldGuide.StoryKeys(Data.Extra.Obj(route)), id) >= 0;
+        if (!valid) return;
+        _reader.SyncDraft();
+        bool saved = _session.ToggleDiscovery(id);
+        RefreshNotice();
+        if (saved)
+        {
+            Page["scroll"] = Scroller.ScrollVertical;
+            Repaint();
+        }
+    }
+
     internal void ToggleStar()
     {
         if (ReaderLocked()) return;
@@ -187,6 +207,8 @@ public partial class Atlas : Control
             case "c": _guide.ChapterPage(int.Parse(arg)); break;
             case "guide": _guide.GuidePage(); break;
             case "mine": _reader.MinePage(); break;
+            case "journal": new JournalView(this).Render(); break;
+            case "planner": new ScoreView(this).Render(); break;
             case "compare": Combat.ComparePage(); break;
             case "sim": Combat.SimPage(); break;
             case "floors": Browse.FloorsPage(); break;

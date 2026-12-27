@@ -82,17 +82,30 @@ internal sealed class AtlasFrame
     public void UpdateKeyboard()
     {
         if (!_android) return;
-        int height = Mathf.RoundToInt(DisplayServer.VirtualKeyboardGetHeight() * ScreenScale);
+        ApplyKeyboardHeight(Mathf.RoundToInt(DisplayServer.VirtualKeyboardGetHeight() * ScreenScale));
+    }
+
+    internal void ApplyKeyboardHeight(int height)
+    {
         if (height == _keyboard) return;
         _keyboard = height;
         Nav.Visible = height <= 0;
         SafeLayout();
-        if (height > 0 && _app.NoteEditor is { } editor && editor.HasFocus())
-            Callable.From(() =>
-            {
-                if (_app.NoteEditor == editor && GodotObject.IsInstanceValid(editor) && editor.IsInsideTree())
-                    Scroller.EnsureControlVisible(editor);
-            }).CallDeferred();
+        if (height > 0 && _app.GetViewport().GuiGetFocusOwner() is { } editor && Scroller.IsAncestorOf(editor))
+            RevealEditor(editor, height);
+    }
+
+    // A single deferred call precedes the resized containers' final layout.
+    private async void RevealEditor(Control editor, int expectedHeight)
+    {
+        var tree = _app.GetTree();
+        for (int i = 0; i < 2; i++)
+        {
+            await _app.ToSignal(tree, SceneTree.SignalName.ProcessFrame);
+            if (!GodotObject.IsInstanceValid(_app) || !_app.IsInsideTree() || _keyboard != expectedHeight ||
+                !GodotObject.IsInstanceValid(editor) || !editor.IsInsideTree() || !editor.HasFocus()) return;
+        }
+        Scroller.EnsureControlVisible(editor);
     }
 
     public bool DismissKeyboard()

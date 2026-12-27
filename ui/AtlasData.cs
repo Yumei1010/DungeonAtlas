@@ -7,6 +7,7 @@ namespace DungeonAtlas.UI;
 // This projection keeps the rich text and image fields required only for rendering.
 internal sealed class AtlasData
 {
+    public Catalog.JournalCatalog Journal { get; } = new(Source("journal"));
     public Map Items { get; } = new();
     public Map Entries { get; }
     public Map Mobs { get; } = new();
@@ -31,7 +32,8 @@ internal sealed class AtlasData
         string items = Source("items"), numbers = Source("numbers"), guide = Source("guide"),
             tips = Source("wiki-mobs"), aliases = Source("aliases"), groups = Source("categories");
         string[] supplements = [Source("heroes"), Source("challenges"), Source("encounters"), Source("world"), Source("alchemy"),
-            Source("buffs"), Source("room-guides"), Source("rooms"), Source("badges")];
+            Source("buffs"), Source("room-guides"), Source("rooms"), Source("badges"),
+            Source("plants"), Source("quests"), Source("scoring"), Source("hazards"), Source("effects"), Source("lore")];
         Entries = bridge.OpenCatalog(items, numbers, guide, tips, aliases, groups, supplements);
         foreach (string source in supplements)
             Index(Json.ParseString(source).AsGodotArray(), Extra, "id");
@@ -106,8 +108,7 @@ internal sealed class AtlasData
         // Several status effects use one shape with different RGB multipliers.
         // Apply them to each view, keeping the shared AtlasTexture unchanged.
         var color = Colors.White;
-        if (entryId != null && entryId.StartsWith("buff/", StringComparison.Ordinal) &&
-            Extra.Obj(entryId).ContainsKey("tint"))
+        if (entryId != null && Extra.ContainsKey(entryId) && Extra.Obj(entryId).ContainsKey("tint"))
         {
             var tint = Extra.Obj(entryId).Arr("tint");
             color = new Color(tint[0].AsSingle(), tint[1].AsSingle(), tint[2].AsSingle());

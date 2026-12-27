@@ -78,6 +78,10 @@ internal sealed class ReaderSession
     public bool ToggleBadgeStep(string id, string target) =>
         IsBadgeStep(id, target) && ToggleMark("badgeSteps", id + ":" + target);
 
+    internal bool HasDiscovery(string id) => HasMark("journalSeen", id);
+
+    internal bool ToggleDiscovery(string id) => ToggleMark("journalSeen", id);
+
     private bool ToggleMark(string field, string key)
     {
         if (IsLocked) return false;

@@ -36,7 +36,8 @@ internal sealed partial class FieldGuide
 
     public void BadgeShortcut(Control parent)
     {
-        var button = Btn(parent, "", () => Open("badge"));
+        var strip = Row(parent, 6);
+        var button = Btn(strip, "", () => Open("badge"));
         button.CustomMinimumSize = new Vector2(0, 60);
         button.AddThemeStyleboxOverride("normal", Art.Frame(new Color("#322b28"), Brass, true));
         var row = Inset(button, 12, 6);
@@ -49,6 +50,9 @@ internal sealed partial class FieldGuide
         arrow.AutowrapMode = TextServer.AutowrapMode.Off;
         arrow.VerticalAlignment = VerticalAlignment.Center;
         Passive(row);
+        var journal = SmallButton(strip, "日志查漏", () => Go("journal"), false, 96);
+        Art.Icon(journal, "Guidebook", 20);
+        journal.CustomMinimumSize = new Vector2(96, 60);
     }
 
     private void BadgeFilters()
@@ -154,6 +158,14 @@ internal sealed partial class FieldGuide
         mark.Disabled = ReaderLocked();
         Btn(actions, "全部徽章", () => Open("badge"));
         Lab(Body, "进度由你手动记录，保存在本机，独立于游戏存档。", 13, Muted);
+        if (id.StartsWith("badge/RESEARCHER_", StringComparison.Ordinal))
+            Btn(Body, "打开日志查漏", () => Go("journal"));
+        else if (id == "badge/RODNEY")
+            Btn(Body, "查看终幕收集方法", () => Go("lore/HALLS_KING"));
+        else if (id == "badge/ALL_RARE_ENEMIES")
+            Btn(Body, "查看稀有生物清单", () => Go("journal", new Map { ["section"] = "RARE" }));
+        else if (id == "badge/CATALOG_ONE_EQUIPMENT")
+            Btn(Body, "查看装备清单", () => Go("journal", new Map { ["scope"] = "装备" }));
         if (row.ContainsKey("steps")) Checklist(row);
         else if (Id == "badge/DEATH_FROM_ALL")
         {

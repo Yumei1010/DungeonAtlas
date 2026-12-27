@@ -31,7 +31,7 @@ for size in 390x844 360x800; do
     log="$test_dir/$size.log"
     if ! timeout 180 "${runner[@]}" --path . --resolution "$size" --fixed-fps 60 \
           --script res://tests/gallery.gd -- "${args[@]}" >"$log" 2>&1 ||
-       grep -qE '(^| )ERROR:' "$log" || ! grep -Fxq "GALLERY 36 $size OK" "$log"; then
+       grep -qE '(^| )ERROR:' "$log" || ! grep -Fxq "GALLERY 55 $size OK" "$log"; then
         cat "$log" >&2
         exit 1
     fi

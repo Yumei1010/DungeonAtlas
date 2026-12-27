@@ -105,6 +105,9 @@ internal sealed class AtlasCatalog
                 if (item.TryGetProperty("sections", out var sections))
                     foreach (var section in sections.EnumerateArray())
                         body.Append(section[0].GetString()).Append(section[1].GetString());
+                if (item.TryGetProperty("pages", out var pages))
+                    foreach (var page in pages.EnumerateArray())
+                        body.Append(page[0].GetString()).Append(page[1].GetString());
                 rows.Add(new SearchEntry(id, Normalize(title), Normalize(key), Normalize(title + key + tags),
                     Normalize(body.ToString()), 0, tier, 0, title, sub, Text(item, "art"), group));
             }

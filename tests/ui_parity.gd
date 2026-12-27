@@ -62,7 +62,7 @@ func exercise():
 	for id in ["home","search","items","mobs","guide","mine","recipes","floors","compare","sim","about"]:
 		await capture(id)
 	await capture("heroes")
-	for kind in ["sub","ability","talent","challenge","encounter","trap","terrain","formula","buff","room","badge"]:
+	for kind in ["sub","ability","talent","challenge","encounter","trap","terrain","formula","buff","room","badge","plant","quest","score","hazard","effect","lore"]:
 		await capture("index",{"kind":kind})
 	for group in ["青铜", "白银", "黄金", "铂金", "钻石"]:
 		await capture("index",{"kind":"badge","filter":group})
@@ -90,7 +90,7 @@ func exercise():
 	await capture("i/Longsword",{"sources":true,"level":3})
 	await capture("m/Skeleton",{"sources":true})
 	if raw: record_file.close()
-	if count != 552 + app.extras.size():
+	if count != 558 + app.extras.size():
 		failed += 1
 		push_error("Unexpected number of UI states " + str(count))
 	var digests = {}

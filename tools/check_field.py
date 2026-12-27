@@ -43,12 +43,55 @@ def check_badges(rows, atlas):
     same(links, (r["id"] for r in deaths), "死因徽章明细")
 
 
+def check_journal(ids):
+    sections = read("journal")
+    slots = unique((s["key"], s["rows"]) for s in sections)
+    items = unique((row[0], row) for s in sections for row in s["rows"])
+    require(len(slots) == 33 and len(items) == 508, "日志分类和发现项数量")
+    counts = Counter(s["group"] for s in sections for _ in s["rows"])
+    require(counts == {"装备": 171, "消耗品": 164, "生物与环境": 150, "指南": 23}, "日志分组")
+    require(len(slots["RARE"]) == 15 and len(slots["PLANT"]) == 16 and len(slots["TRAP"]) == 31,
+            "稀有敌人、植物与陷阱日志")
+    gear = [s for s in sections if s["group"] == "装备" and s["key"] not in {"GLYPHS", "ENCHANTMENTS"}]
+    require(len(gear) == 8, "百武精通类别")
+    for sid, row in items.items():
+        guide = sid.startswith("journal/")
+        require(len(row) == (3 if guide else 2) and row[1].strip(), f"日志名称 {sid}")
+        require(re.fullmatch(r"[a-z]+/[A-Za-z0-9_.-]+", sid), f"日志标识 {sid}")
+        require((row[2] if guide else sid) in ids, f"日志跳转 {sid}")
+
+
+def check_guides(records, ids):
+    check_journal(ids)
+    guide_types = {"plants": "plant/", "quests": "quest/", "scoring": "score/", "hazards": "hazard/", "effects": "effect/", "lore": "lore/"}
+    for source, prefix in guide_types.items():
+        for row in read(source):
+            key = row["id"]
+            require(key.startswith(prefix) and row["sections"] and "#L" in row["src"], key)
+            require(row["links"] and len(set(row["links"])) == len(row["links"]), "关联重复或缺少 " + key)
+    for sid, _ in next(g["rows"] for g in read("journal") if g["key"] == "PLANT"):
+        require([x[0] for x in records[sid]["sections"][:2]] == ["普通触发", "守望者"], sid)
+    require(sum(r["group"] == "任务" for r in read("scoring")) == 4, "任务得分")
+    pages = unique((row["id"] + "." + key, title) for row in read("lore") for key, title in row["pages"])
+    require(len(pages) == 36 and all(len(row["pages"]) == 6 for row in read("lore")), "故事页收集")
+    require(all(title.strip() and re.fullmatch(r"lore/[A-Za-z0-9_.-]+", key) for key, title in pages.items()), "故事页标识")
+    require(sum(r["group"] == "精英词缀" for r in read("effects")) == 6, "精英词缀")
+    for effect in read("effects"):
+        if effect["group"] == "精英词缀":
+            require(len(effect["tint"]) == 3 and all(0 <= c <= 4 for c in effect["tint"]), "精英配色")
+    for hazard in read("hazards"):
+        require(hazard["src"].split("#")[0] == "actors/blobs/" + hazard["id"].split("/")[1] + ".java",
+                hazard["id"] + " 环境类")
+    for key in ["score/Overview", "score/Million", "quest/Reforge", "quest/VaultScore", "plant/Sungrass"]:
+        require(key in records, key)
+
+
 def check(source=None):
-    records = unique((row["id"], row) for kind in ("heroes", "challenges", "encounters", "world", "alchemy", "buffs", "room-guides", "rooms", "badges")
+    records = unique((row["id"], row) for kind in ("heroes", "challenges", "encounters", "world", "alchemy", "buffs", "room-guides", "rooms", "badges", "plants", "quests", "scoring", "hazards", "effects", "lore")
                      for row in read(kind))
     kinds = Counter(key.split("/")[0] for key in records)
     expected = {"hero": 6, "sub": 12, "ability": 19, "talent": 160, "challenge": 9, "trap": 33, "terrain": 40,
-                "formula": 84, "encounter": 87, "badge": 98}
+                "formula": 84, "encounter": 87, "badge": 98, "plant": 20, "quest": 24, "score": 18, "hazard": 23, "effect": 20, "lore": 6}
     for key, value in expected.items():
         require(kinds[key] == value, f"{key} 数量异常 {kinds[key]}")
     require(sum(key.startswith("formula/") and "-" not in key for key in records) == 14, "动态炼金规则")
@@ -72,6 +115,7 @@ def check(source=None):
     atlas = read("field-art")
     require(atlas == regions(), "请重新运行 tools/build_field_art.py")
     check_badges(read("badges"), atlas)
+    check_guides(records, ids)
     extra = read("encounter-art")
     for key, (file, *rect) in atlas.items():
         require(re.fullmatch(r"(heroes|world)/[a-z0-9_]+\.png", file), f"图集路径 {file}")

@@ -142,6 +142,12 @@ func exercise():
 		put(FILE, broken)
 		app.load_record()
 		check(app.reader_locked() and not app.toggle_badge_step(GOO, HERO) and FileAccess.get_file_as_string(FILE) == JSON.stringify(broken), "damaged checklist stays read-only")
+	broken = LEGACY.duplicate(true)
+	for invalid in [[42], ["i/"], ["x/one/two"], ["m/Rat", "m/Rat"], "items"]:
+		broken.journalSeen = invalid
+		put(FILE, broken)
+		app.load_record()
+		check(app.reader_locked() and FileAccess.get_file_as_string(FILE) == JSON.stringify(broken), "damaged discovery list stays read-only")
 	if issues == 0:
 		print("BADGE_SAVE ", checks, " OK")
 	quit(1 if issues else 0)

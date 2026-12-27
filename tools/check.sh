@@ -23,14 +23,14 @@ python3 tools/check_field.py
 dotnet build DungeonAtlas.csproj
 export XDG_DATA_HOME="$test_dir/state"
 mkdir -p "$XDG_DATA_HOME"
-for task in import search catalog combat ui check actions ui_actions field_actions badge_actions badge_steps badge_save lifecycle seed upgrade verify recovery; do
+for task in import search catalog combat ui check actions ui_actions field_actions badge_actions badge_steps badge_save guide_actions lifecycle seed upgrade verify recovery; do
     case "$task" in
         import) args=(--import) ;;
-        ui_actions|field_actions|badge_actions|badge_steps|badge_save|lifecycle)
+        ui_actions|field_actions|badge_actions|badge_steps|badge_save|guide_actions|lifecycle)
             export XDG_DATA_HOME="$test_dir/ui-$task"
             mkdir -p "$XDG_DATA_HOME"
             case "$task" in
-                ui_actions|field_actions|badge_actions|badge_steps|badge_save) script="$task" ;;
+                ui_actions|field_actions|badge_actions|badge_steps|badge_save|guide_actions) script="$task" ;;
                 lifecycle) script=ui_lifecycle ;;
             esac
             args=(--fixed-fps 60 --script "res://tests/$script.gd") ;;
@@ -55,7 +55,7 @@ for task in import search catalog combat ui check actions ui_actions field_actio
     case "$task" in
         import) echo "Godot import OK" ;;
         ui) grep -E '^UI_PARITY [0-9]+ scenes OK$' "$log" ;;
-        badge_actions|badge_steps|badge_save) grep -E "^${task^^} [0-9]+ OK$" "$log" ;;
+        badge_actions|badge_steps|badge_save|guide_actions) grep -E "^${task^^} [0-9]+ OK$" "$log" ;;
         field_actions) grep -E '^FIELD_ACTIONS [0-9]+ OK$' "$log" ;;
         ui_actions) grep -E '^UI_ACTIONS [0-9]+ OK$' "$log" ;;
         lifecycle) grep -E '^UI_LIFECYCLE [0-9]+ OK$' "$log" ;;

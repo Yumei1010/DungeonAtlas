@@ -24,13 +24,14 @@ internal sealed class BrowseView(Atlas app) : AtlasView(app)
         ShowResults();
     }
 
-    private LineEdit CreateSearchField(string mode)
+    internal LineEdit CreateSearchField(string mode)
     {
         var field = new LineEdit
         {
             Text = Page.Str("query"),
             PlaceholderText = mode switch
             {
+                "journal" => "查日志条目、分类或英文代号",
                 "index" when Page.Str("kind") == "badge" => "查徽章、获得条件或英文代号",
                 "index" => "查名称、效果或原版类名",
                 "items" => "搜物品名、用途或类名",
@@ -157,6 +158,11 @@ internal sealed class BrowseView(Atlas app) : AtlasView(app)
         if (Id == "index" && Page.Str("kind") == "buff" && Page.Flag("compact"))
         {
             App.Field.BuffIcons(box, ids);
+            return;
+        }
+        if (Id == "index" && Page.Str("kind") == "plant" && Page.Flag("warden"))
+        {
+            foreach (var id in ids) App.Field.PlantNotes(box, id);
             return;
         }
         int limit = Page.Int("limit", PageSize);

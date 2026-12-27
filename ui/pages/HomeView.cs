@@ -24,6 +24,10 @@ internal sealed class HomeView(Atlas app) : AtlasView(app)
 
         App.Field.HeroStrip();
         App.Field.ExploreStrip();
+        var quick = Row(Body, 6);
+        App.Field.Shortcut(quick, "plant", "植物图鉴", "Sungrass.Seed");
+        App.Field.Shortcut(quick, "quest", "任务攻略", "DarkGold");
+        App.Field.Shortcut(quick, "planner", "得分试算", "Badge_125");
         App.Field.BadgeShortcut(Body);
         Heading($"物品分类   ·   {Items.Count} 项");
         var tiles = Grid(Body, 4);
@@ -34,7 +38,7 @@ internal sealed class HomeView(Atlas app) : AtlasView(app)
             ShelfTile(tiles, i + 1, shelf[0].AsString(), shelf[1].AsString());
         }
 
-        Heading("改版工具");
+        Heading("实用工具");
         var tools = Grid(Body, 2);
         foreach (var (id, name, icon) in Tools)
         {

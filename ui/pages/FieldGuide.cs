@@ -15,7 +15,10 @@ internal sealed partial class FieldGuide(Atlas app) : AtlasView(app)
         ("challenge", "九项挑战", "ChallengeBadge"), ("encounter", "特殊生物", "MimicTooth"),
         ("trap", "陷阱图鉴", "TrapMechanism"), ("terrain", "地形图鉴", "terrain/HIGH_GRASS"),
         ("formula", "动态炼金", "AlchemistsToolkit"), ("buff", "状态效果", "Buff_37"),
-        ("room", "房间图鉴", "CrystalKey"), ("areas", "区域事件", "terrain/ENTRANCE")
+        ("room", "房间图鉴", "CrystalKey"), ("areas", "区域事件", "terrain/ENTRANCE"),
+        ("plant", "植物图鉴", "Sungrass.Seed"), ("quest", "任务攻略", "DarkGold"), ("score", "计分规则", "Badge_125"),
+        ("hazard", "环境效果", "PotionOfToxicGas"), ("effect", "状态机制", "ChallengeBadge"),
+        ("lore", "故事收集", "DocumentPage")
     ];
 
     private Map Extra => App.Data.Extra;
@@ -23,7 +26,9 @@ internal sealed partial class FieldGuide(Atlas app) : AtlasView(app)
     {
         "heroes" or "hero" => "英雄图鉴", "sub" => "进阶专精", "ability" => "护甲技能", "talent" => "英雄天赋",
         "challenge" => "挑战模式", "encounter" => "特殊生物", "trap" => "陷阱图鉴", "terrain" => "地形图鉴",
-        "formula" => "动态炼金", "buff" => "状态效果", "room" => "房间图鉴", "badge" => "徽章图鉴", _ => "扩展图鉴"
+        "formula" => "动态炼金", "buff" => "状态效果", "room" => "房间图鉴", "badge" => "徽章图鉴",
+        "plant" => "植物图鉴", "quest" => "任务攻略", "score" => "计分规则", "hazard" => "环境效果",
+        "effect" => "状态机制", "lore" => "故事页收集", _ => "扩展图鉴"
     };
 
     public void Shortcut(Control parent, string kind, string label, string icon)
@@ -36,6 +41,7 @@ internal sealed partial class FieldGuide(Atlas app) : AtlasView(app)
     private void Open(string kind, string filter = "")
     {
         if (kind == "hero") Go("heroes");
+        else if (kind == "planner") Go("planner");
         else if (kind == "areas") Open("room", "区域与事件");
         else Go("index", new Map { ["kind"] = kind, ["filter"] = filter });
     }
@@ -101,6 +107,25 @@ internal sealed partial class FieldGuide(Atlas app) : AtlasView(app)
             bool events = Page.Str("filter") == "区域与事件";
             Btn(filters, events ? "查看全部房间" : "区域与事件", () => SetFilter("filter", events ? "" : "区域与事件"), events);
         }
+        else if (kind == "plant")
+        {
+            Btn(filters, "守望者速查", () => SetFilter("warden", !Page.Flag("warden")), Page.Flag("warden"));
+        }
+        else if (kind == "quest")
+            Btn(filters, "任务计分", () => Open("score", "任务"));
+        else if (kind == "score")
+            Btn(filters, "得分试算", () => Go("planner"), true);
+        else if (kind == "lore")
+        {
+            Btn(filters, "日志查漏", () => Go("journal"));
+            var pages = Bridge.FindSection("lore", "", "", 0).SelectMany(k => StoryKeys(Extra.Obj(k))).ToArray();
+            Progress(Body, pages, "故事页已读", App.HasDiscovery);
+            Lab(Body, "按实际阅读情况勾选。故事页独立统计，不计入调查员的 508 项。", 14, Muted);
+        }
+        else if (kind == "effect")
+            Btn(filters, "精英强敌", () => Go("challenge/CHAMPION_ENEMIES"));
+        else if (kind == "hazard")
+            Shortcut(filters, "buff", "状态效果", "Buff_37");
         else if (kind == "encounter")
             Btn(filters, "常规怪物", () => Go("mobs"));
         else if (kind is "trap" or "terrain")
@@ -127,6 +152,24 @@ internal sealed partial class FieldGuide(Atlas app) : AtlasView(app)
             2 => hits.Where(id => id.Contains('-')).ToArray(),
             _ => Bridge.IsEmptyQuery(text) ? hits.OrderBy(id => id.Contains('-')).ToArray() : hits
         };
+    }
+
+    public void PlantNotes(Control box, string id)
+    {
+        var row = Extra.Obj(id);
+        var sections = row.Arr("sections");
+        if (sections.Count < 2 || sections[1].AsGodotArray()[0].AsString() != "守望者")
+        {
+            Entry(box, id);
+            return;
+        }
+        var card = Box(box);
+        var top = Row(card);
+        Sprite(top, Art.EntryKey(id), 32);
+        Lab(top, row.Str("name"), 17, Gold).VerticalAlignment = VerticalAlignment.Center;
+        SmallButton(top, "详情", () => Go(id));
+        Lab(card, "普通  ·  " + sections[0].AsGodotArray()[1].AsString(), 14, Muted);
+        Lab(card, "守望者  ·  " + sections[1].AsGodotArray()[1].AsString(), 15, Mint);
     }
 
     private void SetFilter(string field, Variant value)
@@ -181,6 +224,14 @@ internal sealed partial class FieldGuide(Atlas app) : AtlasView(app)
             ReferenceList("相关专题", links.ToArray(), "moreIn");
     }
 
+    private static bool IsGuide(string id) => id.StartsWith("plant/", StringComparison.Ordinal)
+        || id.StartsWith("hazard/", StringComparison.Ordinal) || id.StartsWith("effect/", StringComparison.Ordinal)
+        || id.StartsWith("lore/", StringComparison.Ordinal)
+        || id.StartsWith("quest/", StringComparison.Ordinal) || id.StartsWith("score/", StringComparison.Ordinal);
+
+    private static bool HasBacklinks(string kind) =>
+        kind is "buff" or "room" or "badge" or "plant" or "quest" or "score" or "hazard" or "effect" or "lore";
+
     public void Detail(string kind, Map row)
     {
         var links = Links(row);
@@ -192,6 +243,13 @@ internal sealed partial class FieldGuide(Atlas app) : AtlasView(app)
             var header = App.Details.Identity(Id, key, title);
             Lab(header, row.Str("desc"), 15);
             if (kind == "badge") BadgeActions(row, links);
+            if (kind == "lore") StoryPages(row);
+            if (Id == "challenge/CHAMPION_ENEMIES")
+                Btn(Body, "查看六种精英词缀", () => Open("effect", "精英词缀"));
+            if (kind == "score")
+                Btn(Body, "得分试算", () => Go("planner"), true);
+            if (Id.StartsWith("badge/HIGH_SCORE_", StringComparison.Ordinal))
+                Btn(Body, "试算这枚徽章", () => Go("planner", new Map { ["target"] = Id[^1] - '1' }), true);
             if (kind is "ability" or "sub")
             {
                 var talents = links.Where(k => k.StartsWith("talent/", StringComparison.Ordinal)).ToArray();
@@ -203,9 +261,7 @@ internal sealed partial class FieldGuide(Atlas app) : AtlasView(app)
             if (App.Data.Backlinks.TryGetValue(Id, out var incoming))
             {
                 // Keep the reverse route to a source or a counter without repeating two-way links.
-                var related = incoming.Except(links).Where(k => kind is "buff" or "room" or "badge" ||
-                    k.StartsWith("badge/", StringComparison.Ordinal) ||
-                    k.StartsWith("buff/", StringComparison.Ordinal) || k.StartsWith("room/", StringComparison.Ordinal));
+                var related = incoming.Except(links).Where(k => HasBacklinks(kind) || HasBacklinks(k.Split('/')[0]));
                 ReferenceList("另见专题", related.ToArray(), "moreIn");
             }
         }

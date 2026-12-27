@@ -14,7 +14,8 @@ internal sealed class NavigationBar(Atlas app) : AtlasView(app)
         ["home"]="地牢图鉴", ["items"]="物品图鉴", ["mobs"]="怪物图鉴", ["guide"]="机制手册",
         ["mine"]="我的书架", ["compare"]="装备对比", ["sim"]="护甲试算", ["floors"]="楼层轮换",
         ["recipes"]="炼金配方", ["about"]="关于图鉴", ["search"]="全局搜索", ["i"]="物品详情",
-        ["m"]="怪物详情", ["t"]="机制详解", ["c"]="章节目录", ["license"]="开源许可"
+        ["m"]="怪物详情", ["t"]="机制详解", ["c"]="章节目录", ["license"]="开源许可",
+        ["planner"]="得分试算", ["journal"]="日志查漏"
     };
 
     public void Render(HBoxContainer top, HBoxContainer nav, string mode)
@@ -33,7 +34,8 @@ internal sealed class NavigationBar(Atlas app) : AtlasView(app)
         else if (mode == "home") SmallButton(top, "关于", () => Go("about"));
         if (mode is not ("home" or "search" or "recipes")) SmallButton(top, "搜索", () => Go("search"));
 
-        var current = mode switch { "i" => "items", "m" or "encounter" => "mobs", "t" or "c" or "index" or "room" or "buff" or "badge" => "guide",
+        var current = mode switch { "i" => "items", "m" or "encounter" => "mobs", "t" or "c" or "index" or "room" or "buff" or "badge"
+                or "quest" or "plant" or "score" or "hazard" or "effect" or "lore" or "planner" or "journal" => "guide",
             "hero" or "heroes" or "sub" or "ability" or "talent" => "home", _ => mode };
         foreach (var (key, label, icon) in Tabs)
         {

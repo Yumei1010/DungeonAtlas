@@ -150,6 +150,7 @@ internal sealed class ReaderStore(string path)
             if (root.ValueKind != JsonValueKind.Object ||
                 !root.TryGetProperty("stars", out var stars) || !ValidIds(stars) ||
                 !root.TryGetProperty("recent", out var recent) || !ValidIds(recent) ||
+                (root.TryGetProperty("journalSeen", out var journal) && !ValidDiscoveries(journal)) ||
                 (root.TryGetProperty("badges", out var badges) && !ValidMarks(badges, steps: false)) ||
                 (root.TryGetProperty("badgeSteps", out var steps) && !ValidMarks(steps, steps: true)) ||
                 !root.TryGetProperty("notes", out var notes) || notes.ValueKind != JsonValueKind.Object)
@@ -176,6 +177,21 @@ internal sealed class ReaderStore(string path)
 
     // Older saves omit these fields. Preserve valid IDs from other atlas versions
     // even if the current catalogue has no entry to display for one of them.
+    private static bool ValidDiscoveries(JsonElement list)
+    {
+        if (!ValidIds(list)) return false;
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var element in list.EnumerateArray())
+        {
+            string id = element.GetString()!;
+            int slash = id.IndexOf('/');
+            if (slash < 1 || slash == id.Length - 1 || !seen.Add(id)) return false;
+            for (int i = 0; i < id.Length; i++)
+                if (i != slash && !char.IsAsciiLetterOrDigit(id[i]) && id[i] is not ('_' or '-' or '.')) return false;
+        }
+        return true;
+    }
+
     private static bool ValidMarks(JsonElement list, bool steps)
     {
         if (list.ValueKind != JsonValueKind.Array) return false;

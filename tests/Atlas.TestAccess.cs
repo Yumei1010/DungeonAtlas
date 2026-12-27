@@ -38,6 +38,7 @@ public partial class Atlas
     public void go(string id, Map args) => Go(id, args);
     public void back() => Back();
     public void repaint() => Repaint();
+    public void simulate_keyboard(int height) => _frame.ApplyKeyboardHeight(height);
     public void switch_tab(string id) => SwitchTab(id);
     public void sprite(Control parent, string key) => Data.Sprite(parent, key, 42);
     public void wipe(Node parent) => Wipe(parent);
