@@ -90,6 +90,22 @@ public partial class Atlas : Control
         return saved;
     }
 
+    internal bool IsEarned(string id) => _session.IsEarned(id);
+
+    internal bool IsStepDone(string id, string target) => _session.IsStepDone(id, target);
+
+    internal void ToggleBadge(string id, Control source, string? target = null)
+    {
+        // Detached controls may still emit signals until Godot frees them.
+        if (!source.IsInsideTree() || id != Page.Str("id") || ReaderLocked()) return;
+        _reader.SyncDraft();
+        bool saved = target is null ? _session.ToggleBadge(id) : _session.ToggleBadgeStep(id, target);
+        RefreshNotice();
+        if (!saved) return;
+        Page["scroll"] = Scroller.ScrollVertical;
+        Repaint();
+    }
+
     internal void ToggleStar()
     {
         if (ReaderLocked()) return;

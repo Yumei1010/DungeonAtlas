@@ -121,6 +121,8 @@ internal sealed partial class FieldGuide
                 Lab(Body, row.Str("desc"), 16);
                 Sections(row);
                 ReferenceList("开局与进阶关联物品", Of("i"), "moreOut");
+                if (App.Data.Backlinks.TryGetValue(Id, out var related))
+                    ReferenceList("相关徽章", related.Where(id => id.StartsWith("badge/", StringComparison.Ordinal)).ToArray(), "moreBadges");
                 break;
         }
     }

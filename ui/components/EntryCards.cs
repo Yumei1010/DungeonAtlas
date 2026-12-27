@@ -27,7 +27,9 @@ internal sealed class EntryCards(Atlas app) : AtlasView(app)
         var primary = Lab(lines, title, 16);
         primary.MaxLinesVisible = 2;
         primary.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis;
-        var secondary = Lab(lines, detail.Length == 0 ? entry.Str("sub") : detail, 13, Muted);
+        bool earned = App.IsEarned(id);
+        string summary = detail.Length == 0 ? entry.Str("sub") : detail;
+        var secondary = Lab(lines, earned ? "已获得 · " + summary : summary, 13, earned ? Mint : Muted);
         secondary.MaxLinesVisible = 1;
         secondary.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis;
         if (Record.Arr("stars").Contains(id))

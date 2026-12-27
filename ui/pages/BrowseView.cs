@@ -31,6 +31,7 @@ internal sealed class BrowseView(Atlas app) : AtlasView(app)
             Text = Page.Str("query"),
             PlaceholderText = mode switch
             {
+                "index" when Page.Str("kind") == "badge" => "查徽章、获得条件或英文代号",
                 "index" => "查名称、效果或原版类名",
                 "items" => "搜物品名、用途或类名",
                 "mobs" => "搜怪物、掉落或首领",
@@ -139,6 +140,19 @@ internal sealed class BrowseView(Atlas app) : AtlasView(app)
         }
         var ids = ResultIds();
         Lab(box, $"找到 {ids.Length} 项", 14, Muted);
+        if (Id == "index" && Page.Str("kind") == "badge")
+        {
+            if (ids.Length == 0 && Page.Int("earned") == 2 && Bridge.IsEmptyQuery(query))
+            {
+                Lab(box, "当前分类还没有记录。打开徽章详情，点「标记为已获得」。");
+                return;
+            }
+            if (ids.Length > 0 && !Page.Flag("list"))
+            {
+                App.Field.BadgeGrid(box, ids);
+                return;
+            }
+        }
         if (ids.Length == 0) Lab(box, "试试更短的关键词，或清除筛选条件。");
         if (Id == "index" && Page.Str("kind") == "buff" && Page.Flag("compact"))
         {

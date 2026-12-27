@@ -24,6 +24,7 @@ internal sealed class HomeView(Atlas app) : AtlasView(app)
 
         App.Field.HeroStrip();
         App.Field.ExploreStrip();
+        App.Field.BadgeShortcut(Body);
         Heading($"物品分类   ·   {Items.Count} 项");
         var tiles = Grid(Body, 4);
         var shelves = Shelves;

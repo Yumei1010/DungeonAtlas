@@ -31,7 +31,7 @@ internal sealed class AtlasData
         string items = Source("items"), numbers = Source("numbers"), guide = Source("guide"),
             tips = Source("wiki-mobs"), aliases = Source("aliases"), groups = Source("categories");
         string[] supplements = [Source("heroes"), Source("challenges"), Source("encounters"), Source("world"), Source("alchemy"),
-            Source("buffs"), Source("room-guides"), Source("rooms")];
+            Source("buffs"), Source("room-guides"), Source("rooms"), Source("badges")];
         Entries = bridge.OpenCatalog(items, numbers, guide, tips, aliases, groups, supplements);
         foreach (string source in supplements)
             Index(Json.ParseString(source).AsGodotArray(), Extra, "id");

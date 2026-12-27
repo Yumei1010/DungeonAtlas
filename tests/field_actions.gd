@@ -1,4 +1,4 @@
-extends SceneTree
+extends "res://tests/field_driver.gd"
 # UI checks only. Run in an empty, disposable Linux XDG_DATA_HOME via tools/check.sh.
 const CROSS_LINKS := {
 	"challenge":["挑战与资源分配  ›", "t/topic10-4"],
@@ -7,69 +7,11 @@ const CROSS_LINKS := {
 	"encounter":["常规怪物", "mobs"],
 	"formula":["固定配方", "recipes"]
 }
-const SAVE := "user://reader.json"
 const WARRIOR := "hero/WARRIOR"
 const MEAL := "talent/HEARTY_MEAL"
 const NOTE := "丰盛一餐\n两级分别恢复 4 点和 6 点"
 const ROSTER := {"战士":"WARRIOR", "法师":"MAGE", "盗贼":"ROGUE", "女猎手":"HUNTRESS", "决斗家":"DUELIST", "牧师":"CLERIC"}
 const DIRECTORIES := {"九项挑战":"challenge", "陷阱图鉴":"trap", "地形图鉴":"terrain", "特殊生物":"encounter", "动态炼金":"formula"}
-var app
-var checks := 0
-var failed := false
-
-func _initialize():
-	call_deferred("exercise")
-
-func check(ok, message):
-	checks += 1
-	if not ok and not failed:
-		failed = true
-		push_error("FIELD_ACTIONS " + message)
-		quit(1)
-	return ok
-
-func settle():
-	for i in 4: await process_frame
-	if is_instance_valid(app):
-		check(app.body.size.x > 0 and app.body.size.x <= app.size.x - 27, "body width " + app.page.id)
-
-func launch():
-	app = load("res://main.tscn").instantiate()
-	root.add_child(app)
-	await settle()
-	check(app.page.id == "home" and not app.reader_locked(), "startup and reader")
-
-func label(scope, caption):
-	for child in scope.find_children("*", "Label", true, false):
-		if child.is_visible_in_tree() and child.text == caption:
-			return child
-	return null
-
-# Entry cards and hero portraits use a transparent button over a labelled layout.
-func button(scope, caption):
-	for child in scope.find_children("*", "Button", true, false):
-		if child.is_visible_in_tree() and (child.text == caption or (child.text == "" and label(child, caption))):
-			return child
-	return null
-
-func tap(caption, expected, scope = null):
-	var target = button(app if scope == null else scope, caption)
-	if not check(target != null and not target.disabled, "missing " + caption + " on " + app.page.id): return
-	if app.body.is_ancestor_of(target):
-		app.scroller.ensure_control_visible(target)
-		await process_frame
-	var point = target.get_global_rect().get_center()
-	# Send both edges through the viewport so nested art must pass input to its button.
-	for down in [true, false]:
-		var event := InputEventMouseButton.new()
-		event.position = point
-		event.global_position = point
-		event.button_index = MOUSE_BUTTON_LEFT
-		event.pressed = down
-		event.button_mask = MOUSE_BUTTON_MASK_LEFT if down else 0
-		root.push_input(event, true)
-	await settle()
-	check(app.page.id == expected, "%s -> %s, got %s" % [caption, expected, app.page.id])
 
 func pick(caption):
 	for option in app.body.find_children("*", "OptionButton", true, false):
@@ -81,12 +23,6 @@ func pick(caption):
 				check(button(app.body, caption) != null, "filter restoration " + caption)
 				return
 	check(false, "no filter " + caption)
-
-func query(value):
-	app.search_field.text = value
-	app.search_field.text_changed.emit(value)
-	await settle()
-	check(app.page.query == value and app.page.limit == 24, "search state " + value)
 
 func roster():
 	for title in ROSTER:
@@ -262,14 +198,7 @@ func reload_reader():
 	check(app.note_editor.text == NOTE, "note list")
 
 func exercise():
-	var base = OS.get_environment("XDG_DATA_HOME").simplify_path()
-	var path = ProjectSettings.globalize_path(SAVE).simplify_path()
-	if OS.get_name() != "Linux" or not base.get_file() in ["ui-field_actions", "ui-field"] \
-			or not path.begins_with(base + "/godot/app_userdata/") \
-			or Array(DirAccess.get_files_at(path.get_base_dir())).any(func(name): return name.begins_with("reader")):
-		push_error("Run field_actions only with a fresh, isolated XDG_DATA_HOME ending in /ui-field_actions")
-		quit(1)
-		return
+	if not isolated(["ui-field_actions", "ui-field"]): return
 	await launch()
 	await roster()
 	await filters()

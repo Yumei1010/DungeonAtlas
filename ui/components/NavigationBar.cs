@@ -33,7 +33,7 @@ internal sealed class NavigationBar(Atlas app) : AtlasView(app)
         else if (mode == "home") SmallButton(top, "关于", () => Go("about"));
         if (mode is not ("home" or "search" or "recipes")) SmallButton(top, "搜索", () => Go("search"));
 
-        var current = mode switch { "i" => "items", "m" or "encounter" => "mobs", "t" or "c" or "index" or "room" or "buff" => "guide",
+        var current = mode switch { "i" => "items", "m" or "encounter" => "mobs", "t" or "c" or "index" or "room" or "buff" or "badge" => "guide",
             "hero" or "heroes" or "sub" or "ability" or "talent" => "home", _ => mode };
         foreach (var (key, label, icon) in Tabs)
         {

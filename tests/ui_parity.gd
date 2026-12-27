@@ -62,8 +62,13 @@ func exercise():
 	for id in ["home","search","items","mobs","guide","mine","recipes","floors","compare","sim","about"]:
 		await capture(id)
 	await capture("heroes")
-	for kind in ["sub","ability","talent","challenge","encounter","trap","terrain","formula","buff","room"]:
+	for kind in ["sub","ability","talent","challenge","encounter","trap","terrain","formula","buff","room","badge"]:
 		await capture("index",{"kind":kind})
+	for group in ["青铜", "白银", "黄金", "铂金", "钻石"]:
+		await capture("index",{"kind":"badge","filter":group})
+	await capture("index",{"kind":"badge","list":true})
+	await capture("index",{"kind":"badge","earned":2})
+	await capture("index",{"kind":"badge","query":"UNLOCK_MAGE"})
 	await capture("index",{"kind":"buff","compact":true})
 	for group in ["增益","减益","中性"]:
 		await capture("index",{"kind":"buff","filter":group})
@@ -85,7 +90,7 @@ func exercise():
 	await capture("i/Longsword",{"sources":true,"level":3})
 	await capture("m/Skeleton",{"sources":true})
 	if raw: record_file.close()
-	if count != 543 + app.extras.size():
+	if count != 552 + app.extras.size():
 		failed += 1
 		push_error("Unexpected number of UI states " + str(count))
 	var digests = {}
@@ -98,7 +103,7 @@ func exercise():
 		for group in reference:
 			if digests.get(group) != reference[group]:
 				failed += 1
-				push_error("UI content or control regression " + group)
+				push_error("UI content or control regression %s (actual %s)" % [group, digests.get(group, "missing")])
 		if digests.size() != reference.size(): failed += 1
 	if not failed: print("UI_PARITY ", count, " scenes OK")
 	quit(1 if failed else 0)

@@ -1,17 +1,54 @@
 """Check offline navigation, topic attribution, talent ranks and sprite sheets."""
 from collections import Counter
+from hashlib import sha256
 from pathlib import Path
 import re
 import sys
 from check_data import check_rect, read, require, same, unique, ROOT
 from build_field_art import CLASSES, regions
+from build_badges import SCOPE
+
+
+def check_badges(rows, atlas):
+    # v4.0.4 skips placeholder 0 and leaves gaps between the metal groups.
+    ranges = {"青铜": range(1, 25), "白银": range(32, 58), "黄金": range(64, 88),
+              "铂金": range(96, 112), "钻石": range(120, 128)}
+    expected = {i: group for group, indices in ranges.items() for i in indices}
+    require(unique((r["icon"], r["group"]) for r in rows) == expected, "徽章图标与分类")
+    require(Counter(r["scope"] for r in rows) == {"LOCAL": 81, "GLOBAL": 9, "JOURNAL": 8}, "徽章记录范围")
+    sheet = ROOT / "images/world/badges.png"
+    require(sha256(sheet.read_bytes()).hexdigest() == "f83721c75a37d8d8e788e00e81845d3019f6644be71cde25d9b7f32273201df3",
+            "徽章图集与 v4.0.4 原图不符")
+    roster = read("heroes")
+    heroes = [r["id"] for r in roster if r["id"].startswith("hero/")]
+    subclasses = [r["id"] for r in roster if r["id"].startswith("sub/")]
+    steps = {"badge/BOSS_SLAIN_1_ALL_CLASSES": heroes, "badge/VICTORY_ALL_CLASSES": heroes,
+             "badge/BOSS_SLAIN_3_ALL_SUBCLASSES": subclasses}
+    same((r["id"] for r in rows if "steps" in r), steps, "职业徽章清单")
+    for row in rows:
+        key, icon, links = row["id"], row["icon"], row["links"]
+        require(re.fullmatch(r"badge/[A-Z][A-Z0-9_]*", key) and re.fullmatch(r"Badges\.java#L[1-9]\d*", row["src"]), key)
+        require(row["art"] == f"Badge_{icon}" and
+                atlas[row["art"]] == ["world/badges.png", icon % 8 * 16, icon // 8 * 16, 16, 16], f"{key} 徽章图块")
+        label, note = SCOPE[row["scope"]]
+        require(row["sub"] == row["group"] + "徽章 · " + label and ["记录范围", note] in row["sections"], key)
+        require(links and len(links) == len(set(links)), f"{key} 缺少关联或链接重复")
+        if key in steps:
+            require(row["scope"] == "GLOBAL" and row["steps"] == steps[key] and set(steps[key]) <= set(links),
+                    f"{key} 职业或专精清单与关联不符")
+    summary = "badge/DEATH_FROM_ALL"
+    deaths = [r for r in rows if r["id"].startswith("badge/DEATH_FROM_") and r["id"] != summary]
+    require(len(deaths) == 9 and all(summary in r["links"] for r in deaths), "死因徽章汇总")
+    links = next((r["links"] for r in rows if r["id"] == summary), [])
+    same(links, (r["id"] for r in deaths), "死因徽章明细")
+
 
 def check(source=None):
-    records = unique((row["id"], row) for kind in ("heroes", "challenges", "encounters", "world", "alchemy", "buffs", "room-guides", "rooms")
+    records = unique((row["id"], row) for kind in ("heroes", "challenges", "encounters", "world", "alchemy", "buffs", "room-guides", "rooms", "badges")
                      for row in read(kind))
     kinds = Counter(key.split("/")[0] for key in records)
     expected = {"hero": 6, "sub": 12, "ability": 19, "talent": 160, "challenge": 9, "trap": 33, "terrain": 40,
-                "formula": 84, "encounter": 87}
+                "formula": 84, "encounter": 87, "badge": 98}
     for key, value in expected.items():
         require(kinds[key] == value, f"{key} 数量异常 {kinds[key]}")
     require(sum(key.startswith("formula/") and "-" not in key for key in records) == 14, "动态炼金规则")
@@ -34,6 +71,7 @@ def check(source=None):
     ids = set(records) | {"i/"+r["key"] for r in read("items")} | {"m/"+r["key"] for r in read("numbers")["mobs"]} | {"t/"+r["id"] for r in read("guide")["topics"]}
     atlas = read("field-art")
     require(atlas == regions(), "请重新运行 tools/build_field_art.py")
+    check_badges(read("badges"), atlas)
     extra = read("encounter-art")
     for key, (file, *rect) in atlas.items():
         require(re.fullmatch(r"(heroes|world)/[a-z0-9_]+\.png", file), f"图集路径 {file}")
@@ -56,7 +94,13 @@ def check(source=None):
         require(src and not row["src"].startswith("/"), f"{key} 源码路径 {row['src']}")
         if source:
             java = Path(source) / src[1]
-            require(java.is_file() and (not src[2] or 1 <= int(src[2]) <= len(java.read_text().splitlines())), f"{key} 源码定位无效")
+            require(java.is_file(), f"{key} 缺少源码 {java}")
+            if src[2]:
+                lines = java.read_text().splitlines()
+                number = int(src[2])
+                require(1 <= number <= len(lines), f"{key} 源码定位无效")
+                if key.startswith("badge/"):
+                    require(re.search(r"Badge\." + key.split("/")[1] + r"\b", lines[number-1]), f"{key} 徽章行号错误")
         if key.startswith("talent/"):
             require(row["maxPoints"] in (2, 3, 4), key)
             ranks[row["tier"]] += 1

@@ -23,7 +23,7 @@ internal sealed partial class FieldGuide(Atlas app) : AtlasView(app)
     {
         "heroes" or "hero" => "英雄图鉴", "sub" => "进阶专精", "ability" => "护甲技能", "talent" => "英雄天赋",
         "challenge" => "挑战模式", "encounter" => "特殊生物", "trap" => "陷阱图鉴", "terrain" => "地形图鉴",
-        "formula" => "动态炼金", "buff" => "状态效果", "room" => "房间图鉴", _ => "扩展图鉴"
+        "formula" => "动态炼金", "buff" => "状态效果", "room" => "房间图鉴", "badge" => "徽章图鉴", _ => "扩展图鉴"
     };
 
     public void Shortcut(Control parent, string kind, string label, string icon)
@@ -56,6 +56,11 @@ internal sealed partial class FieldGuide(Atlas app) : AtlasView(app)
     public void Filters()
     {
         var kind = Page.Str("kind");
+        if (kind == "badge")
+        {
+            BadgeFilters();
+            return;
+        }
         if (kind == "buff")
         {
             BuffFilters();
@@ -112,6 +117,7 @@ internal sealed partial class FieldGuide(Atlas app) : AtlasView(app)
         var kind = Page.Str("kind");
         var text = Page.Str("query");
         var hits = Bridge.FindSection(kind, text, Page.Str("filter"), Page.Int("tier"));
+        if (kind == "badge") return BadgeResults(hits);
         if (kind != "formula") return hits;
         // Conversion keys have a source suffix, e.g. SeedToPotion-Sungrass.
         // In an unfiltered directory show every rule first. Keep relevance order on search.
@@ -185,6 +191,7 @@ internal sealed partial class FieldGuide(Atlas app) : AtlasView(app)
             var (key, title) = TalentIdentity(Id, Page.Str("origin"));
             var header = App.Details.Identity(Id, key, title);
             Lab(header, row.Str("desc"), 15);
+            if (kind == "badge") BadgeActions(row, links);
             if (kind is "ability" or "sub")
             {
                 var talents = links.Where(k => k.StartsWith("talent/", StringComparison.Ordinal)).ToArray();
@@ -196,7 +203,8 @@ internal sealed partial class FieldGuide(Atlas app) : AtlasView(app)
             if (App.Data.Backlinks.TryGetValue(Id, out var incoming))
             {
                 // Keep the reverse route to a source or a counter without repeating two-way links.
-                var related = incoming.Except(links).Where(k => kind is "buff" or "room" ||
+                var related = incoming.Except(links).Where(k => kind is "buff" or "room" or "badge" ||
+                    k.StartsWith("badge/", StringComparison.Ordinal) ||
                     k.StartsWith("buff/", StringComparison.Ordinal) || k.StartsWith("room/", StringComparison.Ordinal));
                 ReferenceList("另见专题", related.ToArray(), "moreIn");
             }

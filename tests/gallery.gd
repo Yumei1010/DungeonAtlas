@@ -32,7 +32,18 @@ const PAGES := [
 	["28-sewers", {"id":"room/GuideSewers"}],
 	["29-crystal", {"id":"room/CrystalChoiceRoom"}],
 	["30-debuff", {"id":"index", "kind":"buff", "filter":"减益"}],
+	["31-badges", {"id":"index", "kind":"badge"}],
+	["32-diamond", {"id":"index", "kind":"badge", "filter":"钻石", "list":true}],
+	["33-unlock", {"id":"badge/UNLOCK_MAGE"}],
+	["34-classes", {"id":"badge/BOSS_SLAIN_1_ALL_CLASSES"}],
+	["35-subclasses", {"id":"badge/BOSS_SLAIN_3_ALL_SUBCLASSES"}],
+	["36-causes", {"id":"badge/DEATH_FROM_ALL"}],
 ]
+const EARNED := ["badge/UNLOCK_MAGE", "badge/UNLOCK_HUNTRESS", "badge/UNLOCK_CLERIC",
+	"badge/DEATH_FROM_FIRE", "badge/BOSS_CHALLENGE_5", "badge/MONSTERS_SLAIN_1"]
+const STEPS := ["badge/BOSS_SLAIN_1_ALL_CLASSES:hero/WARRIOR", "badge/BOSS_SLAIN_1_ALL_CLASSES:hero/CLERIC",
+	"badge/BOSS_SLAIN_3_ALL_SUBCLASSES:sub/GLADIATOR", "badge/BOSS_SLAIN_3_ALL_SUBCLASSES:sub/BATTLEMAGE",
+	"badge/BOSS_SLAIN_3_ALL_SUBCLASSES:sub/WARDEN", "badge/BOSS_SLAIN_3_ALL_SUBCLASSES:sub/PALADIN"]
 const STARS := ["i/Longsword", "m/Skeleton", "i/MailArmor", "i/RunicBlade", "t/topic13-1"]
 const TABS := ["Torch", "LostBackpack", "Skeleton", "Guidebook", "@chest"]
 const TOOLS := ["RunicBlade", "RoundShield", "SkeletonKey", "AlchemistsToolkit"]
@@ -112,6 +123,29 @@ func check_visuals(app) -> String:
 			for i in tools.size():
 				if not matches_art(app, tools[i].icon, TOOLS[i]):
 					return "tool icon " + TOOLS[i]
+		"index":
+			if app.page.kind == "badge":
+				var bars := shown(app.body, "ProgressBar")
+				var ids = app.find_results()
+				var tiles := shown(app.matches_box, "Button")
+				var marked = ids.filter(func(id): return id in EARNED)
+				if bars.size() != 1 or bars[0].value != marked.size() or bars[0].max_value != ids.size():
+					return "badge progress"
+				if tiles.size() != ids.size(): return "badge directory"
+				for i in ids.size():
+					if not portrait(app, tiles[i], app.extras[ids[i]].art):
+						return "badge " + ids[i]
+					if not app.page.get("list", false):
+						var stack = tiles[i].get_child(0)
+						if not tiles[i].get_global_rect().encloses(stack.get_global_rect()):
+							return "badge tile overflow " + ids[i]
+		"badge/BOSS_SLAIN_1_ALL_CLASSES", "badge/BOSS_SLAIN_3_ALL_SUBCLASSES", "badge/DEATH_FROM_ALL":
+			var bars := shown(app.body, "ProgressBar")
+			var goals := {"badge/BOSS_SLAIN_1_ALL_CLASSES":[2, 6], "badge/BOSS_SLAIN_3_ALL_SUBCLASSES":[4, 12],
+				"badge/DEATH_FROM_ALL":[1, 9]}
+			var goal = goals[app.page.id]
+			if bars.size() != 1 or bars[0].value != goal[0] or bars[0].max_value != goal[1]:
+				return "badge checklist " + app.page.id
 		"heroes":
 			var paintings := shown(app.body, "TextureRect")
 			if paintings.size() != 6:
@@ -123,7 +157,7 @@ func check_visuals(app) -> String:
 			var splash = app.body.get_child(0)
 			if not splash is TextureRect or not splash.texture.resource_path.ends_with("/sewers.jpg"):
 				return "missing sewers illustration"
-		"buff/Burning", "room/CrystalChoiceRoom", "talent/HEARTY_MEAL", "sub/GLADIATOR", "ability/HEROIC_LEAP":
+		"badge/UNLOCK_MAGE", "buff/Burning", "room/CrystalChoiceRoom", "talent/HEARTY_MEAL", "sub/GLADIATOR", "ability/HEROIC_LEAP":
 			if not portrait(app, app.body.get_child(0), app.extras[app.page.id].art):
 				return "original skill icon"
 		"i/Longsword", "m/Skeleton":
@@ -180,6 +214,8 @@ func capture():
 				if not app.entries.has(id):
 					return fail("missing sample " + id)
 			app.record = {"stars": STARS.duplicate(), "recent": [], "notes": {}}
+		if app.page.get("kind") == "badge" or app.page.id.begins_with("badge/"):
+			app.record = {"stars": [], "recent": [], "notes": {}, "badges": EARNED.duplicate(), "badgeSteps": STEPS.duplicate()}
 		app.repaint()
 		for i in 6:
 			await process_frame

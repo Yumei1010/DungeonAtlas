@@ -31,6 +31,9 @@ def regions():
             result[row["art"]] = frame("heroes/hero_icons", row["icon"], 8)
     for idx in (58, 90, 122, 154, 186, 218):
         result[f"Talent_{idx}"] = frame("heroes/talent_icons", idx, 32)
+    # Original BadgeBanner uses a sparse, eight-column sheet.
+    for row in json.loads((DATA / "badges.json").read_text()):
+        result[row["art"]] = frame("world/badges", row["icon"], 8)
     # BuffIndicator.SIZE_LARGE. Skip the transparent placeholder at index 127.
     for idx in range(86):
         result[f"Buff_{idx}"] = frame("world/large_buffs", idx)

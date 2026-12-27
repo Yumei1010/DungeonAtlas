@@ -50,7 +50,7 @@ func exercise():
 		app.sprite(app.body,key)
 		check(app.textures[key].atlas!=null,key)
 		check(Rect2(Vector2.ZERO,app.textures[key].atlas.get_size()).encloses(app.art[key][1]),key+" bounds")
-	for id in ["home","items","mobs","guide","mine","search","compare","sim","floors","recipes","about","license/godot","license/OFL","license/dejavu","license/shattered","license/items","license/monsters","license/field","heroes"]:
+	for id in ["home","items","mobs","guide","mine","search","compare","sim","floors","recipes","about","license/godot","license/OFL","license/dejavu","license/shattered","license/items","license/monsters","license/field","license/badges","heroes"]:
 		await show(id)
 		if id=="recipes": check(app.matches_box.get_child_count()==26,"all fixed recipes")
 		if id=="search":
@@ -66,7 +66,7 @@ func exercise():
 				total+=app.find_results().size()
 			check(total==344,"categories "+str(total))
 		if id=="mobs": check(app.find_results().size()==29,"monsters + bosses")
-	for kind in ["talent","sub","ability","challenge","encounter","trap","terrain","formula","buff","room"]:
+	for kind in ["talent","sub","ability","challenge","encounter","trap","terrain","formula","buff","room","badge"]:
 		await show("index",{"kind":kind})
 		check(app.find_results().size() > 0, "empty index " + kind)
 	for n in range(1,15): await show("c/"+str(n))

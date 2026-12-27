@@ -1,4 +1,690 @@
 {
+  "Badge_1": [
+    "world/badges.png",
+    16,
+    0,
+    16,
+    16
+  ],
+  "Badge_10": [
+    "world/badges.png",
+    32,
+    16,
+    16,
+    16
+  ],
+  "Badge_100": [
+    "world/badges.png",
+    64,
+    192,
+    16,
+    16
+  ],
+  "Badge_101": [
+    "world/badges.png",
+    80,
+    192,
+    16,
+    16
+  ],
+  "Badge_102": [
+    "world/badges.png",
+    96,
+    192,
+    16,
+    16
+  ],
+  "Badge_103": [
+    "world/badges.png",
+    112,
+    192,
+    16,
+    16
+  ],
+  "Badge_104": [
+    "world/badges.png",
+    0,
+    208,
+    16,
+    16
+  ],
+  "Badge_105": [
+    "world/badges.png",
+    16,
+    208,
+    16,
+    16
+  ],
+  "Badge_106": [
+    "world/badges.png",
+    32,
+    208,
+    16,
+    16
+  ],
+  "Badge_107": [
+    "world/badges.png",
+    48,
+    208,
+    16,
+    16
+  ],
+  "Badge_108": [
+    "world/badges.png",
+    64,
+    208,
+    16,
+    16
+  ],
+  "Badge_109": [
+    "world/badges.png",
+    80,
+    208,
+    16,
+    16
+  ],
+  "Badge_11": [
+    "world/badges.png",
+    48,
+    16,
+    16,
+    16
+  ],
+  "Badge_110": [
+    "world/badges.png",
+    96,
+    208,
+    16,
+    16
+  ],
+  "Badge_111": [
+    "world/badges.png",
+    112,
+    208,
+    16,
+    16
+  ],
+  "Badge_12": [
+    "world/badges.png",
+    64,
+    16,
+    16,
+    16
+  ],
+  "Badge_120": [
+    "world/badges.png",
+    0,
+    240,
+    16,
+    16
+  ],
+  "Badge_121": [
+    "world/badges.png",
+    16,
+    240,
+    16,
+    16
+  ],
+  "Badge_122": [
+    "world/badges.png",
+    32,
+    240,
+    16,
+    16
+  ],
+  "Badge_123": [
+    "world/badges.png",
+    48,
+    240,
+    16,
+    16
+  ],
+  "Badge_124": [
+    "world/badges.png",
+    64,
+    240,
+    16,
+    16
+  ],
+  "Badge_125": [
+    "world/badges.png",
+    80,
+    240,
+    16,
+    16
+  ],
+  "Badge_126": [
+    "world/badges.png",
+    96,
+    240,
+    16,
+    16
+  ],
+  "Badge_127": [
+    "world/badges.png",
+    112,
+    240,
+    16,
+    16
+  ],
+  "Badge_13": [
+    "world/badges.png",
+    80,
+    16,
+    16,
+    16
+  ],
+  "Badge_14": [
+    "world/badges.png",
+    96,
+    16,
+    16,
+    16
+  ],
+  "Badge_15": [
+    "world/badges.png",
+    112,
+    16,
+    16,
+    16
+  ],
+  "Badge_16": [
+    "world/badges.png",
+    0,
+    32,
+    16,
+    16
+  ],
+  "Badge_17": [
+    "world/badges.png",
+    16,
+    32,
+    16,
+    16
+  ],
+  "Badge_18": [
+    "world/badges.png",
+    32,
+    32,
+    16,
+    16
+  ],
+  "Badge_19": [
+    "world/badges.png",
+    48,
+    32,
+    16,
+    16
+  ],
+  "Badge_2": [
+    "world/badges.png",
+    32,
+    0,
+    16,
+    16
+  ],
+  "Badge_20": [
+    "world/badges.png",
+    64,
+    32,
+    16,
+    16
+  ],
+  "Badge_21": [
+    "world/badges.png",
+    80,
+    32,
+    16,
+    16
+  ],
+  "Badge_22": [
+    "world/badges.png",
+    96,
+    32,
+    16,
+    16
+  ],
+  "Badge_23": [
+    "world/badges.png",
+    112,
+    32,
+    16,
+    16
+  ],
+  "Badge_24": [
+    "world/badges.png",
+    0,
+    48,
+    16,
+    16
+  ],
+  "Badge_3": [
+    "world/badges.png",
+    48,
+    0,
+    16,
+    16
+  ],
+  "Badge_32": [
+    "world/badges.png",
+    0,
+    64,
+    16,
+    16
+  ],
+  "Badge_33": [
+    "world/badges.png",
+    16,
+    64,
+    16,
+    16
+  ],
+  "Badge_34": [
+    "world/badges.png",
+    32,
+    64,
+    16,
+    16
+  ],
+  "Badge_35": [
+    "world/badges.png",
+    48,
+    64,
+    16,
+    16
+  ],
+  "Badge_36": [
+    "world/badges.png",
+    64,
+    64,
+    16,
+    16
+  ],
+  "Badge_37": [
+    "world/badges.png",
+    80,
+    64,
+    16,
+    16
+  ],
+  "Badge_38": [
+    "world/badges.png",
+    96,
+    64,
+    16,
+    16
+  ],
+  "Badge_39": [
+    "world/badges.png",
+    112,
+    64,
+    16,
+    16
+  ],
+  "Badge_4": [
+    "world/badges.png",
+    64,
+    0,
+    16,
+    16
+  ],
+  "Badge_40": [
+    "world/badges.png",
+    0,
+    80,
+    16,
+    16
+  ],
+  "Badge_41": [
+    "world/badges.png",
+    16,
+    80,
+    16,
+    16
+  ],
+  "Badge_42": [
+    "world/badges.png",
+    32,
+    80,
+    16,
+    16
+  ],
+  "Badge_43": [
+    "world/badges.png",
+    48,
+    80,
+    16,
+    16
+  ],
+  "Badge_44": [
+    "world/badges.png",
+    64,
+    80,
+    16,
+    16
+  ],
+  "Badge_45": [
+    "world/badges.png",
+    80,
+    80,
+    16,
+    16
+  ],
+  "Badge_46": [
+    "world/badges.png",
+    96,
+    80,
+    16,
+    16
+  ],
+  "Badge_47": [
+    "world/badges.png",
+    112,
+    80,
+    16,
+    16
+  ],
+  "Badge_48": [
+    "world/badges.png",
+    0,
+    96,
+    16,
+    16
+  ],
+  "Badge_49": [
+    "world/badges.png",
+    16,
+    96,
+    16,
+    16
+  ],
+  "Badge_5": [
+    "world/badges.png",
+    80,
+    0,
+    16,
+    16
+  ],
+  "Badge_50": [
+    "world/badges.png",
+    32,
+    96,
+    16,
+    16
+  ],
+  "Badge_51": [
+    "world/badges.png",
+    48,
+    96,
+    16,
+    16
+  ],
+  "Badge_52": [
+    "world/badges.png",
+    64,
+    96,
+    16,
+    16
+  ],
+  "Badge_53": [
+    "world/badges.png",
+    80,
+    96,
+    16,
+    16
+  ],
+  "Badge_54": [
+    "world/badges.png",
+    96,
+    96,
+    16,
+    16
+  ],
+  "Badge_55": [
+    "world/badges.png",
+    112,
+    96,
+    16,
+    16
+  ],
+  "Badge_56": [
+    "world/badges.png",
+    0,
+    112,
+    16,
+    16
+  ],
+  "Badge_57": [
+    "world/badges.png",
+    16,
+    112,
+    16,
+    16
+  ],
+  "Badge_6": [
+    "world/badges.png",
+    96,
+    0,
+    16,
+    16
+  ],
+  "Badge_64": [
+    "world/badges.png",
+    0,
+    128,
+    16,
+    16
+  ],
+  "Badge_65": [
+    "world/badges.png",
+    16,
+    128,
+    16,
+    16
+  ],
+  "Badge_66": [
+    "world/badges.png",
+    32,
+    128,
+    16,
+    16
+  ],
+  "Badge_67": [
+    "world/badges.png",
+    48,
+    128,
+    16,
+    16
+  ],
+  "Badge_68": [
+    "world/badges.png",
+    64,
+    128,
+    16,
+    16
+  ],
+  "Badge_69": [
+    "world/badges.png",
+    80,
+    128,
+    16,
+    16
+  ],
+  "Badge_7": [
+    "world/badges.png",
+    112,
+    0,
+    16,
+    16
+  ],
+  "Badge_70": [
+    "world/badges.png",
+    96,
+    128,
+    16,
+    16
+  ],
+  "Badge_71": [
+    "world/badges.png",
+    112,
+    128,
+    16,
+    16
+  ],
+  "Badge_72": [
+    "world/badges.png",
+    0,
+    144,
+    16,
+    16
+  ],
+  "Badge_73": [
+    "world/badges.png",
+    16,
+    144,
+    16,
+    16
+  ],
+  "Badge_74": [
+    "world/badges.png",
+    32,
+    144,
+    16,
+    16
+  ],
+  "Badge_75": [
+    "world/badges.png",
+    48,
+    144,
+    16,
+    16
+  ],
+  "Badge_76": [
+    "world/badges.png",
+    64,
+    144,
+    16,
+    16
+  ],
+  "Badge_77": [
+    "world/badges.png",
+    80,
+    144,
+    16,
+    16
+  ],
+  "Badge_78": [
+    "world/badges.png",
+    96,
+    144,
+    16,
+    16
+  ],
+  "Badge_79": [
+    "world/badges.png",
+    112,
+    144,
+    16,
+    16
+  ],
+  "Badge_8": [
+    "world/badges.png",
+    0,
+    16,
+    16,
+    16
+  ],
+  "Badge_80": [
+    "world/badges.png",
+    0,
+    160,
+    16,
+    16
+  ],
+  "Badge_81": [
+    "world/badges.png",
+    16,
+    160,
+    16,
+    16
+  ],
+  "Badge_82": [
+    "world/badges.png",
+    32,
+    160,
+    16,
+    16
+  ],
+  "Badge_83": [
+    "world/badges.png",
+    48,
+    160,
+    16,
+    16
+  ],
+  "Badge_84": [
+    "world/badges.png",
+    64,
+    160,
+    16,
+    16
+  ],
+  "Badge_85": [
+    "world/badges.png",
+    80,
+    160,
+    16,
+    16
+  ],
+  "Badge_86": [
+    "world/badges.png",
+    96,
+    160,
+    16,
+    16
+  ],
+  "Badge_87": [
+    "world/badges.png",
+    112,
+    160,
+    16,
+    16
+  ],
+  "Badge_9": [
+    "world/badges.png",
+    16,
+    16,
+    16,
+    16
+  ],
+  "Badge_96": [
+    "world/badges.png",
+    0,
+    192,
+    16,
+    16
+  ],
+  "Badge_97": [
+    "world/badges.png",
+    16,
+    192,
+    16,
+    16
+  ],
+  "Badge_98": [
+    "world/badges.png",
+    32,
+    192,
+    16,
+    16
+  ],
+  "Badge_99": [
+    "world/badges.png",
+    48,
+    192,
+    16,
+    16
+  ],
   "Buff_0": [
     "world/large_buffs.png",
     0,

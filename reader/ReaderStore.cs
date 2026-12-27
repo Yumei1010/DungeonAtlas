@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using System.Text.Json;
@@ -78,21 +79,30 @@ internal sealed class ReaderStore(string path)
                 return false;
             }
 
+            bool firstSave = disk is null && !_restoring;
             if (_restoring)
             {
                 // Leave the known-good .bak untouched until a new primary is durable.
                 if (disk is not null)
                     WriteAtomic(path + ".corrupt-" + Guid.NewGuid().ToString("N"), disk);
             }
-            else
-            {
-                // Also protect the very first save when there was no previous revision.
-                WriteAtomic(path + ".bak", disk ?? content);
-            }
+            else if (disk is not null)
+                WriteAtomic(path + ".bak", disk);
+
             WriteAtomic(path, content);
             _snapshot = content;
             _restoring = false;
             Notice = "";
+            if (firstSave)
+            {
+                // A fresh shelf has no old revision. Only back up the new one
+                // after commit, or a failed first mark can reappear on reload.
+                try { WriteAtomic(path + ".bak", content); }
+                catch (Exception ex) when (IsFileError(ex))
+                {
+                    Notice = "书架已保存，首次备份创建失败。请检查设备存储。";
+                }
+            }
             return true;
         }
         catch (Exception ex) when (IsFileError(ex))
@@ -140,6 +150,8 @@ internal sealed class ReaderStore(string path)
             if (root.ValueKind != JsonValueKind.Object ||
                 !root.TryGetProperty("stars", out var stars) || !ValidIds(stars) ||
                 !root.TryGetProperty("recent", out var recent) || !ValidIds(recent) ||
+                (root.TryGetProperty("badges", out var badges) && !ValidMarks(badges, steps: false)) ||
+                (root.TryGetProperty("badgeSteps", out var steps) && !ValidMarks(steps, steps: true)) ||
                 !root.TryGetProperty("notes", out var notes) || notes.ValueKind != JsonValueKind.Object)
                 return null;
             foreach (var note in notes.EnumerateObject())
@@ -159,6 +171,31 @@ internal sealed class ReaderStore(string path)
         foreach (var id in list.EnumerateArray())
             if (id.ValueKind != JsonValueKind.String || string.IsNullOrEmpty(id.GetString()))
                 return false;
+        return true;
+    }
+
+    // Older saves omit these fields. Preserve valid IDs from other atlas versions
+    // even if the current catalogue has no entry to display for one of them.
+    private static bool ValidMarks(JsonElement list, bool steps)
+    {
+        if (list.ValueKind != JsonValueKind.Array) return false;
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var element in list.EnumerateArray())
+        {
+            if (element.ValueKind != JsonValueKind.String || element.GetString() is not { } id ||
+                !seen.Add(id)) return false;
+            var parts = id.Split(':', 2);
+            if (parts.Length != (steps ? 2 : 1) || !ValidKey(parts[0], "badge/")) return false;
+            if (steps && !ValidKey(parts[1], "hero/") && !ValidKey(parts[1], "sub/")) return false;
+        }
+        return true;
+    }
+
+    private static bool ValidKey(string key, string prefix)
+    {
+        if (!key.StartsWith(prefix, StringComparison.Ordinal) || key.Length == prefix.Length) return false;
+        foreach (char c in key.AsSpan(prefix.Length))
+            if (c != '_' && !char.IsAsciiLetterOrDigit(c)) return false;
         return true;
     }
 }

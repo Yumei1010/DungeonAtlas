@@ -45,6 +45,10 @@ public partial class Atlas
     public GArray find_results() => Browse.FindResults();
     public void query_changed(string text) => Browse.QueryChanged(text);
     public void toggle_star() => ToggleStar();
+    public bool toggle_badge(string id) => _session.ToggleBadge(id);
+    public bool is_earned(string id) => _session.IsEarned(id);
+    public bool is_step_done(string id, string target) => _session.IsStepDone(id, target);
+    public bool toggle_badge_step(string id, string target) => _session.ToggleBadgeStep(id, target);
     public bool reader_locked() => ReaderLocked();
     public void load_record() => _session.Load();
     public bool save_data() => SaveData();
