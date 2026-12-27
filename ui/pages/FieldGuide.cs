@@ -127,7 +127,10 @@ internal sealed partial class FieldGuide(Atlas app) : AtlasView(app)
         else if (kind == "hazard")
             Shortcut(filters, "buff", "状态效果", "Buff_37");
         else if (kind == "encounter")
+        {
             Btn(filters, "常规怪物", () => Go("mobs"));
+            Btn(Body, "特殊掉落", () => Go("loot"));
+        }
         else if (kind is "trap" or "terrain")
             Btn(filters, kind == "trap" ? "查看地形" : "查看陷阱", () => Open(kind == "trap" ? "terrain" : "trap"));
         else if (kind == "challenge")
@@ -242,12 +245,17 @@ internal sealed partial class FieldGuide(Atlas app) : AtlasView(app)
             var (key, title) = TalentIdentity(Id, Page.Str("origin"));
             var header = App.Details.Identity(Id, key, title);
             Lab(header, row.Str("desc"), 15);
+            if (kind == "encounter") LootView.Shortcut(App, Id);
             if (kind == "badge") BadgeActions(row, links);
             if (kind == "lore") StoryPages(row);
             if (Id == "challenge/CHAMPION_ENEMIES")
                 Btn(Body, "查看六种精英词缀", () => Open("effect", "精英词缀"));
             if (kind == "score")
+            {
                 Btn(Body, "得分试算", () => Go("planner"), true);
+                int boss = Array.IndexOf(new[] { "score/Goo", "score/Tengu", "score/DM300", "score/DwarfKing", "score/YogDzewa" }, Id);
+                if (boss >= 0) Btn(Body, "首领战数值", () => Go("bosses", new Map { ["boss"] = boss }));
+            }
             if (Id.StartsWith("badge/HIGH_SCORE_", StringComparison.Ordinal))
                 Btn(Body, "试算这枚徽章", () => Go("planner", new Map { ["target"] = Id[^1] - '1' }), true);
             if (kind is "ability" or "sub")

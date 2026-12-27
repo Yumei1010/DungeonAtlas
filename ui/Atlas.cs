@@ -33,6 +33,14 @@ public partial class Atlas : Control
     private GuideView _guide = null!;
     private ReaderView _reader = null!;
     private int _revision;
+    internal TransferView? Transfer { get; private set; }
+
+    internal bool CommitImport(Map merged)
+    {
+        bool saved = _session.CommitImport(merged);
+        RefreshNotice();
+        return saved;
+    }
 
     public override void _Ready()
     {
@@ -192,6 +200,7 @@ public partial class Atlas : Control
         SearchField = null;
         MatchesBox = null;
         int rev = ++_revision;
+        Transfer = null;
         _frame.Clear();
         string id = Page.Str("id");
         var path = id.Split('/', 2);
@@ -209,6 +218,12 @@ public partial class Atlas : Control
             case "c": _guide.ChapterPage(int.Parse(arg)); break;
             case "guide": _guide.GuidePage(); break;
             case "mine": _reader.MinePage(); break;
+            case "transfer":
+                Transfer = new TransferView(this);
+                Transfer.Render();
+                break;
+            case "loot": new LootView(this).Render(); break;
+            case "bosses": new BossView(this).Render(); break;
             case "journal": new JournalView(this).Render(); break;
             case "planner": new ScoreView(this).Render(); break;
             case "compare": Combat.ComparePage(); break;
@@ -222,6 +237,8 @@ public partial class Atlas : Control
         }
         if (Data.Entries.ContainsKey(id))
         {
+            if (mode == "i" && Data.Loot.Sources.TryGetValue(id, out var drops))
+                Btn(Body, $"特殊掉落来源  ·  {drops.Count}", () => Go("loot", new Map { ["item"] = id }), true);
             if (mode is "i" or "m" or "t") Field.References(id);
             _reader.NotesPage(id);
         }

@@ -59,6 +59,7 @@ internal sealed class ReaderView(Atlas app) : AtlasView(app)
             Btn(bar, Sections[i], () => Change("mode", index), mode == i);
         }
 
+        Btn(Body, "书架迁移", () => Go("transfer"), true);
         var notes = Record.Obj("notes");
         var ids = mode switch
         {

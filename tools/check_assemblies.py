@@ -17,11 +17,12 @@ with ZipFile(Path(sys.argv[1])) as archive:
         sys.exit("Unexpected GFramework.Core version")
     image = archive.read(BASE + "DungeonAtlas.dll")
     for name in [b"AtlasBridge", b"AtlasCatalog", b"AtlasSearch", b"CombatCatalog", b"ReaderStore",
+                 b"BossView", b"BossCombat", b"LootView", b"LootCatalog", b"TransferView", b"TransferFile", b"ReaderTransfer",
                  b"JournalView", b"JournalCatalog", b"ScoreView", b"RunScore", b"AtlasFrame", b"NavigationBar", b"EntryCards", b"HomeView", b"BrowseView",
                  b"FieldGuide", b"DetailView", b"GuideView", b"ReaderView", b"CombatView", b"CombatWidgets"]:
         if name not in image:
             sys.exit("Missing module " + name.decode())
-    if b"get_tc_enemy" in image or b"simulate_keyboard" in image or b"res://ui/Atlas.cs" not in image:
+    if b"transfer_selected" in image or b"get_tc_enemy" in image or b"simulate_keyboard" in image or b"res://ui/Atlas.cs" not in image:
         sys.exit("Release UI entry or debug adapter mismatch")
     if any(name.endswith((".gd", ".gdc", ".gd.remap")) for name in names):
         sys.exit("Unexpected GDScript in the runtime package")

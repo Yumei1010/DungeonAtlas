@@ -8,7 +8,8 @@ internal sealed class HomeView(Atlas app) : AtlasView(app)
     private static readonly (string Id, string Name, string Icon)[] Tools =
     [
         ("compare", "装备对比", "RunicBlade"), ("sim", "护甲试算", "RoundShield"),
-        ("floors", "楼层轮换", "SkeletonKey"), ("recipes", "炼金配方", "AlchemistsToolkit")
+        ("floors", "楼层轮换", "SkeletonKey"), ("recipes", "炼金配方", "AlchemistsToolkit"),
+        ("bosses", "首领战数值", "Goo"), ("loot", "特殊掉落", "GoldenKey")
     ];
 
     private static readonly Color[] ShelfAccents = [Gold, new("#91bfff"), Rose, Mint];

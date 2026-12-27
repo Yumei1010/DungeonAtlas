@@ -41,6 +41,17 @@ internal sealed class ReaderSession
         return !IsLocked && _bridge.SaveReader(Json.Stringify(Record, "", false));
     }
 
+    // Publish the preview to the live shelf only after the existing single-writer
+    // store has durably committed the entire merge.
+    public bool CommitImport(Map merged)
+    {
+        if (IsLocked) return false;
+        _timer.Stop();
+        if (!_bridge.SaveReader(Json.Stringify(merged, "", false))) return false;
+        Record = merged;
+        return true;
+    }
+
     public void Visit(string id)
     {
         if (IsLocked) return;

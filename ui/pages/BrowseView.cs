@@ -31,6 +31,7 @@ internal sealed class BrowseView(Atlas app) : AtlasView(app)
             Text = Page.Str("query"),
             PlaceholderText = mode switch
             {
+                "loot" => "查生物、战利品、获得条件或类名",
                 "journal" => "查日志条目、分类或英文代号",
                 "index" when Page.Str("kind") == "badge" => "查徽章、获得条件或英文代号",
                 "index" => "查名称、效果或原版类名",
@@ -77,6 +78,9 @@ internal sealed class BrowseView(Atlas app) : AtlasView(app)
             foreach (var region in Regions) areas.Add(region.AsString());
             Pick(filters, areas, Page.Int("region"), i => Change("region", i));
             Art.Icon(Btn(filters, "按楼层查", () => Go("floors")), "Torch", 21);
+            var shortcuts = Row(Body);
+            Art.Icon(Btn(shortcuts, "首领战数值", () => Go("bosses")), "Goo", 21);
+            Art.Icon(Btn(shortcuts, "特殊掉落", () => Go("loot")), "GoldenKey", 21);
             App.Field.Shortcut(Body, "encounter", "特殊怪物、稀有变体与召唤物", "MimicTooth");
         }
         else if (mode == "recipes")
@@ -140,7 +144,14 @@ internal sealed class BrowseView(Atlas app) : AtlasView(app)
             return;
         }
         var ids = ResultIds();
-        Lab(box, $"找到 {ids.Length} 项", 14, Muted);
+        int drops = Id == "search" ? App.Data.Loot.Find(query, 0, 0, "").Length : 0;
+        if (drops > 0)
+        {
+            var line = Row(box);
+            Lab(line, $"找到 {ids.Length} 项", 14, Muted).VerticalAlignment = VerticalAlignment.Center;
+            Btn(line, $"特殊掉落  ·  {drops}", () => Go("loot", new Map { ["query"] = query }));
+        }
+        else Lab(box, $"找到 {ids.Length} 项", 14, Muted);
         if (Id == "index" && Page.Str("kind") == "badge")
         {
             if (ids.Length == 0 && Page.Int("earned") == 2 && Bridge.IsEmptyQuery(query))
@@ -154,7 +165,7 @@ internal sealed class BrowseView(Atlas app) : AtlasView(app)
                 return;
             }
         }
-        if (ids.Length == 0) Lab(box, "试试更短的关键词，或清除筛选条件。");
+        if (ids.Length == 0 && drops == 0) Lab(box, "试试更短的关键词，或清除筛选条件。");
         if (Id == "index" && Page.Str("kind") == "buff" && Page.Flag("compact"))
         {
             App.Field.BuffIcons(box, ids);

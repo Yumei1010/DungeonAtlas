@@ -20,20 +20,21 @@ if [[ $("$engine" --version) != 4.8.*mono* ]]; then
 fi
 python3 tools/check_data.py
 python3 tools/check_field.py
+python3 tools/check_battle.py
 dotnet build DungeonAtlas.csproj
 export XDG_DATA_HOME="$test_dir/state"
 mkdir -p "$XDG_DATA_HOME"
 # Each badge run reopens the app. Repeat in fresh processes and isolated
 # directories to catch intermittent renderer teardown failures.
-for run in import guide_actions badge_actions-{1..3} badge_steps badge_save search catalog combat ui check actions ui_actions field_actions lifecycle seed upgrade verify recovery; do
+for run in import transfer_data battle_actions boss_actions guide_actions badge_actions-{1..3} badge_steps badge_save search catalog combat ui check actions ui_actions field_actions lifecycle seed upgrade verify recovery; do
     task=${run%-*}
     case "$task" in
         import) args=(--import) ;;
-        ui_actions|field_actions|badge_actions|badge_steps|badge_save|guide_actions|lifecycle)
+        ui_actions|field_actions|badge_actions|badge_steps|badge_save|guide_actions|transfer_data|battle_actions|boss_actions|lifecycle)
             export XDG_DATA_HOME="$test_dir/$run/ui-$task"
             mkdir -p "$XDG_DATA_HOME"
             case "$task" in
-                ui_actions|field_actions|badge_actions|badge_steps|badge_save|guide_actions) script="$task" ;;
+                ui_actions|field_actions|badge_actions|badge_steps|badge_save|guide_actions|transfer_data|battle_actions|boss_actions) script="$task" ;;
                 lifecycle) script=ui_lifecycle ;;
             esac
             args=(--fixed-fps 60 --script "res://tests/$script.gd")
@@ -56,11 +57,10 @@ for run in import guide_actions badge_actions-{1..3} badge_steps badge_save sear
         cat "$log" >&2
         exit 1
     fi
-    task=${run%-*}
     case "$task" in
         import) echo "Godot import OK" ;;
         ui) grep -E '^UI_PARITY [0-9]+ scenes OK$' "$log" ;;
-        badge_actions|badge_steps|badge_save|guide_actions) grep -E "^${task^^} [0-9]+ OK$" "$log" ;;
+        badge_actions|badge_steps|badge_save|guide_actions|transfer_data|battle_actions|boss_actions) grep -E "^${task^^} [0-9]+ OK$" "$log" ;;
         field_actions) grep -E '^FIELD_ACTIONS [0-9]+ OK$' "$log" ;;
         ui_actions) grep -E '^UI_ACTIONS [0-9]+ OK$' "$log" ;;
         lifecycle) grep -E '^UI_LIFECYCLE [0-9]+ OK$' "$log" ;;

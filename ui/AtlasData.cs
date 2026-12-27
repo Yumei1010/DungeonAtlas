@@ -8,6 +8,7 @@ namespace DungeonAtlas.UI;
 internal sealed class AtlasData
 {
     public Catalog.JournalCatalog Journal { get; } = new(Source("journal"));
+    public Catalog.LootCatalog Loot { get; }
     public Map Items { get; } = new();
     public Map Entries { get; }
     public Map Mobs { get; } = new();
@@ -38,6 +39,11 @@ internal sealed class AtlasData
         Entries = bridge.OpenCatalog(items, numbers, guide, tips, aliases, groups, supplements);
         foreach (string source in supplements)
             Index(Json.ParseString(source).AsGodotArray(), Extra, "id");
+        Loot = new Catalog.LootCatalog(Source("loot"), id =>
+        {
+            var item = Extra.Obj(id);
+            return (item.Str("group"), string.Join("/", item.Str("name"), item.Str("sub"), item.Str("tags")));
+        }, id => Entries.Obj(id).Str("name"));
         var categories = Json.ParseString(groups).AsGodotDictionary();
         Shelves = categories.Arr("SHELVES");
         Regions = categories.Arr("REGIONS");

@@ -59,6 +59,17 @@ const PAGES := [
 	["53-giant", {"id":"effect/Giant"}],
 	["54-stories", {"id":"index","kind":"lore"}],
 	["55-epilogue", {"id":"lore/HALLS_KING"}],
+	["56-loot", {"id":"loot"}],
+	["57-bandit", {"id":"loot","target":"encounter/Bandit"}],
+	["58-drops", {"id":"loot","query":"肉"}],
+	["59-goo", {"id":"bosses","boss":0,"phase":1,"hard":true,"move":1,"armor":"MailArmor","level":3}],
+	["60-tengu", {"id":"bosses","boss":1,"phase":1}],
+	["61-dm300", {"id":"bosses","boss":2,"phase":1}],
+	["62-king", {"id":"bosses","boss":3,"phase":1,"hard":true}],
+	["63-yog", {"id":"bosses","boss":4,"phase":4,"hard":true}],
+	["64-transfer", {"id":"transfer"}],
+	["65-legacy", {"id":"transfer","manual":true}],
+	["66-hermit", {"id":"encounter/HermitCrab"}],
 ]
 const EARNED := ["badge/UNLOCK_MAGE", "badge/UNLOCK_HUNTRESS", "badge/UNLOCK_CLERIC",
 	"badge/DEATH_FROM_FIRE", "badge/BOSS_CHALLENGE_5", "badge/MONSTERS_SLAIN_1"]
@@ -67,7 +78,7 @@ const STEPS := ["badge/BOSS_SLAIN_1_ALL_CLASSES:hero/WARRIOR", "badge/BOSS_SLAIN
 	"badge/BOSS_SLAIN_3_ALL_SUBCLASSES:sub/WARDEN", "badge/BOSS_SLAIN_3_ALL_SUBCLASSES:sub/PALADIN"]
 const STARS := ["i/Longsword", "m/Skeleton", "i/MailArmor", "i/RunicBlade", "t/topic13-1"]
 const TABS := ["Torch", "LostBackpack", "Skeleton", "Guidebook", "@chest"]
-const TOOLS := ["RunicBlade", "RoundShield", "SkeletonKey", "AlchemistsToolkit"]
+const TOOLS := ["RunicBlade", "RoundShield", "SkeletonKey", "AlchemistsToolkit", "Goo", "GoldenKey"]
 const DECOR := {
 	"@chest": Rect2(80, 32, 16, 14), "PotionOfHealing": Rect2(0, 352, 12, 14),
 	"ScrollOfUpgrade": Rect2(32, 304, 15, 14), "RingOfHaste": Rect2(32, 224, 8, 10)
@@ -135,7 +146,7 @@ func check_visuals(app) -> String:
 			var tiles := shown(grids[0], "Button")
 			var tools := shown(grids[1], "Button")
 			if tiles.size() != 12 or tools.size() != TOOLS.size():
-				return "expected twelve categories and four tools"
+				return "expected twelve categories and six tools"
 			for i in tiles.size():
 				var key: String = app.SHELVES[i][1]
 				if key == "DriedRose": key = "TimekeepersHourglass"
