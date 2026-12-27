@@ -73,7 +73,7 @@ internal sealed class AtlasArt(AtlasData data)
         _frames.Clear();
         foreach (var image in _decor.Values) image.Dispose();
         _decor.Clear();
-        foreach (var image in data.Textures.Values) image.As<AtlasTexture>()?.Dispose();
+        foreach (var image in data.Textures.Values) image.Dispose();
         data.Textures.Clear();
     }
 

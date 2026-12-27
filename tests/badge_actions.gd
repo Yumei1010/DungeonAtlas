@@ -78,8 +78,7 @@ func mark():
 	progress(1, 98)
 
 func reopen():
-	app.queue_free()
-	await settle()
+	await close_app()
 	await launch()
 	progress(1, 98)
 	await tap("机制", "guide")

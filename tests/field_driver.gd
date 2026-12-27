@@ -34,6 +34,11 @@ func close_app():
 		app.queue_free()
 		await settle()
 		check(not is_instance_valid(app), "scene detached")
+		# Never enter the tree, so the adapter creates no scene resources.
+		var probe = load("res://main.tscn").instantiate()
+		probe.drain_managed()
+		probe.free()
+		await settle()
 
 func label(scope, caption):
 	for child in scope.find_children("*", "Label", true, false):

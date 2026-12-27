@@ -48,8 +48,8 @@ func exercise():
 	check(app.nums.sim.size()==690,"sim")
 	for key in app.art:
 		app.sprite(app.body,key)
-		check(app.textures[key].atlas!=null,key)
-		check(Rect2(Vector2.ZERO,app.textures[key].atlas.get_size()).encloses(app.art[key][1]),key+" bounds")
+		check(app.cached_texture(key).atlas!=null,key)
+		check(Rect2(Vector2.ZERO,app.cached_texture(key).atlas.get_size()).encloses(app.art[key][1]),key+" bounds")
 	for id in ["home","items","mobs","guide","mine","search","compare","sim","planner","journal","floors","recipes","about","license/godot","license/OFL","license/dejavu","license/shattered","license/items","license/monsters","license/field","license/badges","heroes"]:
 		await show(id)
 		if id=="recipes": check(app.matches_box.get_child_count()==26,"all fixed recipes")

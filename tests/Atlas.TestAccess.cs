@@ -16,7 +16,18 @@ public partial class Atlas
     public Map book => Data.Book;
     public Map nums => Data.Nums;
     public Map art => Data.Art;
-    public Map textures => Data.Textures;
+    public AtlasTexture cached_texture(string key) => Data.Textures[key];
+
+    // The fixed-FPS runner may stop the native renderer before the managed
+    // finalizer queue is drained. Run this only after the tested scene is gone.
+    public void drain_managed()
+    {
+        System.GC.Collect();
+        System.GC.WaitForPendingFinalizers();
+        System.GC.Collect();
+        System.GC.WaitForPendingFinalizers();
+    }
+
     public Map extras => Data.Extra;
     public Map entries => Data.Entries;
     public GArray SHELVES => Data.Shelves;

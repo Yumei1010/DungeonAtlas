@@ -23,17 +23,21 @@ python3 tools/check_field.py
 dotnet build DungeonAtlas.csproj
 export XDG_DATA_HOME="$test_dir/state"
 mkdir -p "$XDG_DATA_HOME"
-for task in import guide_actions badge_actions badge_steps badge_save search catalog combat ui check actions ui_actions field_actions lifecycle seed upgrade verify recovery; do
+# Each badge run reopens the app. Repeat in fresh processes and isolated
+# directories to catch intermittent renderer teardown failures.
+for run in import guide_actions badge_actions-{1..3} badge_steps badge_save search catalog combat ui check actions ui_actions field_actions lifecycle seed upgrade verify recovery; do
+    task=${run%-*}
     case "$task" in
         import) args=(--import) ;;
         ui_actions|field_actions|badge_actions|badge_steps|badge_save|guide_actions|lifecycle)
-            export XDG_DATA_HOME="$test_dir/ui-$task"
+            export XDG_DATA_HOME="$test_dir/$run/ui-$task"
             mkdir -p "$XDG_DATA_HOME"
             case "$task" in
                 ui_actions|field_actions|badge_actions|badge_steps|badge_save|guide_actions) script="$task" ;;
                 lifecycle) script=ui_lifecycle ;;
             esac
-            args=(--fixed-fps 60 --script "res://tests/$script.gd") ;;
+            args=(--fixed-fps 60 --script "res://tests/$script.gd")
+            if [[ $task == badge_actions ]]; then args=(--verbose "${args[@]}"); fi ;;
         combat|catalog|ui) args=(--fixed-fps 60 --script "res://tests/${task}_parity.gd") ;;
         recovery)
             export XDG_DATA_HOME="$test_dir/reader-recovery"
@@ -47,11 +51,12 @@ for task in import guide_actions badge_actions badge_steps badge_save search cat
         check) args=(--fixed-fps 60 --script res://tests/check.gd) ;;
         actions) args=(--script res://tests/actions.gd) ;;
     esac
-    log="$test_dir/$task.log"
+    log="$test_dir/$run.log"
     if ! timeout 240 "$engine" --headless --path . "${args[@]}" >"$log" 2>&1 || grep -qE '(^| )(SCRIPT )?ERROR:' "$log"; then
         cat "$log" >&2
         exit 1
     fi
+    task=${run%-*}
     case "$task" in
         import) echo "Godot import OK" ;;
         ui) grep -E '^UI_PARITY [0-9]+ scenes OK$' "$log" ;;

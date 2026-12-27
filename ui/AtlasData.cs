@@ -20,7 +20,8 @@ internal sealed class AtlasData
     public Map Extra { get; } = new();
     public System.Collections.Generic.Dictionary<string, System.Collections.Generic.List<string>> Backlinks { get; } = new();
     public Map Art { get; } = new();
-    public Map Textures { get; } = new();
+    // Retain one wrapper per sprite, without temporary native Variant copies on lookup or release.
+    public System.Collections.Generic.Dictionary<string, AtlasTexture> Textures { get; } = new();
     public GArray Shelves { get; }
     public GArray Regions { get; }
 
@@ -91,16 +92,16 @@ internal sealed class AtlasData
 
     public Texture2D Texture(string key)
     {
-        if (!Textures.ContainsKey(key))
+        if (!Textures.TryGetValue(key, out var sprite))
         {
             var image = Art.Arr(key);
-            Textures[key] = new AtlasTexture
+            Textures[key] = sprite = new AtlasTexture
             {
                 Atlas = GD.Load<Texture2D>("res://images/" + image[0].AsString()),
                 Region = image[1].AsRect2(), FilterClip = true
             };
         }
-        return Textures[key].As<Texture2D>();
+        return sprite;
     }
 
     public void Sprite(Control parent, string key, int side, string? entryId = null)
