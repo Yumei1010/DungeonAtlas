@@ -48,8 +48,12 @@ func option(index, item):
 	pick.select(item)
 	pick.item_selected.emit(item)
 
+func number_fields():
+	# Each OptionButton also owns a hidden LineEdit in its popup.
+	return app.body.find_children("*", "LineEdit", true, false).filter(func(node): return node.is_visible_in_tree())
+
 func fill(index, value):
-	var input = app.body.find_children("*", "LineEdit", true, false)[index]
+	var input = number_fields()[index]
 	input.text = str(value)
 	input.text_changed.emit(input.text)
 
@@ -66,6 +70,7 @@ func planner():
 	await tap("得分试算", "planner")
 	await tap("六挑战示例", "planner")
 	check(has_text("997,500") and has_text("距「宗师角逐者」还差 2,500 分"), "preset")
+	check(number_fields().size() == 5, "five score subtotals")
 	fill(0, "50,000")
 	fill(4, "8263")
 	# Verify int truncation after two single-precision multiplies for all outcomes.
@@ -77,7 +82,7 @@ func planner():
 		option(1, outcome)
 		for n in 10:
 			option(2, n)
-			check(has_text(digits(expected[outcome][n])), "score %d/%d" % [outcome, n])
+			check(has_text(digits(expected[outcome][n])), "score %d/%d, state %s" % [outcome, n, app.page])
 	option(2, 6)
 	check(has_text("999,998") and has_text("保持当前基础分和结局，至少需要 7 项挑战。"), "threshold below")
 	fill(4, 8264)
@@ -92,7 +97,8 @@ func planner():
 	await tap("清空分项", "planner")
 	check(has_text("0"), "clear")
 	await tap("明细估算", "planner")
-	var last = app.body.find_children("*", "LineEdit", true, false)[-1]
+	check(number_fields().size() == 17, "seventeen score details")
+	var last = number_fields()[-1]
 	last.grab_focus()
 	await settle()
 	app.simulate_keyboard(340)
@@ -115,7 +121,7 @@ func planner():
 	check(has_text("2,235,000"), "nine challenges maximum")
 	await tap("将明细填入小计", "planner")
 	check(has_text("2,235,000") and app.page.explore == "20000", "apply detail")
-	var old = app.body.find_children("*", "LineEdit", true, false)[0]
+	var old = number_fields()[0]
 	old.grab_focus()
 	old.text = "12345"
 	app.go("badge/HIGH_SCORE_1")
