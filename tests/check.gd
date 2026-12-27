@@ -27,8 +27,10 @@ func show(id,params={}):
 			check(wrapper.size.y<=tile.size.y+1,"tile height")
 			check(wrapper.size.x<=tile.size.x+1,"tile width")
 	if id.begins_with("t/"):
-		check(app.body.get_child(1).size.y>30,id+" guide text invisible")
-		check(app.body.get_child(1).get_parsed_text().length()>20,"guide missing "+id)
+		# Boss chapters have an extra shortcut ahead of the article.
+		var article = app.body.find_children("*","RichTextLabel",false,false)
+		check(article.size()==1 and article[0].size.y>30,id+" guide text invisible")
+		check(article.size()==1 and article[0].get_parsed_text().length()>20,"guide missing "+id)
 	if id.begins_with("i/") or id.begins_with("m/"):
 		check(app.body.get_child(0).size.y>60,id+" header missing")
 
@@ -50,7 +52,7 @@ func exercise():
 		app.sprite(app.body,key)
 		check(app.cached_texture(key).atlas!=null,key)
 		check(Rect2(Vector2.ZERO,app.cached_texture(key).atlas.get_size()).encloses(app.art[key][1]),key+" bounds")
-	for id in ["home","items","mobs","guide","mine","search","compare","sim","planner","journal","floors","recipes","about","license/godot","license/OFL","license/dejavu","license/shattered","license/items","license/monsters","license/field","license/badges","heroes"]:
+	for id in ["home","items","mobs","guide","mine","search","compare","sim","planner","journal","transfer","loot","bosses","floors","recipes","about","license/godot","license/OFL","license/dejavu","license/shattered","license/items","license/monsters","license/field","license/badges","heroes"]:
 		await show(id)
 		if id=="recipes": check(app.matches_box.get_child_count()==26,"all fixed recipes")
 		if id=="search":
