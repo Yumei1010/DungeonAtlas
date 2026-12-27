@@ -61,6 +61,22 @@ internal sealed class AtlasArt(AtlasData data)
         return texture;
     }
 
+    // Drop only the wrappers and generated textures owned by this scene.
+    // Loaded source sheets can still be in use by another Atlas instance.
+    public void Release()
+    {
+        foreach (var frame in _frames.Values)
+        {
+            frame.Texture?.Dispose();
+            frame.Dispose();
+        }
+        _frames.Clear();
+        foreach (var image in _decor.Values) image.Dispose();
+        _decor.Clear();
+        foreach (var image in data.Textures.Values) image.As<AtlasTexture>()?.Dispose();
+        data.Textures.Clear();
+    }
+
     public void Icon(Button button, string key, int width = 24, bool above = false)
     {
         button.TextureFilter = CanvasItem.TextureFilterEnum.Nearest;

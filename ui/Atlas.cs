@@ -58,6 +58,8 @@ public partial class Atlas : Control
         Repaint();
     }
 
+    public override void _ExitTree() => Art?.Release();
+
     public override void _Process(double delta) => _frame?.UpdateKeyboard();
 
     public override void _Notification(int what)

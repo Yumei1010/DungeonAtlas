@@ -23,7 +23,7 @@ python3 tools/check_field.py
 dotnet build DungeonAtlas.csproj
 export XDG_DATA_HOME="$test_dir/state"
 mkdir -p "$XDG_DATA_HOME"
-for task in import search catalog combat ui check actions ui_actions field_actions badge_actions badge_steps badge_save guide_actions lifecycle seed upgrade verify recovery; do
+for task in import guide_actions badge_actions badge_steps badge_save search catalog combat ui check actions ui_actions field_actions lifecycle seed upgrade verify recovery; do
     case "$task" in
         import) args=(--import) ;;
         ui_actions|field_actions|badge_actions|badge_steps|badge_save|guide_actions|lifecycle)
@@ -39,7 +39,7 @@ for task in import search catalog combat ui check actions ui_actions field_actio
             export XDG_DATA_HOME="$test_dir/reader-recovery"
             mkdir -p "$XDG_DATA_HOME"
             args=(--fixed-fps 60 --script res://tests/reader_recovery.gd) ;;
-        search) args=(--script res://tests/search_parity.gd) ;;
+        search) export XDG_DATA_HOME="$test_dir/state"; args=(--script res://tests/search_parity.gd) ;;
         seed|upgrade|verify)
             export XDG_DATA_HOME="$test_dir/reader-compat"
             mkdir -p "$XDG_DATA_HOME"

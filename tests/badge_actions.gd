@@ -122,5 +122,6 @@ func exercise():
 	if not failed: await mark()
 	if not failed: await reopen()
 	if not failed: await stale_controls()
+	if not failed: await close_app()
 	if not failed: print("BADGE_ACTIONS ", checks, " OK")
 	quit(1 if failed else 0)

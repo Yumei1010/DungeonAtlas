@@ -205,5 +205,6 @@ func exercise():
 	await reload_reader()
 	await directories()
 	await exploration()
+	if not failed: await close_app()
 	if not failed: print("FIELD_ACTIONS ", checks, " OK")
 	quit(1 if failed else 0)

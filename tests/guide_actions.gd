@@ -205,5 +205,6 @@ func exercise():
 	await topics()
 	if not failed: await planner()
 	if not failed: await journal()
+	if not failed: await close_app()
 	if not failed: print("GUIDE_ACTIONS ", checks, " OK")
 	quit(1 if failed else 0)

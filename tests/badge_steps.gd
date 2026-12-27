@@ -66,5 +66,6 @@ func exercise():
 	await launch()
 	await class_goals()
 	if not failed: await death_summary()
+	if not failed: await close_app()
 	if not failed: print("BADGE_STEPS ", checks, " OK")
 	quit(1 if failed else 0)

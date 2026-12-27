@@ -28,6 +28,13 @@ func launch():
 	await settle()
 	check(app.page.id == "home" and not app.reader_locked(), "startup and reader")
 
+func close_app():
+	# Exercise normal tree exit and drain deferred frees before engine teardown.
+	if is_instance_valid(app):
+		app.queue_free()
+		await settle()
+		check(not is_instance_valid(app), "scene detached")
+
 func label(scope, caption):
 	for child in scope.find_children("*", "Label", true, false):
 		if child.is_visible_in_tree() and child.text == caption:
