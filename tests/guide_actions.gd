@@ -185,7 +185,7 @@ func journal():
 	check(app.page.scope == "装备" and has_text("符合条件 171 项"), "equipment scope")
 	await tap("标记", "journal", app.matches_box)
 	check(button(app.body, "百武精通 1/8") != null, "one gear type")
-	await jump("journal")
+	await jump("journal", {"scope":"指南"})
 	await query("基础介绍")
 	await tap("基础介绍", "i/Guidebook", app.matches_box)
 	await tap("‹ 返回", "journal")
